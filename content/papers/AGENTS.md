@@ -6,6 +6,7 @@
 
 - `archive.json` is the canonical historical/public paper archive. Preserve historical entries except during an explicitly authorized full recheck: remove only explicitly rejected topic memberships, retain uncertain memberships, and record reasons and original rows in private recheck receipts. Synchronize ledger decisions and annotations through a recoverable, concurrency-checked transaction.
 - `arxiv-candidates.json` owns collection cursors and pending/accepted/rejected decisions; only pending candidates are reviewed.
+- `arxiv-candidates.json` 的 `published` 记录从 arXiv 或 HF 论文元数据获取的首次发表日期，`updated` 保留采集侧修订日期。既有 arXiv 论文按真实 ID 核验并修正归档日期，待核对项保留源记录和主题决定。
 - `paper-annotations.json` owns validated public topic/tag/type/affiliation metadata.
 - Conference records store their validated technical tags, type and affiliations in an optional `annotation` field inside `conference-library.json`; its topics follow the record's current topic memberships. Conference IDs never enter the arXiv-only annotation catalog. Original abstracts and model responses remain private evidence.
 - Inference source documents, responses, caches, receipts, reports and queue checkpoints never belong here; use ignored `build/paper-summaries/` for arXiv/batches and `build/conferences/` for conference intake/evidence. Models remain in the configured private runtime location.

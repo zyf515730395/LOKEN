@@ -146,7 +146,7 @@ def apply(start, end, config):
         next_archive, updated, added = merge_collected_candidates(archive, ledger, records, list(config['keywords']))
         if archive != next_archive:
             raise ValueError('HF intake must not alter archive')
-        allowed = {'sources', 'hf_daily', 'matched_topics', 'archive_rows', 'display_id'}
+        allowed = {'sources', 'hf_daily', 'matched_topics', 'archive_rows', 'display_id', 'published'}
         incoming = {}
         for record in records:
             first = incoming.setdefault(record['id'], dict(record))
@@ -159,7 +159,8 @@ def apply(start, end, config):
                 reopened_ids.append(key)
             if ({k: v for k, v in expected.items() if k not in allowed}
                     != {k: v for k, v in new.items() if k not in allowed}
-                    or any(new['archive_rows'].get(k) != v for k, v in old.get('archive_rows', {}).items())):
+                    or any(new['archive_rows'].get(k) != v for k, v in old.get('archive_rows', {}).items())
+                    or (old.get('published') and new.get('published') != old['published'])):
                 raise ValueError(f'Existing candidate metadata changed: {key}')
         report = dict(start=str(start), end=str(end), days=len(evidence),
                       unique_matches=len({r['id'] for r in records}), new_candidates=added,

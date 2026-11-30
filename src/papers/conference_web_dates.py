@@ -1,4 +1,4 @@
-"""Explicit webpage-date fallback after scholarly metadata retrieval."""
+"""Collect webpage date clues for conference records without a verified month."""
 from __future__ import annotations
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -10,8 +10,8 @@ import re
 from urllib.parse import urljoin
 import requests
 from bs4 import BeautifulSoup
-from papers.conference_dates import PRIVATE, _save
-from papers.conference_library import load_library
+from papers.conference_dates import PRIVATE
+from papers.conference_library import has_verified_publication_month, load_library
 from papers.conference_date_sources import _date, safe_metadata_url
 from papers.proceedings import normalize_title
 from papers.candidate_ledger import atomic_write_json, utc_now
@@ -90,9 +90,9 @@ def lookup(record):
 
 
 def resolve(*,apply=False,limit=0):
-    records=sorted((p for p in load_library()['papers'].values() if len(p['published'])<10),key=lambda p:(p.get('order_date',p['published']),p['title']),reverse=True)
+    records=sorted((p for p in load_library()['papers'].values() if not has_verified_publication_month(p)),key=lambda p:(p.get('order_date',p['published']),p['title']),reverse=True)
     if limit:records=records[:limit]
-    expected={p['id']:p for p in records};updates={};failed={}
+    clues={};failed={}
     def fetch(record):
         try:return record,lookup(record)
         except (OSError,ValueError,requests.RequestException) as error:return record,{'error':str(error)[:250]}
@@ -101,14 +101,13 @@ def resolve(*,apply=False,limit=0):
         for record,result in batch:
             if result.get('published'):
                 result['date_source']['previous_date']=record['published']
-                updates[record['id']]=result
+                clues[record['id']]=result
             else:failed[record['id']]=result
-        atomic_write_json(PRIVATE/'web-fallback-report.json',{'updates':updates,'unresolved':failed,'applied':False})
-        print(json.dumps({'checked':min(start+20,len(records)),'selected':len(records),'resolved':len(updates),'unresolved':len(failed)}),flush=True)
-    _save(updates,expected,apply)
-    report={'updates':updates,'unresolved':failed,'applied':apply,'checked_at':utc_now()}
+        atomic_write_json(PRIVATE/'web-fallback-report.json',{'clues':clues,'unresolved':failed,'applied':False})
+        print(json.dumps({'checked':min(start+20,len(records)),'selected':len(records),'clues':len(clues),'unresolved':len(failed)}),flush=True)
+    report={'clues':clues,'unresolved':failed,'applied':False,'apply_requested':apply,'checked_at':utc_now()}
     atomic_write_json(PRIVATE/'web-fallback-report.json',report)
-    return {'selected':len(records),'resolved':len(updates),'unresolved':len(failed),'applied':apply}
+    return {'selected':len(records),'clues':len(clues),'unresolved':len(failed),'applied':False}
 
 
 def main():

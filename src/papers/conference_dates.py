@@ -21,7 +21,7 @@ import xml.etree.ElementTree as ET
 import requests
 
 from papers.paths import ROOT
-from papers.conference_library import LIBRARY, load_library
+from papers.conference_library import LIBRARY, has_verified_publication_month, load_library
 from papers.candidate_ledger import atomic_write_json, utc_now
 from papers.proceedings import normalize_title
 from papers.summaries.paths import run_lock
@@ -37,6 +37,7 @@ class Fetcher:
         self.guard = threading.Lock()
         self.last_arxiv = 0.0
         self.arxiv_retry_after = 0.0
+        self.openreview_blocked = False
 
     def __call__(self, url):
         parsed = urlsplit(url)
@@ -47,6 +48,9 @@ class Fetcher:
         if not self.refresh and path.exists() and time.time() - path.stat().st_mtime < 30 * 86400:
             return path.read_bytes()
         arxiv = parsed.hostname in {'export.arxiv.org','arxiv.org'}
+        openreview = parsed.hostname == 'api2.openreview.net'
+        if openreview and self.openreview_blocked:
+            raise RuntimeError('OpenReview is unavailable for this run')
         if arxiv:
             with self.guard:
                 if time.monotonic() < self.arxiv_retry_after:
@@ -69,6 +73,8 @@ class Fetcher:
         if arxiv and response.status_code == 429:
             retry = response.headers.get('Retry-After', '')
             self.arxiv_retry_after = time.monotonic() + max(600,int(retry) if retry.isdigit() else 600)
+        if openreview and response.status_code in {403, 429}:
+            self.openreview_blocked = True
         response.raise_for_status()
         if response.status_code != 200 or len(response.content) > 20_000_000:
             raise ValueError('Metadata response unavailable or too large')
@@ -135,11 +141,15 @@ def merge_metadata(record: dict, metadata: dict) -> bool:
     date(*(parts + [1] * (3-len(parts))))
     source = metadata.get('date_source',{})
     arxiv = source.get('basis') == 'arxiv_first_submission'
-    upgrade = (record.get('date_source',{}).get('basis','').startswith('webpage_')
-               and source.get('basis') == 'publisher_publication' and len(published) == 10)
-    if not arxiv and not upgrade and (record.get('date_source',{}).get('basis') == 'arxiv_first_submission'
-                      or len(published) <= len(record['published'])): return False
-    if arxiv and not re.fullmatch(r'\d{4}\.\d{4,5}', metadata.get('arxiv_id','')): return False
+    if not has_verified_publication_month({'published': published, 'date_source': source}):
+        return False
+    if arxiv:
+        if len(published) != 10 or not re.fullmatch(r'\d{4}\.\d{4,5}', metadata.get('arxiv_id', '')):
+            return False
+    elif has_verified_publication_month(record) and (
+            record.get('date_source', {}).get('basis') == 'arxiv_first_submission'
+            or len(published) <= len(record['published'])):
+        return False
     before = json.dumps(record,sort_keys=True)
     record.update(published=published, date_source=source)
     if metadata.get('arxiv_id'): record['arxiv_id'] = metadata['arxiv_id']
@@ -199,7 +209,9 @@ def query_arxiv(records: list[dict], fetch) -> list[dict]:
 def resolve(*, apply=False, limit=0, refresh=False, arxiv_only=False, resume=False) -> dict:
     library = load_library()
     records = sorted((p for p in library['papers'].values() if len(p['published']) < 10
-                      or not p.get('arxiv_id')),key=lambda p:(p.get('order_date',p['published']),p['title']),reverse=True)
+                      or not p.get('arxiv_id') or not has_verified_publication_month(p)),
+                     key=lambda p: (p.get('order_date', p['published']), p['title']),
+                     reverse=True)
     if limit: records = records[:limit]
     PRIVATE.mkdir(parents=True,exist_ok=True)
     checkpoint = PRIVATE / 'state.json'

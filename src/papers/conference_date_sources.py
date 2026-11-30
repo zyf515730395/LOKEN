@@ -1,11 +1,12 @@
 """Identity-checked publication metadata; no full-text or arXiv API requests."""
 from __future__ import annotations
 
-from datetime import date
+from calendar import month_name
+from datetime import date, datetime, timezone
 import json
 import re
 from typing import Callable
-from urllib.parse import quote, unquote, urlencode, urljoin, urlsplit
+from urllib.parse import parse_qs, quote, unquote, urlencode, urljoin, urlsplit
 
 from bs4 import BeautifulSoup
 
@@ -20,7 +21,7 @@ def safe_metadata_url(url: str) -> bool:
         return bool(parts.scheme == 'https' and parts.username is None
                     and parts.password is None and parts.port in (None, 443)
                     and not any(ord(c) < 33 for c in url)
-                    and (parts.hostname in HOSTS or parts.hostname in {'ras.papercept.net', 's2024.conference-program.org', 'api.github.com', 'github.com', 'raw.githubusercontent.com'} or re.fullmatch(
+                    and (parts.hostname in HOSTS or parts.hostname in {'api2.openreview.net', 'ras.papercept.net', 's2024.conference-program.org', 'api.github.com', 'github.com', 'raw.githubusercontent.com'} or re.fullmatch(
                         r'(?:s|sa)20\d{2}\.conference-schedule\.org', parts.hostname or '')))
     except ValueError:
         return False
@@ -61,6 +62,41 @@ def _articles(value: object):
         yield from _articles(value.get('@graph', []))
 
 
+def _openreview_id(url: str) -> str:
+    try:
+        parts = urlsplit(url)
+    except ValueError:
+        return ''
+    if parts.scheme != 'https' or parts.netloc != 'openreview.net' or parts.path != '/forum':
+        return ''
+    keys = parse_qs(parts.query).get('id', [])
+    return keys[0] if len(keys) == 1 and re.fullmatch(r'[A-Za-z0-9_-]+', keys[0]) else ''
+
+
+def _openreview_date(key: str, title: str, fetch: Callable[[str], bytes]) -> dict:
+    url = 'https://api2.openreview.net/notes?' + urlencode({'id': key})
+    notes = json.loads(fetch(url)).get('notes', [])
+    if not isinstance(notes, list) or len(notes) != 1 or not isinstance(notes[0], dict):
+        return {}
+    note = notes[0]
+    title_field = note.get('content', {}).get('title', {})
+    name = title_field.get('value', '') if isinstance(title_field, dict) else ''
+    odate = note.get('odate')
+    if (note.get('id') != key or note.get('forum') != key or 'everyone' not in note.get('readers', [])
+            or not isinstance(name, str) or normalize_title(name) != normalize_title(title)
+            or type(odate) is not int or odate <= 0):
+        return {}
+    try:
+        published = datetime.fromtimestamp(odate / 1000, timezone.utc).date()
+    except (ValueError, OverflowError, OSError):
+        return {}
+    if published > datetime.now(timezone.utc).date():
+        return {}
+    return {'published': published.isoformat(), 'date_source': {
+        'url': 'https://openreview.net/forum?id=' + key, 'basis': 'openreview_first_public',
+        'field': 'odate', 'odate': odate}}
+
+
 def _page(raw: bytes, url: str, title: str) -> tuple[dict, str]:
     soup = BeautifulSoup(raw, 'html.parser')
     metadata: dict[str, list[str]] = {}
@@ -90,9 +126,20 @@ def _page(raw: bytes, url: str, title: str) -> tuple[dict, str]:
         return {}, ''
     result = {}
     dates = []
-    for key in ('citation_publication_date', 'dc.date.issued', 'dc.date'):
+    for key in ('citation_publication_date', 'dc.date.issued'):
         dates.extend(filter(None, (_date(v) for v in metadata.get(key, []))))
     dates.extend(filter(None, (_date(a.get('datePublished')) for a in matching_articles)))
+    if (urlsplit(url).hostname == 'openaccess.thecvf.com' and declared_titles
+            and not any(len(value) >= 7 for value in dates)):
+        # CVF citation metadata can be year-only while the article's official
+        # BibTeX gives the proceedings publication month.
+        months = {name.casefold(): number for number, name in enumerate(month_name) if number}
+        for entry in soup.select('.bibref'):
+            citation = entry.get_text()
+            year = re.search(r'\byear\s*=\s*\{(\d{4})\}', citation)
+            month = re.search(r'\bmonth\s*=\s*\{([A-Za-z]+)\}', citation)
+            if year and month and month[1].casefold() in months:
+                dates.append(f'{year[1]}-{months[month[1].casefold()]:02d}')
     if dates:
         # Conflicting date metadata cannot establish a publication date.
         selected = max(dates, key=len)
@@ -115,6 +162,9 @@ def _page(raw: bytes, url: str, title: str) -> tuple[dict, str]:
             ids.append(match.group(1))
     if ids:
         result['arxiv_ids'] = ids
+    notes = sorted({_openreview_id(urljoin(url, link)) for link in links} - {''})
+    if notes:
+        result['openreview_ids'] = notes
     dois = {_doi(v) for v in metadata.get('citation_doi', [])} - {''}
     return result, next(iter(dois)) if len(dois) == 1 else ''
 
@@ -163,12 +213,13 @@ def web_metadata(record: dict, fetch: Callable[[str], bytes]) -> dict:
         return {}
     result = {}
     url = str(record.get('url', ''))
+    openreview_id = _openreview_id(url)
     errors = []
     doi = _doi(record.get('doi', ''))
     safe_url = safe_metadata_url(url)
     if not doi and safe_url and urlsplit(url).hostname == 'doi.org':
         doi = _doi(url)
-    if safe_url and urlsplit(url).hostname not in {'arxiv.org', 'api.crossref.org', 'doi.org'}:
+    if safe_url and not openreview_id and urlsplit(url).hostname not in {'arxiv.org', 'api.crossref.org', 'doi.org'}:
         try:
             result, page_doi = _page(fetch(url), url, title)
             doi = doi or page_doi
@@ -183,6 +234,13 @@ def web_metadata(record: dict, fetch: Callable[[str], bytes]) -> dict:
                 result.update(fallback)
         except (OSError, ValueError, TypeError, KeyError, RuntimeError) as error:
             errors.append({'source': 'https://api.crossref.org', 'error': type(error).__name__})
+    linked = result.get('openreview_ids', [])
+    openreview_id = openreview_id or (linked[0] if len(linked) == 1 else '')
+    if openreview_id and len(result.get('published', '')) < 7:
+        try:
+            result.update(_openreview_date(openreview_id, title, fetch))
+        except (OSError, ValueError, TypeError, KeyError, RuntimeError) as error:
+            errors.append({'source': 'https://api2.openreview.net', 'error': type(error).__name__})
     if errors:
         result['lookup_errors'] = errors
     return result

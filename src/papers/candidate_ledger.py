@@ -25,6 +25,17 @@ def normalize_arxiv_id(paper_id: str) -> str:
     return ARXIV_VERSION.sub("", paper_id.strip())
 
 
+def publication_date(entry: dict) -> dt.date | None:
+    value = entry.get('published')
+    if not isinstance(value, str):
+        return None
+    try:
+        published = dt.date.fromisoformat(value)
+    except ValueError:
+        return None
+    return published if published.isoformat() == value else None
+
+
 def empty_ledger() -> dict[str, Any]:
     return {
         "version": LEDGER_VERSION,
@@ -179,6 +190,8 @@ def merge_collected_candidates(
         if is_arxiv:
             for field in ('title', 'abstract', 'authors', 'updated', 'paper_url', 'pdf_url'):
                 item[field] = record[field]
+        if record.get('published') and (is_arxiv or not item.get('published')):
+            item['published'] = record['published']
         merge_sources(item, record)
         topic = record["topic"]
         if topic not in item["matched_topics"]:
@@ -189,7 +202,7 @@ def merge_collected_candidates(
     for paper_id, record in merged.items():
         entry = papers.get(paper_id)
         legacy = entry is None and paper_id in existing_ids
-        if legacy and not record.get('hf_daily'):
+        if legacy and not (record.get('hf_daily') or publication_date(record)):
             continue
         if entry is None:
             entry = {
@@ -228,6 +241,8 @@ def merge_collected_candidates(
         if not hf_only:
             for field in ('title', 'abstract', 'authors', 'updated', 'paper_url', 'pdf_url'):
                 entry[field] = record[field]
+        if record.get('published') and (not hf_only or not entry.get('published')):
+            entry['published'] = record['published']
         merge_sources(entry, record)
         if record.get('display_id'):
             entry.setdefault('display_id', record['display_id'])

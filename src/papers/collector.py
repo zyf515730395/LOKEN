@@ -207,13 +207,14 @@ def paper_record(result: arxiv.Result, topic: str) -> dict:
     paper_id = result.get_short_id().split("v", 1)[0]
     title = result.title
     first_author = str(result.authors[0])
+    published = result.published.date().isoformat()
     updated = result.updated.date().isoformat()
     paper_url = f"{ARXIV_BASE_URL}abs/{paper_id}"
     pdf_url = (result.pdf_url or f"{ARXIV_BASE_URL}pdf/{paper_id}.pdf").replace(
         "http://", "https://"
     )
     archive_row = (
-        f"|**{updated}**|**{title}**|{first_author} et.al.|"
+        f"|**{published}**|**{title}**|{first_author} et.al.|"
         f"[{paper_id}]({paper_url})|null|\n"
     )
     return {
@@ -221,6 +222,7 @@ def paper_record(result: arxiv.Result, topic: str) -> dict:
         "title": title,
         "abstract": result.summary,
         "authors": f"{first_author} et.al.",
+        "published": published,
         "updated": updated,
         "paper_url": paper_url,
         "pdf_url": pdf_url,

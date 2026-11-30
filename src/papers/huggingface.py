@@ -94,7 +94,7 @@ def daily_records(items: list, config: dict, day: dt.date) -> list[dict]:
         clean_author = ' '.join(author.split()).replace('|', '&#124;')
         for topic in matched:
             records.append(dict(id=key, title=' '.join(title.split()), abstract=abstract,
-                authors=author, updated=date.isoformat(), paper_url=paper_url,
+                authors=author, published=date.isoformat(), updated=date.isoformat(), paper_url=paper_url,
                 pdf_url=f'https://arxiv.org/pdf/{arxiv_id}.pdf' if arxiv_id else '',
                 topic=topic, display_id=display, sources=['huggingface'],
                 hf_daily={'dates': [day.isoformat()], 'url': url,
@@ -195,7 +195,7 @@ def external_rows(ledger: dict) -> list[dict]:
     for key, entry in ledger.get('papers', {}).items():
         if not HF_ID.fullmatch(key) or entry.get('status') != 'accepted' or not entry.get('selected_topic'):
             continue
-        published = dt.date.fromisoformat(entry['updated'])
+        published = dt.date.fromisoformat(entry.get('published') or entry['updated'])
         rows.append(dict(id=key, title=entry['title'], date=published, authors=entry['authors'],
             paper_url=entry['paper_url'], display_id=display_id({'published': published.isoformat()}),
             topics=(entry['selected_topic'],), tags=(), institutions=(), paper_type='paper',
