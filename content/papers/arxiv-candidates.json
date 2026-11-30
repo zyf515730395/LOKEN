@@ -46161,12 +46161,14 @@
     "2403.14053": {
       "abstract": "Neural Radiance Fields (NeRF) accomplishes photo-realistic novel view synthesis by learning the implicit volumetric representation of a scene from multi-view images, which faithfully convey the colorimetric information. However, sensor noises will contaminate low-value pixel signals, and the lossy camera image signal processor will further remove near-zero intensities in extremely dark situations, deteriorating the synthesis performance. Existing approaches reconstruct low-light scenes from raw images but struggle to recover texture and boundary details in dark regions. Additionally, they are unsuitable for high-speed models relying on explicit representations. To address these issues, we present Thermal-NeRF, which takes thermal and visible raw images as inputs, considering the thermal camera is robust to the illumination variation and raw images preserve any possible clues in the dark, to accomplish visible and thermal view synthesis simultaneously. Also, the first multi-view thermal and visible dataset (MVTV) is established to support the research on multimodal NeRF. Thermal-NeRF achieves the best trade-off between detail preservation and noise smoothing and provides better synthesis performance than previous work. Finally, we demonstrate that both modalities are beneficial to each other in 3D reconstruction. Code and dataset can be accessed via https://github.com/XuJiacong/Thermal-NeRF",
       "archive_rows": {
-        "Neural Rendering": "|**2024-03-21**|**Leveraging Thermal Modality to Enhance Reconstruction in Low-Light Conditions**|Jiacong Xu et.al.|[2403.14053](http://arxiv.org/abs/2403.14053)|**[link](https://github.com/xujiacong/thermal-nerf)**|\n"
+        "Neural Rendering": "|**2024-03-21**|**Leveraging Thermal Modality to Enhance Reconstruction in Low-Light Conditions**|Jiacong Xu et.al.|[2403.14053](http://arxiv.org/abs/2403.14053)|**[link](https://github.com/xujiacong/thermal-nerf)**|\n",
+        "Super Resolution": "|**2024-03-21**|**Leveraging Thermal Modality to Enhance Reconstruction in Low-Light Conditions**|Jiacong Xu et.al.|[2403.14053](http://arxiv.org/abs/2403.14053)|**[link](https://github.com/xujiacong/thermal-nerf)**|\n"
       },
       "decision_reason": "二次复核：Image Gen&Edit: 论文核心贡献是利用热成像和可见光原始图像进行三维场景重建与新颖视角合成，属于三维重建领域，而非二维图像生成或编辑任务。; Video Gen&Edit: 论文主要关注静态场景的三维重建和单帧图像的新颖视角合成，并未涉及视频序列的生成、编辑或时序动态建模，不符合视频生成主题。; 3D Gen&Recon: 论文提出Thermal-NeRF方法，通过融合热成像和可见光原始图像来增强低光照条件下的三维场景重建和新颖视角合成，完全符合三维重建主题的定义。; World Model: 论文旨在通过多模态图像重建特定静态场景的几何和外观，并非构建可交互、可预测物理动态或未来状态的世界模型，不属于该主题。; Relighting: 虽然论文涉及低光照场景，但其核心是利用热成像辅助重建几何和纹理，并未显式估计、分离或编辑光照、反射率等重光照因子，不属于重光照主题。; Depth Estimation: 论文主要贡献是三维场景的新颖视角合成和渲染，虽然隐含几何信息，但并未将单目或立体深度估计作为主要输出或核心评估指标，不符合深度估计主题。",
       "id": "2403.14053",
       "matched_topics": [
-        "3D Gen&Recon"
+        "3D Gen&Recon",
+        "Super Resolution"
       ],
       "paper_url": "https://arxiv.org/abs/2403.14053",
       "pdf_url": "https://arxiv.org/pdf/2403.14053.pdf",
@@ -46187,6 +46189,10 @@
           "accept": false,
           "reason": "虽然论文涉及低光照场景，但其核心是利用热成像辅助重建几何和纹理，并未显式估计、分离或编辑光照、反射率等重光照因子，不属于重光照主题。"
         },
+        "Super Resolution": {
+          "accept": true,
+          "reason": "根据官方论文材料核对研究任务，归入Low-light Image Enhancement (LLIE)。"
+        },
         "Video Gen&Edit": {
           "accept": false,
           "reason": "论文主要关注静态场景的三维重建和单帧图像的新颖视角合成，并未涉及视频序列的生成、编辑或时序动态建模，不符合视频生成主题。"
@@ -46199,6 +46205,9 @@
       "reviewed_at": "2026-09-14T21:53:51+00:00",
       "selected_topic": "3D Gen&Recon",
       "status": "accepted",
+      "subtopics": [
+        "Low-light Image Enhancement (LLIE)"
+      ],
       "title": "Leveraging Thermal Modality to Enhance Reconstruction in Low-Light Conditions",
       "updated": "2024-03-21"
     },
@@ -313699,12 +313708,14 @@
     "2512.23463": {
       "abstract": "Image-to-Image (I2I) translation involves converting an image from one domain to another. Deterministic I2I translation, such as in image super-resolution, extends this concept by guaranteeing that each input generates a consistent and predictable output, closely matching the ground truth (GT) with high fidelity. In this paper, we propose a denoising Brownian bridge model with dual approximators (Dual-approx Bridge), a novel generative model that exploits the Brownian bridge dynamics and two neural network-based approximators (one for forward and one for reverse process) to produce faithful output with negligible variance and high image quality in I2I translations. Our extensive experiments on benchmark datasets including image generation and super-resolution demonstrate the consistent and superior performance of Dual-approx Bridge in terms of image quality and faithfulness to GT when compared to both stochastic and deterministic baselines. Project page and code: https://github.com/bohan95/dual-app-bridge",
       "archive_rows": {
-        "Image Generation": "|**2025-12-29**|**Deterministic Image-to-Image Translation via Denoising Brownian Bridge Models with Dual Approximators**|Bohan Xiao et.al.|[2512.23463](http://arxiv.org/abs/2512.23463)|null|\n"
+        "Image Generation": "|**2025-12-29**|**Deterministic Image-to-Image Translation via Denoising Brownian Bridge Models with Dual Approximators**|Bohan Xiao et.al.|[2512.23463](http://arxiv.org/abs/2512.23463)|null|\n",
+        "Super Resolution": "|**2025-12-29**|**Deterministic Image-to-Image Translation via Denoising Brownian Bridge Models with Dual Approximators**|Bohan Xiao et.al.|[2512.23463](http://arxiv.org/abs/2512.23463)|null|\n"
       },
       "decision_reason": "二次复核：Image Gen&Edit: 论文核心贡献是提出一种用于确定性图像到图像翻译的生成模型，具体任务包括图像超分辨率和图像生成，属于图像合成与编辑范畴，符合该主题定义。; Video Gen&Edit: 论文摘要和引言明确说明实验基准和核心任务集中在图像生成与超分辨率，未涉及视频合成、编辑或时序建模，核心贡献不属于视频领域。; 3D Gen&Recon: 论文关注的是二维图像域间的确定性翻译，如超分辨率，未涉及三维物体、场景、网格或神经辐射场等三维生成或重建任务，与主题无关。; World Model: 论文提出的模型用于静态图像间的映射，不涉及环境动态预测、交互式世界模拟或动作条件未来状态，不符合世界模型的定义。; Relighting: 论文未涉及光照估计、反射率恢复或新光照条件下的外观生成，其核心是图像内容翻译而非光照变化，与重光照主题无关。; Depth Estimation: 论文未涉及单目、立体或多视图深度估计，其输出为翻译后的高保真图像而非深度图，核心贡献与深度估计任务无直接关联。",
       "id": "2512.23463",
       "matched_topics": [
-        "Image Gen&Edit"
+        "Image Gen&Edit",
+        "Super Resolution"
       ],
       "paper_url": "https://arxiv.org/abs/2512.23463",
       "pdf_url": "https://arxiv.org/pdf/2512.23463.pdf",
@@ -313725,6 +313736,10 @@
           "accept": false,
           "reason": "论文未涉及光照估计、反射率恢复或新光照条件下的外观生成，其核心是图像内容翻译而非光照变化，与重光照主题无关。"
         },
+        "Super Resolution": {
+          "accept": true,
+          "reason": "根据官方论文材料核对研究任务，归入Single-image SR。"
+        },
         "Video Gen&Edit": {
           "accept": false,
           "reason": "论文摘要和引言明确说明实验基准和核心任务集中在图像生成与超分辨率，未涉及视频合成、编辑或时序建模，核心贡献不属于视频领域。"
@@ -313737,6 +313752,9 @@
       "reviewed_at": "2026-09-14T18:06:59+00:00",
       "selected_topic": "Image Gen&Edit",
       "status": "accepted",
+      "subtopics": [
+        "Single-image SR"
+      ],
       "title": "Deterministic Image-to-Image Translation via Denoising Brownian Bridge Models with Dual Approximators",
       "updated": "2025-12-29"
     },
@@ -357108,12 +357126,14 @@
     "2603.16769": {
       "abstract": "Recently, reinforcement learning (RL) has been employed for improving generative image super-resolution (ISR) performance. However, the current efforts are focused on multi-step generative ISR, while one-step generative ISR remains underexplored due to its limited stochasticity. In addition, RL methods such as Direct Preference Optimization (DPO) require the generation of positive and negative sample pairs offline, leading to a limited number of samples, while Group Relative Policy Optimization (GRPO) only calculates the likelihood of the entire image, ignoring local details that are crucial for ISR. In this paper, we propose Group Direct Preference Optimization (GDPO), a novel approach to integrate RL into one-step generative ISR model training. First, we introduce a noise-aware one-step diffusion model that can generate diverse ISR outputs. To prevent performance degradation caused by noise injection, we introduce an unequal-timestep strategy to decouple the timestep of noise addition from that of diffusion. We then present the GDPO strategy, which integrates the principle of GRPO into DPO, to calculate the group-relative advantage of each online generated sample for model optimization. Meanwhile, an attribute-aware reward function is designed to dynamically evaluate the score of each sample based on its statistics of smooth and texture areas. Experiments demonstrate the effectiveness of GDPO in enhancing the performance of one-step generative ISR models. Code: https://github.com/Joyies/GDPO.",
       "archive_rows": {
-        "Image Generation": "|**2026-03-16**|**GDPO-SR: Group Direct Preference Optimization for One-Step Generative Image Super-Resolution**|Qiaosi Yi et.al.|[2603.16769](http://arxiv.org/abs/2603.16769)|null|\n"
+        "Image Generation": "|**2026-03-16**|**GDPO-SR: Group Direct Preference Optimization for One-Step Generative Image Super-Resolution**|Qiaosi Yi et.al.|[2603.16769](http://arxiv.org/abs/2603.16769)|null|\n",
+        "Super Resolution": "|**2026-03-16**|**GDPO-SR: Group Direct Preference Optimization for One-Step Generative Image Super-Resolution**|Qiaosi Yi et.al.|[2603.16769](http://arxiv.org/abs/2603.16769)|null|\n"
       },
       "decision_reason": "二次复核：Image Gen&Edit: 论文核心贡献是提出GDPO-SR，一种基于强化学习偏好优化的一步生成式图像超分辨率方法，属于图像合成与编辑范畴，符合主题定义。; Video Gen&Edit: 论文专注于静态图像的超分辨率重建，未涉及视频序列、时间维度建模或视频编辑任务，与视频生成主题无关。; 3D Gen&Recon: 研究目标是二维图像的高分辨率重建，不涉及三维几何、形状、场景或CAD模型的生成与重建，不符合3D主题。; World Model: 论文旨在提升图像超分辨率质量，并非学习环境动态、物理规律或交互式世界的预测模型，不属于世界模型研究。; Relighting: 论文未涉及光照估计、反射率恢复或新光照条件下的外观生成，核心任务是图像细节增强，与重光照主题无关。; Depth Estimation: 论文不涉及单目、立体或多视角深度估计，其输出为高分辨率RGB图像，与深度预测任务无直接关联。",
       "id": "2603.16769",
       "matched_topics": [
-        "Image Gen&Edit"
+        "Image Gen&Edit",
+        "Super Resolution"
       ],
       "paper_url": "https://arxiv.org/abs/2603.16769",
       "pdf_url": "https://arxiv.org/pdf/2603.16769.pdf",
@@ -357134,6 +357154,10 @@
           "accept": false,
           "reason": "论文未涉及光照估计、反射率恢复或新光照条件下的外观生成，核心任务是图像细节增强，与重光照主题无关。"
         },
+        "Super Resolution": {
+          "accept": true,
+          "reason": "根据官方论文材料核对研究任务，归入Single-image SR。"
+        },
         "Video Gen&Edit": {
           "accept": false,
           "reason": "论文专注于静态图像的超分辨率重建，未涉及视频序列、时间维度建模或视频编辑任务，与视频生成主题无关。"
@@ -357146,6 +357170,9 @@
       "reviewed_at": "2026-09-14T17:33:37+00:00",
       "selected_topic": "Image Gen&Edit",
       "status": "accepted",
+      "subtopics": [
+        "Single-image SR"
+      ],
       "title": "GDPO-SR: Group Direct Preference Optimization for One-Step Generative Image Super-Resolution",
       "updated": "2026-03-16"
     },
@@ -525628,20 +525655,31 @@
     "2609.15120": {
       "abstract": "Benefiting from the powerful generative priors of diffusion models, diffusion-based real-world image super-resolution (Real-ISR) methods have demonstrated impressive performance.To achieve efficient Real-ISR, several recent works have designed one-step diffusion-based models.Howerver, unmediatedly feeding LR into a diffusion model creates a distributional gap with the model's original input.A straightforward approach to reduce the distribution gap is to introduce noise to the LR latents. However, directly adding noise inevitably corrupts the content of the LR images.In this study, we propose DNF-SR, a Dual-input and Negative-aware Feature fine-tuning method for Real-ISR.Specifically, we use a dual-input strategy that concatenates the original LR image with the noisy LR input and feeds them into a diffusion-based image editing model, ensuring both high-fidelity one-step super-resolution and improved perceptual and content consistency.Additionally, the noise present in the noisy LR input introduces randomness and diversity into the outputs. We exploit this property and propose a post-training optimization method, Negative-aware Feature Fine-Tuning (NF2T), which guides the model toward producing higher-quality results.NF^2T classifies multiple outputs into positive and negative subsets and then defines implicit policy improvement directions in both the image and feature spaces, thereby further enhancing the stability of the optimization.Extensive experiments show that DNF-SR outperforms other methods.Code will be released.",
       "archive_rows": {
-        "Image Gen&Edit": "|**2026-09-14**|**DNF-SR: Dual-Input and Negative-Aware Feature Fine-Tuning for Real-World Image Super-Resolution**|Shuhao Han et.al.|[2609.15120](https://arxiv.org/abs/2609.15120)|null|\n"
+        "Image Gen&Edit": "|**2026-09-14**|**DNF-SR: Dual-Input and Negative-Aware Feature Fine-Tuning for Real-World Image Super-Resolution**|Shuhao Han et.al.|[2609.15120](https://arxiv.org/abs/2609.15120)|null|\n",
+        "Super Resolution": "|**2026-09-14**|**DNF-SR: Dual-Input and Negative-Aware Feature Fine-Tuning for Real-World Image Super-Resolution**|Shuhao Han et.al.|[2609.15120](https://arxiv.org/abs/2609.15120)|null|\n"
       },
       "authors": "Shuhao Han et.al.",
       "collected_at": "2026-09-16T05:38:28+00:00",
       "decision_reason": "论文提出了一种基于扩散模型的实时图像超分辨率方法，涉及扩散模型微调、双输入策略及特征优化，属于图像生成与编辑范畴。",
       "id": "2609.15120",
       "matched_topics": [
-        "Image Gen&Edit"
+        "Image Gen&Edit",
+        "Super Resolution"
       ],
       "paper_url": "https://arxiv.org/abs/2609.15120",
       "pdf_url": "https://arxiv.org/pdf/2609.15120v1",
+      "recheck_decisions": {
+        "Super Resolution": {
+          "accept": true,
+          "reason": "根据官方论文材料核对研究任务，归入Single-image SR。"
+        }
+      },
       "reviewed_at": "2026-09-16T13:56:16+00:00",
       "selected_topic": "Image Gen&Edit",
       "status": "accepted",
+      "subtopics": [
+        "Single-image SR"
+      ],
       "title": "DNF-SR: Dual-Input and Negative-Aware Feature Fine-Tuning for Real-World Image Super-Resolution",
       "updated": "2026-09-14"
     },
@@ -575856,20 +575894,31 @@
     "2609.33582": {
       "abstract": "Recent real-world image super-resolution (SR) methods often adapt text-to-image (T2I) backbones with ControlNet-style branches or spatial conditioning tokens, which increases memory and computes with resolution and often constrains training to a fixed scale. We propose Fill2SR, which repurposes a masked-inpainting Diffusion Transformer for SR without extra spatial branches. Our Inpainting-Interface Evidence Adapter (IIEA) writes the low-quality (LQ) observation into the native masked-image slot under a full-image mask, turning inpainting into a reverse-degradation conditional rectified flow trained with LoRA-only tuning. We further introduce RCDT, an offline pipeline that distills degradation descriptors from unpaired real images and transfers them onto clean targets using frozen open-source models. Fill2SR supports mixed-resolution training up to QHD and yields stable performance across $512/1024/2048$ outputs. On synthetic benchmarks, our base model with IIEA achieves the best LPIPS on DIV2K and LSDIR; adding RCDT trades a small LPIPS drop for consistently stronger no-reference quality on RealLQ250 and RealPhoto60. Fill2SR remains memory-predictable, running $1536^2$ inference on a single 32GB GPU and extending to multi-megapixel outputs via tiled restoration.",
       "archive_rows": {
-        "Image Gen&Edit": "|**2026-09-27**|**Fill2SR: Repurposing Inpainting Diffusion Transformers for Real-World Super-Resolution**|Xingfu Yi et.al.|[2609.33582](https://arxiv.org/abs/2609.33582)|null|\n"
+        "Image Gen&Edit": "|**2026-09-27**|**Fill2SR: Repurposing Inpainting Diffusion Transformers for Real-World Super-Resolution**|Xingfu Yi et.al.|[2609.33582](https://arxiv.org/abs/2609.33582)|null|\n",
+        "Super Resolution": "|**2026-09-27**|**Fill2SR: Repurposing Inpainting Diffusion Transformers for Real-World Super-Resolution**|Xingfu Yi et.al.|[2609.33582](https://arxiv.org/abs/2609.33582)|null|\n"
       },
       "authors": "Xingfu Yi et.al.",
       "collected_at": "2026-09-29T06:34:55+00:00",
       "decision_reason": "论文提出了一种基于扩散Transformer（Diffusion Transformer）的图像超分辨率方法，通过重利用修复（inpainting）模型和LoRA微调实现图像生成与编辑，属于图像合成与可控生成范畴。",
       "id": "2609.33582",
       "matched_topics": [
-        "Image Gen&Edit"
+        "Image Gen&Edit",
+        "Super Resolution"
       ],
       "paper_url": "https://arxiv.org/abs/2609.33582",
       "pdf_url": "https://arxiv.org/pdf/2609.33582v1",
+      "recheck_decisions": {
+        "Super Resolution": {
+          "accept": true,
+          "reason": "根据官方论文材料核对研究任务，归入Single-image SR。"
+        }
+      },
       "reviewed_at": "2026-09-29T17:04:53+00:00",
       "selected_topic": "Image Gen&Edit",
       "status": "accepted",
+      "subtopics": [
+        "Single-image SR"
+      ],
       "title": "Fill2SR: Repurposing Inpainting Diffusion Transformers for Real-World Super-Resolution",
       "updated": "2026-09-27"
     },
@@ -676512,20 +676561,31 @@
     "2610.24680": {
       "abstract": "Despite the significant progress in image enhancement under adverse illuminations, such as low-light image enhancement, exposure correction, and backlit image enhancement, existing models show limited generalizability to different scenarios. A major bottleneck lies in the lack of large-scale and diverse training data, as these tasks typically rely on manually captured, precisely aligned image pairs that are expensive to scale up. Although synthetic data have been explored as an alternative, existing synthesis methods are limited in modeling complex adverse illumination conditions and camera imaging pipelines. To address this issue, we propose a novel framework to synthesize realistic training pairs for generalizable image enhancement in the wild. Specifically, we first derive multi-exposure sequences (MES) from high-bit RAW images by rendering them under different exposure settings through an emulated ISP pipeline. Using these RAW-derived MES as supervision, we train a diffusion-based RGB-to-MES generator to synthesize plausible exposure sequences from a single 8-bit RGB image, extending the synthesis pipeline from limited RAW collections to large-scale in-the-wild RGB data. For each source image, we randomly sample one synthesized exposure variant as the degraded input and use the original high-quality RGB image as the target. With the proposed MES Synthesis (MESS) approach, we construct a dataset of 500K training pairs and train a lightweight network, which demonstrates significantly better generalization performance than existing models across various image enhancement tasks. Code and data are available at https://github.com/PolyU-VCLab/MESS.",
       "archive_rows": {
-        "Image Gen&Edit": "|**2026-10-17**|**MESS: Multi-Exposure Sequence Synthesis for Generalizable Image Enhancement**|Ruodai Cui et.al.|[2610.24680](https://arxiv.org/abs/2610.24680)|null|\n"
+        "Image Gen&Edit": "|**2026-10-17**|**MESS: Multi-Exposure Sequence Synthesis for Generalizable Image Enhancement**|Ruodai Cui et.al.|[2610.24680](https://arxiv.org/abs/2610.24680)|null|\n",
+        "Super Resolution": "|**2026-10-17**|**MESS: Multi-Exposure Sequence Synthesis for Generalizable Image Enhancement**|Ruodai Cui et.al.|[2610.24680](https://arxiv.org/abs/2610.24680)|null|\n"
       },
       "authors": "Ruodai Cui et.al.",
       "collected_at": "2026-10-20T03:48:17+00:00",
       "decision_reason": "论文提出了一种基于扩散模型（diffusion-based）的RGB到多曝光序列（MES）生成器，用于合成训练数据以增强图像增强模型的泛化能力。这属于可控图像生成和图像编辑/增强的方法贡献，符合Image Gen&Edit主题。",
       "id": "2610.24680",
       "matched_topics": [
-        "Image Gen&Edit"
+        "Image Gen&Edit",
+        "Super Resolution"
       ],
       "paper_url": "https://arxiv.org/abs/2610.24680",
       "pdf_url": "https://arxiv.org/pdf/2610.24680v1",
+      "recheck_decisions": {
+        "Super Resolution": {
+          "accept": true,
+          "reason": "根据官方论文材料核对研究任务，归入Low-light Image Enhancement (LLIE)。"
+        }
+      },
       "reviewed_at": "2026-10-23T02:37:29+00:00",
       "selected_topic": "Image Gen&Edit",
       "status": "accepted",
+      "subtopics": [
+        "Low-light Image Enhancement (LLIE)"
+      ],
       "title": "MESS: Multi-Exposure Sequence Synthesis for Generalizable Image Enhancement",
       "updated": "2026-10-17"
     },
@@ -689502,20 +689562,31 @@
     "2610.28423": {
       "abstract": "Generative-prior-based super-resolution (SR) methods leverage implicit knowledge learned from large-scale models to enhance low-resolution inputs. However, such priors are inherently stochastic and optimized for diverse generation, conflicting with the deterministic, high-fidelity reconstruction required for SR. It is also tied to the base model, costly to update, and prone to hallucinations as real-world data evolves. To address these limitations, we introduce WorldSR, a novel framework that augments SR with explicit, entity-aligned visual world knowledge. WorldSR automatically decomposes the input into semantic entities and performs entity-wise retrieval of structurally and semantically aligned images from a large-scale external corpus. For efficiency and reliability, we incorporate a memory mechanism to reuse previously retrieved results and a multi-step filtering process to refine candidate references. The selected references as world knowledge are then integrated through a novel multi-reference super-resolution model, which provides fine-grained constraints for detail synthesis and structural recovery. Experiments on real-world SR benchmarks show that WorldSR consistently improves structural fidelity and visual quality, outperforming existing generative super-resolution methods. Our results suggest that entity-level grounding in external visual world knowledge provides a simple and effective complement to model-bound generative priors.",
       "archive_rows": {
-        "Image Gen&Edit": "|**2026-10-20**|**WorldSR: Harnessing World Knowledge Search for Grounded Image Super-Resolution**|Junyuan Deng et.al.|[2610.28423](https://arxiv.org/abs/2610.28423)|null|\n"
+        "Image Gen&Edit": "|**2026-10-20**|**WorldSR: Harnessing World Knowledge Search for Grounded Image Super-Resolution**|Junyuan Deng et.al.|[2610.28423](https://arxiv.org/abs/2610.28423)|null|\n",
+        "Super Resolution": "|**2026-10-20**|**WorldSR: Harnessing World Knowledge Search for Grounded Image Super-Resolution**|Junyuan Deng et.al.|[2610.28423](https://arxiv.org/abs/2610.28423)|null|\n"
       },
       "authors": "Junyuan Deng et.al.",
       "collected_at": "2026-10-22T09:14:09+00:00",
       "decision_reason": "论文提出了一种基于世界知识检索的图像超分辨率框架，属于图像生成与编辑中的图像增强/重建方法。",
       "id": "2610.28423",
       "matched_topics": [
-        "Image Gen&Edit"
+        "Image Gen&Edit",
+        "Super Resolution"
       ],
       "paper_url": "https://arxiv.org/abs/2610.28423",
       "pdf_url": "https://arxiv.org/pdf/2610.28423v1",
+      "recheck_decisions": {
+        "Super Resolution": {
+          "accept": true,
+          "reason": "根据官方论文材料核对研究任务，归入Reference-based SR。"
+        }
+      },
       "reviewed_at": "2026-10-23T02:37:29+00:00",
       "selected_topic": "Image Gen&Edit",
       "status": "accepted",
+      "subtopics": [
+        "Reference-based SR"
+      ],
       "title": "WorldSR: Harnessing World Knowledge Search for Grounded Image Super-Resolution",
       "updated": "2026-10-20"
     },
@@ -846141,6 +846212,6 @@
       "updated": "2026-11-25"
     }
   },
-  "updated_at": "2026-11-30T04:34:26+00:00",
+  "updated_at": "2026-11-30T05:04:03+00:00",
   "version": 1
 }
