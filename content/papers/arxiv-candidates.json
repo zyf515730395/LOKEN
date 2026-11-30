@@ -73061,7 +73061,8 @@
     "2409.17058": {
       "abstract": "Diffusion-based image super-resolution (SR) methods have achieved remarkable\nsuccess by leveraging large pre-trained text-to-image diffusion models as\npriors. However, these methods still face two challenges: the requirement for\ndozens of sampling steps to achieve satisfactory results, which limits\nefficiency in real scenarios, and the neglect of degradation models, which are\ncritical auxiliary information in solving the SR problem. In this work, we\nintroduced a novel one-step SR model, which significantly addresses the\nefficiency issue of diffusion-based SR methods. Unlike existing fine-tuning\nstrategies, we designed a degradation-guided Low-Rank Adaptation (LoRA) module\nspecifically for SR, which corrects the model parameters based on the\npre-estimated degradation information from low-resolution images. This module\nnot only facilitates a powerful data-dependent or degradation-dependent SR\nmodel but also preserves the generative prior of the pre-trained diffusion\nmodel as much as possible. Furthermore, we tailor a novel training pipeline by\nintroducing an online negative sample generation strategy. Combined with the\nclassifier-free guidance strategy during inference, it largely improves the\nperceptual quality of the super-resolution results. Extensive experiments have\ndemonstrated the superior efficiency and effectiveness of the proposed model\ncompared to recent state-of-the-art methods.",
       "archive_rows": {
-        "Image Gen&Edit": "|**2024-09-25**|**Degradation-Guided One-Step Image Super-Resolution with Diffusion Priors**|Aiping Zhang et.al.|[2409.17058](https://arxiv.org/abs/2409.17058)|null|\n"
+        "Image Gen&Edit": "|**2024-09-25**|**Degradation-Guided One-Step Image Super-Resolution with Diffusion Priors**|Aiping Zhang et.al.|[2409.17058](https://arxiv.org/abs/2409.17058)|null|\n",
+        "Super Resolution": "|**2024-09-25**|**Degradation-Guided One-Step Image Super-Resolution with Diffusion Priors**|Aiping Zhang et.al.|[2409.17058](https://arxiv.org/abs/2409.17058)|null|\n"
       },
       "authors": "Aiping Zhang et.al.",
       "collected_at": "2026-11-12T00:53:03+00:00",
@@ -73076,16 +73077,26 @@
       },
       "id": "2409.17058",
       "matched_topics": [
-        "Image Gen&Edit"
+        "Image Gen&Edit",
+        "Super Resolution"
       ],
       "paper_url": "https://arxiv.org/abs/2409.17058",
       "pdf_url": "https://arxiv.org/pdf/2409.17058.pdf",
+      "recheck_decisions": {
+        "Super Resolution": {
+          "accept": true,
+          "reason": "根据官方论文材料核对研究任务：Single-image SR。"
+        }
+      },
       "reviewed_at": "2026-11-12T00:53:04+00:00",
       "selected_topic": "Image Gen&Edit",
       "sources": [
         "huggingface"
       ],
       "status": "accepted",
+      "subtopics": [
+        "Single-image SR"
+      ],
       "title": "Degradation-Guided One-Step Image Super-Resolution with Diffusion Priors",
       "updated": "2024-09-25"
     },
@@ -88352,7 +88363,8 @@
     "2411.07126": {
       "abstract": "We introduce Edify Image, a family of diffusion models capable of generating photorealistic image content with pixel-perfect accuracy. Edify Image utilizes cascaded pixel-space diffusion models trained using a novel Laplacian diffusion process, in which image signals at different frequency bands are attenuated at varying rates. Edify Image supports a wide range of applications, including text-to-image synthesis, 4​K4K upsampling, ControlNets, 360∘360^{\\circ} HDR panorama generation, and finetuning for image customization. A photo of a couple doing pottery together in a well-lit room A chameleon showing colorful scales https://research.nvidia.com/labs/dir/edify-image",
       "archive_rows": {
-        "Image Generation": "|**2024-11-11**|**Edify Image: High-Quality Image Generation with Pixel Space Laplacian Diffusion Models**|NVIDIA et.al.|[2411.07126](http://arxiv.org/abs/2411.07126)|null|\n"
+        "Image Generation": "|**2024-11-11**|**Edify Image: High-Quality Image Generation with Pixel Space Laplacian Diffusion Models**|NVIDIA et.al.|[2411.07126](http://arxiv.org/abs/2411.07126)|null|\n",
+        "Super Resolution": "|**2024-11-11**|**Edify Image: High-Quality Image Generation with Pixel Space Laplacian Diffusion Models**|NVIDIA et.al.|[2411.07126](http://arxiv.org/abs/2411.07126)|null|\n"
       },
       "decision_reason": "二次复核：Image Gen&Edit: 论文核心贡献是提出Edify Image，一种基于像素空间拉普拉斯扩散过程的高保真图像生成模型家族，支持文生图、超分辨率及可控生成，完全符合图像生成与编辑主题的定义。; Video Gen&Edit: 论文主要关注静态图像的高分辨率生成与编辑，虽然涉及全景图生成，但并未提出视频合成、时序建模或视频编辑方法，核心贡献不属于视频生成与编辑领域。; 3D Gen&Recon: 尽管论文支持360度全景图生成，但这属于2D图像拼接与生成任务，并未涉及3D几何重建、网格生成、NeRF或高斯泼溅等三维资产生成或重建的核心技术贡献。; World Model: 论文旨在开发静态图像生成器，不涉及环境动态预测、交互式世界模拟或动作条件未来状态预测，其核心机制是扩散去噪而非世界模型的状态转移或物理动力学学习。; Relighting: 论文未专门研究光照估计、反射率分解或新光照条件下的图像重光照技术，虽然生成图像可能包含光照效果，但重光照并非其核心方法或主要贡献点。; Depth Estimation: 论文虽然使用深度图作为ControlNet的条件输入之一，但其核心目标是图像生成而非深度估计，未提出新的深度预测、单目深度恢复或几何匹配算法，深度仅作为控制信号使用。",
       "hf_daily": {
@@ -88364,7 +88376,8 @@
       },
       "id": "2411.07126",
       "matched_topics": [
-        "Image Gen&Edit"
+        "Image Gen&Edit",
+        "Super Resolution"
       ],
       "paper_url": "https://arxiv.org/abs/2411.07126",
       "pdf_url": "https://arxiv.org/pdf/2411.07126.pdf",
@@ -88385,6 +88398,10 @@
           "accept": false,
           "reason": "论文未专门研究光照估计、反射率分解或新光照条件下的图像重光照技术，虽然生成图像可能包含光照效果，但重光照并非其核心方法或主要贡献点。"
         },
+        "Super Resolution": {
+          "accept": true,
+          "reason": "根据官方论文材料核对研究任务：Single-image SR。"
+        },
         "Video Gen&Edit": {
           "accept": false,
           "reason": "论文主要关注静态图像的高分辨率生成与编辑，虽然涉及全景图生成，但并未提出视频合成、时序建模或视频编辑方法，核心贡献不属于视频生成与编辑领域。"
@@ -88401,6 +88418,9 @@
         "huggingface"
       ],
       "status": "accepted",
+      "subtopics": [
+        "Single-image SR"
+      ],
       "title": "Edify Image: High-Quality Image Generation with Pixel Space Laplacian Diffusion Models",
       "updated": "2024-11-11"
     },
@@ -100822,7 +100842,8 @@
     "2412.09013": {
       "abstract": "This study presents a new image super-resolution (SR) technique based on\ndiffusion inversion, aiming at harnessing the rich image priors encapsulated in\nlarge pre-trained diffusion models to improve SR performance. We design a\nPartial noise Prediction strategy to construct an intermediate state of the\ndiffusion model, which serves as the starting sampling point. Central to our\napproach is a deep noise predictor to estimate the optimal noise maps for the\nforward diffusion process. Once trained, this noise predictor can be used to\ninitialize the sampling process partially along the diffusion trajectory,\ngenerating the desirable high-resolution result. Compared to existing\napproaches, our method offers a flexible and efficient sampling mechanism that\nsupports an arbitrary number of sampling steps, ranging from one to five. Even\nwith a single sampling step, our method demonstrates superior or comparable\nperformance to recent state-of-the-art approaches. The code and model are\npublicly available at https://github.com/zsyOAOA/InvSR.",
       "archive_rows": {
-        "Image Gen&Edit": "|**2024-12-12**|**Arbitrary-steps Image Super-resolution via Diffusion Inversion**|Zongsheng Yue et.al.|[2412.09013](https://arxiv.org/abs/2412.09013)|null|\n"
+        "Image Gen&Edit": "|**2024-12-12**|**Arbitrary-steps Image Super-resolution via Diffusion Inversion**|Zongsheng Yue et.al.|[2412.09013](https://arxiv.org/abs/2412.09013)|null|\n",
+        "Super Resolution": "|**2024-12-12**|**Arbitrary-steps Image Super-resolution via Diffusion Inversion**|Zongsheng Yue et.al.|[2412.09013](https://arxiv.org/abs/2412.09013)|null|\n"
       },
       "authors": "Zongsheng Yue et.al.",
       "collected_at": "2026-11-12T00:06:41+00:00",
@@ -100837,16 +100858,26 @@
       },
       "id": "2412.09013",
       "matched_topics": [
-        "Image Gen&Edit"
+        "Image Gen&Edit",
+        "Super Resolution"
       ],
       "paper_url": "https://arxiv.org/abs/2412.09013",
       "pdf_url": "https://arxiv.org/pdf/2412.09013.pdf",
+      "recheck_decisions": {
+        "Super Resolution": {
+          "accept": true,
+          "reason": "根据官方论文材料核对研究任务：Single-image SR。"
+        }
+      },
       "reviewed_at": "2026-11-12T00:06:42+00:00",
       "selected_topic": "Image Gen&Edit",
       "sources": [
         "huggingface"
       ],
       "status": "accepted",
+      "subtopics": [
+        "Single-image SR"
+      ],
       "title": "Arbitrary-steps Image Super-resolution via Diffusion Inversion",
       "updated": "2024-12-12"
     },
@@ -167597,7 +167628,8 @@
     "2504.08591": {
       "abstract": "Recent progress in generative models has significantly improved image\nrestoration capabilities, particularly through powerful diffusion models that\noffer remarkable recovery of semantic details and local fidelity. However,\ndeploying these models at ultra-high resolutions faces a critical trade-off\nbetween quality and efficiency due to the computational demands of long-range\nattention mechanisms. To address this, we introduce ZipIR, a novel framework\nthat enhances efficiency, scalability, and long-range modeling for high-res\nimage restoration. ZipIR employs a highly compressed latent representation that\ncompresses image 32x, effectively reducing the number of spatial tokens, and\nenabling the use of high-capacity models like the Diffusion Transformer (DiT).\nToward this goal, we propose a Latent Pyramid VAE (LP-VAE) design that\nstructures the latent space into sub-bands to ease diffusion training. Trained\non full images up to 2K resolution, ZipIR surpasses existing diffusion-based\nmethods, offering unmatched speed and quality in restoring high-resolution\nimages from severely degraded inputs.",
       "archive_rows": {
-        "Image Gen&Edit": "|**2025-04-11**|**ZipIR: Latent Pyramid Diffusion Transformer for High-Resolution Image Restoration**|Yongsheng Yu et.al.|[2504.08591](https://arxiv.org/abs/2504.08591)|null|\n"
+        "Image Gen&Edit": "|**2025-04-11**|**ZipIR: Latent Pyramid Diffusion Transformer for High-Resolution Image Restoration**|Yongsheng Yu et.al.|[2504.08591](https://arxiv.org/abs/2504.08591)|null|\n",
+        "Super Resolution": "|**2025-04-11**|**ZipIR: Latent Pyramid Diffusion Transformer for High-Resolution Image Restoration**|Yongsheng Yu et.al.|[2504.08591](https://arxiv.org/abs/2504.08591)|null|\n"
       },
       "authors": "Yongsheng Yu et.al.",
       "collected_at": "2026-11-11T16:05:14+00:00",
@@ -167612,16 +167644,26 @@
       },
       "id": "2504.08591",
       "matched_topics": [
-        "Image Gen&Edit"
+        "Image Gen&Edit",
+        "Super Resolution"
       ],
       "paper_url": "https://arxiv.org/abs/2504.08591",
       "pdf_url": "https://arxiv.org/pdf/2504.08591.pdf",
+      "recheck_decisions": {
+        "Super Resolution": {
+          "accept": true,
+          "reason": "根据官方论文材料核对研究任务：Single-image SR。"
+        }
+      },
       "reviewed_at": "2026-11-11T16:05:15+00:00",
       "selected_topic": "Image Gen&Edit",
       "sources": [
         "huggingface"
       ],
       "status": "accepted",
+      "subtopics": [
+        "Single-image SR"
+      ],
       "title": "ZipIR: Latent Pyramid Diffusion Transformer for High-Resolution Image Restoration",
       "updated": "2025-04-11"
     },
@@ -349123,7 +349165,8 @@
     "2603.07276": {
       "abstract": "Flow maps enable high-quality image generation in a single forward pass. However, unlike iterative diffusion models, their lack of an explicit sampling trajectory impedes incorporating external constraints for conditional generation and solving inverse problems. We put forth Variational Flow Maps, a framework for conditional sampling that shifts the perspective of conditioning from \"guiding a sampling path\", to that of \"learning the proper initial noise\". Specifically, given an observation, we seek to learn a noise adapter model that outputs a noise distribution, so that after mapping to the data space via flow map, the samples respect the observation and data prior. To this end, we develop a principled variational objective that jointly trains the noise adapter and the flow map, improving noise-data alignment, such that sampling from complex data posterior is achieved with a simple adapter. Experiments on various inverse problems show that VFMs produce well-calibrated conditional samples in a single (or few) steps. For ImageNet, VFM attains competitive fidelity while accelerating the sampling by orders of magnitude compared to alternative iterative diffusion/flow models. Code is available at https://github.com/abbasmammadov/VFM",
       "archive_rows": {
-        "Image Gen&Edit": "|**2026-03-07**|**Variational Flow Maps: Make Some Noise for One-Step Conditional Generation**|Abbas Mammadov et.al.|[2603.07276](https://arxiv.org/abs/2603.07276)|null|\n"
+        "Image Gen&Edit": "|**2026-03-07**|**Variational Flow Maps: Make Some Noise for One-Step Conditional Generation**|Abbas Mammadov et.al.|[2603.07276](https://arxiv.org/abs/2603.07276)|null|\n",
+        "Super Resolution": "|**2026-03-07**|**Variational Flow Maps: Make Some Noise for One-Step Conditional Generation**|Abbas Mammadov et.al.|[2603.07276](https://arxiv.org/abs/2603.07276)|null|\n"
       },
       "authors": "Abbas Mammadov et.al.",
       "collected_at": "2026-11-04T07:13:27+00:00",
@@ -349138,16 +349181,26 @@
       },
       "id": "2603.07276",
       "matched_topics": [
-        "Image Gen&Edit"
+        "Image Gen&Edit",
+        "Super Resolution"
       ],
       "paper_url": "https://arxiv.org/abs/2603.07276",
       "pdf_url": "https://arxiv.org/pdf/2603.07276.pdf",
+      "recheck_decisions": {
+        "Super Resolution": {
+          "accept": true,
+          "reason": "根据官方论文材料核对研究任务：Single-image SR。"
+        }
+      },
       "reviewed_at": "2026-11-04T12:11:19+00:00",
       "selected_topic": "Image Gen&Edit",
       "sources": [
         "huggingface"
       ],
       "status": "accepted",
+      "subtopics": [
+        "Single-image SR"
+      ],
       "title": "Variational Flow Maps: Make Some Noise for One-Step Conditional Generation",
       "updated": "2026-03-07"
     },
@@ -383787,7 +383840,8 @@
     "2604.24351": {
       "abstract": "Controllable diffusion methods have substantially expanded the practical utility of diffusion models, but they are typically developed as isolated, backbone-specific systems with incompatible training pipelines, parameter formats, and runtime hooks. This fragmentation makes it difficult to reuse infrastructure across tasks, transfer capabilities across backbones, or compose multiple controls within a single generation pipeline. We present Diffusion Templates, a unified and open plugin framework that decouples base-model inference from controllable capability injection. The framework is organized around three components: Template models that map arbitrary task-specific inputs to an intermediate capability representation, a Template cache that functions as a standardized interface for capability injection, and a Template pipeline that loads, merges, and injects one or more Template caches into the base diffusion runtime. Because the interface is defined at the systems level rather than tied to a specific control architecture, heterogeneous capability carriers such as KV-Cache and LoRA can be supported under the same abstraction. Based on this design, we build a diverse model zoo spanning structural control, brightness adjustment, color adjustment, image editing, super-resolution, sharpness enhancement, aesthetic alignment, content reference, local inpainting, and age control. These case studies show that Diffusion Templates can unify a broad range of controllable generation tasks while preserving modularity, composability, and practical extensibility across rapidly evolving diffusion backbones. All resources will be open sourced, including code, models, and datasets.",
       "archive_rows": {
-        "Image Gen&Edit": "|**2026-04-27**|**Diffusion Templates: A Unified Plugin Framework for Controllable Diffusion**|Zhongjie Duan et.al.|[2604.24351](https://arxiv.org/abs/2604.24351)|null|\n"
+        "Image Gen&Edit": "|**2026-04-27**|**Diffusion Templates: A Unified Plugin Framework for Controllable Diffusion**|Zhongjie Duan et.al.|[2604.24351](https://arxiv.org/abs/2604.24351)|null|\n",
+        "Super Resolution": "|**2026-04-27**|**Diffusion Templates: A Unified Plugin Framework for Controllable Diffusion**|Zhongjie Duan et.al.|[2604.24351](https://arxiv.org/abs/2604.24351)|null|\n"
       },
       "authors": "Zhongjie Duan et.al.",
       "collected_at": "2026-11-04T07:13:27+00:00",
@@ -383802,16 +383856,26 @@
       },
       "id": "2604.24351",
       "matched_topics": [
-        "Image Gen&Edit"
+        "Image Gen&Edit",
+        "Super Resolution"
       ],
       "paper_url": "https://arxiv.org/abs/2604.24351",
       "pdf_url": "https://arxiv.org/pdf/2604.24351.pdf",
+      "recheck_decisions": {
+        "Super Resolution": {
+          "accept": true,
+          "reason": "根据官方论文材料核对研究任务：Single-image SR。"
+        }
+      },
       "reviewed_at": "2026-11-04T12:11:19+00:00",
       "selected_topic": "Image Gen&Edit",
       "sources": [
         "huggingface"
       ],
       "status": "accepted",
+      "subtopics": [
+        "Single-image SR"
+      ],
       "title": "Diffusion Templates: A Unified Plugin Framework for Controllable Diffusion",
       "updated": "2026-04-27"
     },
@@ -394212,7 +394276,8 @@
     "2605.13027": {
       "abstract": "Text image super-resolution (Text-SR) requires more than visually plausible detail synthesis: slight errors in stroke topology may alter character identity and break readability. Existing methods improve text fidelity with stronger recognition-based or generative priors, yet they still face two unresolved challenges under severe degradation: the text condition extracted from low-quality inputs can itself be unreliable, and a plausible global prior does not fully determine fine-grained stroke boundaries. We present PRISM, a single-step diffusion-based Text-SR framework that addresses these two challenges through Flow-Matching Prior Rectification (FMPR) and a Structure-guided Uncertainty-aware Residual Encoder (SURE). FMPR constructs a privileged training-time prior from paired low-quality/high-quality latents and learns a flow matching that transports degraded embeddings toward this restoration-oriented prior space, yielding more accurate and reliable global text guidance. SURE further predicts uncertainty-aware structural residuals to selectively absorb reliable local boundary evidence while suppressing ambiguous stroke cues. Together, these components enable explicit global prior rectification and local structure refinement within a single diffusion restoration pass. Experiments on both synthetic and real-world benchmarks show that PRISM achieves state-of-the-art performance with millisecond-level inference. Our dataset and code will be available at https://github.com/faithxuz/PRISM.",
       "archive_rows": {
-        "Image Gen&Edit": "|**2026-05-13**|**PRISM: Prior Rectification and Uncertainty-Aware Structure Modeling for Diffusion-Based Text Image Super-Resolution**|Zihang Xu et.al.|[2605.13027](https://arxiv.org/abs/2605.13027)|null|\n"
+        "Image Gen&Edit": "|**2026-05-13**|**PRISM: Prior Rectification and Uncertainty-Aware Structure Modeling for Diffusion-Based Text Image Super-Resolution**|Zihang Xu et.al.|[2605.13027](https://arxiv.org/abs/2605.13027)|null|\n",
+        "Super Resolution": "|**2026-05-13**|**PRISM: Prior Rectification and Uncertainty-Aware Structure Modeling for Diffusion-Based Text Image Super-Resolution**|Zihang Xu et.al.|[2605.13027](https://arxiv.org/abs/2605.13027)|null|\n"
       },
       "authors": "Zihang Xu et.al.",
       "collected_at": "2026-11-04T07:13:27+00:00",
@@ -394227,16 +394292,26 @@
       },
       "id": "2605.13027",
       "matched_topics": [
-        "Image Gen&Edit"
+        "Image Gen&Edit",
+        "Super Resolution"
       ],
       "paper_url": "https://arxiv.org/abs/2605.13027",
       "pdf_url": "https://arxiv.org/pdf/2605.13027.pdf",
+      "recheck_decisions": {
+        "Super Resolution": {
+          "accept": true,
+          "reason": "根据官方论文材料核对研究任务：Single-image SR。"
+        }
+      },
       "reviewed_at": "2026-11-04T12:11:19+00:00",
       "selected_topic": "Image Gen&Edit",
       "sources": [
         "huggingface"
       ],
       "status": "accepted",
+      "subtopics": [
+        "Single-image SR"
+      ],
       "title": "PRISM: Prior Rectification and Uncertainty-Aware Structure Modeling for Diffusion-Based Text Image Super-Resolution",
       "updated": "2026-05-13"
     },
@@ -405912,7 +405987,8 @@
     "2605.25569": {
       "abstract": "Existing deep learning-based low-light enhancement methods are typically trained on limited datasets with single enhancement targets, which restricts their generalization ability and controllability in real-world applications. To overcome these limitations, we propose ControlLight, a controllable, consistent, and generalizable framework for low-light enhancement. We first construct a large-scale dataset of real-world degraded images with continuous illumination-strength supervision. To further ensure consistent outputs under different control strengths, we introduce a misalignment-aware weighted flow matching loss that preserves image structure across continuous enhancement strengths. ControlLight allows users to edit real-world degraded low-light images toward satisfactory enhancement results by flexibly controlling the strength while preserving visual consistency and realism. Extensive experiments show that ControlLight achieves state-of-the-art performance against existing low-light enhancement approaches while demonstrating strong continuous controllability and generalization to real-world scenarios.",
       "archive_rows": {
-        "Image Gen&Edit": "|**2026-05-25**|**ControlLight: Towards Controllable, Consistent, and Generalizable Low-Light Enhancement**|Yufeng Yang et.al.|[2605.25569](https://arxiv.org/abs/2605.25569)|null|\n"
+        "Image Gen&Edit": "|**2026-05-25**|**ControlLight: Towards Controllable, Consistent, and Generalizable Low-Light Enhancement**|Yufeng Yang et.al.|[2605.25569](https://arxiv.org/abs/2605.25569)|null|\n",
+        "Super Resolution": "|**2026-05-25**|**ControlLight: Towards Controllable, Consistent, and Generalizable Low-Light Enhancement**|Yufeng Yang et.al.|[2605.25569](https://arxiv.org/abs/2605.25569)|null|\n"
       },
       "authors": "Yufeng Yang et.al.",
       "collected_at": "2026-11-04T07:13:27+00:00",
@@ -405927,16 +406003,26 @@
       },
       "id": "2605.25569",
       "matched_topics": [
-        "Image Gen&Edit"
+        "Image Gen&Edit",
+        "Super Resolution"
       ],
       "paper_url": "https://arxiv.org/abs/2605.25569",
       "pdf_url": "https://arxiv.org/pdf/2605.25569.pdf",
+      "recheck_decisions": {
+        "Super Resolution": {
+          "accept": true,
+          "reason": "根据官方论文材料核对研究任务：Low-light Image Enhancement (LLIE)。"
+        }
+      },
       "reviewed_at": "2026-11-04T12:11:19+00:00",
       "selected_topic": "Image Gen&Edit",
       "sources": [
         "huggingface"
       ],
       "status": "accepted",
+      "subtopics": [
+        "Low-light Image Enhancement (LLIE)"
+      ],
       "title": "ControlLight: Towards Controllable, Consistent, and Generalizable Low-Light Enhancement",
       "updated": "2026-05-25"
     },
@@ -406364,7 +406450,8 @@
     "2605.26032": {
       "abstract": "Creating images from noise is image generation; reconstructing fine details from coarse inputs is super-resolution. Despite their practical differences, both can be understood as reversing information loss across scales. We introduce SKILD, a Scale-invariant K-Space Image Learning Diffusion model that unifies generation and continuous super-resolution within a single unconditional framework. Both natural images and critical physical systems exhibit scale invariance, and we leverage it to design a forward process that attenuates image content from fine to coarse scales while injecting spectrum-matched Gaussian noise, making scale an explicit coordinate of the diffusion dynamics. The same trained reverse process performs generation and continuous super-resolution by varying only the starting timestep: no task-specific architecture, no conditioning branch, no classifier-free guidance, no retraining per scale factor. Empirically, SKILD reaches FID 2.65 and Inception Score 9.63 on unconditional CIFAR-10, performs 2times--8times super-resolution on ImageNet from a single unconditional checkpoint while outperforming conditional models across perceptual metrics, and reconstructs critical Ising models whose connected four-point correlations closely track the ground truth.",
       "archive_rows": {
-        "Image Gen&Edit": "|**2026-05-25**|**Everything at Every Scale: Scale-Invariant Diffusion with Continuous Super-Resolution**|Zixin Jessie Chen et.al.|[2605.26032](https://arxiv.org/abs/2605.26032)|null|\n"
+        "Image Gen&Edit": "|**2026-05-25**|**Everything at Every Scale: Scale-Invariant Diffusion with Continuous Super-Resolution**|Zixin Jessie Chen et.al.|[2605.26032](https://arxiv.org/abs/2605.26032)|null|\n",
+        "Super Resolution": "|**2026-05-25**|**Everything at Every Scale: Scale-Invariant Diffusion with Continuous Super-Resolution**|Zixin Jessie Chen et.al.|[2605.26032](https://arxiv.org/abs/2605.26032)|null|\n"
       },
       "authors": "Zixin Jessie Chen et.al.",
       "collected_at": "2026-11-04T07:13:27+00:00",
@@ -406379,16 +406466,26 @@
       },
       "id": "2605.26032",
       "matched_topics": [
-        "Image Gen&Edit"
+        "Image Gen&Edit",
+        "Super Resolution"
       ],
       "paper_url": "https://arxiv.org/abs/2605.26032",
       "pdf_url": "https://arxiv.org/pdf/2605.26032.pdf",
+      "recheck_decisions": {
+        "Super Resolution": {
+          "accept": true,
+          "reason": "根据官方论文材料核对研究任务：Single-image SR。"
+        }
+      },
       "reviewed_at": "2026-11-04T12:11:58+00:00",
       "selected_topic": "Image Gen&Edit",
       "sources": [
         "huggingface"
       ],
       "status": "accepted",
+      "subtopics": [
+        "Single-image SR"
+      ],
       "title": "Everything at Every Scale: Scale-Invariant Diffusion with Continuous Super-Resolution",
       "updated": "2026-05-25"
     },
@@ -421499,7 +421596,8 @@
     "2606.15158": {
       "abstract": "Reference-guided generation (e.g., object compositing, customization) has progressed rapidly, yet current pipelines share a fundamental limitation: the object-centric high-resolution reference image (HRRI) provided by users is downsampled to a fixed low-resolution (LR) before being fed into the model, so the fine-grained details are discarded before the output is even produced. In addition, the generation step then introduces its own artifacts (e.g., identity distortion) on top of this loss. Existing reference-guided generated content refinement (RefGCR) methods can correct some of these artifacts but still operate in the LR domain; reference-guided super-resolution (RefSR) methods recover resolution but assume natural-image degradations and ignore the artifact distribution of generative pipelines. To address both gaps in a single formulation, we introduce a new task: reference-guided generated content super-resolution-refinement (RefGC-SR^2), where the original HRRI is reused at the post-processing stage to recover lost details, refine generative artifacts, and upscale the output simultaneously. We construct the first real-world triplet data generation pipeline for this RefGC-SR^2 task, training a diptych-conditioned generator to synthesize paired low-quality anchors that public pretrained models cannot provide. We further present a frequency-aware diffusion transformer model for RefGC-SR^2 that selectively injects fine details from the HRRI while removing generative artifacts. Extensive experiments demonstrate that our RefGC-SR^2 model successfully (i) refines the object identity faithfully with respect to the reference, and (ii) recovers high-resolution details, so that the final result is significantly higher quality and practically more usable compared to existing RefGCR and RefSR baselines.",
       "archive_rows": {
-        "Image Gen&Edit": "|**2026-06-13**|**RefGC-SR^2: Reference-guided Generated Content Super-Resolution and Refinement**|Jeahun Sung et.al.|[2606.15158](https://arxiv.org/abs/2606.15158)|null|\n"
+        "Image Gen&Edit": "|**2026-06-13**|**RefGC-SR^2: Reference-guided Generated Content Super-Resolution and Refinement**|Jeahun Sung et.al.|[2606.15158](https://arxiv.org/abs/2606.15158)|null|\n",
+        "Super Resolution": "|**2026-06-13**|**RefGC-SR^2: Reference-guided Generated Content Super-Resolution and Refinement**|Jeahun Sung et.al.|[2606.15158](https://arxiv.org/abs/2606.15158)|null|\n"
       },
       "authors": "Jeahun Sung et.al.",
       "collected_at": "2026-11-04T07:13:27+00:00",
@@ -421514,16 +421612,26 @@
       },
       "id": "2606.15158",
       "matched_topics": [
-        "Image Gen&Edit"
+        "Image Gen&Edit",
+        "Super Resolution"
       ],
       "paper_url": "https://arxiv.org/abs/2606.15158",
       "pdf_url": "https://arxiv.org/pdf/2606.15158.pdf",
+      "recheck_decisions": {
+        "Super Resolution": {
+          "accept": true,
+          "reason": "根据官方论文材料核对研究任务：Reference-based SR。"
+        }
+      },
       "reviewed_at": "2026-11-04T12:11:58+00:00",
       "selected_topic": "Image Gen&Edit",
       "sources": [
         "huggingface"
       ],
       "status": "accepted",
+      "subtopics": [
+        "Reference-based SR"
+      ],
       "title": "RefGC-SR^2: Reference-guided Generated Content Super-Resolution and Refinement",
       "updated": "2026-06-13"
     },
@@ -448179,7 +448287,8 @@
     "2607.21485": {
       "abstract": "We study sinusoidal recurrence as an iterative mechanism for harmonic spectral enrichment in implicit neural representations (INRs). Our analysis reveals that sinusoidal activations induce a harmonic line spectrum, providing a spectral account of how recurrent unrolling enriches the effective spectral support. We realize this principle with a shared sinusoidal block that iteratively refines the latent representation. We empirically validate the resulting spectral behavior against feed-forward INRs, non-sinusoidal recurrent variants, and equilibrium-style sinusoidal models. Complementing this analysis, we evaluate the proposed architecture across image and 3D representation tasks. On RGB image benchmarks, our method achieves higher fidelity than feed-forward baselines with fewer parameters and fewer optimization steps, and it further transfers favorably to super-resolution, NeRF, and SDF tasks.",
       "archive_rows": {
-        "3D Gen&Recon": "|**2026-07-23**|**Recurrent Sinusoidal INRs for Efficient High-Fidelity Representation**|Hyunmin Cho et.al.|[2607.21485](https://arxiv.org/abs/2607.21485)|null|\n"
+        "3D Gen&Recon": "|**2026-07-23**|**Recurrent Sinusoidal INRs for Efficient High-Fidelity Representation**|Hyunmin Cho et.al.|[2607.21485](https://arxiv.org/abs/2607.21485)|null|\n",
+        "Super Resolution": "|**2026-07-23**|**Recurrent Sinusoidal INRs for Efficient High-Fidelity Representation**|Hyunmin Cho et.al.|[2607.21485](https://arxiv.org/abs/2607.21485)|null|\n"
       },
       "authors": "Hyunmin Cho et.al.",
       "collected_at": "2026-11-04T07:13:27+00:00",
@@ -448194,16 +448303,26 @@
       },
       "id": "2607.21485",
       "matched_topics": [
-        "3D Gen&Recon"
+        "3D Gen&Recon",
+        "Super Resolution"
       ],
       "paper_url": "https://arxiv.org/abs/2607.21485",
       "pdf_url": "https://arxiv.org/pdf/2607.21485.pdf",
+      "recheck_decisions": {
+        "Super Resolution": {
+          "accept": true,
+          "reason": "根据官方论文材料核对研究任务：Single-image SR。"
+        }
+      },
       "reviewed_at": "2026-11-04T12:11:58+00:00",
       "selected_topic": "3D Gen&Recon",
       "sources": [
         "huggingface"
       ],
       "status": "accepted",
+      "subtopics": [
+        "Single-image SR"
+      ],
       "title": "Recurrent Sinusoidal INRs for Efficient High-Fidelity Representation",
       "updated": "2026-07-23"
     },
@@ -463229,7 +463348,8 @@
     "2608.16793": {
       "abstract": "Unified image restoration (UIR) aims to recover high-quality (HQ) content from low-quality (LQ) images with different degradations using a single model. Most recent methods adapt large pretrained text-to-image (T2I) latent diffusion models for their strong capacity and generative priors. However, the variational autoencoder (VAE) in latent T2I models may discard restoration-sensitive details, while the open-ended synthesis prior can introduce content-inconsistent artifacts. We present PixRestore, a VAE-free pixel-space Diffusion Transformer (DiT) for UIR, where the diffusion backbone is trained entirely from scratch, without relying on T2I pretraining. PixRestore performs flow matching directly on patchified pixels, preserving fine-grained details while keeping the token sequence tractable. To adapt to different degradations, PixRestore learns to predict the reliability of layer features using LQ--HQ DINO feature similarity. Features from more reliable layers are fused as dense conditioning, while less reliable layers receive stronger HQ-feature supervision to encourage degradation removal. We train PixRestore on a large-scale corpus of diverse scenes and degradations, and further finetune it into a one-step generator using DINO-based adversarial objectives for efficient inference. Experiments on public benchmarks and real-world test sets show that, with only about 50M parameters and single-step inference, PixRestore achieves the best overall fidelity, perceptual quality, and robustness to degradations among competing UIR models while being far more efficient. Larger PixRestore variants can further boost performance, demonstrating the scalability of our pixel-space design. Code and the curated benchmark can be found at https://github.com/csslc/PixRestore.",
       "archive_rows": {
-        "Image Gen&Edit": "|**2026-08-17**|**PixRestore: Unified Image Restoration via Pixel Diffusion Transformer**|Lingchen Sun et.al.|[2608.16793](https://arxiv.org/abs/2608.16793)|null|\n"
+        "Image Gen&Edit": "|**2026-08-17**|**PixRestore: Unified Image Restoration via Pixel Diffusion Transformer**|Lingchen Sun et.al.|[2608.16793](https://arxiv.org/abs/2608.16793)|null|\n",
+        "Super Resolution": "|**2026-08-17**|**PixRestore: Unified Image Restoration via Pixel Diffusion Transformer**|Lingchen Sun et.al.|[2608.16793](https://arxiv.org/abs/2608.16793)|null|\n"
       },
       "authors": "Lingchen Sun et.al.",
       "collected_at": "2026-11-04T07:13:27+00:00",
@@ -463244,16 +463364,27 @@
       },
       "id": "2608.16793",
       "matched_topics": [
-        "Image Gen&Edit"
+        "Image Gen&Edit",
+        "Super Resolution"
       ],
       "paper_url": "https://arxiv.org/abs/2608.16793",
       "pdf_url": "https://arxiv.org/pdf/2608.16793.pdf",
+      "recheck_decisions": {
+        "Super Resolution": {
+          "accept": true,
+          "reason": "根据官方论文材料核对研究任务：Single-image SR、Low-light Image Enhancement (LLIE)。"
+        }
+      },
       "reviewed_at": "2026-11-04T12:11:19+00:00",
       "selected_topic": "Image Gen&Edit",
       "sources": [
         "huggingface"
       ],
       "status": "accepted",
+      "subtopics": [
+        "Single-image SR",
+        "Low-light Image Enhancement (LLIE)"
+      ],
       "title": "PixRestore: Unified Image Restoration via Pixel Diffusion Transformer",
       "updated": "2026-08-17"
     },
@@ -464493,7 +464624,8 @@
       "abstract": "High-resolution image editing is increasingly demanded in professional workflows, yet existing diffusion-based models remain constrained to resolutions below 1K due to quadratic attention complexity and prohibitive memory requirements. A prevalent workaround employs a two-stage pipeline: editing at low resolution followed by independent super-resolution. However, this approach suffers from two critical issues: information divergence, where hallucinated details contradict the original high-resolution (HR) source, and texture degradation, manifesting as over-smoothed or over-sharpened artifacts. We propose EditBridge, a diffusion bridge framework for efficient ultra high-resolution editing. Unlike conventional diffusion that regenerates from noise, we formulate refinement as structured data-to-data translation from the low-resolution (LR) edited result to its HR counterpart, explicitly conditioned on the original HR source to preserve authentic details. To efficiently incorporate HR source guidance, we introduce a prior-guided block-wise sparse attention mechanism that exploits semantic correspondence from first-stage editing to constrain cross-image interactions to spatially aligned regions, significantly reducing computational overhead. Extensive experiments demonstrate that EditBridge achieves high-fidelity editing with superior perceptual quality at resolutions up to 4K, delivering 3.6–8.4×\\times speedup at 2K and enabling practical 4K editing in 61 seconds. Project page: https://editbridge.github.io/.",
       "archive_rows": {
         "Image Gen&Edit": "|**2026-08-18**|**EDITBRIDGE: Towards Faithful and Efficient Ultra-High-Resolution Image Editing**|Jiayi Song et.al.|[2608.18063](https://arxiv.org/abs/2608.18063)|null|\n",
-        "Image Generation": "|**2026-08-18**|**EDITBRIDGE: Towards Faithful and Efficient Ultra-High-Resolution Image Editing**|Jiayi Song et.al.|[2608.18063](http://arxiv.org/abs/2608.18063)|null|\n"
+        "Image Generation": "|**2026-08-18**|**EDITBRIDGE: Towards Faithful and Efficient Ultra-High-Resolution Image Editing**|Jiayi Song et.al.|[2608.18063](http://arxiv.org/abs/2608.18063)|null|\n",
+        "Super Resolution": "|**2026-08-18**|**EDITBRIDGE: Towards Faithful and Efficient Ultra-High-Resolution Image Editing**|Jiayi Song et.al.|[2608.18063](http://arxiv.org/abs/2608.18063)|null|\n"
       },
       "decision_reason": "二次复核：Image Gen&Edit: 论文核心贡献是提出EditBridge框架，利用扩散桥和稀疏注意力机制解决超高分辨率图像编辑中的信息发散和纹理退化问题，直接属于图像编辑方法研究。; Video Gen&Edit: 论文仅针对静态图像的高分辨率编辑任务，未涉及视频生成、视频编辑或时序建模，核心贡献与视频领域无关。; 3D Gen&Recon: 论文专注于二维图像空间的编辑与超分辨率，未涉及三维几何重建、三维生成或任何三维场景表示，与3D主题不匹配。; World Model: 论文未构建环境动力学模型或交互式世界模型，仅关注单张图像的条件生成与编辑，不具备世界模型的核心特征。; Relighting: 论文未涉及光照估计、重光照或反射率建模，其核心是图像内容编辑与细节保真，与重光照任务无直接关联。; Depth Estimation: 论文未进行深度估计或深度预测，其输入输出均为RGB图像，不涉及几何深度信息的恢复或估计。",
       "display_id": "2608.18063",
@@ -464506,7 +464638,8 @@
       },
       "id": "2608.18063",
       "matched_topics": [
-        "Image Gen&Edit"
+        "Image Gen&Edit",
+        "Super Resolution"
       ],
       "paper_url": "https://arxiv.org/abs/2608.18063",
       "pdf_url": "https://arxiv.org/pdf/2608.18063.pdf",
@@ -464527,6 +464660,10 @@
           "accept": false,
           "reason": "论文未涉及光照估计、重光照或反射率建模，其核心是图像内容编辑与细节保真，与重光照任务无直接关联。"
         },
+        "Super Resolution": {
+          "accept": true,
+          "reason": "根据官方论文材料核对研究任务：Reference-based SR。"
+        },
         "Video Gen&Edit": {
           "accept": false,
           "reason": "论文仅针对静态图像的高分辨率编辑任务，未涉及视频生成、视频编辑或时序建模，核心贡献与视频领域无关。"
@@ -464543,6 +464680,9 @@
         "huggingface"
       ],
       "status": "accepted",
+      "subtopics": [
+        "Reference-based SR"
+      ],
       "title": "EDITBRIDGE: Towards Faithful and Efficient Ultra-High-Resolution Image Editing",
       "updated": "2026-08-18"
     },
@@ -498103,14 +498243,23 @@
     "2609.06490": {
       "abstract": "Recursive Super-Resolution (SR) extends fixed-scale SR to extreme magnification by repeatedly feeding predictions back into the same model, analogous to zooming an image repeatedly. However, ground truth availability at every scale, especially at depth, remains challenging as the required source resolution grows geometrically, leaving deeper predictions unsupervised. We present OracleZoom, an on-policy distillation-inspired, reference-constrained framework that trains on its trajectory while carrying the last ground-truth evidence beyond the supervision boundary. Direct and cross-scale supervision constrain verifiable content, while a no-reference quality objective guides unresolved fine-scale detail. A KL-constrained pretrained latent prior limits quality-driven drift, while EMA consistency stabilizes the supervision boundary. Across seven datasets, OracleZoom achieves the state-of-the-art SR quality across zooming scales, averaging 0.713 CLIPIQA, with larger gains on deeper scales, while significantly reducing hallucinations. Code, data, and models are available at https://dipta007.github.io/OracleZoom/ .",
       "archive_rows": {
-        "Image Gen&Edit": "|**2026-09-06**|**OracleZoom: On-Policy Self-Distillation Inspired Reference-Constrained Recursive Image Super Resolution**|Shubhashis Roy Dipta et.al.|[2609.06490](https://arxiv.org/abs/2609.06490)|null|\n"
+        "Image Gen&Edit": "|**2026-09-06**|**OracleZoom: On-Policy Self-Distillation Inspired Reference-Constrained Recursive Image Super Resolution**|Shubhashis Roy Dipta et.al.|[2609.06490](https://arxiv.org/abs/2609.06490)|null|\n",
+        "Super Resolution": "|**2026-09-06**|**OracleZoom: On-Policy Self-Distillation Inspired Reference-Constrained Recursive Image Super Resolution**|Shubhashis Roy Dipta et.al.|[2609.06490](https://arxiv.org/abs/2609.06490)|null|\n"
       },
       "authors": "Shubhashis Roy Dipta et.al.",
       "collected_at": "2026-09-09T05:49:11+00:00",
       "decision_reason": "二次复核：Image Gen&Edit: 论文核心贡献是提出Oracle Zoom，一种用于极端放大倍率递归图像超分辨率的方法。超分辨率属于图像生成与编辑范畴，且方法涉及利用生成先验恢复高频细节，符合该主题定义。; Video Gen&Edit: 论文专注于单张图像的递归超分辨率，处理的是静态图像数据，未涉及视频序列、时间维度建模或视频生成编辑任务，因此与视频生成编辑主题不相关。; 3D Gen&Recon: 论文处理的是二维图像超分辨率问题，不涉及三维几何重建、三维资产生成、多视图重建或三维场景表示，与三维生成与重建主题无关。; World Model: 论文旨在解决图像超分辨率中的监督缺失问题，并非构建预测环境动态、物理规律或交互式未来状态的生成式世界模型，不符合世界模型主题定义。; Relighting: 论文关注图像细节恢复与超分辨率，未涉及光照估计、反射率分解、阴影生成或在新光照条件下改变图像外观等重光照相关任务。; Depth Estimation: 论文不涉及单目、立体或多视图深度估计，其目标是恢复图像空间分辨率而非预测深度图或几何深度信息，与深度估计主题无关。",
+      "hf_daily": {
+        "dates": [
+          "2026-09-10"
+        ],
+        "evidence_sha256": "99b50f314520af39d23bfdf6825a08e29c3ff09ac703d8cdf3dff263e4822cf8",
+        "url": "https://huggingface.co/papers/2609.06490"
+      },
       "id": "2609.06490",
       "matched_topics": [
-        "Image Gen&Edit"
+        "Image Gen&Edit",
+        "Super Resolution"
       ],
       "paper_url": "https://arxiv.org/abs/2609.06490",
       "pdf_url": "https://arxiv.org/pdf/2609.06490v1",
@@ -498131,6 +498280,10 @@
           "accept": false,
           "reason": "论文关注图像细节恢复与超分辨率，未涉及光照估计、反射率分解、阴影生成或在新光照条件下改变图像外观等重光照相关任务。"
         },
+        "Super Resolution": {
+          "accept": true,
+          "reason": "根据官方论文材料核对研究任务：Single-image SR。"
+        },
         "Video Gen&Edit": {
           "accept": false,
           "reason": "论文专注于单张图像的递归超分辨率，处理的是静态图像数据，未涉及视频序列、时间维度建模或视频生成编辑任务，因此与视频生成编辑主题不相关。"
@@ -498142,7 +498295,14 @@
       },
       "reviewed_at": "2026-09-14T15:52:57+00:00",
       "selected_topic": "Image Gen&Edit",
+      "sources": [
+        "arxiv",
+        "huggingface"
+      ],
       "status": "accepted",
+      "subtopics": [
+        "Single-image SR"
+      ],
       "title": "OracleZoom: On-Policy Self-Distillation Inspired Reference-Constrained Recursive Image Super Resolution",
       "updated": "2026-09-06"
     },
@@ -553057,7 +553217,8 @@
     "2609.25267": {
       "abstract": "Degradations vary widely across images, so a practical restoration system has to handle many degradation types with one model. A recent and effective recipe adapts a large pretrained image-editing model to restoration using a small low-rank adapter with a text prompt. We replace that prompt with an instruction derived from the degraded image itself. The image reaches the editor through two paths: its structure comes from the model's VAE, and its semantic instruction comes from a lightweight token mapper that shifts the degraded image's vision-language embedding toward the embedding a clean image would produce. Because the instruction is a continuous vector, scaling it yields a family of valid restorations for tasks whose target is not unique, such as low-light enhancement. We adapt one Qwen-Image-Edit model to six tasks with a single adapter trained in about three hours on one GPU. The image instruction outperforms text conditioning under a matched comparison, and it supports task agnostic restoration without a degradation label, which the text variant does not.",
       "archive_rows": {
-        "Image Gen&Edit": "|**2026-09-21**|**ImIR: Image-Instruction Tuning for All-in-One Image Restoration**|Süleyman Aslan et.al.|[2609.25267](https://arxiv.org/abs/2609.25267)|null|\n"
+        "Image Gen&Edit": "|**2026-09-21**|**ImIR: Image-Instruction Tuning for All-in-One Image Restoration**|Süleyman Aslan et.al.|[2609.25267](https://arxiv.org/abs/2609.25267)|null|\n",
+        "Super Resolution": "|**2026-09-21**|**ImIR: Image-Instruction Tuning for All-in-One Image Restoration**|Süleyman Aslan et.al.|[2609.25267](https://arxiv.org/abs/2609.25267)|null|\n"
       },
       "authors": "Süleyman Aslan et.al.",
       "collected_at": "2026-09-23T05:29:49+00:00",
@@ -553072,10 +553233,17 @@
       },
       "id": "2609.25267",
       "matched_topics": [
-        "Image Gen&Edit"
+        "Image Gen&Edit",
+        "Super Resolution"
       ],
       "paper_url": "https://arxiv.org/abs/2609.25267",
       "pdf_url": "https://arxiv.org/pdf/2609.25267v1",
+      "recheck_decisions": {
+        "Super Resolution": {
+          "accept": true,
+          "reason": "根据官方论文材料核对研究任务：Low-light Image Enhancement (LLIE)。"
+        }
+      },
       "reviewed_at": "2026-09-23T14:05:50+00:00",
       "selected_topic": "Image Gen&Edit",
       "sources": [
@@ -553083,6 +553251,9 @@
         "huggingface"
       ],
       "status": "accepted",
+      "subtopics": [
+        "Low-light Image Enhancement (LLIE)"
+      ],
       "title": "ImIR: Image-Instruction Tuning for All-in-One Image Restoration",
       "updated": "2026-09-21"
     },
@@ -633152,7 +633323,8 @@
       "abstract": "Pixel-space diffusion models avoid the lossy VAE of latent models, which suggests an advantage on downstream tasks where fine-grained detail matters. We test this claim along both routes to a pixel-space backbone. We pretrain Iris-3B, a 3B-parameter pixel-space text-to-image transformer, from scratch through a $256\\to512\\to1024$ curriculum, after first ablating the prediction target and representation alignment at $256^2$ to decide what to scale. We also convert a pretrained latent model, FLUX.2 Klein base 4B, to pixel space. We fine-tune both families for monocular depth estimation and for image restoration/super-resolution. We find no significant improvement from using a pixel-space generative prior. Fine-tuned for depth with one matched direct-regression recipe, Iris-3B is level with the latent FLUX.2 Klein and the converted pixel FLUX.2 Klein falls behind it, and on $4\\times$ DIV2K restoration neither pixel model beats a latent FLUX.2 Klein fine-tune, the converted one trailing it slightly. We document the recipes, the failure modes and the remaining confounds behind this negative result. Nevertheless, Iris-3B shows that pixel-space pretraining with the pixel-transformer (PiT) head of PixelDiT scales to 3B parameters and to text-to-image quality competitive with latent models, matching Qwen-Image on OneIG under the official evaluators at $1024^2$. We release its weights and training code in the hope that they help pave the way for further work on pixel-space generation.",
       "archive_rows": {
         "3D Gen&Recon": "|**2026-10-07**|**Iris-3B: Going Beyond the Latent with Pixel-Space Diffusion Training, Conversion and Fine-Tuning**|Hanqiu Li Cai et.al.|[2610.09450](https://arxiv.org/abs/2610.09450)|null|\n",
-        "Image Gen&Edit": "|**2026-10-07**|**Iris-3B: Going Beyond the Latent with Pixel-Space Diffusion Training, Conversion and Fine-Tuning**|Hanqiu Li Cai et.al.|[2610.09450](https://arxiv.org/abs/2610.09450)|null|\n"
+        "Image Gen&Edit": "|**2026-10-07**|**Iris-3B: Going Beyond the Latent with Pixel-Space Diffusion Training, Conversion and Fine-Tuning**|Hanqiu Li Cai et.al.|[2610.09450](https://arxiv.org/abs/2610.09450)|null|\n",
+        "Super Resolution": "|**2026-10-07**|**Iris-3B: Going Beyond the Latent with Pixel-Space Diffusion Training, Conversion and Fine-Tuning**|Hanqiu Li Cai et.al.|[2610.09450](https://arxiv.org/abs/2610.09450)|null|\n"
       },
       "authors": "Hanqiu Li Cai et.al.",
       "collected_at": "2026-10-08T07:00:23+00:00",
@@ -633168,10 +633340,17 @@
       "id": "2610.09450",
       "matched_topics": [
         "3D Gen&Recon",
-        "Image Gen&Edit"
+        "Image Gen&Edit",
+        "Super Resolution"
       ],
       "paper_url": "https://arxiv.org/abs/2610.09450",
       "pdf_url": "https://arxiv.org/pdf/2610.09450v1",
+      "recheck_decisions": {
+        "Super Resolution": {
+          "accept": true,
+          "reason": "根据官方论文材料核对研究任务：Single-image SR。"
+        }
+      },
       "reviewed_at": "2026-10-08T10:42:31+00:00",
       "selected_topic": "Image Gen&Edit",
       "sources": [
@@ -633179,6 +633358,9 @@
         "huggingface"
       ],
       "status": "accepted",
+      "subtopics": [
+        "Single-image SR"
+      ],
       "title": "Iris-3B: Going Beyond the Latent with Pixel-Space Diffusion Training, Conversion and Fine-Tuning",
       "updated": "2026-10-07"
     },
@@ -699197,7 +699379,8 @@
     "2610.31222": {
       "abstract": "Low-light image enhancement (LLIE) aims to recover well-exposed and perceptually faithful images from severely degraded observations. Recent diffusion-based generative methods achieve strong perceptual quality by leveraging powerful image priors, but their iterative sampling incurs substantial computational cost, limiting practical deployment. Despite recent efficiency gains in generative LLIE, high-quality enhancement with a single function evaluation and low overall computation remains challenging, particularly under diverse real-world low-light conditions. We introduce GLOW-FM, a one-step latent flow-matching framework for efficient generative LLIE. GLOW-FM performs conditional transport in the latent space of a frozen Tiny-VAE and leverages Terminal Velocity Matching (TVM) to enable enhancement with a single function evaluation. Matched comparisons with alternative one-step objectives support TVM as an effective design choice, and, to the best of our knowledge, this is its first adaptation to image restoration and specifically to LLIE. Extensive experiments on challenging real-world benchmarks demonstrate that GLOW-FM achieves competitive image quality and state-of-the-art cross-dataset generalization while requiring only a single function evaluation and 34 GFLOPs for the small variant. These findings highlight the potential of GLOW-FM to bring generative LLIE closer to practical deployment through single-step inference and compact latent modeling. Code will be made publicly available upon publication.",
       "archive_rows": {
-        "Image Gen&Edit": "|**2026-10-22**|**GLOW-FM: Efficient Generative Low-Light Image Enhancement with One-Step Latent Flow Matching**|Ariel Lapid et.al.|[2610.31222](https://arxiv.org/abs/2610.31222)|null|\n"
+        "Image Gen&Edit": "|**2026-10-22**|**GLOW-FM: Efficient Generative Low-Light Image Enhancement with One-Step Latent Flow Matching**|Ariel Lapid et.al.|[2610.31222](https://arxiv.org/abs/2610.31222)|null|\n",
+        "Super Resolution": "|**2026-10-22**|**GLOW-FM: Efficient Generative Low-Light Image Enhancement with One-Step Latent Flow Matching**|Ariel Lapid et.al.|[2610.31222](https://arxiv.org/abs/2610.31222)|null|\n"
       },
       "authors": "Ariel Lapid et.al.",
       "collected_at": "2026-10-23T09:10:30+00:00",
@@ -699212,10 +699395,17 @@
       },
       "id": "2610.31222",
       "matched_topics": [
-        "Image Gen&Edit"
+        "Image Gen&Edit",
+        "Super Resolution"
       ],
       "paper_url": "https://arxiv.org/abs/2610.31222",
       "pdf_url": "https://arxiv.org/pdf/2610.31222v1",
+      "recheck_decisions": {
+        "Super Resolution": {
+          "accept": true,
+          "reason": "根据官方论文材料核对研究任务：Low-light Image Enhancement (LLIE)。"
+        }
+      },
       "reviewed_at": "2026-10-23T10:24:55+00:00",
       "selected_topic": "Image Gen&Edit",
       "sources": [
@@ -699223,6 +699413,9 @@
         "huggingface"
       ],
       "status": "accepted",
+      "subtopics": [
+        "Low-light Image Enhancement (LLIE)"
+      ],
       "title": "GLOW-FM: Efficient Generative Low-Light Image Enhancement with One-Step Latent Flow Matching",
       "updated": "2026-10-22"
     },
@@ -845948,6 +846141,6 @@
       "updated": "2026-11-25"
     }
   },
-  "updated_at": "2026-11-29T16:41:27+00:00",
+  "updated_at": "2026-11-30T04:34:26+00:00",
   "version": 1
 }
