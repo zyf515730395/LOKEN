@@ -469,7 +469,7 @@ def render_table(
                      'webpage_generated': '网页生成日期', 'webpage_event': '网页报告日程日期'}.get(date_basis, '网页日期')
             date_hint = ' title="' + html.escape(label + '：' + row.get('published_at', '') + '；非论文首次发表日期', quote=True) + '"'
         output.append(
-            f'      <tr{anchor} data-paper-tags="{html.escape(json.dumps(row.get("tags", ()), ensure_ascii=False), quote=True)}">'
+            f'      <tr{anchor}>'
             f'<td class="paper-id" data-label="Arxiv ID">{aliases}<a href="{paper_url}"{date_hint} target="_blank" rel="noopener">'
             f'{html.escape(row.get("display_id", row["id"]))}</a></td>'
             f'<td class="paper-title" data-label="Paper"><a class="paper-title-link" href="{paper_url}" target="_blank" rel="noopener">'
@@ -488,7 +488,6 @@ def render_content(
     candidate_statuses: dict[str, str] | None = None,
     label_slugs: dict[str, str] | None = None,
     conference_section: str = "",
-    subtopic_names: tuple[str, ...] | dict[str, tuple[str, ...]] = (),
 ) -> str:
     output = []
     anchored_papers: set[str] = set()
@@ -506,12 +505,6 @@ def render_content(
             f'    <span>{category["count"]} papers</span>',
             '  </header>',
         ])
-        configured = (subtopic_names.get(category["topic"], ())
-                      if isinstance(subtopic_names, dict) else subtopic_names)
-        available_subtopics = [name for name in configured if any(name in row.get('tags', ()) for row in _iter_category_rows(category))]
-        if available_subtopics:
-            options = ''.join(f'<option value="{html.escape(name, quote=True)}">{html.escape(name)}</option>' for name in available_subtopics)
-            output.append(f'<label class="paper-subtopic-filter">检索子类 <select data-subtopic-filter><option value="">全部论文</option>{options}</select></label><p data-subtopic-count aria-live="polite" hidden></p>')
         if not category["years"]:
             output.append('  <p class="archive-empty">No papers in the current archive window.</p>')
         for year_index, (year, year_data) in enumerate(category["years"].items()):
@@ -767,8 +760,6 @@ def generate_site(
     from papers.conference_dashboards import navigation_links, publish_conference_dashboards
     categories, themes = filter_recent_archive(all_categories, today.year)
     label_slugs = {label.name: label.slug for label in labels}
-    subtopics = {topic: tuple(dimensions.get("subtopic", ()))
-                 for topic, dimensions in site_config.get("paper_topic_tag_dimensions", {}).items()}
     updated = today.isoformat()
 
     page_output = Path(output_path)
@@ -789,7 +780,7 @@ def generate_site(
     </header>
 {render_paper_navigation(categories, include_conferences=bool(conferences))}
     </div>
-{render_content(categories, summary_catalog, candidate_statuses, label_slugs, conference_section=render_conference_section(conferences, as_of=today) if conferences else "", subtopic_names=subtopics)}
+{render_content(categories, summary_catalog, candidate_statuses, label_slugs, conference_section=render_conference_section(conferences, as_of=today) if conferences else "")}
     <footer>Research papers from arXiv and official proceedings · Source: <a href="https://github.com/zyf515730395/LOKEN">{SITE_NAME}</a></footer>
 """
     document = render_site_page(
