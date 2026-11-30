@@ -326,7 +326,8 @@ def read_results(manifest, *, manifest_sha256=None):
 
 
 def admit(queue):
-    priority = routine_priority.check()
+    priority = routine_priority.check(topic_manifest=queue.manifest,
+                                      topic_manifest_sha256=queue.manifest_sha256)
     if not priority['admitted']:
         raise Deferred('; '.join(priority['reasons']))
     if runtime.daily_waiting():

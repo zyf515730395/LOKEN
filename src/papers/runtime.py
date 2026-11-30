@@ -406,6 +406,8 @@ def _execute_daily_pass(args, model, common, expected_head):
 def execute(mode, args):
     recovered_push = clean_pull()
     expected_head = git('rev-parse', 'origin/main', capture=True)
+    if mode == 'daily' and daily_yields_to_topic():
+        return 4
     if mode == 'backfill' and recovered_push:
         print('Recovered prior publication push', flush=True)
         return 0
@@ -437,6 +439,17 @@ def execute(mode, args):
         return result.returncode
 
 
+def daily_yields_to_topic():
+    from papers.routine_priority import topic_priority
+    try:
+        priority = topic_priority()
+    except (OSError, ValueError, TypeError, KeyError) as error:
+        raise RuntimeError(f'Invalid topic history priority control: {error}') from error
+    if priority:
+        print(f'Daily deferred for {priority["topic"]} historical review ({priority["stage"]})', flush=True)
+    return bool(priority)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('mode', choices=['daily', 'weekend', 'backfill'])
@@ -462,6 +475,8 @@ def main(argv=None):
     signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(KeyboardInterrupt()))
     try:
         if effective_mode == 'daily':
+            if not PENDING_PUSH.exists() and daily_yields_to_topic():
+                return 4
             with lock('daily-request.lock', blocking=False) as acquired:
                 if not acquired:
                     print('Daily job already queued or running')
