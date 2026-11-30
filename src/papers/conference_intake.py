@@ -279,7 +279,9 @@ def screen(*, apply: bool = False) -> dict:
             if existing:
                 review = reviews.get(review_key(paper))
                 if review and review['topics']:
-                    existing['topics'] = review['topics']
+                    evidence = existing.get('topic_evidence', {})
+                    retained = [topic for topic in existing['topics'] if topic in evidence]
+                    existing['topics'] = list(dict.fromkeys([*review['topics'], *retained]))
                 if sync_conference_provenance(existing, paper):
                     counts['source_changed'] += 1
                 counts['already_in_library'] += 1

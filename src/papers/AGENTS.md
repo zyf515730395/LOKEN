@@ -24,6 +24,7 @@
 ## Sources, publication and taxonomy
 
 - Super Resolution 跟踪参考图像超分、单图超分和低照度图像增强（LLIE）。参考图像超分要求有额外参考图像，LLIE 可独立收录。有证据支持的联合任务可同时标记多个子类。仅把超分当作管线末端的上采样，或只改善暗光下的检测，不据此纳入。沿用同一主题筛选、子类标注和每日采集入口。历史先核验 2024–2026 年的 HF Daily Papers，再核对启用会议的逐届官方录用目录；同一身份保留两种来源，独立拒绝决定与未审核状态继续生效。
+- 会议论文已有经原始来源核实的专题归类时，按主题在 `topic_evidence` 保存材料链接和内容哈希。后续仅凭标题的例行筛选保留仍在该条目上的已核实主题。针对论文的显式复核仍可修订归类。
 
 - Runtime Git push must preserve a caller-provided `GIT_SSH_COMMAND`, matching the other Git operations; otherwise use the existing secure defaults. Temporary DNS recovery must use a freshly verified address with the original host-key alias and strict host-key checking, never a permanent IP or disabled verification. Publication timeouts, process-group cleanup, pending receipts and exact remote confirmation remain mandatory.
 
