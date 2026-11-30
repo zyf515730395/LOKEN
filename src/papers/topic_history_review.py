@@ -260,11 +260,13 @@ def parse(raw, item, branches, *, reflow_abstract=False):
     return result
 
 
-def material(queue, item, *, reflow_abstract=False):
+def material(queue, item, *, reflow_abstract=False, quote_retry=0):
     binding = {'manifest_sha256':queue.manifest_sha256,'config_sha256':queue.config_sha256,'source':queue.source,
                'topic':queue.topic,'model':queue.model,'item':item}
     if reflow_abstract:
         binding['abstract_presentation'] = 'reflow_whitespace_v1'
+    if quote_retry:
+        binding['quote_retry'] = quote_retry
     return binding
 
 
@@ -276,7 +278,10 @@ def attempts(queue, item):
         cached_input = receipt.get('input') if isinstance(receipt,dict) else None
         reflow = (isinstance(cached_input,dict) and cached_input.get('abstract_presentation') == 'reflow_whitespace_v1'
                   and bool(item.get('body_excerpts')))
-        binding = material(queue,item,reflow_abstract=reflow)
+        quote_retry = 0
+        if isinstance(cached_input,dict) and 'quote_retry' in cached_input:
+            quote_retry = sum(prior['status']=='invalid_response' for prior in history)
+        binding = material(queue,item,reflow_abstract=reflow,quote_retry=quote_retry)
         if (not isinstance(receipt,dict) or path.name != f'{number:06}.json' or
                 receipt.get('input')!=binding or receipt.get('input_sha256')!=digest(binding) or
                 receipt.get('raw_sha256')!=digest(receipt.get('raw')) or
@@ -352,9 +357,11 @@ def gpu_ready():
 
 def save_attempt(queue, item, client, model):
     reflow = bool(item.get('body_excerpts') and item['abstract'])
-    binding = material(queue,item,reflow_abstract=reflow)
     folder = queue.attempts_directory(item['id'])
-    number = len(attempts(queue,item)) + 1
+    history = attempts(queue,item)
+    quote_retry = sum(prior['status']=='invalid_response' for prior in history)
+    binding = material(queue,item,reflow_abstract=reflow,quote_retry=quote_retry)
+    number = len(history) + 1
     raw = None
     receipt = {'input':binding,'input_sha256':digest(binding),'attempted_at':utc_now()}
     instructions = INSTRUCTIONS
@@ -368,6 +375,11 @@ def save_attempt(queue, item, client, model):
         request['body_excerpts'] = [
             {'source':f'body:{number}', **{k:passage[k] for k in ('url','page','verbatim_excerpt') if k in passage}}
             for number, passage in enumerate(item['body_excerpts'], 1)]
+    if quote_retry:
+        instructions += (f' Evidence retry {quote_retry}. Copy one exact short phrase per supported branch. '
+                         'Use consecutive words and keep punctuation. Prefer a 3–10 word phrase. '
+                         'If the title directly identifies the task, quote a short portion of the title. '
+                         'Do not paraphrase, join separate phrases, or add a second quote for a branch.')
     try:
         raw = client.complete(({'role':'system','content':instructions+'\n'+json.dumps(queue.rules,ensure_ascii=False)},
                                {'role':'user','content':json.dumps(request,ensure_ascii=False)}),
