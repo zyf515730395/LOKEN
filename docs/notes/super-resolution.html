@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Super Resolution · 论文要点</title>
+  <link rel="stylesheet" href="../assets/css/site.css?v=12">
+</head>
+<body class="summary-page">
+  <main class="summary-page-shell">
+    <header class="summary-topic-header">
+      <a class="summary-back" href="../index.html#super-resolution">← 返回论文列表</a>
+      <h1>Super Resolution · 论文要点</h1>
+    </header>
+    <div class="summary-topic-list">
+    <article class="summary-article summary-topic-entry" id="summary-2401.01461" data-arxiv-id="2401.01461" data-status="ready">
+<h1>[2401.01461] Efficient Hybrid Zoom using Camera Fusion on Mobile Phones</h1>
+<p><a href="https://arxiv.org/abs/2401.01461" rel="nofollow">arXiv 原文</a></p>
+<h2>一句话结论</h2>
+<p>本文提出了一种名为HZSR的高效混合变焦超分辨率系统，旨在解决智能手机在混合光学变焦中因上采样导致的细节丢失、参考图像不完美以及训练与推理间域偏移的问题，实现了在移动设备上的高效处理与高质量图像融合。</p>
+<h2>解决的问题</h2>
+<p>智能手机受限于物理空间无法使用大型变焦镜头，现有的混合光学变焦机制在变焦时需要对广角图像进行上采样和裁剪，导致严重的细节丢失和质量下降；同时，现有的参考图像超分辨率方法在移动设备上计算效率低、对参考图像中的失焦或对齐误差等不完美因素敏感，且训练数据与真实场景之间存在域偏移，导致实际应用中效果不佳。</p>
+<h2>创新点</h2>
+<ul>
+<li>提出了一种基于机器学习的HZSR系统，通过光流对齐和编码器-解码器网络进行像素级细节融合，优化了模型以在移动SoC上高效处理12MP输入，仅增加500毫秒延迟和300MB内存占用。</li>
+<li>开发了一种基于场景深度与光流相关性的失焦检测算法，并结合对齐误差、光流不确定性和场景遮挡设计了自适应混合机制，以排除失焦区域并生成无伪影的高质量超分辨率结果。</li>
+<li>提出了一种使用双手机相机支架同步拍摄额外广角图像作为训练参考的策略，避免了学习恒等映射，并最小化了训练与推理之间的域差距。</li>
+<li>构建了一个包含150组高分辨率（12MP）且同步良好的广角与长焦图像对的大型数据集，涵盖了人像、建筑、风景及动态物体运动等多样化场景，并计划公开发布。</li>
+</ul>
+</article>
+    <article class="summary-article summary-topic-entry" id="summary-2401.16468" data-arxiv-id="2401.16468" data-status="ready">
+<h1>[2401.16468] High-Quality Image Restoration Following Human Instructions</h1>
+<p><a href="https://arxiv.org/abs/2401.16468" rel="nofollow">arXiv 原文</a></p>
+<h2>一句话结论</h2>
+<p>该论文提出了 InstructIR，一种首个利用真实人类书面指令来指导多任务图像恢复的模型，旨在解决传统方法泛化性差及资源消耗大的问题。</p>
+<h2>解决的问题</h2>
+<p>图像常受噪声、运动模糊、雾霾等退化影响，现有方法要么针对特定退化任务缺乏泛化能力，要么为每个任务独立训练模型导致资源消耗大，且现有基于提示嵌入或文本生成的方法未能有效解决逆问题或利用用户关于修复意图的自然语言信息。</p>
+<h2>创新点</h2>
+<ul>
+<li>提出了首个利用真实人类书面指令来解决多任务图像恢复的方法。</li>
+<li>通过综合实验证明了使用文本指导进行图像恢复和增强的潜力，并在去噪、去雨、去模糊、去雾和低光图像增强等任务上达到了最先进的性能。</li>
+<li>InstructIR 模型能够利用复杂的人类书面指令进行图像恢复，展现出良好的泛化能力。</li>
+<li>该单一的全能模型覆盖的任务范围比许多先前工作更广。</li>
+</ul>
+</article>
+    <article class="summary-article summary-topic-entry" id="summary-2403.14614" data-arxiv-id="2403.14614" data-status="ready">
+<h1>[2403.14614] AdaIR: Adaptive All-in-One Image Restoration via Frequency Mining and Modulation</h1>
+<p><a href="https://arxiv.org/abs/2403.14614" rel="nofollow">arXiv 原文</a></p>
+<h2>一句话结论</h2>
+<p>本文提出了一种名为 AdaIR 的自适应一体化图像恢复框架，通过挖掘和调制频域信息，旨在无需先验退化信息即可处理多种类型的图像退化。</p>
+<h2>解决的问题</h2>
+<p>现有的一体化图像恢复方法要么无法泛化到特定的退化类型和程度，要么需要针对不同退化类型训练多个网络副本，导致计算成本高且难以在资源受限的边缘设备上部署；此外，近期尝试解决多重退化的方法仅操作于空间域，未考虑不同退化类型对图像不同频率子带产生的差异化影响。</p>
+<h2>创新点</h2>
+<ul>
+<li>提出了一种利用空间和频域信息来有效将退化与期望的干净图像内容解耦的自适应一体化图像恢复框架。</li>
+<li>引入了自适应频率学习块（AFLB），这是一种专为易于集成到现有图像恢复架构中而设计的插件模块。</li>
+<li>AFLB 通过频率挖掘模块（FMiM）利用原始退化图像的频谱分解指导生成低频和高频特征图，并通过频率调制模块（FMoM）促进不同频率带之间的信息交换以处理多样化退化。</li>
+<li>在图像去噪、去雾、去雨、运动去模糊和低光照图像增强等多个一体化图像恢复任务上，实验证明 AdaIR 算法达到了新的最先进性能。</li>
+</ul>
+</article>
+    <article class="summary-article summary-topic-entry" id="summary-2503.13074" data-arxiv-id="2503.13074" data-status="ready">
+<h1>[2503.13074] Rethinking Image Evaluation in Super-Resolution</h1>
+<p><a href="https://arxiv.org/abs/2503.13074" rel="nofollow">arXiv 原文</a></p>
+<h2>一句话结论</h2>
+<p>该论文指出当前图像超分辨率评估指标与人类感知存在显著偏差，通过大规模用户研究揭示现有指标局限性，并提出了一种名为相对质量指数（RQI）的通用且轻量级的图像质量评估训练框架，以实现更可靠且符合人类感知的超分辨率模型评估。</p>
+<h2>解决的问题</h2>
+<p>现有常用的超分辨率评估指标（如PSNR、SSIM、LPIPS）往往无法真实反映重建图像的感知质量，高分模型未必更符合人类视觉偏好；同时，现有评估标准长期未随模型进步而更新，导致在区分现代超分辨率模型细微感知差异时失效，且不同类别指标（无参考、失真导向全参考、感知导向全参考）均存在固有局限，如缺乏参考图像时难以捕捉纹理保真度、回归平均解导致低估感知优势、或受低质量真值图像影响。</p>
+<h2>创新点</h2>
+<ul>
+<li>深入调查了当前全参考和无参考质量指标在超分辨率评估中反映人类感知的准确性，并详细分析了导致其效果有限的根本原因。</li>
+<li>提出了一种通用且轻量级的图像质量评估训练框架（RQI），该框架能准确评估基于参考图像的保真度，有效处理真值图像质量次优的情况，并通过构建密集训练对比较实现细微感知差异的细粒度评估。</li>
+<li>通过大量实验证明，所提出的框架在超分辨率模型评估中提供了更可靠且与感知一致的结果，且该框架可作为通用组件无缝集成到现有的质量评估模型或数据集中。</li>
+<li>验证了该指标可作为损失函数引导超分辨率模型训练，从而进一步提升先进超分辨率模型的视觉性能。</li>
+</ul>
+</article>
+    <article class="summary-article summary-topic-entry" id="summary-2505.18600" data-arxiv-id="2505.18600" data-status="ready">
+<h1>[2505.18600] Chain-of-Zoom: Extreme Super-Resolution via Scale Autoregression and Preference Alignment</h1>
+<p><a href="https://arxiv.org/abs/2505.18600" rel="nofollow">arXiv 原文</a></p>
+<h2>一句话结论</h2>
+<p>本文提出了Chain-of-Zoom框架，通过尺度自回归分解和基于GRPO的偏好对齐提示提取，实现了超越训练配置极限的极端超分辨率图像生成。</p>
+<h2>解决的问题</h2>
+<p>现有超分辨率模型受限于训练时的放大倍数配置，当输入需要更高放大倍数时会出现性能崩溃、伪影或模糊，且直接训练极高放大倍数模型计算成本过高，缺乏灵活且资源高效的任意尺度超分辨率方法。</p>
+<h2>创新点</h2>
+<ul>
+<li>提出了Chain-of-Zoom框架，通过引入中间尺度状态建模，将超分辨率任务分解为一系列可处理的尺度级自回归组件，使现有超分辨率模型无需重新训练即可实现更高放大倍数。</li>
+<li>提出了一种多尺度感知提示提取技术，利用视觉语言模型关注缩放过程中的多个尺度状态，以生成语义对齐且连贯的文本提示，解决极端分辨率下原始信号条件不足导致的幻觉问题。</li>
+<li>设计了一种基于GRPO的新型RLHF流水线，用于微调提示提取视觉语言模型，通过引入批评模型评分机制，使生成的文本提示更符合人类偏好并包含更丰富的细节。</li>
+<li>实现了在极端分辨率下生成高质量图像的能力，通过结合尺度自回归框架和偏好对齐的提示引导，有效克服了传统模型在超出训练域时的鲁棒性缺陷。</li>
+</ul>
+</article>
+    <article class="summary-article summary-topic-entry" id="summary-2603.05940" data-arxiv-id="2603.05940" data-status="ready">
+<h1>[2603.05940] SLER-IR: Spherical Layer-wise Expert Routing for All-in-One Image Restoration</h1>
+<p><a href="https://arxiv.org/abs/2603.05940" rel="nofollow">arXiv 原文</a></p>
+<h2>一句话结论</h2>
+<p>本文提出了SLER-IR，一种基于球面层级专家路由机制的全能图像恢复框架，旨在解决现有方法在处理复杂退化时的特征干扰、专家利用不足及粒度不匹配问题。</p>
+<h2>解决的问题</h2>
+<p>传统任务特定模型缺乏处理复杂或未见退化的灵活性，而现有的全能恢复框架存在显著局限：特征调制方法因共享骨干网络导致特征干扰，阻碍细粒度建模；基于专家的方法通常将专家限制在局部模块，未能充分利用退化先验，且现有路由机制难以解决任务间的对抗关系；此外，大多数方法忽视了局部非连续退化（如雨痕）以及训练裁剪与全分辨率推理之间的粒度差距。</p>
+<h2>创新点</h2>
+<ul>
+<li>提出了SLER-IR统一全能图像恢复框架，通过球面层级专家路由机制，将骨干层扩展为参数独立的专家并实现层级激活，支持组合推理路径，从而在多样和复合退化中实现渐进式专业化。</li>
+<li>引入了结合对比学习的球面均匀退化嵌入方法，通过将退化嵌入映射到单位超球面并使用三元组约束对比目标进行优化，缓解了线性空间中的类距离偏差，增强了退化表示的可分性和鲁棒性以稳定路由。</li>
+<li>设计了全局-局部粒度融合模块，通过协调全局图像上下文（CLS令牌）与局部退化线索（补丁令牌），弥合了基于补丁的训练与全分辨率推理之间的粒度差距，确保在复杂且空间非均匀退化下提供稳健的路由指导。</li>
+</ul>
+</article>
+    <article class="summary-article summary-topic-entry" id="summary-2604.08172" data-arxiv-id="2604.08172" data-status="ready">
+<h1>[2604.08172] On the Global Photometric Alignment for Low-Level Vision</h1>
+<p><a href="https://arxiv.org/abs/2604.08172" rel="nofollow">arXiv 原文</a></p>
+<h2>一句话结论</h2>
+<p>本文提出了一种名为光度对齐损失（PAL）的任务无关方法，通过闭式解消除成对数据中每对样本间的全局光度不一致性，从而优化低层视觉模型的梯度信号并提升内容恢复性能。</p>
+<h2>解决的问题</h2>
+<p>现有低层视觉模型依赖像素级监督，但成对数据中存在每对样本间的全局光度不一致性（如亮度、颜色或白平衡偏移），这种不一致性源于任务内在差异或数据采集偏差，导致标准重建损失中梯度信号被相互冲突的光度目标主导，使得模型将容量浪费在解决光度标签噪声上，而非学习结构内容的恢复。</p>
+<h2>创新点</h2>
+<ul>
+<li>识别出每对样本间的光度不一致性是成对低层视觉中优化失真的统一来源，并证明其源于任务内在和采集诱导两种不同起源。</li>
+<li>提出了光度对齐损失（PAL），这是一种闭式解的颜色对齐损失，能够在保持内容监督的同时从梯度中扣除无关的光度差异，且计算开销可忽略不计。</li>
+<li>在6个低层视觉任务、16个数据集和16种架构上进行了广泛的真实任务验证，展示了在保真度指标和泛化能力方面的改进。</li>
+</ul>
+</article>
+    <article class="summary-article summary-topic-entry" id="summary-2605.12556" data-arxiv-id="2605.12556" data-status="ready">
+<h1>[2605.12556] M2Retinexformer: Multi-Modal Retinexformer for Low-Light Image Enhancement</h1>
+<p><a href="https://arxiv.org/abs/2605.12556" rel="nofollow">arXiv 原文</a></p>
+<h2>一句话结论</h2>
+<p>M2Retinexformer通过引入深度、亮度和语义特征作为辅助模态，并利用多模态交叉注意力块与自适应门控机制，扩展了Retinexformer以解决低光图像增强中仅依赖RGB信息导致的场景几何与光照分布推理能力受限的问题。</p>
+<h2>解决的问题</h2>
+<p>低光图像增强旨在恢复欠曝光图像的可见性并抑制噪声、对比度降低和颜色失真等退化，这些伪影会降低感知质量并损害假设输入曝光良好的下游视觉任务；现有的Retinexformer虽然通过单阶段Retinex框架和光照引导Transformer取得了强劲结果，但其仅依赖RGB信息，限制了网络对场景几何和表面光照空间分布的推理能力。</p>
+<h2>创新点</h2>
+<ul>
+<li>提出M2Retinexformer，通过多模态交叉注意力块和自适应门控机制，将深度、亮度和语义特征作为辅助模态整合进Retinexformer，其中门控机制根据辅助模态的可靠性平衡自注意力和交叉注意力。</li>
+<li>设计了一种模块化且可扩展的架构，能够在不修改核心网络的情况下灵活集成额外的模态，实现异构模态特征的有效融合。</li>
+<li>通过广泛的分析和消融研究，系统调查了每个辅助模态的贡献，并展示了它们对性能的单独及组合影响。</li>
+<li>在LOL、SID、SMID和SDSD基准上的实验表明，M2Retinexformer在大多数评估数据集上取得了优于Retinexformer的性能。</li>
+</ul>
+</article>
+    <article class="summary-article summary-topic-entry" id="summary-2605.23264" data-arxiv-id="2605.23264" data-status="ready">
+<h1>[2605.23264] Coloring the Noise: Adversarial Sobolev Alignment for Faithful Image Super Resolution</h1>
+<p><a href="https://arxiv.org/abs/2605.23264" rel="nofollow">arXiv 原文</a></p>
+<h2>一句话结论</h2>
+<p>本文提出ASASR框架，通过引入Sobolev谱校正和对抗流形引导，解决现有超分辨率方法中各向同性生成先验与自然图像统计特性不匹配导致的保真度受限问题。</p>
+<h2>解决的问题</h2>
+<p>现有基于监督训练的超分辨率方法过度依赖合成退化先验，导致模型过拟合人工退化假设；同时，标准直接偏好优化（DPO）依赖的各向同性高斯参数化与自然图像固有的频谱衰减特性存在严重几何缺陷，缺乏区分真实细节与虚假噪声的归纳偏置，从而产生违反数据流形的高频伪影。</p>
+<h2>创新点</h2>
+<ul>
+<li>识别出各向同性生成先验与自然图像统计特性之间的频谱差异是超分辨率的关键瓶颈，并提出ASASR这一几何感知框架以强制流形一致性。</li>
+<li>引入Sobolev谱校正（SSR），通过定义反映自然纹理频谱密度的结构化协方差矩阵来参数化有色高斯噪声，将隐式优化度量重塑为Sobolev范数。</li>
+<li>提出对抗流形引导（AMG），利用参数化对手合成针对性的负样本，并证明这些扰动构成了驱动优化沿合理感知失败切空间进行的Sobolev最坏情况梯度。</li>
+<li>在超分辨率基准及下游高层视觉任务上进行广泛评估，证明ASASR在平衡保真度与真实感、提升下游准确率以及保持频谱一致性方面优于领先的扩散和GAN方法。</li>
+</ul>
+</article>
+    <article class="summary-article summary-topic-entry" id="summary-2606.16396" data-arxiv-id="2606.16396" data-status="ready">
+<h1>[2606.16396] SP^3: Spherical Priors for Plug-and-Play Restoration</h1>
+<p><a href="https://arxiv.org/abs/2606.16396" rel="nofollow">arXiv 原文</a></p>
+<h2>一句话结论</h2>
+<p>该论文提出了一种名为SP3的图像恢复方法，利用球面编码器作为先验，通过交替执行投影和数据保真步骤，实现了无需梯度计算且速度极快的即插即用图像恢复。</p>
+<h2>解决的问题</h2>
+<p>现有基于扩散模型或流模型的零样本图像恢复方法虽然效果较好，但依赖推理过程中的梯度计算且具有迭代性质，导致恢复时间显著增加；同时，早期使用结构化潜空间生成模型的方法往往产生较差的结果。</p>
+<h2>创新点</h2>
+<ul>
+<li>提出SP3框架，利用球面编码器将图像映射到潜球面流形作为先验，通过投影算子强制先验信息，替代传统的显式先验优化。</li>
+<li>设计了一种基于半二次分裂的交替优化算法，在潜空间投影精炼与数据保真近端算子之间切换，实现了无需梯度计算或反向传播的稳定收敛。</li>
+<li>实现了极快的恢复速度，相比之前的扩散或流模型方法获得了3到630倍的速度提升。</li>
+<li>具备任意时间恢复特性，能够生成单步重建结果，并可通过进一步细化来提升感知质量。</li>
+<li>在多种噪声恢复问题上，SP3在保持快速和任意时间特性的同时，产生了与不同即插即用及扩散/流模型方法相当的结果。</li>
+</ul>
+</article>
+    <article class="summary-article summary-topic-entry" id="summary-2610.39617" data-arxiv-id="2610.39617" data-status="ready">
+<h1>[2610.39617] UniTele: Learning Device-Conditioned Degradations for Unified Smartphone Telephoto Super-Resolution</h1>
+<p><a href="https://arxiv.org/abs/2610.39617" rel="nofollow">arXiv 原文</a></p>
+<h2>一句话结论</h2>
+<p>UniTele 提出了一种从有限物理拍摄中学习设备特定退化并迁移至外部图像以训练生成式超分辨率模型的框架，通过分离设备成像特性与超远摄退化映射，在华为、苹果和 vivo 手机上验证了其在 Qwen 和 FLUX 骨干网络上的恢复保真度与感知相似度提升。</p>
+<h2>解决的问题</h2>
+<p>智能手机超远摄成像中恢复光学变焦范围外的精细细节是核心挑战，生成式超分辨率虽能重建细节但可能产生不忠实于场景的纹理或结构，且由于退化具有设备依赖性，获取连接真实退化观测与参考细节的监督数据困难，因为跨设备采集配对数据成本高昂，而手工制作的退化流水线又难以准确捕捉目标设备的成像特性。</p>
+<h2>创新点</h2>
+<ul>
+<li>提出了一种设备条件退化框架，从有限拍摄中分别学习设备特定的成像特性和超远摄退化，并将这些退化迁移到外部图像用于超分辨率训练。</li>
+<li>构建了一个涵盖华为、苹果和 vivo 手机的受控智能手机超远摄基准，用于表征设备依赖的退化并评估不同手机上的恢复效果。</li>
+<li>在 Qwen 和 FLUX 骨干网络上展示了 UniTele 的有效性，证明了其在重建保真度、感知相似度和视觉质量方面的改进。</li>
+</ul>
+</article>
+    <article class="summary-article summary-topic-entry" id="summary-2611.16269" data-arxiv-id="2611.16269" data-status="ready">
+<h1>[2611.16269] FlowIR: Depth-driven Rectified Flow for Resolving Thermal Ambiguity in Infrared Super-Resolution</h1>
+<p><a href="https://arxiv.org/abs/2611.16269" rel="nofollow">arXiv 原文</a></p>
+<h2>一句话结论</h2>
+<p>FlowIR 提出了一种深度驱动的整流流框架，通过引入深度感知点云条件和三维簇引导解码器，有效解决了红外图像超分辨率中因重叠热源导致的热模糊及跨对象特征污染问题。</p>
+<h2>解决的问题</h2>
+<p>现有红外图像超分辨率方法主要依赖二维热强度线索和简化的退化模型，缺乏几何先验来区分重叠热源，且现有架构和逐像素损失无法抑制跨对象特征混合，导致在复杂退化下出现高频细节泄漏、边界不稳定和结构不一致的问题。</p>
+<h2>创新点</h2>
+<ul>
+<li>提出了 FlowIR，一种深度驱动的整流流框架，将深度衍生的三维线索整合到整流流中，以实现结构忠实且对退化鲁棒的红外图像重建。</li>
+<li>引入了深度感知点云条件，将深度提升为伪三维表示，为整流流轨迹注入显式几何先验，从而在输入层面克服热几何模糊并分离重叠热源。</li>
+<li>设计了具有簇内和簇间注意力的三维簇引导解码器，以强制对象一致的表示并抑制跨对象的高频泄漏。</li>
+<li>提出了热几何一致性损失，将重建的红外图像与场景几何对齐，确保物理上连贯的热边界。</li>
+</ul>
+</article>
+    <article class="summary-article summary-topic-entry" id="summary-2611.31506" data-arxiv-id="2611.31506" data-status="ready">
+<h1>[2611.31506] HyMTS: A Multiscale Tensor Factorization-Based Network for Hyperspectral Image Restoration</h1>
+<p><a href="https://arxiv.org/abs/2611.31506" rel="nofollow">arXiv 原文</a></p>
+<h2>一句话结论</h2>
+<p>针对高光谱图像恢复中空间细节恢复与光谱保真度难以平衡以及现有方法在计算效率或长程依赖建模上的局限，本文提出了一种基于多尺度张量求和分解操作的HyMTS网络，通过结合静态、门控和自适应层机制，在去噪和超分辨率任务中实现了高效且高精度的图像恢复。</p>
+<h2>解决的问题</h2>
+<p>高光谱图像恢复面临的关键挑战在于平衡空间细节恢复与光谱保真度；现有方法如CNN受限于感受野和计算成本，Transformer存在注意力机制复杂度问题，Mamba依赖扫描顺序设计，扩散模型则面临训练昂贵及难以保持光谱保真度的困难。</p>
+<h2>创新点</h2>
+<ul>
+<li>提出了一种基于紧凑多尺度张量求和（MTS）架构的HyMTS网络，用于高光谱图像去噪和超分辨率，其共享多线性投影能以较少参数耦合空间与光谱信息。</li>
+<li>引入多尺度张量求和与条带窗口耦合机制，以学习局部光谱-空间耦合关系。</li>
+<li>设计了包含移位窗口自注意力和高通门控前馈网络的注意力单元，以暴露跨窗口交互并添加零均值细节。</li>
+<li>利用池化光谱注意力根据整个立方体的内容对特征通道进行重新加权，以捕捉全局光谱依赖。</li>
+<li>采用双向循环扫描机制以捕捉全局空间上下文，并通过实验验证了该方法在去噪和超分辨率任务中的先进性能。</li>
+</ul>
+</article>
+    <article class="summary-article summary-topic-entry" id="summary-2611.32144" data-arxiv-id="2611.32144" data-status="ready">
+<h1>[2611.32144] CSC-Mamba: Bridging multimodal convolutional sparse coding and state space models for multi-contrast MRI super-resolution</h1>
+<p><a href="https://arxiv.org/abs/2611.32144" rel="nofollow">arXiv 原文</a></p>
+<h2>一句话结论</h2>
+<p>该论文提出了一种名为CSC-MAMBA的新型架构，通过将视觉Mamba骨干网络与深度展开的多模态卷积稀疏编码流水线相结合，旨在解决多对比度MRI超分辨率重建中现有方法在可解释性、全局上下文建模及推理速度方面的局限性。</p>
+<h2>解决的问题</h2>
+<p>现有多对比度MRI超分辨率方法存在显著缺陷：经典优化和稀疏编码方法受限于手工先验和迭代求解器，灵活性和推理速度低；端到端深度架构通过不可解释的机制融合模态，缺乏显式结构先验，易导致纹理复制伪影；生成扩散模型采样成本高且可能产生解剖学不一致的结构；深度展开网络虽具有可解释性，但其展开步骤受限于浅层卷积，感受野有限，无法原生继承能够建模复杂组织结构所需全局上下文和表示能力的现代深度模块。</p>
+<h2>创新点</h2>
+<ul>
+<li>提出了CSC-MAMBA架构，该架构创新性地集成了视觉Mamba骨干网络与深度展开的多模态卷积稀疏编码流水线。</li>
+<li>利用联合稀疏建模替代无约束的黑盒融合，在融合引导模态共享解剖结构的同时保留目标特定细节，提供了有效的跨模态引导框架。</li>
+<li>通过视觉Mamba模块对稀疏表示进行细化，向图像特征注入长程空间上下文，弥补了传统展开网络感受野有限的不足。</li>
+<li>在IXI基准测试上实现了优于现有方法的图像重建性能，同时未牺牲推理速度，平衡了模型的可解释性与全局状态空间模型的表达能力。</li>
+</ul>
+</article>
+    <article class="summary-article summary-topic-entry" id="summary-2611.37728" data-arxiv-id="2611.37728" data-status="ready">
+<h1>[2611.37728] Every Model Has Its Moment: Multi-Diffusion Hypothesis Sharing for Real-World Image Super-Resolution</h1>
+<p><a href="https://arxiv.org/abs/2611.37728" rel="nofollow">arXiv 原文</a></p>
+<h2>一句话结论</h2>
+<p>本文提出了一种名为SyncShare的免训练多扩散假设共享框架，通过暂停-共享-恢复协议及RelShift、SyncGrid和AnchorRank三个核心模块，解决了异构扩散模型在状态空间、去噪步数和质量评估上的不兼容问题，实现了实时中间假设交换以提升真实世界图像超分辨率性能。</p>
+<h2>解决的问题</h2>
+<p>现有真实世界图像超分辨率系统通常依赖单一的扩散恢复器，尽管不同模型具有互补的先验知识且在不同退化场景下表现各异，但由于架构、潜在参数化、条件输入、采样策略及低分辨率信息注入方式等机械性差异，导致各模型的状态无法直接交换；现有的多模型系统（如基于Agent的流水线）仅进行串行连接或最终输出比较，无法在采样过程中利用其他模型在特定阶段产生的更优中间估计，且缺乏在缺乏高分辨率真值情况下对异构模型中间结果进行有效仲裁和状态对齐的方法。</p>
+<h2>创新点</h2>
+<ul>
+<li>提出了一种免训练的暂停-共享-恢复控制器，使异构扩散恢复器能够在保持其预训练模型特定动态的同时交换中间RGB假设，据作者所知这是采样过程中首次实现此类跨模型交互。</li>
+<li>设计了RelShift机制，通过仅传输接收者空间中的相对潜在位移而非直接复制潜在变量，解决了不同架构模型间状态空间不兼容的问题，最小化了跨架构转换损失。</li>
+<li>开发了SyncGrid机制，通过基于去噪预算的进度分数而非原始步数索引来触发事件，对齐了不同模型间不等的去噪步数，并通过双路径状态机将每个模型的分支池限制在两个以内。</li>
+<li>引入了AnchorRank机制，利用相对于分辨率匹配的双三次上采样低分辨率输入的相对增益，在无需数据集全局统计量的情况下，将不同范围和方向的无参考指标统一到一个尺度上以进行候选排序。</li>
+<li>在RealLR200、RealLQ250、RealSR_512和VideoLQ_512数据集上，该框架在CLIPIQA+、MUSIQ和MANIQA指标上取得了领先性能，为恢复模型间的代理式交互提供了具体方向。</li>
+</ul>
+</article>
+    </div>
+  </main>
+  <script type="application/json" id="summary-catalog">{"papers":{"2401.01461":{"status":"ready","url":"notes/super-resolution.html#summary-2401.01461"},"2401.16468":{"status":"ready","url":"notes/super-resolution.html#summary-2401.16468"},"2403.14614":{"status":"ready","url":"notes/super-resolution.html#summary-2403.14614"},"2503.13074":{"status":"ready","url":"notes/super-resolution.html#summary-2503.13074"},"2505.18600":{"status":"ready","url":"notes/super-resolution.html#summary-2505.18600"},"2603.05940":{"status":"ready","url":"notes/super-resolution.html#summary-2603.05940"},"2604.08172":{"status":"ready","url":"notes/super-resolution.html#summary-2604.08172"},"2605.12556":{"status":"ready","url":"notes/super-resolution.html#summary-2605.12556"},"2605.23264":{"status":"ready","url":"notes/super-resolution.html#summary-2605.23264"},"2606.16396":{"status":"ready","url":"notes/super-resolution.html#summary-2606.16396"},"2610.39617":{"status":"ready","url":"notes/super-resolution.html#summary-2610.39617"},"2611.16269":{"status":"ready","url":"notes/super-resolution.html#summary-2611.16269"},"2611.31506":{"status":"ready","url":"notes/super-resolution.html#summary-2611.31506"},"2611.32144":{"status":"ready","url":"notes/super-resolution.html#summary-2611.32144"},"2611.37728":{"status":"ready","url":"notes/super-resolution.html#summary-2611.37728"}},"topic":"Super Resolution","version":1}</script>
+</body>
+</html>
