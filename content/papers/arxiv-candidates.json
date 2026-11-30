@@ -35785,6 +35785,40 @@
       "title": "Street Gaussians for Modeling Dynamic Urban Scenes",
       "updated": "2024-01-02"
     },
+    "2401.01461": {
+      "abstract": "DSLR cameras can achieve multiple zoom levels via shifting lens distances or\nswapping lens types. However, these techniques are not possible on smartphone\ndevices due to space constraints. Most smartphone manufacturers adopt a hybrid\nzoom system: commonly a Wide (W) camera at a low zoom level and a Telephoto (T)\ncamera at a high zoom level. To simulate zoom levels between W and T, these\nsystems crop and digitally upsample images from W, leading to significant\ndetail loss. In this paper, we propose an efficient system for hybrid zoom\nsuper-resolution on mobile devices, which captures a synchronous pair of W and\nT shots and leverages machine learning models to align and transfer details\nfrom T to W. We further develop an adaptive blending method that accounts for\ndepth-of-field mismatches, scene occlusion, flow uncertainty, and alignment\nerrors. To minimize the domain gap, we design a dual-phone camera rig to\ncapture real-world inputs and ground-truths for supervised training. Our method\ngenerates a 12-megapixel image in 500ms on a mobile platform and compares\nfavorably against state-of-the-art methods under extensive evaluation on\nreal-world scenarios.",
+      "archive_rows": {
+        "Super Resolution": "|**2024-01-02**|**Efficient Hybrid Zoom using Camera Fusion on Mobile Phones**|Xiaotong Wu et.al.|[2401.01461](https://arxiv.org/abs/2401.01461)|null|\n"
+      },
+      "authors": "Xiaotong Wu et.al.",
+      "collected_at": "2026-11-30T07:01:13+00:00",
+      "decision_reason": "论文提出了一种利用手机广角和长焦相机同步拍摄，通过机器学习对齐并转移细节以实现混合变焦超分辨率的方法，属于基于参考图像（长焦图作为参考）的超分辨率任务。",
+      "display_id": "2401.01461",
+      "hf_daily": {
+        "dates": [
+          "2024-01-04"
+        ],
+        "evidence_sha256": "5dc7c8f00122307fa24c3c44249c272f1a01f98f5109face8d3ebbf610dde3a1",
+        "url": "https://huggingface.co/papers/2401.01461"
+      },
+      "id": "2401.01461",
+      "matched_topics": [
+        "Super Resolution"
+      ],
+      "paper_url": "https://arxiv.org/abs/2401.01461",
+      "pdf_url": "https://arxiv.org/pdf/2401.01461.pdf",
+      "reviewed_at": "2026-11-30T07:01:14+00:00",
+      "selected_topic": "Super Resolution",
+      "sources": [
+        "huggingface"
+      ],
+      "status": "accepted",
+      "subtopics": [
+        "Reference-based SR"
+      ],
+      "title": "Efficient Hybrid Zoom using Camera Fusion on Mobile Phones",
+      "updated": "2024-01-02"
+    },
     "2401.01647": {
       "abstract": "Advances in image diffusion models have recently led to notable improvements in the generation of high-quality images. In combination with Neural Radiance Fields (NeRFs), they enabled new opportunities in 3D generation. However, most generative 3D approaches are object-centric and applying them to editing existing photorealistic scenes is not trivial. We propose SIGNeRF, a novel approach for fast and controllable NeRF scene editing and scene-integrated object generation. A new generative update strategy ensures 3D consistency across the edited images, without requiring iterative optimization. We find that depth-conditioned diffusion models inherently possess the capability to generate 3D consistent views by requesting a grid of images instead of single views. Based on these insights, we introduce a multi-view reference sheet of modified images. Our method updates an image collection consistently based on the reference sheet and refines the original NeRF with the newly generated image set in one go. By exploiting the depth conditioning mechanism of the image diffusion model, we gain fine control over the spatial location of the edit and enforce shape guidance by a selected region or an external mesh.",
       "archive_rows": {
@@ -38512,6 +38546,12 @@
       ],
       "paper_url": "https://arxiv.org/abs/2401.16468",
       "pdf_url": "https://arxiv.org/pdf/2401.16468.pdf",
+      "recheck_decisions": {
+        "Super Resolution": {
+          "accept": true,
+          "reason": "论文提出InstructIR模型，明确包含低光照图像增强（LLIE）任务，并使用了LOL数据集进行实验，符合低光照图像增强分支的定义。"
+        }
+      },
       "reviewed_at": "2026-11-30T06:55:59+00:00",
       "selected_topic": "Super Resolution",
       "sources": [
@@ -46517,6 +46557,40 @@
       ],
       "status": "accepted",
       "title": "DreamReward: Text-to-3D Generation with Human Preference",
+      "updated": "2024-03-21"
+    },
+    "2403.14614": {
+      "abstract": "In the image acquisition process, various forms of degradation, including\nnoise, haze, and rain, are frequently introduced. These degradations typically\narise from the inherent limitations of cameras or unfavorable ambient\nconditions. To recover clean images from degraded versions, numerous\nspecialized restoration methods have been developed, each targeting a specific\ntype of degradation. Recently, all-in-one algorithms have garnered significant\nattention by addressing different types of degradations within a single model\nwithout requiring prior information of the input degradation type. However,\nthese methods purely operate in the spatial domain and do not delve into the\ndistinct frequency variations inherent to different degradation types. To\naddress this gap, we propose an adaptive all-in-one image restoration network\nbased on frequency mining and modulation. Our approach is motivated by the\nobservation that different degradation types impact the image content on\ndifferent frequency subbands, thereby requiring different treatments for each\nrestoration task. Specifically, we first mine low- and high-frequency\ninformation from the input features, guided by the adaptively decoupled spectra\nof the degraded image. The extracted features are then modulated by a\nbidirectional operator to facilitate interactions between different frequency\ncomponents. Finally, the modulated features are merged into the original input\nfor a progressively guided restoration. With this approach, the model achieves\nadaptive reconstruction by accentuating the informative frequency subbands\naccording to different input degradations. Extensive experiments demonstrate\nthat the proposed method achieves state-of-the-art performance on different\nimage restoration tasks, including denoising, dehazing, deraining, motion\ndeblurring, and low-light image enhancement. Our code is available at\nhttps://github.com/c-yn/AdaIR.",
+      "archive_rows": {
+        "Super Resolution": "|**2024-03-21**|**AdaIR: Adaptive All-in-One Image Restoration via Frequency Mining and Modulation**|Yuning Cui et.al.|[2403.14614](https://arxiv.org/abs/2403.14614)|null|\n"
+      },
+      "authors": "Yuning Cui et.al.",
+      "collected_at": "2026-11-30T07:01:13+00:00",
+      "decision_reason": "论文提出了一种自适应全合一图像恢复网络，并在低光图像增强任务上进行了实验验证，符合低光图像增强分支的定义。",
+      "display_id": "2403.14614",
+      "hf_daily": {
+        "dates": [
+          "2025-01-27"
+        ],
+        "evidence_sha256": "f4d142191daeb7670fffab743d09d9e10fdaa558243ff1b25b85dc2b9d527627",
+        "url": "https://huggingface.co/papers/2403.14614"
+      },
+      "id": "2403.14614",
+      "matched_topics": [
+        "Super Resolution"
+      ],
+      "paper_url": "https://arxiv.org/abs/2403.14614",
+      "pdf_url": "https://arxiv.org/pdf/2403.14614.pdf",
+      "reviewed_at": "2026-11-30T07:01:14+00:00",
+      "selected_topic": "Super Resolution",
+      "sources": [
+        "huggingface"
+      ],
+      "status": "accepted",
+      "subtopics": [
+        "Low-light Image Enhancement (LLIE)"
+      ],
+      "title": "AdaIR: Adaptive All-in-One Image Restoration via Frequency Mining and Modulation",
       "updated": "2024-03-21"
     },
     "2403.14619": {
@@ -147693,6 +147767,40 @@
       "title": "Reward-Instruct: A Reward-Centric Approach to Fast Photo-Realistic Image Generation",
       "updated": "2025-03-17"
     },
+    "2503.13074": {
+      "abstract": "While recent advancing image super-resolution (SR) techniques are continually\nimproving the perceptual quality of their outputs, they can usually fail in\nquantitative evaluations. This inconsistency leads to a growing distrust in\nexisting image metrics for SR evaluations. Though image evaluation depends on\nboth the metric and the reference ground truth (GT), researchers typically do\nnot inspect the role of GTs, as they are generally accepted as `perfect'\nreferences. However, due to the data being collected in the early years and the\nignorance of controlling other types of distortions, we point out that GTs in\nexisting SR datasets can exhibit relatively poor quality, which leads to biased\nevaluations. Following this observation, in this paper, we are interested in\nthe following questions: Are GT images in existing SR datasets 100% trustworthy\nfor model evaluations? How does GT quality affect this evaluation? And how to\nmake fair evaluations if there exist imperfect GTs? To answer these questions,\nthis paper presents two main contributions. First, by systematically analyzing\nseven state-of-the-art SR models across three real-world SR datasets, we show\nthat SR performances can be consistently affected across models by low-quality\nGTs, and models can perform quite differently when GT quality is controlled.\nSecond, we propose a novel perceptual quality metric, Relative Quality Index\n(RQI), that measures the relative quality discrepancy of image pairs, thus\nissuing the biased evaluations caused by unreliable GTs. Our proposed model\nachieves significantly better consistency with human opinions. We expect our\nwork to provide insights for the SR community on how future datasets, models,\nand metrics should be developed.",
+      "archive_rows": {
+        "Super Resolution": "|**2025-03-17**|**Rethinking Image Evaluation in Super-Resolution**|Shaolin Su et.al.|[2503.13074](https://arxiv.org/abs/2503.13074)|null|\n"
+      },
+      "authors": "Shaolin Su et.al.",
+      "collected_at": "2026-11-30T07:01:13+00:00",
+      "decision_reason": "论文针对单图像超分辨率任务提出了新的感知质量评估指标RQI，并在多个真实世界SR数据集上进行了系统实验，属于该领域的评估方法贡献。",
+      "display_id": "2503.13074",
+      "hf_daily": {
+        "dates": [
+          "2025-03-25"
+        ],
+        "evidence_sha256": "8d2a7dbe6b872941f17c6e03c0f9450c87c45dabafc77d4fb4c532f485a98970",
+        "url": "https://huggingface.co/papers/2503.13074"
+      },
+      "id": "2503.13074",
+      "matched_topics": [
+        "Super Resolution"
+      ],
+      "paper_url": "https://arxiv.org/abs/2503.13074",
+      "pdf_url": "https://arxiv.org/pdf/2503.13074.pdf",
+      "reviewed_at": "2026-11-30T07:01:14+00:00",
+      "selected_topic": "Super Resolution",
+      "sources": [
+        "huggingface"
+      ],
+      "status": "accepted",
+      "subtopics": [
+        "Single-image SR"
+      ],
+      "title": "Rethinking Image Evaluation in Super-Resolution",
+      "updated": "2025-03-17"
+    },
     "2503.13086": {
       "abstract": "3D Gaussian Splatting (3DGS) achieves high-fidelity rendering with fast real-time performance, but existing methods rely on offline training after full Structure-from-Motion (SfM) processing. In contrast, this work introduces Gaussian on-the-fly Splatting (abbreviated as On-the-Fly GS), a progressive framework enabling near real-time 3DGS optimization during image capture. As each image arrives, its pose and sparse points are updated via on-the-fly SfM[1], and newly optimized Gaussians are immediately integrated into the 3DGS field. To achieve this, we propose a progressive Local & Semi-Global optimization to prioritize the new image and its neighbors by their corresponding overlapping relationship, allowing the new image and its overlapping images to get more training. To further stabilize training across previous and new images, an adaptive learning rate schedule balances the iterations and the learning rate. Extensive experiments on multiple benchmarks show that our On-the-Fly GS reduces training time significantly, optimizing each new image in seconds with minimal rendering loss, offering one of the first practical steps toward rapid, progressive 3DGS reconstruction.",
       "archive_rows": {
@@ -190441,6 +190549,40 @@
       "title": "OmniConsistency: Learning Style-Agnostic Consistency from Paired Stylization Data",
       "updated": "2025-05-24"
     },
+    "2505.18600": {
+      "abstract": "Modern single-image super-resolution (SISR) models deliver photo-realistic\nresults at the scale factors on which they are trained, but collapse when asked\nto magnify far beyond that regime. We address this scalability bottleneck with\nChain-of-Zoom (CoZ), a model-agnostic framework that factorizes SISR into an\nautoregressive chain of intermediate scale-states with multi-scale-aware\nprompts. CoZ repeatedly re-uses a backbone SR model, decomposing the\nconditional probability into tractable sub-problems to achieve extreme\nresolutions without additional training. Because visual cues diminish at high\nmagnifications, we augment each zoom step with multi-scale-aware text prompts\ngenerated by a vision-language model (VLM). The prompt extractor itself is\nfine-tuned using Generalized Reward Policy Optimization (GRPO) with a critic\nVLM, aligning text guidance towards human preference. Experiments show that a\nstandard 4x diffusion SR model wrapped in CoZ attains beyond 256x enlargement\nwith high perceptual quality and fidelity. Project Page:\nhttps://bryanswkim.github.io/chain-of-zoom/ .",
+      "archive_rows": {
+        "Super Resolution": "|**2025-05-24**|**Chain-of-Zoom: Extreme Super-Resolution via Scale Autoregression and Preference Alignment**|Bryan Sangwoo Kim et.al.|[2505.18600](https://arxiv.org/abs/2505.18600)|null|\n"
+      },
+      "authors": "Bryan Sangwoo Kim et.al.",
+      "collected_at": "2026-11-30T07:01:13+00:00",
+      "decision_reason": "论文提出了Chain-of-Zoom框架，通过自回归链将单图像超分辨率分解为中间尺度状态，实现了极端放大倍率下的图像重建，属于单图像超分辨率方法。",
+      "display_id": "2505.18600",
+      "hf_daily": {
+        "dates": [
+          "2025-05-29"
+        ],
+        "evidence_sha256": "0234ba26d9976536f816f1b021a995a3fdb231f1d0c2df22bd20f4df1c008787",
+        "url": "https://huggingface.co/papers/2505.18600"
+      },
+      "id": "2505.18600",
+      "matched_topics": [
+        "Super Resolution"
+      ],
+      "paper_url": "https://arxiv.org/abs/2505.18600",
+      "pdf_url": "https://arxiv.org/pdf/2505.18600.pdf",
+      "reviewed_at": "2026-11-30T07:01:14+00:00",
+      "selected_topic": "Super Resolution",
+      "sources": [
+        "huggingface"
+      ],
+      "status": "accepted",
+      "subtopics": [
+        "Single-image SR"
+      ],
+      "title": "Chain-of-Zoom: Extreme Super-Resolution via Scale Autoregression and Preference Alignment",
+      "updated": "2025-05-24"
+    },
     "2505.18649": {
       "abstract": "Recently, 3D Gaussian Splatting (3DGS) has excelled in novel view synthesis (NVS) with its real-time rendering capabilities and superior quality. However, it encounters challenges for high-resolution novel view synthesis (HRNVS) due to the coarse nature of primitives derived from low-resolution input views. To address this issue, we propose SuperGS, an expansion of Scaffold-GS designed with a two-stage coarse-to-fine training framework. In the low-resolution stage, we introduce a latent feature field to represent the low-resolution scene, which serves as both the initialization and foundational information for super-resolution optimization. In the high-resolution stage, we propose a multi-view consistent densification strategy that backprojects high-resolution depth maps based on error maps and employs a multi-view voting mechanism, mitigating ambiguities caused by multi-view inconsistencies in the pseudo labels provided by 2D prior models while avoiding Gaussian redundancy. Furthermore, we model uncertainty through variational feature learning and use it to guide further scene representation refinement and adjust the supervisory effect of pseudo-labels, ensuring consistent and detailed scene reconstruction. Extensive experiments demonstrate that SuperGS outperforms state-of-the-art HRNVS methods on both forward-facing and 360-degree datasets.",
       "archive_rows": {
@@ -223481,6 +223623,40 @@
       "selected_topic": null,
       "status": "rejected",
       "title": "Evaluating Attribute Confusion in Fashion Text-to-Image Generation",
+      "updated": "2025-07-09"
+    },
+    "2507.07105": {
+      "abstract": "We present 4KAgent, a unified agentic super-resolution generalist system\ndesigned to universally upscale any image to 4K resolution (and even higher, if\napplied iteratively). Our system can transform images from extremely low\nresolutions with severe degradations, for example, highly distorted inputs at\n256x256, into crystal-clear, photorealistic 4K outputs. 4KAgent comprises three\ncore components: (1) Profiling, a module that customizes the 4KAgent pipeline\nbased on bespoke use cases; (2) A Perception Agent, which leverages\nvision-language models alongside image quality assessment experts to analyze\nthe input image and make a tailored restoration plan; and (3) A Restoration\nAgent, which executes the plan, following a recursive execution-reflection\nparadigm, guided by a quality-driven mixture-of-expert policy to select the\noptimal output for each step. Additionally, 4KAgent embeds a specialized face\nrestoration pipeline, significantly enhancing facial details in portrait and\nselfie photos. We rigorously evaluate our 4KAgent across 11 distinct task\ncategories encompassing a total of 26 diverse benchmarks, setting new\nstate-of-the-art on a broad spectrum of imaging domains. Our evaluations cover\nnatural images, portrait photos, AI-generated content, satellite imagery,\nfluorescence microscopy, and medical imaging like fundoscopy, ultrasound, and\nX-ray, demonstrating superior performance in terms of both perceptual (e.g.,\nNIQE, MUSIQ) and fidelity (e.g., PSNR) metrics. By establishing a novel agentic\nparadigm for low-level vision tasks, we aim to catalyze broader interest and\ninnovation within vision-centric autonomous agents across diverse research\ncommunities. We will release all the code, models, and results at:\nhttps://4kagent.github.io.",
+      "archive_rows": {
+        "Super Resolution": "|**2025-07-09**|**4KAgent: Agentic Any Image to 4K Super-Resolution**|Yushen Zuo et.al.|[2507.07105](https://arxiv.org/abs/2507.07105)|null|\n"
+      },
+      "authors": "Yushen Zuo et.al.",
+      "collected_at": "2026-11-30T07:01:13+00:00",
+      "decision_reason": "论文提出了一种通用的单图像超分辨率系统4KAgent，能够从低分辨率图像重建高分辨率图像，符合单图像超分辨率的定义。",
+      "display_id": "2507.07105",
+      "hf_daily": {
+        "dates": [
+          "2025-07-10"
+        ],
+        "evidence_sha256": "0b5320ec218ec40a72a880c33b751c3403a71597a29155d475e3a5ce755c55bd",
+        "url": "https://huggingface.co/papers/2507.07105"
+      },
+      "id": "2507.07105",
+      "matched_topics": [
+        "Super Resolution"
+      ],
+      "paper_url": "https://arxiv.org/abs/2507.07105",
+      "pdf_url": "https://arxiv.org/pdf/2507.07105.pdf",
+      "reviewed_at": "2026-11-30T07:01:14+00:00",
+      "selected_topic": "Super Resolution",
+      "sources": [
+        "huggingface"
+      ],
+      "status": "accepted",
+      "subtopics": [
+        "Single-image SR"
+      ],
+      "title": "4KAgent: Agentic Any Image to 4K Super-Resolution",
       "updated": "2025-07-09"
     },
     "2507.07136": {
@@ -348205,6 +348381,12 @@
       ],
       "paper_url": "https://arxiv.org/abs/2603.05940",
       "pdf_url": "https://arxiv.org/pdf/2603.05940.pdf",
+      "recheck_decisions": {
+        "Super Resolution": {
+          "accept": true,
+          "reason": "论文提出SLER-IR用于全任务图像恢复，摘要提及在包含低光增强的基准上取得SOTA，正文证据明确显示其在LOL低光增强任务上的性能提升，符合LLIE分支。"
+        }
+      },
       "reviewed_at": "2026-11-30T06:55:59+00:00",
       "selected_topic": "Super Resolution",
       "sources": [
@@ -373710,6 +373892,12 @@
       ],
       "paper_url": "https://arxiv.org/abs/2604.08172",
       "pdf_url": "https://arxiv.org/pdf/2604.08172.pdf",
+      "recheck_decisions": {
+        "Super Resolution": {
+          "accept": true,
+          "reason": "论文提出了Photometric Alignment Loss (PAL)方法，并在低光图像增强（LLIE）任务上进行了验证，属于低光图像增强分支。"
+        }
+      },
       "reviewed_at": "2026-11-30T06:55:59+00:00",
       "selected_topic": "Super Resolution",
       "sources": [
@@ -394138,6 +394326,12 @@
       ],
       "paper_url": "https://arxiv.org/abs/2605.12556",
       "pdf_url": "https://arxiv.org/pdf/2605.12556.pdf",
+      "recheck_decisions": {
+        "Super Resolution": {
+          "accept": true,
+          "reason": "论文提出M2Retinexformer框架，利用深度、亮度先验和语义特征进行低光图像增强，并在LOL等基准上进行了评估，符合低光图像增强（LLIE）分支。"
+        }
+      },
       "reviewed_at": "2026-11-30T06:55:59+00:00",
       "selected_topic": "Super Resolution",
       "sources": [
@@ -404121,6 +404315,12 @@
       ],
       "paper_url": "https://arxiv.org/abs/2605.23264",
       "pdf_url": "https://arxiv.org/pdf/2605.23264.pdf",
+      "recheck_decisions": {
+        "Super Resolution": {
+          "accept": true,
+          "reason": "论文提出了ASASR框架，旨在解决生成式图像超分辨率中的保真度问题，属于单图像超分辨率分支。"
+        }
+      },
       "reviewed_at": "2026-11-30T06:55:59+00:00",
       "selected_topic": "Super Resolution",
       "sources": [
@@ -410618,6 +410818,12 @@
       ],
       "paper_url": "https://arxiv.org/abs/2605.31039",
       "pdf_url": "https://arxiv.org/pdf/2605.31039.pdf",
+      "recheck_decisions": {
+        "Super Resolution": {
+          "accept": true,
+          "reason": "论文提出了GGT-100K数据集，用于真实世界图像恢复，明确包含低光增强（low-light enhancement）任务，并验证了其在低光图像增强等分支上的有效性。"
+        }
+      },
       "reviewed_at": "2026-11-30T06:55:59+00:00",
       "selected_topic": "Super Resolution",
       "sources": [
@@ -422642,6 +422848,12 @@
       ],
       "paper_url": "https://arxiv.org/abs/2606.16396",
       "pdf_url": "https://arxiv.org/pdf/2606.16396.pdf",
+      "recheck_decisions": {
+        "Super Resolution": {
+          "accept": true,
+          "reason": "论文提出了一种通用的图像复原算法SP^3，并在摘要中明确提到在多种图像复原任务（包括超分辨率）上进行了评估，且正文中提到了针对超分辨率任务的初始化策略，符合单图像超分辨率分支的定义。"
+        }
+      },
       "reviewed_at": "2026-11-30T06:55:59+00:00",
       "selected_topic": "Super Resolution",
       "sources": [
@@ -846583,6 +846795,6 @@
       "updated": "2026-11-26"
     }
   },
-  "updated_at": "2026-11-30T06:56:01+00:00",
+  "updated_at": "2026-11-30T07:01:16+00:00",
   "version": 1
 }
