@@ -13,6 +13,14 @@ from shared.rendering import atomic_write_text
 from shared.site_shell import render_site_page
 
 LIBRARY = ROOT / 'content/papers/conference-library.json'
+SUPER_RESOLUTION = 'Super Resolution'
+PUBLICATION_DATE_BASES = {'arxiv_first_submission', 'publisher_publication', 'openreview_first_public'}
+
+
+def has_verified_publication_month(record: dict) -> bool:
+    source = record.get('date_source') or {}
+    return (len(record['published']) >= 7 and bool(source.get('url'))
+            and source.get('basis') in PUBLICATION_DATE_BASES)
 
 
 def conference_annotation(record):
@@ -87,6 +95,11 @@ def library_rows(library: dict, archive: dict, ledger: dict) -> list[dict]:
     for record in library['papers'].values():
         if not record['topics']:
             continue
+        if SUPER_RESOLUTION in record['topics'] and not has_verified_publication_month(record):
+            other_topics = [topic for topic in record['topics'] if topic != SUPER_RESOLUTION]
+            if not other_topics:
+                continue
+            record = {**record, 'topics': other_topics, 'subtopics': []}
         title = normalize_title(record['title'])
         if record.get('arxiv_id') in ids or title in titles:
             continue
