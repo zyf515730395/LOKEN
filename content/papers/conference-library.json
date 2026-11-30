@@ -1742,6 +1742,32 @@
       "url": "https://icml.cc/virtual/2026/poster/64625"
     },
     "conf-01da3c840a2febe9e4e43d17": {
+      "annotation": {
+        "institutions": [],
+        "paper_type": "paper",
+        "tags": [
+          "Single-image SR",
+          "Flow Matching"
+        ],
+        "topics": [
+          "Super Resolution"
+        ]
+      },
+      "annotation_source": {
+        "evidence": {
+          "basis": "introduction",
+          "extraction": {
+            "method": "html_text"
+          },
+          "sections": [
+            "Introduction"
+          ],
+          "sha256": "9348cde8d17e3a780cb12e3a9850c0160808af70475f16da841a7e6041a796ee",
+          "truncated": false
+        },
+        "sha256": "3fd321988211d0f138a21dafd02e9560e8539fdba9557438b5f5ee8e2cb6c3c9",
+        "url": "https://arxiv.org/html/2603.05947"
+      },
       "arxiv_id": "2603.05947",
       "authors": "Song Fei, Tian Ye, Sixiang Chen, Zhaohu Xing, Jianyu Lai, Lei Zhu",
       "conferences": [
@@ -1769,7 +1795,32 @@
       "subtopics": [
         "Single-image SR"
       ],
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出 LucidConsistency，一种退化不变且对幻觉敏感的低分辨率参考评估器，通过多退化视图作为正样本和原始-修复对作为难负样本进行训练，以提供鲁棒的忠实度信号。",
+          "设计解耦奖励归一化机制，在融合前对每个奖励在其低分辨率条件采样组内进行独立归一化，防止方差较大的奖励主导优势计算，确保感知与忠实度奖励的平衡。",
+          "构建并开源 LucidLR 数据集，包含 2 万张真实世界退化图像，提供多样化的低分辨率输入以生成信息丰富的采样结果，并附带逐图像许可元数据。",
+          "提出 LucidNFT 框架，保持 DiffusionNFT 更新规则不变，重新设计将多维奖励向量映射为标量奖励权重的步骤，实现多奖励偏好优化。",
+          "在两个基于流的真实世界超分辨率骨干网络上进行实验，证明该方法在提升感知质量的同时保持低分辨率参考一致性，且人类研究结果显示其在 72.5% 的判断中被认为更具低分辨率忠实度。"
+        ],
+        "one_sentence": "本文提出 LucidNFT，一种基于流匹配模型的多奖励偏好优化框架，通过解耦奖励归一化、引入退化不变且对幻觉敏感的 LR 参考评估器 LucidConsistency 以及构建 2 万张真实退化图像数据集 LucidLR，旨在解决真实世界图像超分辨率中生成细节与低分辨率证据不一致的幻觉问题。",
+        "problem": "现有基于生成式先验的真实世界图像超分辨率方法虽然能合成丰富的高频细节，但存在严重的可靠性瓶颈，即恢复的细节可能看似真实却与低分辨率输入证据不符（语义或结构幻觉）；由于缺乏高分辨率真值，无法可靠地测量和优化这种基于低分辨率锚定的忠实度，且常见的多奖励标量化方法会导致方差较大的奖励主导优势计算，使得忠实度奖励被感知奖励压制，同时缺乏鲁棒的无参考感知指标和包含真实纠缠退化的大规模配对数据集。"
+      },
+      "summary_source": {
+        "evidence": {
+          "basis": "introduction",
+          "extraction": {
+            "method": "html_text"
+          },
+          "sections": [
+            "Introduction"
+          ],
+          "sha256": "9348cde8d17e3a780cb12e3a9850c0160808af70475f16da841a7e6041a796ee",
+          "truncated": false
+        },
+        "sha256": "3fd321988211d0f138a21dafd02e9560e8539fdba9557438b5f5ee8e2cb6c3c9",
+        "url": "https://arxiv.org/html/2603.05947"
+      },
       "title": "LucidNFT: LR-Anchored Multi-Reward Preference Optimization for Flow-Based Real-World Super-Resolution",
       "topic_evidence": {
         "Super Resolution": {
@@ -5386,6 +5437,32 @@
       "url": "https://proceedings.mlr.press/v267/li25a.html"
     },
     "conf-051b2e8929366a84d650f547": {
+      "annotation": {
+        "institutions": [],
+        "paper_type": "paper",
+        "tags": [
+          "Single-image SR",
+          "Pixel Space"
+        ],
+        "topics": [
+          "Super Resolution"
+        ]
+      },
+      "annotation_source": {
+        "evidence": {
+          "basis": "introduction",
+          "extraction": {
+            "method": "html_text"
+          },
+          "sections": [
+            "Introduction"
+          ],
+          "sha256": "541ae69e5890b716fe188b2b31d820cb79d95f9e1b5e5cfeb9bd46db9cf7cbde",
+          "truncated": false
+        },
+        "sha256": "3b00e564a1cab4273bb74cd95157756c46ebc4dcbe23e42f6e39ee971b03d4e7",
+        "url": "https://arxiv.org/html/2510.00820"
+      },
       "arxiv_id": "2510.00820",
       "authors": "Xiangtao Kong, Rongyuan Wu, Shuaizheng Liu, Lingchen Sun, Lei Zhang",
       "conferences": [
@@ -5413,7 +5490,31 @@
       "subtopics": [
         "Single-image SR"
       ],
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出了NSARM，一种由初步尺度变换和位级下一尺度预测驱动的高效自回归模型。",
+          "设计了变换网络与两阶段训练策略，支持直接从低分辨率输入生成图像并进行全参数微调，从而赋予模型卓越的鲁棒性。",
+          "利用Infinity模型的位级量化空间进行下一尺度预测，在保持强大生成先验的同时实现了从低分辨率到高分辨率的渐进式图像细化。",
+          "NSARM在真实世界图像超分辨率任务中展现出比现有基于扩散模型和自回归方法更鲁棒且视觉质量更优的结果。"
+        ],
+        "one_sentence": "该论文提出了NSARM，一种通过位级量化空间和初步尺度变换网络进行下一尺度自回归预测，以解决真实世界图像超分辨率中现有扩散模型与自回归模型在鲁棒性、效率及生成质量方面局限性的新方法。",
+        "problem": "现有真实世界图像超分辨率方法存在显著缺陷：基于GAN的方法训练不稳定且易产生伪影；基于Stable Diffusion的方法推理速度慢或生成能力受限，且依赖ControlNet或LoRA模块时易出现过度增强、幻觉及鲁棒性差的问题（失败概率达10%至20%），微调则会损害生成能力；基于自回归的方法如PURE推理极慢，而VARSR受限于离散码本导致重建质量受限且后处理复杂，难以达到与SD方法相当的视觉质量。"
+      },
+      "summary_source": {
+        "evidence": {
+          "basis": "introduction",
+          "extraction": {
+            "method": "html_text"
+          },
+          "sections": [
+            "Introduction"
+          ],
+          "sha256": "541ae69e5890b716fe188b2b31d820cb79d95f9e1b5e5cfeb9bd46db9cf7cbde",
+          "truncated": false
+        },
+        "sha256": "3b00e564a1cab4273bb74cd95157756c46ebc4dcbe23e42f6e39ee971b03d4e7",
+        "url": "https://arxiv.org/html/2510.00820"
+      },
       "title": "NSARM: Next-Scale Autoregressive Modeling for Robust Real-World Image Super-Resolution",
       "topic_evidence": {
         "Super Resolution": {
@@ -10348,6 +10449,31 @@
       "url": "https://eccv.ecva.net/virtual/2024/poster/1752"
     },
     "conf-096158503eb6182b3db07288": {
+      "annotation": {
+        "institutions": [],
+        "paper_type": "paper",
+        "tags": [
+          "Diffusion"
+        ],
+        "topics": [
+          "Image Gen&Edit"
+        ]
+      },
+      "annotation_source": {
+        "evidence": {
+          "basis": "official_abstract",
+          "extraction": {
+            "method": "pdf_text"
+          },
+          "sections": [
+            "Abstract"
+          ],
+          "sha256": "8b8c1d0b72672b5146d3c4605c6993364977e0dd601cffd8985eedbd0b235dd4",
+          "truncated": false
+        },
+        "sha256": "c38244ae3b7911d73c572dc361d4637d7fda3c5d92dfbfc4bf22384191a8c45b",
+        "url": "https://media.eventhosts.cc/Conferences/ECCV2026/pdfs/14727.pdf"
+      },
       "conferences": [
         {
           "edition": "ECCV 2026",
@@ -10369,7 +10495,45 @@
       },
       "source_edition": "ECCV 2026",
       "source_version": "9619116f8439bcf12483b62ee64bb35046c8b3098c341a8f29b6d52c62999f98",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "揭示了在DiT中直接应用Muon会导致次优收敛，并追溯其瓶颈为AdaLN和QKV层中功能不相交参数拼接导致的意外正交化耦合。",
+          "提出了CMuon算法，通过在正交化前将这些统一张量分块，消除了隐式跨子空间耦合，仅需对优化器进行少量代码修改且计算开销可忽略。",
+          "实验证明CMuon相比AdamW和原生Muon显著加速了FID下降速度，在675M DiT模型上实现了2倍的训练加速，且该优势贯穿整个训练过程。",
+          "通过消融研究验证了CMuon的鲁棒性，显示在各种超参数配置下均能一致地优于原生Muon，并在ImageNet 256x256上以675M参数模型达到了1.18的SOTA FID。"
+        ],
+        "one_sentence": "该论文提出了一种名为CMuon的优化器，通过分块动量正交化解决扩散Transformer训练中因参数拼接导致的子空间干扰问题，从而加速收敛并提升训练稳定性。",
+        "problem": "在扩散Transformer（DiT）训练中，直接应用Muon优化器会导致次优收敛，其根本原因在于AdaLN、QKV和FFN层中功能独立但被拼接在一起的权重矩阵在正交化过程中产生了隐式耦合，这种子空间干扰扭曲了更新方向并降低了全局优化效率。"
+      },
+      "summary_source": {
+        "evidence": {
+          "basis": "body_excerpt",
+          "extraction": {
+            "method": "pdf_text"
+          },
+          "sections": [
+            "Page 1",
+            "Page 2",
+            "Page 3",
+            "Page 4",
+            "Page 5",
+            "Page 6",
+            "Page 7",
+            "Page 8",
+            "Page 9",
+            "Page 10",
+            "Page 11",
+            "Page 12",
+            "Page 13",
+            "Page 14",
+            "Page 15"
+          ],
+          "sha256": "247b65feadea32edc87b088c5413dfac2e65ac01e795236ce38c76fad7f6af30",
+          "truncated": true
+        },
+        "sha256": "c38244ae3b7911d73c572dc361d4637d7fda3c5d92dfbfc4bf22384191a8c45b",
+        "url": "https://media.eventhosts.cc/Conferences/ECCV2026/pdfs/14727.pdf"
+      },
       "title": "CMuon: Accelerating and Stabilizing Diffusion Transformer Training via Chunked Momentum Orthogonalization",
       "topics": [
         "Image Gen&Edit"
@@ -20084,6 +20248,33 @@
       "url": "https://eccv.ecva.net/virtual/2026/poster/3181"
     },
     "conf-1161f2bffc0eec88e78ce88f": {
+      "annotation": {
+        "institutions": [],
+        "paper_type": "paper",
+        "tags": [
+          "Single-image SR",
+          "Low-light Image Enhancement (LLIE)",
+          "Diffusion"
+        ],
+        "topics": [
+          "Super Resolution"
+        ]
+      },
+      "annotation_source": {
+        "evidence": {
+          "basis": "official_abstract",
+          "extraction": {
+            "method": "pdf_text"
+          },
+          "sections": [
+            "Abstract"
+          ],
+          "sha256": "6cc72771e2be0e2d4fb6c8627f5589f97aad57366e75c5d46aaacb555c036dcb",
+          "truncated": false
+        },
+        "sha256": "de2efd27739d4569af24b8d7ecaf0211c12ed60e65a94fafa7876468ff220108",
+        "url": "https://media.eventhosts.cc/Conferences/ECCV2026/pdfs/1116.pdf"
+      },
       "authors": "Xin Lu, Jie Huang, Jie Xiao, Dong Li, Xueyang Fu",
       "conferences": [
         {
@@ -20113,7 +20304,46 @@
       "subtopics": [
         "Low-light Image Enhancement (LLIE)"
       ],
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "识别并分析了掩码自回归（MAR）和扩散模型针对不同退化类型的互补任务自适应生成先验。",
+          "提出了MoSE统一混合专家框架，协同整合感知导向的生成专家与保真导向的修复网络以提升修复质量。",
+          "设计了图像-特征双级专家协作系统，结合DINOv3引导的语义感知路由器，实现自适应专家协调和可控的保真-感知权衡。",
+          "引入了小波引导的频率分割先验注入机制，将图像级生成先验分解为多尺度低频语义和高频纹理细节并注入解码器。",
+          "利用DINOv3的语义感知表示空间，通过路由器平衡局部损坏的语义重建与全局退化的细节细化优化。"
+        ],
+        "one_sentence": "该论文提出了名为MoSE的统一图像修复框架，通过混合专家机制将感知导向的掩码自回归（MAR）和扩散模型与保真导向的常规模型相结合，以利用不同生成范式针对局部和全局退化的互补任务自适应先验。",
+        "problem": "现有全合一（AIO）图像修复方法未能充分探索不同生成模型针对不同退化类型的互补任务自适应先验，且传统的混合专家方法缺乏针对跨任务修复场景量身定制的任务自适应先验集成。"
+      },
+      "summary_source": {
+        "evidence": {
+          "basis": "body_excerpt",
+          "extraction": {
+            "method": "pdf_text"
+          },
+          "sections": [
+            "Page 1",
+            "Page 2",
+            "Page 3",
+            "Page 4",
+            "Page 5",
+            "Page 6",
+            "Page 7",
+            "Page 8",
+            "Page 9",
+            "Page 10",
+            "Page 11",
+            "Page 12",
+            "Page 13",
+            "Page 14",
+            "Page 15"
+          ],
+          "sha256": "ce731c9ae64b8bc5c404728d9e8de513d027f06b02159770d18a3487fe804d96",
+          "truncated": true
+        },
+        "sha256": "de2efd27739d4569af24b8d7ecaf0211c12ed60e65a94fafa7876468ff220108",
+        "url": "https://media.eventhosts.cc/Conferences/ECCV2026/pdfs/1116.pdf"
+      },
       "title": "Expert Weaving: Marrying Masked AutoRegressive and Diffusion Models for Unified Image Restoration",
       "topic_evidence": {
         "Super Resolution": {
@@ -31417,6 +31647,33 @@
       "url": "https://eccv.ecva.net/virtual/2026/poster/4459"
     },
     "conf-1c3b2d5b77f8f6d7231c666f": {
+      "annotation": {
+        "institutions": [],
+        "paper_type": "paper",
+        "tags": [
+          "Single-image SR",
+          "Diffusion",
+          "Degradation Conditioning"
+        ],
+        "topics": [
+          "Super Resolution"
+        ]
+      },
+      "annotation_source": {
+        "evidence": {
+          "basis": "introduction",
+          "extraction": {
+            "method": "html_text"
+          },
+          "sections": [
+            "Introduction"
+          ],
+          "sha256": "43bf523358f01e8397c1c9354845199d8d5a4dbe1516c1d35a7ea6f6a6dc640a",
+          "truncated": false
+        },
+        "sha256": "c83096e8053b28aeaf239d14f3f1bc4b7db9f048a7e31695a7acfe24e86f4495",
+        "url": "https://arxiv.org/html/2606.28745"
+      },
       "arxiv_id": "2606.28745",
       "authors": "Minh Son Hoang, Dinh Tran, Quyen Nguyen Duc, Phuong Dam, Daeyoung Kim",
       "conferences": [
@@ -31444,7 +31701,32 @@
       "subtopics": [
         "Single-image SR"
       ],
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出 FreqOrtho-SR 框架，引入基于快速傅里叶变换退化特征签名的频率感知门控机制，实现稳定且可解释的专家专业化，使不同专家针对特定退化特征在保真度与感知质量的不同水平上运行。",
+          "设计频率引导的混合专家模块，利用轻量级 FFT 退化特征提取器指导门控网络将输入路由至适配特定退化模式的多个 LoRA 专家，以应对复杂场景下冲突的恢复需求。",
+          "引入正交梯度投影技术，借鉴持续学习思想将保真度保持与感知增强视为需要正交性的顺序任务，通过投影去除位于像素级子空间内的语义梯度分量，使语义 LoRA 在独立子空间中学习。",
+          "通过正交梯度投影缓解多目标优化中的像素子空间梯度干扰，显著提升了感知质量，同时最小化了保真度的损失，解决了被动解耦无法显式控制语义更新几何结构的问题。",
+          "在多个数据集上进行广泛实验，证明 FreqOrtho-SR 在多个关键图像质量指标上取得了具有竞争力的整体性能，部分指标达到最佳或次佳结果。"
+        ],
+        "one_sentence": "本文提出 FreqOrtho-SR 框架，通过频率引导的混合专家机制和正交梯度投影技术，解决真实世界图像超分辨率中保真度与感知质量难以平衡及多目标优化纠缠的问题。",
+        "problem": "真实世界图像超分辨率面临保真度与感知质量之间的固有权衡，现有方法在处理多样化未知退化时，往往因单一架构无法适应不同退化类型，且联合优化像素级保真度与语义级增强会导致目标纠缠，使得语义分支可能学习像素分支已覆盖的特征，造成子空间冗余并限制感知增强能力。"
+      },
+      "summary_source": {
+        "evidence": {
+          "basis": "introduction",
+          "extraction": {
+            "method": "html_text"
+          },
+          "sections": [
+            "Introduction"
+          ],
+          "sha256": "43bf523358f01e8397c1c9354845199d8d5a4dbe1516c1d35a7ea6f6a6dc640a",
+          "truncated": false
+        },
+        "sha256": "c83096e8053b28aeaf239d14f3f1bc4b7db9f048a7e31695a7acfe24e86f4495",
+        "url": "https://arxiv.org/html/2606.28745"
+      },
       "title": "FreqOrtho-SR: Frequency-Guided Orthogonal Expert Learning for Real-World Image Super-Resolution",
       "topic_evidence": {
         "Super Resolution": {
@@ -46569,6 +46851,34 @@
       "url": "https://ojs.aaai.org/index.php/AAAI/article/view/32833"
     },
     "conf-286739b46c1a35494358b11c": {
+      "annotation": {
+        "institutions": [],
+        "paper_type": "paper",
+        "tags": [
+          "Single-image SR",
+          "Flow Matching",
+          "Diffusion",
+          "Continuous Latents"
+        ],
+        "topics": [
+          "Super Resolution"
+        ]
+      },
+      "annotation_source": {
+        "evidence": {
+          "basis": "introduction",
+          "extraction": {
+            "method": "html_text"
+          },
+          "sections": [
+            "Introduction"
+          ],
+          "sha256": "f67db33e551e0492d505b07495147d778f862c1a69e1dc91d2fe9acae024857e",
+          "truncated": false
+        },
+        "sha256": "077e0114655288fea27ea6b325ff4f9e0da725604c8e4d80d4c43f1588dabf5b",
+        "url": "https://arxiv.org/html/2604.19238"
+      },
       "arxiv_id": "2604.19238",
       "authors": "Zihan Wang, XUDONG HUANG, Junbo Qiao, WEI LI, jie hu, Xinghao Chen, Shaohui Lin",
       "conferences": [
@@ -46596,7 +46906,30 @@
       "subtopics": [
         "Single-image SR"
       ],
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出了 AlloSR2，一种基于流匹配的新框架，通过利用生成与修复之间的同构性质来校正单步超分辨率流。",
+          "利用信噪比引导的轨迹初始化和流锚定的轨迹一致性（FATC）来缓解分布偏移和轨迹偏差，确保稳定且低曲率的超分辨率流。",
+          "开发了同构轨迹匹配（ATM），这是一种自对抗蒸馏策略，有效地将生成先验转移到超分辨率流中，在防止先验崩溃的同时保持感知真实性。"
+        ],
+        "one_sentence": "该论文提出了一种名为 AlloSR2 的基于流匹配（Flow Matching）的真实世界超分辨率方法，通过利用图像生成与修复之间的同构性质，将预训练生成流作为动态锚点来校正单步超分辨率流，从而在单次函数评估中实现高保真且真实的图像重建。",
+        "problem": "现有单步真实世界超分辨率方法通常通过将低分辨率图像潜变量直接替换高斯噪声来适配预训练生成模型，这种朴素替换导致严重的分布偏移和轨迹偏差，进而引发先验崩溃，使得模型无法充分利用生成先验，最终产生过度平滑或包含不自然伪影的输出。"
+      },
+      "summary_source": {
+        "evidence": {
+          "basis": "introduction",
+          "extraction": {
+            "method": "html_text"
+          },
+          "sections": [
+            "Introduction"
+          ],
+          "sha256": "f67db33e551e0492d505b07495147d778f862c1a69e1dc91d2fe9acae024857e",
+          "truncated": false
+        },
+        "sha256": "077e0114655288fea27ea6b325ff4f9e0da725604c8e4d80d4c43f1588dabf5b",
+        "url": "https://arxiv.org/html/2604.19238"
+      },
       "title": "Allo{SR}2: Rectifying One-Step Super-Resolution to Stay Real via Allomorphic Generative Flows",
       "topic_evidence": {
         "Super Resolution": {
@@ -61656,6 +61989,31 @@
       "url": "https://doi.org/10.1109/iros58592.2024.10802221"
     },
     "conf-36248915a01a0c48589eba12": {
+      "annotation": {
+        "institutions": [],
+        "paper_type": "paper",
+        "tags": [
+          "Single-image SR"
+        ],
+        "topics": [
+          "Super Resolution"
+        ]
+      },
+      "annotation_source": {
+        "evidence": {
+          "basis": "introduction",
+          "extraction": {
+            "method": "html_text"
+          },
+          "sections": [
+            "Introduction"
+          ],
+          "sha256": "0dfbd2c9ba99afd263a80eed685a46ae59d1c658f308427dea108fe5730d6a55",
+          "truncated": false
+        },
+        "sha256": "b71fef8af083187b1d122859599e26641dec249254d85448517825937df489f9",
+        "url": "https://arxiv.org/html/2610.16261"
+      },
       "arxiv_id": "2610.16261",
       "authors": "Jinwoo Chung, Jangho Kim",
       "conferences": [
@@ -61683,7 +62041,31 @@
       "subtopics": [
         "Single-image SR"
       ],
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "识别出选择性扫描诱导的逐Token激活值异质性是Mamba超分辨率模型低比特训练后量化的关键失效模式，并通过前后扫描分析证实该操作在大多数ASSM模块中一致地放大了Token范围变化。",
+          "提出Token-Group量化方法，将Token自适应的低比特量化框架定义为对硬件不友好的扫描后分组Oracle的静态近似，利用轻量级预扫描预测器在校准阶段恢复Oracle对齐的分组，从而避免推理时的运行时统计收集。",
+          "引入教师监督的频率保持精化目标，通过在全精度教师与量化学生输出之间对齐傅里叶幅度和相位来优化裁剪边界，以解决低比特量化导致的高频边缘和纹理退化问题。",
+          "实验表明该方法在Jetson Orin Nano上实现了2.23倍的加速，并在MambaIR v1和v2的Light及Base规模、去噪及JPEG伪影去除任务中均优于基线，且能迁移至SwinIR-light及ImageNet上的Vision Mamba，可与SpinQuant等通道轴变换组合使用。"
+        ],
+        "one_sentence": "该论文针对Mamba超分辨率模型在低比特量化中因选择性扫描导致的激活值异质性难题，提出了一种硬件友好的Token-Group激活量化方法，通过静态预测器替代运行时分组并结合频率保持精化目标，实现了边缘设备上的高效低比特部署。",
+        "problem": "现有针对Mamba超分辨率模型的训练后量化方法在低比特场景下性能严重退化，其核心原因在于选择性扫描操作显著放大了逐Token的激活值异质性，导致传统量化范围无法兼顾典型Token的精度与高响应Token的完整性，且直接基于扫描后激活值进行分组的方法需要运行时统计，不符合静态低比特部署的硬件友好性要求。"
+      },
+      "summary_source": {
+        "evidence": {
+          "basis": "introduction",
+          "extraction": {
+            "method": "html_text"
+          },
+          "sections": [
+            "Introduction"
+          ],
+          "sha256": "0dfbd2c9ba99afd263a80eed685a46ae59d1c658f308427dea108fe5730d6a55",
+          "truncated": false
+        },
+        "sha256": "b71fef8af083187b1d122859599e26641dec249254d85448517825937df489f9",
+        "url": "https://arxiv.org/html/2610.16261"
+      },
       "title": "Hardware-Friendly Token-Group Activation Quantization for Low-Bit Mamba Super-Resolution",
       "topic_evidence": {
         "Super Resolution": {
@@ -99725,6 +100107,34 @@
       "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Simsar_UIP2P_Unsupervised_Instruction-based_Image_Editing_via_Edit_Reversibility_Constraint_ICCV_2025_paper.html"
     },
     "conf-53321409e63f477f7bc0b38a": {
+      "annotation": {
+        "institutions": [],
+        "paper_type": "paper",
+        "tags": [
+          "Single-image SR",
+          "Diffusion",
+          "GAN",
+          "Reference Conditioning"
+        ],
+        "topics": [
+          "Super Resolution"
+        ]
+      },
+      "annotation_source": {
+        "evidence": {
+          "basis": "official_abstract",
+          "extraction": {
+            "method": "html_text"
+          },
+          "sections": [
+            "Abstract"
+          ],
+          "sha256": "47a2a5cc59aaaa9ffb2f1ea01e4b953adc1c5d2580c9510ff0647e06ae3aecfc",
+          "truncated": false
+        },
+        "sha256": "5c6b89c2cd0cc535df4319d37275d9bcc280720d4d3784aee379584e5c60a974",
+        "url": "https://neurips.cc/virtual/2026/loc/sydney/poster/150670"
+      },
       "arxiv_id": "2605.09328",
       "authors": "Wei Zhu, Kai Zhang, Yu Zheng, Lei Luo, Yong Guo, Jian Yang",
       "conferences": [
@@ -135883,6 +136293,35 @@
       "url": "https://sa2025.conference-schedule.org/?post_type=page&p=15&id=papers_1626&sess=sess142"
     },
     "conf-71e20377a9ab2dd63f279b62": {
+      "annotation": {
+        "institutions": [],
+        "paper_type": "paper",
+        "tags": [
+          "Single-image SR",
+          "Diffusion",
+          "Flow Matching",
+          "Continuous Latents",
+          "Pixel Space"
+        ],
+        "topics": [
+          "Super Resolution"
+        ]
+      },
+      "annotation_source": {
+        "evidence": {
+          "basis": "introduction",
+          "extraction": {
+            "method": "html_text"
+          },
+          "sections": [
+            "Introduction"
+          ],
+          "sha256": "12bc0fd30577778f62010dcfb123f77a3f35b3388294dfc15f1f0c53122f8659",
+          "truncated": false
+        },
+        "sha256": "e77b738fd0a60e587585fb15ae1c708c6ea9fed9b6b1033e33f77fd0b8d2667d",
+        "url": "https://arxiv.org/html/2608.09133"
+      },
       "arxiv_id": "2608.09133",
       "authors": "Yu Shi, Yuyao Zhang, Yu-Wing Tai",
       "conferences": [
@@ -135910,7 +136349,30 @@
       "subtopics": [
         "Single-image SR"
       ],
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "识别出潜在压缩是生成式超分辨率中的根本瓶颈，并将超分辨率重新解释为潜在生成先验与像素保真恢复目标之间的不匹配。",
+          "提出了像素锚定引导（Pixel-Grounded Guidance）双阶段设计，复用VAE压缩前的像素证据来同时引导潜在轨迹形成和最终图像解码，从而在整个恢复过程中提高保真度。",
+          "在预训练的潜在流匹配模型上实现了实用且高效的方案，采用基于ControlNet风格的轻量级适配策略、低秩适配器以及局部窗口注意力机制，以在保持扩散Transformer主干冻结的同时实现更好的真实感与保真度权衡。"
+        ],
+        "one_sentence": "该论文指出潜在生成模型在超分辨率任务中因VAE压缩导致像素证据丢失从而产生保真度问题，并提出了一种像素锚定引导框架，通过在条件端和解码端复用压缩前的像素特征来恢复图像保真度。",
+        "problem": "现有基于潜在扩散模型和Transformer的超分辨率方法虽然感知质量高，但由于依赖VAE将图像映射到紧凑的潜在空间，引入了信息瓶颈，丢失了细微的空间线索和高频结构，导致生成结果与低分辨率输入不一致，出现幻觉细节，且现有方法仅将像素证据作为外部条件，未能解决潜在轨迹漂移和解码器细节丢失的问题。"
+      },
+      "summary_source": {
+        "evidence": {
+          "basis": "introduction",
+          "extraction": {
+            "method": "html_text"
+          },
+          "sections": [
+            "Introduction"
+          ],
+          "sha256": "12bc0fd30577778f62010dcfb123f77a3f35b3388294dfc15f1f0c53122f8659",
+          "truncated": false
+        },
+        "sha256": "e77b738fd0a60e587585fb15ae1c708c6ea9fed9b6b1033e33f77fd0b8d2667d",
+        "url": "https://arxiv.org/html/2608.09133"
+      },
       "title": "When Latents Forget Pixels: Restoring Fidelity in Diffusion Transformer Super-Resolution",
       "topic_evidence": {
         "Super Resolution": {
@@ -184166,6 +184628,33 @@
       "url": "https://papers.nips.cc/paper_files/paper/2024/hash/c9028f7874df04843e7bf435ee4cd3c3-Abstract-Conference.html"
     },
     "conf-9bbb9b753e15a350a44edc8d": {
+      "annotation": {
+        "institutions": [],
+        "paper_type": "paper",
+        "tags": [
+          "Single-image SR",
+          "Diffusion",
+          "Continuous Latents"
+        ],
+        "topics": [
+          "Super Resolution"
+        ]
+      },
+      "annotation_source": {
+        "evidence": {
+          "basis": "introduction",
+          "extraction": {
+            "method": "html_text"
+          },
+          "sections": [
+            "Introduction"
+          ],
+          "sha256": "64bb2335dafceb388ad2fd6243c6fc0661e75cacfa734d638a481db0affbb82f",
+          "truncated": false
+        },
+        "sha256": "525cd61d390e111865476d4a36daa0c83e8f79d163471cb47b880954c0f49525",
+        "url": "https://arxiv.org/html/2605.23451"
+      },
       "arxiv_id": "2605.23451",
       "authors": "Bingtian Qiao, Yue Shi, Yingjie Zhou, Yong Guo, Guangtao Zhai, Jiezhang Cao",
       "conferences": [
@@ -184193,7 +184682,32 @@
       "subtopics": [
         "Single-image SR"
       ],
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "识别出令牌冗余和高成本的高分辨率令牌交互是生成式真实图像超分辨率中关键且未被充分探索的瓶颈，并从紧凑潜在表示和线性复杂度建模的角度重新审视该任务。",
+          "提出了 SANA-SR 框架，这是一种高效的单步真实图像超分辨率模型，包含一个具有 32 倍压缩比的退化感知深度压缩自编码器。",
+          "引入了基于线性注意力的 DiT 恢复骨干网络，将二次复杂度的令牌交互替换为线性复杂度建模，以构建紧凑潜在空间上的高效恢复架构。",
+          "采用 LoRA 微调技术，以适中的训练开销实现有效的高分辨率恢复学习，进一步提升了模型的适配效率。",
+          "在标准基准上展示了 SANA-SR 具有极具竞争力且通常更优的定量性能，能恢复更清晰逼真的纹理，并在剪枝后以 0.019 秒的推理时间和 344M 参数展现出强大的移动设备部署潜力。"
+        ],
+        "one_sentence": "该论文提出了一种名为 SANA-SR 的高效单步扩散恢复模型，通过结合紧凑的 32 倍压缩自编码器和线性注意力机制，解决了真实图像超分辨率中恢复质量与计算效率之间的权衡难题。",
+        "problem": "现有真实图像超分辨率方法在恢复质量与效率之间存在根本性权衡：依赖重型生成模型的方法虽能恢复逼真纹理但计算成本高，而高效模型往往牺牲细节重建和视觉真实感；此外，现有单步方法仍保留密集的高分辨率潜在表示和二次复杂度注意力，未能同时实现单步推理、紧凑潜在压缩、线性复杂度注意力及轻量化部署。"
+      },
+      "summary_source": {
+        "evidence": {
+          "basis": "introduction",
+          "extraction": {
+            "method": "html_text"
+          },
+          "sections": [
+            "Introduction"
+          ],
+          "sha256": "64bb2335dafceb388ad2fd6243c6fc0661e75cacfa734d638a481db0affbb82f",
+          "truncated": false
+        },
+        "sha256": "525cd61d390e111865476d4a36daa0c83e8f79d163471cb47b880954c0f49525",
+        "url": "https://arxiv.org/html/2605.23451"
+      },
       "title": "Efficient One-Step Diffusion Restoration Model with Compact Token Compression and Linear Attention",
       "topic_evidence": {
         "Super Resolution": {
@@ -255379,6 +255893,33 @@
       "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Rojas_HAMSt3R_Human-Aware_Multi-view_Stereo_3D_Reconstruction_ICCV_2025_paper.html"
     },
     "conf-d2b57ca9c1a4e44058e4826e": {
+      "annotation": {
+        "institutions": [],
+        "paper_type": "paper",
+        "tags": [
+          "Single-image SR",
+          "Low-light Image Enhancement (LLIE)",
+          "Flow Matching"
+        ],
+        "topics": [
+          "Super Resolution"
+        ]
+      },
+      "annotation_source": {
+        "evidence": {
+          "basis": "introduction",
+          "extraction": {
+            "method": "html_text"
+          },
+          "sections": [
+            "Introduction"
+          ],
+          "sha256": "a2ba45cce891bcdffc9a2ecc939e4b03f855a89fe42e718a7d8cccd6dee3cab0",
+          "truncated": false
+        },
+        "sha256": "2fade93cb9bb8560dcf18280854af60bb4419bfa1e721ee4f4b31a29b2bc4de4",
+        "url": "https://arxiv.org/html/2611.10485"
+      },
       "arxiv_id": "2611.10485",
       "authors": "Jiaxin Gao, Ziyu Yue, Yaohua Liu, Danchen Cui, Zhihui Zhao, Zhixun Su",
       "conferences": [
@@ -255407,7 +255948,31 @@
         "Single-image SR",
         "Low-light Image Enhancement (LLIE)"
       ],
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "识别出方向与幅度纠缠是全局驱动生成式修复在暗光超分辨率中的关键局限，并将单步修复形式化为具有空间变化更新强度的语言引导流更新。",
+          "提出 DeLang-SR 框架，将可测量的低光统计量转化为结构化退化语言，并结合视觉退化令牌引导预训练 SD3 速度场的修复方向。",
+          "设计了一种退化感知的更新强度场，作为局部变化的欧拉步长图，实现了对严重退化区域和相对可靠区域的幅度控制修复。",
+          "通过广泛的配对和无参考评估、受控消融实验、效率分析及诊断可视化，证明了该方法无需 oracle 退化标注或迭代采样即可实现有效的暗光单步超分辨率。"
+        ],
+        "one_sentence": "本文提出 DeLang-SR，一种通过解耦方向与幅度并引入语言引导机制，实现暗光图像单步高效超分辨率的流匹配框架。",
+        "problem": "现有生成式修复模型通常假设单一条件轨迹可修复整幅退化图像，但暗光低分辨率图像的退化具有空间异质性（如阴影区域与可靠区域受损程度不同），导致全局统一的修复强度在阴影区修复不足或在可靠区产生幻觉，且现有方法受限于确定性重建目标或依赖通用提示词，未能显式区分修复方向与幅度。"
+      },
+      "summary_source": {
+        "evidence": {
+          "basis": "introduction",
+          "extraction": {
+            "method": "html_text"
+          },
+          "sections": [
+            "Introduction"
+          ],
+          "sha256": "a2ba45cce891bcdffc9a2ecc939e4b03f855a89fe42e718a7d8cccd6dee3cab0",
+          "truncated": false
+        },
+        "sha256": "2fade93cb9bb8560dcf18280854af60bb4419bfa1e721ee4f4b31a29b2bc4de4",
+        "url": "https://arxiv.org/html/2611.10485"
+      },
       "title": "Decoupling Direction and Magnitude: Language-Steered Flow Matching for Super-Resolution in the Dark",
       "topic_evidence": {
         "Super Resolution": {
@@ -287893,6 +288458,31 @@
       "url": "https://ojs.aaai.org/index.php/AAAI/article/view/42414"
     },
     "conf-ecb0b36f9fb6beb98122d6f9": {
+      "annotation": {
+        "institutions": [],
+        "paper_type": "paper",
+        "tags": [
+          "Single-image SR"
+        ],
+        "topics": [
+          "Super Resolution"
+        ]
+      },
+      "annotation_source": {
+        "evidence": {
+          "basis": "introduction",
+          "extraction": {
+            "method": "html_text"
+          },
+          "sections": [
+            "Introduction"
+          ],
+          "sha256": "e088d69251aef568df87c72ea67e8ef6cf9a907ab0e91d4e945315c196e637b6",
+          "truncated": false
+        },
+        "sha256": "5628234a5ad6da56fb4aa4311c90195688194d1adfd7b3caf2c0e5d59fe67e38",
+        "url": "https://arxiv.org/html/2605.14847"
+      },
       "arxiv_id": "2605.14847",
       "authors": "Ivan Molodetskikh, Kirill Malyshev, Mark Mirgaleev, Nikita Zagainov, Evgeney Bogatyrev, Dmitriy Vatolin",
       "conferences": [
@@ -287920,7 +288510,32 @@
       "subtopics": [
         "Single-image SR"
       ],
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "引入伪影显著性作为超分辨率伪影评估的分级目标，并设计了包含掩码预处理和质量控制的众包标注协议。",
+          "构建了SR-Prominence数据集套件，包含由15种广泛使用的超分辨率方法生成的3935个带有显著性标注的伪影掩码。",
+          "数据集套件覆盖了DeSRA现有掩码、Open Images自然图像、Urban100结构化场景以及Urban100-HR真实高分辨率设置。",
+          "利用该套件审计了超分辨率模型生成伪影的倾向性，并评估了伪影检测方法及图像质量指标的泛化能力。",
+          "提供了无需额外众包即可评估新方法的评分协议、用于无高分辨率真值时应用全参考指标的伪真值程序以及轻量级伪影检测基线。"
+        ],
+        "one_sentence": "该论文提出了感知加权超分辨率伪影显著性概念，构建了众包标注协议及包含3935个伪影掩码的SR-Prominence数据集套件，并基于此审计了现有超分辨率模型、伪影检测方法及图像质量指标的有效性。",
+        "problem": "现有单图像超分辨率方法虽提升了感知质量，但常引入不自然的伪影，且现有研究缺乏对伪影感知显著性的量化评估，导致检测模型可能过拟合低影响缺陷而忽略观众实际注意到的严重伪影。"
+      },
+      "summary_source": {
+        "evidence": {
+          "basis": "introduction",
+          "extraction": {
+            "method": "html_text"
+          },
+          "sections": [
+            "Introduction"
+          ],
+          "sha256": "e088d69251aef568df87c72ea67e8ef6cf9a907ab0e91d4e945315c196e637b6",
+          "truncated": false
+        },
+        "sha256": "5628234a5ad6da56fb4aa4311c90195688194d1adfd7b3caf2c0e5d59fe67e38",
+        "url": "https://arxiv.org/html/2605.14847"
+      },
       "title": "SR-Prominence: A Crowdsourced Protocol and Dataset Suite for Perceptually-Weighted Super-Resolution Artifact Evaluation",
       "topic_evidence": {
         "Super Resolution": {
