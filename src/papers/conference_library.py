@@ -2,11 +2,13 @@
 from __future__ import annotations
 
 from datetime import date
+from functools import lru_cache
 import html
 import json
 from pathlib import Path
 import re
 
+from papers.candidate_ledger import publication_date
 from papers.paths import ROOT
 from papers.proceedings import normalize_title
 from shared.rendering import atomic_write_text
@@ -19,17 +21,32 @@ PUBLICATION_DATE_BASES = {'arxiv_first_submission', 'publisher_publication', 'op
 
 def has_verified_publication_month(record: dict) -> bool:
     source = record.get('date_source') or {}
-    return (len(record['published']) >= 7 and bool(source.get('url'))
-            and source.get('basis') in PUBLICATION_DATE_BASES)
+    published = record.get('published', '')
+    if (source.get('basis') not in PUBLICATION_DATE_BASES
+            or not source.get('url', '').startswith('https://')
+            or not isinstance(published, str)
+            or not re.fullmatch(r'\d{4}-\d{2}(?:-\d{2})?', published)):
+        return False
+    try:
+        date.fromisoformat(published if len(published) == 10 else published + '-01')
+    except ValueError:
+        return False
+    return True
+
+
+@lru_cache(maxsize=2)
+def _annotation_rules(config_path: Path, _modified_ns: int):
+    from papers.annotations.catalog import load_annotation_definitions, load_topic_tag_allowlists
+    labels = load_annotation_definitions(config_path)
+    return labels, load_topic_tag_allowlists(config_path, labels)
 
 
 def conference_annotation(record):
-    from papers.annotations.catalog import (load_annotation_definitions, load_topic_tag_allowlists,
-        annotation_from_value, filter_annotation_for_topics)
+    from papers.annotations.catalog import annotation_from_value, filter_annotation_for_topics
     if not record.get('annotation'):
         return None
-    labels = load_annotation_definitions(ROOT / 'config/site.yaml')
-    allowlists = load_topic_tag_allowlists(ROOT / 'config/site.yaml', labels)
+    config_path = ROOT / 'config/site.yaml'
+    labels, allowlists = _annotation_rules(config_path, config_path.stat().st_mtime_ns)
     value = annotation_from_value(record['id'], record['annotation'], labels)
     if not record['topics']:
         # Excluded records retain historical annotations for audit; library_rows
@@ -75,11 +92,14 @@ def display_id(record: dict) -> str:
     return f"{parts[0][-2:]}{parts[1] if len(parts) > 1 else 'XX'}.{parts[2] if len(parts) > 2 else 'XX'}XXX"
 
 
-def existing_identities(archive: dict, ledger: dict) -> tuple[set, set]:
+def existing_identities(archive: dict, ledger: dict, *, require_verified_month: bool = False) -> tuple[set, set]:
     from papers.site import parse_entry
     ids, titles = set(), set()
+    candidates = ledger.get('papers')
     for entries in archive.values():
         for key, entry in entries.items():
+            if require_verified_month and candidates is not None and publication_date(candidates.get(key, {})) is None:
+                continue
             ids.add(key)
             titles.add(normalize_title(parse_entry(key, entry)['title']))
     for key, entry in ledger.get('papers', {}).items():
@@ -89,17 +109,21 @@ def existing_identities(archive: dict, ledger: dict) -> tuple[set, set]:
     return ids, titles
 
 
-def library_rows(library: dict, archive: dict, ledger: dict) -> list[dict]:
-    ids, titles = existing_identities(archive, ledger)
+def library_rows(library: dict, archive: dict, ledger: dict, *, require_verified_month: bool = True) -> list[dict]:
+    ids, titles = existing_identities(archive, ledger, require_verified_month=require_verified_month)
     rows = []
     for record in library['papers'].values():
         if not record['topics']:
             continue
-        if SUPER_RESOLUTION in record['topics'] and not has_verified_publication_month(record):
-            other_topics = [topic for topic in record['topics'] if topic != SUPER_RESOLUTION]
-            if not other_topics:
+        if not has_verified_publication_month(record):
+            if require_verified_month:
                 continue
-            record = {**record, 'topics': other_topics, 'subtopics': []}
+            # Keep existing maintenance eligibility while the public view requires dates for all topics.
+            if SUPER_RESOLUTION in record['topics']:
+                other_topics = [topic for topic in record['topics'] if topic != SUPER_RESOLUTION]
+                if not other_topics:
+                    continue
+                record = {**record, 'topics': other_topics, 'subtopics': []}
         title = normalize_title(record['title'])
         if record.get('arxiv_id') in ids or title in titles:
             continue

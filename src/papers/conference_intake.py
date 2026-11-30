@@ -449,7 +449,7 @@ def summarize(*, limit: int | None = 20, timeout: float = 900, model: str | None
                 before = _fingerprint(LIBRARY)
                 archive = json.loads(paths.ARCHIVE.read_text(encoding='utf-8'))
                 ledger = json.loads(paths.LEDGER.read_text(encoding='utf-8'))
-                visible = {r['id'] for r in library_rows(library, archive, ledger)}
+                visible = {r['id'] for r in library_rows(library, archive, ledger, require_verified_month=False)}
                 state = json.loads(state_path.read_text(encoding='utf-8')) if state_path.exists() else {}
                 snapshot = PRIVATE / ('summary-state.pre-' + RECOVERY_VERSION + '.json')
                 if state and not snapshot.exists():
@@ -553,7 +553,7 @@ def summarize(*, limit: int | None = 20, timeout: float = 900, model: str | None
     final_library = load_library()
     archive = json.loads(paths.ARCHIVE.read_text(encoding='utf-8'))
     ledger = json.loads(paths.LEDGER.read_text(encoding='utf-8'))
-    visible = {row['id'] for row in library_rows(final_library, archive, ledger)}
+    visible = {row['id'] for row in library_rows(final_library, archive, ledger, require_verified_month=False)}
     report = {'counts': dict(counts),
               **conference_remaining(final_library['papers'].values(), visible)}
     report['retry_queues'] = retry_status(final_library, visible)

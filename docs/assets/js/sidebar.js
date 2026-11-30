@@ -211,16 +211,21 @@ function revealHashTarget({ scroll = false } = {}) {
 }
 
 function sizeMonthlyTables() {
-  document.querySelectorAll(".archive-month-panel .table-scroll").forEach((viewport) => {
+  document.querySelectorAll(":is(.archive-month-panel, .archive-others-panel) .table-scroll").forEach((viewport) => {
     if (!viewport.getClientRects().length) return;
     const table = viewport.querySelector(".paper-table");
-    const rows = [...table.tBodies[0].rows].filter((row) => !row.hidden && !row.classList.contains("mobile-summary-row"));
-    const height = table.tHead.getBoundingClientRect().height
-      + rows.slice(0, 8).reduce((sum, row) => sum + row.getBoundingClientRect().height, 0) + 2;
+    let height = table.tHead.getBoundingClientRect().height + 2;
+    let visibleRows = 0;
+    for (const row of table.tBodies[0].rows) {
+      if (row.hidden || row.classList.contains("mobile-summary-row")) continue;
+      height += row.getBoundingClientRect().height;
+      if (++visibleRows === 8) break;
+    }
     viewport.style.maxHeight = `${Math.ceil(height)}px`;
     viewport.tabIndex = 0;
     viewport.setAttribute("role", "region");
-    viewport.setAttribute("aria-label", "本月论文，可上下滚动浏览");
+    viewport.setAttribute("aria-label", viewport.closest(".archive-others-panel")
+      ? "其他论文，可上下滚动浏览" : "本月论文，可上下滚动浏览");
   });
 }
 window.addEventListener("resize", () => window.requestAnimationFrame(sizeMonthlyTables));

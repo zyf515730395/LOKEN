@@ -18,10 +18,15 @@ def build():
                   search_index_path=paths.DOCS / 'search-index.json', config_path=paths.CONFIG,
                   annotation_path=paths.ANNOTATIONS, refresh_related=False)
     from papers.scope import filter_archive
+    from papers.candidate_ledger import publication_date
     import yaml
+    ledger = json.loads(paths.LEDGER.read_text(encoding='utf-8'))
     archive = filter_archive(json.loads(paths.ARCHIVE.read_text(encoding='utf-8')),
-                             json.loads(paths.LEDGER.read_text(encoding='utf-8')),
+                             ledger,
                              yaml.safe_load(paths.CONFIG.read_text(encoding='utf-8')))
+    archive = {topic: {key: row for key, row in entries.items()
+                       if publication_date(ledger['papers'].get(key, {})) is not None}
+               for topic, entries in archive.items()}
     atomic_write_bytes(paths.DOCS / 'togos-papers.json', (json.dumps(archive, ensure_ascii=False, indent=2, sort_keys=True) + '\n').encode())
 
 

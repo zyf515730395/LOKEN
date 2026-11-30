@@ -18,6 +18,7 @@ from papers.annotations.catalog import (
     load_label_definitions,
 )
 from papers.annotations.models import LabelDefinition, PaperAnnotation
+from papers.candidate_ledger import publication_date
 from papers.conferences import load_conferences, render_conference_section
 from shared.rendering import atomic_write_text
 from shared.search_index import SearchDocument, serialize_search_index
@@ -83,6 +84,9 @@ def build_archive(
     annotations: dict[str, PaperAnnotation | dict] | None = None,
     candidate_statuses: dict[str, str] | None = None,
     extra_rows: list[dict] | None = None,
+    *,
+    publication_ledger: dict | None = None,
+    excluded_years: set[int] | None = None,
 ) -> tuple[list[dict], OrderedDict]:
     categories = []
     themes = OrderedDict()
@@ -90,6 +94,7 @@ def build_archive(
     if labels is None:
         labels = load_label_definitions(DEFAULT_SITE_CONFIG)
     annotations = annotations or {}
+    excluded_years = excluded_years or set()
     paper_rows: dict[str, dict] = {}
     legacy_topics: dict[str, list[str]] = {}
     for topic, entries in data.items():
@@ -97,6 +102,13 @@ def build_archive(
             if (candidate_statuses or {}).get(paper_id) in {"pending", "rejected"}:
                 continue
             row = parse_entry(paper_id, entry)
+            if publication_ledger is not None:
+                published = publication_date(publication_ledger.get(paper_id, {}))
+                if published is None:
+                    continue
+                row['date'] = published
+            if row['date'].year in excluded_years:
+                continue
             paper_rows.setdefault(paper_id, row)
             legacy_topics.setdefault(paper_id, [])
             if topic not in legacy_topics[paper_id]:
@@ -126,7 +138,8 @@ def build_archive(
                    paper_type=paper_type, annotation_status=annotation_status)
 
     for row in extra_rows or ():
-        paper_rows.setdefault(row['id'], row)
+        if row['date'].year not in excluded_years and row.get('date_precision', 3) >= 2:
+            paper_rows.setdefault(row['id'], row)
 
     for label in labels:
         topic = label.name
@@ -142,7 +155,7 @@ def build_archive(
                 continue
             day_range = day_range_bounds(row["date"]) if row.get('date_precision', 3) == 3 else (0, 0)
             year = row["date"].year
-            month = row["date"].month if row.get('date_precision', 3) >= 2 else 0
+            month = row["date"].month
             grouped_years.setdefault(year, {"surveys": [], "months": {}})[
                 "months"
             ].setdefault(month, {}).setdefault(day_range, []).append(row)
@@ -188,6 +201,10 @@ def survey_anchor(category: dict, year: int) -> str:
     return f'{category["slug"]}-{year}-surveys'
 
 
+def others_anchor(category: dict, year: int) -> str:
+    return f'{category["slug"]}-{year}-others'
+
+
 def day_range_anchor(
     category: dict, year: int, month: int, day_range: tuple[int, int]
 ) -> str:
@@ -202,18 +219,12 @@ def day_range_bounds(published: datetime.date) -> tuple[int, int]:
     return 21, calendar.monthrange(published.year, published.month)[1]
 
 
-def day_range_label(month: int, day_range: tuple[int, int]) -> str:
-    if day_range == (0, 0):
-        return '日期待确认' if month else '月份待确认'
-    return f"{calendar.month_abbr[month]} {day_range[0]}–{day_range[1]}"
-
-
 def month_paper_count(day_ranges: OrderedDict) -> int:
     return sum(len(rows) for rows in day_ranges.values())
 
 
 def year_paper_count(year_data: dict) -> int:
-    return len(year_data["surveys"]) + sum(
+    return len(year_data["surveys"]) + len(year_data.get("others", ())) + sum(
         month_paper_count(day_ranges)
         for day_ranges in year_data["months"].values()
     )
@@ -255,12 +266,40 @@ def filter_recent_archive(
     return recent_categories, recent_themes
 
 
+def partition_archive_sources(categories: list[dict], conference_editions: set[str]) -> None:
+    """Group the dated papers by source for the Learning archive tabs."""
+    def featured(row: dict) -> bool:
+        return bool(hf_daily_url(row)) or any(
+            item['edition'] in conference_editions for item in row.get('conferences', ()))
+
+    for category in categories:
+        for year_data in category['years'].values():
+            others = []
+            surveys = []
+            for row in year_data['surveys']:
+                (surveys if featured(row) else others).append(row)
+            months = OrderedDict()
+            for month, ranges in year_data['months'].items():
+                kept = OrderedDict()
+                for period, rows in ranges.items():
+                    monthly = []
+                    for row in rows:
+                        (monthly if featured(row) else others).append(row)
+                    if monthly:
+                        kept[period] = monthly
+                if kept:
+                    months[month] = kept
+            year_data.update(surveys=surveys, months=months, others=sorted(
+                others, key=lambda row: (row['date'], row['id']), reverse=True))
+
+
 def _iter_category_rows(category: dict):
     for year_data in category["years"].values():
         yield from year_data["surveys"]
         for day_ranges in year_data["months"].values():
             for rows in day_ranges.values():
                 yield from rows
+        yield from year_data.get("others", ())
 
 
 def _summary_for_paper(summary_catalog: dict[str, dict], paper_id: str) -> dict:
@@ -353,8 +392,13 @@ def render_sidebar(
                     anchor = month_anchor(category, year, month)
                     output.append(
                         f'{indent}    <li><a href="#{anchor}">'
-                        f'<span>{calendar.month_name[month] if month else "月份待确认"}</span>'
+                        f'<span>{calendar.month_name[month]}</span>'
                         f'<span class="nav-count">{month_paper_count(day_ranges)}</span></a></li>'
+                    )
+                if others := year_data.get('others'):
+                    output.append(
+                        f'{indent}    <li><a href="#{others_anchor(category, year)}">'
+                        f'<span>Others</span><span class="nav-count">{len(others)}</span></a></li>'
                     )
                 output.append(f'{indent}  </ul>')
                 output.append(f'{indent}</details>')
@@ -462,16 +506,19 @@ def render_table(
             html.escape(re.sub(r"\s+\d{4}$", "", item["edition"]))
             for item in row.get('conferences', ())
         ) or '-'
-        date_basis = row.get('date_source', {}).get('basis', '')
-        date_hint = ''
-        if date_basis.startswith('webpage_'):
-            label = {'webpage_published': '网页发布日期', 'webpage_modified': '网页修改日期',
-                     'webpage_generated': '网页生成日期', 'webpage_event': '网页报告日程日期'}.get(date_basis, '网页日期')
-            date_hint = ' title="' + html.escape(label + '：' + row.get('published_at', '') + '；非论文首次发表日期', quote=True) + '"'
+        published = row['date'].isoformat()
+        if row.get('date_precision', 3) == 2:
+            published = published[:7]
+        publication = f'<time datetime="{published}">{published}</time>'
+        source_url = row.get('date_source', {}).get('url', '')
+        if source_url:
+            publication = (f'<a href="{html.escape(source_url, quote=True)}" target="_blank" rel="noopener" '
+                           f'title="发表日期来源">{publication}</a>')
         output.append(
             f'      <tr{anchor}>'
-            f'<td class="paper-id" data-label="Arxiv ID">{aliases}<a href="{paper_url}"{date_hint} target="_blank" rel="noopener">'
-            f'{html.escape(row.get("display_id", row["id"]))}</a></td>'
+            f'<td class="paper-id" data-label="Arxiv ID">{aliases}<a href="{paper_url}" target="_blank" rel="noopener">'
+            f'{html.escape(row.get("display_id", row["id"]))}</a>'
+            f'<span class="paper-date">{publication}</span></td>'
             f'<td class="paper-title" data-label="Paper"><a class="paper-title-link" href="{paper_url}" target="_blank" rel="noopener">'
             f'{html.escape(row["title"])}</a>{hf_markup}{tag_markup}</td>'
             f'<td data-label="Conference">{conference_markup}</td>'
@@ -480,6 +527,15 @@ def render_table(
         )
     output.extend(["    </tbody>", "  </table>", "</div>"])
     return "\n".join(output)
+
+
+def render_period_tab(label: str, anchor: str | None, selected: bool = False) -> str:
+    if anchor is None:
+        return (f'        <button type="button" role="tab" disabled '
+                f'aria-disabled="true" aria-selected="false">{label}</button>')
+    return (f'        <button id="{anchor}-tab" type="button" role="tab" '
+            f'aria-controls="{anchor}" aria-selected="{str(selected).lower()}" '
+            f'tabindex="{0 if selected else -1}" data-period-target="{anchor}">{label}</button>')
 
 
 def render_content(
@@ -510,10 +566,11 @@ def render_content(
         for year_index, (year, year_data) in enumerate(category["years"].items()):
             surveys = year_data["surveys"]
             months = year_data["months"]
+            others = year_data.get('others', ())
             year_count = year_paper_count(year_data)
             year_id = f'{category["slug"]}-{year}-content'
             year_expanded = "true" if year_index == 0 else "false"
-            selected_period = "surveys" if surveys else next(iter(months))
+            selected_period = "surveys" if surveys else next(iter(months), 'others')
             output.append(
                 f'  <section class="archive-year" id="{category["slug"]}-{year}" data-archive-year '
                 f'data-expanded="{year_expanded}">'
@@ -529,36 +586,13 @@ def render_content(
             ])
             surveys_anchor = survey_anchor(category, year)
             survey_selected = selected_period == "surveys"
-            if surveys:
-                output.append(
-                    f'        <button id="{surveys_anchor}-tab" type="button" role="tab" '
-                    f'aria-controls="{surveys_anchor}" aria-selected="{str(survey_selected).lower()}" '
-                    f'tabindex="{0 if survey_selected else -1}" data-period-target="{surveys_anchor}">'
-                    'Surveys</button>'
-                )
-            else:
-                output.append(
-                    '        <button type="button" role="tab" disabled aria-disabled="true" '
-                    'aria-selected="false">Surveys</button>'
-                )
-            for month in (*range(1, 13), *((0,) if 0 in months else ())):
-                day_ranges = months.get(month)
-                month_name = calendar.month_abbr[month] if month else '月份待确认'
-                if day_ranges is None:
-                    output.append(
-                        f'        <button type="button" role="tab" disabled '
-                        f'aria-disabled="true" aria-selected="false">{month_name}</button>'
-                    )
-                    continue
-                anchor = month_anchor(category, year, month)
-                is_selected = month == selected_period
-                selected = "true" if is_selected else "false"
-                tabindex = "0" if is_selected else "-1"
-                output.append(
-                    f'        <button id="{anchor}-tab" type="button" role="tab" '
-                    f'aria-controls="{anchor}" aria-selected="{selected}" '
-                    f'tabindex="{tabindex}" data-period-target="{anchor}">{month_name}</button>'
-                )
+            output.append(render_period_tab('Surveys', surveys_anchor if surveys else None, survey_selected))
+            for month in range(1, 13):
+                anchor = month_anchor(category, year, month) if month in months else None
+                output.append(render_period_tab(calendar.month_abbr[month], anchor, month == selected_period))
+            other_anchor = others_anchor(category, year)
+            other_selected = selected_period == 'others'
+            output.append(render_period_tab('Others', other_anchor if others else None, other_selected))
             output.extend([
                 '      </div>',
                 f'      <span class="archive-year-count">{year_count} papers</span>',
@@ -598,6 +632,26 @@ def render_content(
                 rows = sorted((row for members in day_ranges.values() for row in members),
                               key=paper_table_sort_key, reverse=True)
                 output.append(render_table(rows, category['topic'], summary_catalog,
+                                           candidate_statuses, anchored_papers, label_slugs))
+                output.append("      </section>")
+            if others:
+                output.append(
+                    f'      <section class="archive-period-panel archive-others-panel" id="{other_anchor}" '
+                    f'role="tabpanel" aria-labelledby="{other_anchor}-tab" '
+                    f'aria-hidden="{str(not other_selected).lower()}" '
+                    f'data-active="{str(other_selected).lower()}" data-period="others">'
+                )
+                old_anchors = set()
+                for row in others:
+                    month = row['date'].month
+                    if month not in months:
+                        old_anchors.add(month_anchor(category, year, month))
+                    period = day_range_bounds(row['date']) if row.get('date_precision', 3) == 3 else (0, 0)
+                    if period not in months.get(month, {}):
+                        old_anchors.add(day_range_anchor(category, year, month, period))
+                for alias in sorted(old_anchors):
+                    output.append(f'<span class="archive-date-alias" id="{alias}" aria-hidden="true"></span>')
+                output.append(render_table(others, category['topic'], summary_catalog,
                                            candidate_statuses, anchored_papers, label_slugs))
                 output.append("      </section>")
             output.extend(["    </div>", "  </section>"])
@@ -694,6 +748,10 @@ def generate_site(
     milestone_catalog = load_milestone_catalog(milestone_catalog_path)
     summary_catalog = load_summary_catalog(output_path)
     site_config = yaml.safe_load(Path(config_path).read_text(encoding="utf-8"))
+    if candidate_path is None:
+        candidate_path = Path(config_path).resolve().parent.parent / site_config.get(
+            'candidate_ledger_path', 'content/papers/arxiv-candidates.json')
+    ledger = json.loads(Path(candidate_path).read_text(encoding='utf-8'))
     cutoff = site_config.get("collection", {}).get("review_required_since")
     candidate_statuses = (
         load_candidate_statuses(candidate_path, review_required_since=str(cutoff))
@@ -701,8 +759,7 @@ def generate_site(
     )
     from papers.conference_library import load_library, library_rows, publish_library_notes, retain_library_matches, conference_annotation
     library = load_library()
-    ledger = json.loads(Path(candidate_path).read_text(encoding='utf-8')) if candidate_path and Path(candidate_path).exists() else {}
-    from papers.scope import filter_archive, excluded
+    from papers.scope import filter_archive, excluded_row
     data = filter_archive(data, ledger, site_config, annotations)
     archive_ids = {key for entries in data.values() for key in entries}
     merged_conferences = {}
@@ -721,23 +778,17 @@ def generate_site(
     extra_rows = library_rows(library, data, ledger)
     from papers.huggingface import external_rows
     extra_rows.extend(external_rows(ledger))
-    from papers.scope import excluded_row
     extra_rows = [row for row in extra_rows if not excluded_row(site_config, row)]
     excluded_years = set(site_config.get('publication', {}).get('excluded_years', []))
-    data = {
-        topic: {
-            paper_id: entry for paper_id, entry in entries.items()
-            if parse_entry(paper_id, entry)['date'].year not in excluded_years
-        }
-        for topic, entries in data.items()
-    }
-    extra_rows = [row for row in extra_rows if row['date'].year not in excluded_years]
-    if library['papers']:
-        visible_conference_ids = {row['id'] for row in extra_rows} | {r['id'] for records in merged_conferences.values() for r in records}
-        summary_catalog['conference'] = publish_library_notes(library, Path(output_root or Path(output_path).parent), visible_conference_ids)
-    all_categories, _ = build_archive(data, labels, annotations, candidate_statuses, extra_rows)
+    all_categories, _ = build_archive(data, labels, annotations, candidate_statuses, extra_rows,
+                                      publication_ledger=ledger['papers'], excluded_years=excluded_years)
     from papers.proceedings import load_catalog, match_papers
     all_rows = [row for category in all_categories for row in _iter_category_rows(category)]
+    if library['papers']:
+        visible_conference_ids = {row['id'] for row in all_rows if row.get('conference_library')}
+        visible_conference_ids.update(record['id'] for row in all_rows
+                                      for record in merged_conferences.get(row['id'], ()))
+        summary_catalog['conference'] = publish_library_notes(library, Path(output_root or Path(output_path).parent), visible_conference_ids)
     apply_subtopic_markers(all_rows, ledger, site_config)
     proceedings_catalog = load_catalog()
     conference_matches = match_papers(all_rows, proceedings_catalog)
@@ -758,7 +809,8 @@ def generate_site(
     today = generated_on or datetime.date.today()
     conferences = load_conferences(conference_config_path, as_of=today)
     from papers.conference_dashboards import navigation_links, publish_conference_dashboards
-    categories, themes = filter_recent_archive(all_categories, today.year)
+    categories, _ = filter_recent_archive(all_categories, today.year)
+    partition_archive_sources(categories, {meeting.edition for conference in conferences for meeting in conference.meetings})
     label_slugs = {label.name: label.slug for label in labels}
     updated = today.isoformat()
 

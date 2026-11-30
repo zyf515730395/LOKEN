@@ -21,7 +21,7 @@ import yaml
 from papers.annotations.catalog import load_annotation_catalog, load_annotation_definitions, load_label_definitions
 from papers.conference_library import library_rows, load_library, retain_library_matches
 from papers.paths import CONFIG
-from papers.site import build_archive, filter_recent_archive, load_candidate_statuses, parse_entry, _iter_category_rows, apply_subtopic_markers
+from papers.site import build_archive, filter_recent_archive, load_candidate_statuses, _iter_category_rows, apply_subtopic_markers
 from shared.periodicals import render_periodical_page
 from shared.rendering import atomic_write_text
 from papers.digest_analysis import load_analysis, render_topic
@@ -61,7 +61,7 @@ def load_public_papers(config_path: str | Path = CONFIG, *, today: date | None =
     archive = json.loads(archive_source.read_text(encoding='utf-8'))
     ledger_path = Path(candidate_path) if candidate_path is not None else source('candidate_ledger_path', 'content/papers/arxiv-candidates.json')
     ledger = json.loads(ledger_path.read_text(encoding='utf-8'))
-    from papers.scope import filter_archive, excluded
+    from papers.scope import filter_archive, excluded_row
     cutoff = config.get('collection', {}).get('review_required_since')
     statuses = load_candidate_statuses(ledger_path, review_required_since=str(cutoff)) if cutoff is not None else {}
     labels = load_label_definitions(path)
@@ -73,13 +73,10 @@ def load_public_papers(config_path: str | Path = CONFIG, *, today: date | None =
     extra = library_rows(library, archive, ledger)
     from papers.huggingface import external_rows
     extra.extend(external_rows(ledger))
-    from papers.scope import excluded_row
     extra = [row for row in extra if not excluded_row(config, row)]
-    excluded = {int(year) for year in config.get('publication', {}).get('excluded_years', [])}
-    public_archive = {topic: {key: value for key, value in entries.items() if parse_entry(key, value)['date'].year not in excluded}
-                      for topic, entries in archive.items()}
-    extra = [row for row in extra if row['date'].year not in excluded]
-    categories, _ = build_archive(public_archive, labels, annotations, statuses, extra)
+    excluded_years = {int(year) for year in config.get('publication', {}).get('excluded_years', [])}
+    categories, _ = build_archive(archive, labels, annotations, statuses, extra,
+                                   publication_ledger=ledger['papers'], excluded_years=excluded_years)
     all_rows = [row for category in categories for row in _iter_category_rows(category)]
     apply_subtopic_markers(all_rows, ledger, config)
     retain_library_matches(all_rows, library, ledger)
