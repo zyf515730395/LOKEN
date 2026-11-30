@@ -122,6 +122,7 @@ class LoopbackChatTransport:
         max_tokens: int | None = None,
         enable_thinking: bool | None = None,
         json_schema: Mapping | None = None,
+        wait_for_budget: bool = True,
     ) -> str:
         if not isinstance(model, str) or not model.strip():
             raise LoopbackChatError(
@@ -191,7 +192,8 @@ class LoopbackChatTransport:
             budget = InferenceBudget()
         except ValueError as error:
             raise LoopbackChatError('model_runtime_environment', str(error)) from None
-        with budget.request(), _model_access():
+        lease = budget.request() if wait_for_budget else budget.request(blocking=False)
+        with lease, _model_access():
             try:
                 connection.connect()
                 validate_connected_peer(connection)

@@ -21,6 +21,10 @@ ROOT = Path(__file__).resolve().parents[2] / 'build' / 'inference-budget'
 _THREAD_LOCK = threading.RLock()
 
 
+class InferenceBudgetUnavailable(RuntimeError):
+    """A nonblocking caller must yield until active requests drain or rest finishes."""
+
+
 def _process_identity(pid):
     """Include creation identity so PID reuse/reboot cannot leave a stale lease."""
     try:
@@ -123,12 +127,14 @@ class InferenceBudget:
                     state['cooldown_until'] = now + REST_SECONDS
 
     @contextmanager
-    def request(self):
+    def request(self, *, blocking=True):
         announced = False
         while True:
             token, delay = self.reserve()
             if token is not None:
                 break
+            if not blocking:
+                raise InferenceBudgetUnavailable('shared_inference_budget_rest_or_drain')
             if not announced:
                 print('Local inference budget reached; draining requests and resting for 10 minutes.', flush=True)
                 announced = True
