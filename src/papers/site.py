@@ -488,7 +488,7 @@ def render_content(
     candidate_statuses: dict[str, str] | None = None,
     label_slugs: dict[str, str] | None = None,
     conference_section: str = "",
-    subtopic_names: tuple[str, ...] = (),
+    subtopic_names: tuple[str, ...] | dict[str, tuple[str, ...]] = (),
 ) -> str:
     output = []
     anchored_papers: set[str] = set()
@@ -506,7 +506,9 @@ def render_content(
             f'    <span>{category["count"]} papers</span>',
             '  </header>',
         ])
-        available_subtopics = [name for name in subtopic_names if any(name in row.get('tags', ()) for row in _iter_category_rows(category))]
+        configured = (subtopic_names.get(category["topic"], ())
+                      if isinstance(subtopic_names, dict) else subtopic_names)
+        available_subtopics = [name for name in configured if any(name in row.get('tags', ()) for row in _iter_category_rows(category))]
         if available_subtopics:
             options = ''.join(f'<option value="{html.escape(name, quote=True)}">{html.escape(name)}</option>' for name in available_subtopics)
             output.append(f'<label class="paper-subtopic-filter">检索子类 <select data-subtopic-filter><option value="">全部论文</option>{options}</select></label><p data-subtopic-count aria-live="polite" hidden></p>')
@@ -765,6 +767,8 @@ def generate_site(
     from papers.conference_dashboards import navigation_links, publish_conference_dashboards
     categories, themes = filter_recent_archive(all_categories, today.year)
     label_slugs = {label.name: label.slug for label in labels}
+    subtopics = {topic: tuple(dimensions.get("subtopic", ()))
+                 for topic, dimensions in site_config.get("paper_topic_tag_dimensions", {}).items()}
     updated = today.isoformat()
 
     page_output = Path(output_path)
@@ -785,7 +789,7 @@ def generate_site(
     </header>
 {render_paper_navigation(categories, include_conferences=bool(conferences))}
     </div>
-{render_content(categories, summary_catalog, candidate_statuses, label_slugs, conference_section=render_conference_section(conferences, as_of=today) if conferences else "", subtopic_names=tuple(label['name'] for label in site_config.get('paper_tag_groups', {}).get('subtopic', [])))}
+{render_content(categories, summary_catalog, candidate_statuses, label_slugs, conference_section=render_conference_section(conferences, as_of=today) if conferences else "", subtopic_names=subtopics)}
     <footer>Research papers from arXiv and official proceedings · Source: <a href="https://github.com/zyf515730395/LOKEN">{SITE_NAME}</a></footer>
 """
     document = render_site_page(
