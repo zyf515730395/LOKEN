@@ -232,7 +232,7 @@ def main(argv=None):
     parser.add_argument('command', choices=('plan', 'cache', 'apply', 'mark-existing', 'review', 'apply-reviewed', 'review-topic'))
     parser.add_argument('--start', type=dt.date.fromisoformat, default=dt.date(2024, 1, 1))
     parser.add_argument('--end', type=dt.date.fromisoformat, default=dt.date(2025, 12, 31))
-    parser.add_argument('--limit', type=int, default=31, help='maximum new cache days or review papers per slice (1–31)')
+    parser.add_argument('--limit', type=int, default=31, help='maximum new cache days or review papers per slice')
     parser.add_argument('--repair-manifest', type=Path, help='explicit private held-review repair scope; normal routine admission required')
     parser.add_argument('--manifest', type=Path, help='frozen HF or conference topic materials under build/reports')
     parser.add_argument('--manifest-sha256', help='expected SHA-256 of the frozen topic manifest bytes')
@@ -248,8 +248,12 @@ def main(argv=None):
         parser.error('frozen topic manifest options require review-topic')
     if not dt.date(2024, 1, 1) <= args.start <= args.end <= dt.date(2025, 12, 31):
         parser.error('date range must be within 2024–2025')
-    if not 1 <= args.limit <= 31:
-        parser.error('limit must be 1–31')
+    limit = 31
+    if args.command == 'review-topic':
+        from papers.runtime import BACKFILL_BATCH_SIZE
+        limit = BACKFILL_BATCH_SIZE
+    if not 1 <= args.limit <= limit:
+        parser.error(f'limit must be 1–{limit}')
     if sys.platform != 'linux':
         parser.error('Run inside the shared WSL/Linux environment')
     if args.command == 'review-topic':

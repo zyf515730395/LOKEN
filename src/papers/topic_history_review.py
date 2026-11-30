@@ -401,8 +401,8 @@ def save_attempt(queue, item, client, model):
 def review(manifest, *, limit, manifest_sha256=None):
     if not isinstance(manifest_sha256, str) or not re.fullmatch(r'[0-9a-f]{64}', manifest_sha256):
         raise ValueError('topic review requires the frozen manifest SHA-256')
-    if not 1 <= limit <= 31:
-        raise ValueError('topic review slice limit must be 1–31')
+    if not 1 <= limit <= runtime.BACKFILL_BATCH_SIZE:
+        raise ValueError(f'topic review slice limit must be 1–{runtime.BACKFILL_BATCH_SIZE}')
     queue = load_manifest(manifest,manifest_sha256)
     report = inventory(queue)
     if not report['remaining_ids']:
