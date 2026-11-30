@@ -204,10 +204,10 @@ def body_basis(item):
     return 'title_abstract_body' if item['abstract'] else 'title_body'
 
 
-def evidence_sources(item):
+def evidence_sources(item, *, reflow_abstract=False):
     texts = {'title': item['title']}
     if item['abstract']:
-        texts['abstract'] = item['abstract']
+        texts['abstract'] = ' '.join(item['abstract'].split()) if reflow_abstract else item['abstract']
     for number, passage in enumerate(item.get('body_excerpts', []), 1):
         texts[f'body:{number}'] = passage['verbatim_excerpt']
     return texts
@@ -226,7 +226,7 @@ def schema(key, branches, sources=()):
                           'evidence':{'type':'array','maxItems':len(branches),'items':evidence}}}
 
 
-def parse(raw, item, branches):
+def parse(raw, item, branches, *, reflow_abstract=False):
     if not isinstance(raw,str):
         raise ValueError('topic decision must contain the raw model JSON text')
     decision = strict_json(raw)
@@ -237,7 +237,7 @@ def parse(raw, item, branches):
             (decision['action']=='accept') != bool(decision['evidence'])):
         raise ValueError('invalid topic decision identity, action, reason or evidence')
     excerpts = item.get('body_excerpts', [])
-    texts = evidence_sources(item)
+    texts = evidence_sources(item,reflow_abstract=reflow_abstract)
     fields = {'branch','quote','source'} if excerpts else {'branch','quote'}
     supported = []
     for ev in decision['evidence']:
@@ -260,17 +260,23 @@ def parse(raw, item, branches):
     return result
 
 
-def material(queue, item):
-    return {'manifest_sha256':queue.manifest_sha256,'config_sha256':queue.config_sha256,'source':queue.source,
-            'topic':queue.topic,'model':queue.model,'item':item}
+def material(queue, item, *, reflow_abstract=False):
+    binding = {'manifest_sha256':queue.manifest_sha256,'config_sha256':queue.config_sha256,'source':queue.source,
+               'topic':queue.topic,'model':queue.model,'item':item}
+    if reflow_abstract:
+        binding['abstract_presentation'] = 'reflow_whitespace_v1'
+    return binding
 
 
 def attempts(queue, item):
     history = []
     folder = queue.attempts_directory(item['id'])
-    binding = material(queue,item)
     for number, path in enumerate(sorted(folder.glob('*.json')),1):
         receipt = strict_json(path.read_bytes())
+        cached_input = receipt.get('input') if isinstance(receipt,dict) else None
+        reflow = (isinstance(cached_input,dict) and cached_input.get('abstract_presentation') == 'reflow_whitespace_v1'
+                  and bool(item.get('body_excerpts')))
+        binding = material(queue,item,reflow_abstract=reflow)
         if (not isinstance(receipt,dict) or path.name != f'{number:06}.json' or
                 receipt.get('input')!=binding or receipt.get('input_sha256')!=digest(binding) or
                 receipt.get('raw_sha256')!=digest(receipt.get('raw')) or
@@ -279,12 +285,12 @@ def attempts(queue, item):
         if history and history[-1]['status'] in ('accept','reject','uncertain'):
             raise ValueError(f'attempt after a completed topic decision: {path}')
         if receipt['status'] in ('accept','reject','uncertain'):
-            decision = parse(receipt['raw'],item,queue.rules['branches'])
+            decision = parse(receipt['raw'],item,queue.rules['branches'],reflow_abstract=reflow)
             if receipt['status']!=decision['action'] or receipt.get('decision')!=decision:
                 raise ValueError(f'cached decision mismatch: {path}')
         elif receipt['status']=='invalid_response':
             try:
-                parse(receipt['raw'],item,queue.rules['branches'])
+                parse(receipt['raw'],item,queue.rules['branches'],reflow_abstract=reflow)
             except ValueError:
                 pass
             else:
@@ -345,7 +351,8 @@ def gpu_ready():
 
 
 def save_attempt(queue, item, client, model):
-    binding = material(queue,item)
+    reflow = bool(item.get('body_excerpts') and item['abstract'])
+    binding = material(queue,item,reflow_abstract=reflow)
     folder = queue.attempts_directory(item['id'])
     number = len(attempts(queue,item)) + 1
     raw = None
@@ -355,7 +362,8 @@ def save_attempt(queue, item, client, model):
     sources = ()
     if item.get('body_excerpts'):
         instructions = BODY_INSTRUCTIONS
-        sources = evidence_sources(item)
+        sources = evidence_sources(item,reflow_abstract=reflow)
+        request['abstract'] = sources.get('abstract','')
         request['basis'] = body_basis(item)
         request['body_excerpts'] = [
             {'source':f'body:{number}', **{k:passage[k] for k in ('url','page','verbatim_excerpt') if k in passage}}
@@ -365,7 +373,7 @@ def save_attempt(queue, item, client, model):
                                {'role':'user','content':json.dumps(request,ensure_ascii=False)}),
                               model=model,timeout=180,max_tokens=DEFAULT_MODEL_MAX_TOKENS,enable_thinking=False,
                               json_schema=schema(item['id'],queue.rules['branches'],sources),wait_for_budget=False)
-        decision = parse(raw,item,queue.rules['branches'])
+        decision = parse(raw,item,queue.rules['branches'],reflow_abstract=reflow)
         receipt.update(status=decision['action'],decision=decision)
     except LoopbackChatError as error:
         receipt.update(status='failed',reason=error.code)
