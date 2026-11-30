@@ -1,5 +1,5 @@
 schema_version: 1
-verified_at: '2026-11-04'
+verified_at: '2026-11-30'
 routes:
 - name: 神经辐射场与体渲染
   aliases:
@@ -326,3 +326,43 @@ routes:
   sources:
   - title: IC-Light
     url: https://openreview.net/forum?id=u1cQYxRI1H
+- name: 参考图像纹理匹配与迁移
+  aliases: [TTSR, AMRSR]
+  topics: [super-resolution]
+  dimension: 条件与控制
+  previous: 仅通过低分辨率输入和训练集先验恢复细节
+  mechanism: 在目标图像与额外参考图之间寻找对应区域，按匹配置信度选择并融合高分辨率纹理。
+  limitations: 参考图缺少对应内容或纹理错配时，移植的细节可能偏离原图。
+  investigate: 比较参考图与目标的重叠比例、几何偏移和无关参考对保真度的影响。
+  patterns: [TTSR, AMRSR, reference texture transfer, 参考纹理迁移]
+  sources:
+  - title: TTSR
+    url: https://openaccess.thecvf.com/content_CVPR_2020/papers/Yang_Learning_Texture_Transformer_Network_for_Image_Super-Resolution_CVPR_2020_paper.pdf
+  - title: AMRSR
+    url: https://openaccess.thecvf.com/content/ICCV2021/html/Pesavento_Attention-Based_Multi-Reference_Learning_for_Image_Super-Resolution_ICCV_2021_paper.html
+- name: 退化合成训练的单图盲超分
+  aliases: [Real-ESRGAN, BSRGAN]
+  topics: [super-resolution]
+  dimension: 训练数据
+  previous: 在固定插值核生成的低分辨率图像上训练重建网络
+  mechanism: 组合模糊、重采样、噪声和压缩以合成训练对，学习在未知退化下重建单幅图像。
+  limitations: 合成退化分布与实拍照片的差距会限制恢复效果，生成的纹理需要检查保真度。
+  investigate: 分别比较合成图像和真实相机图像的重建误差、感知质量以及对未知退化的敏感性。
+  patterns: [Real.ESRGAN, BSRGAN, high.order degradation, 高阶退化]
+  sources:
+  - title: BSRGAN
+    url: https://arxiv.org/abs/2103.14006
+  - title: Real-ESRGAN
+    url: https://arxiv.org/abs/2107.10833
+- name: 光照引导的低照度图像恢复
+  aliases: [Retinexformer]
+  topics: [super-resolution]
+  dimension: 图像表示
+  previous: 用全局曝光调整改善暗部可见性
+  mechanism: 估计光照分量，并利用它引导局部提亮与噪声、色偏的恢复。
+  limitations: 暗部信号很弱时，提亮会同时放大噪声，光照与反射也难从单次曝光中唯一确定。
+  investigate: 分开检查暗部可见性、噪声放大、颜色偏移及高光保持。
+  patterns: [Retinexformer, illumination.guided transformer, 光照引导增强]
+  sources:
+  - title: Retinexformer
+    url: https://openaccess.thecvf.com/content/ICCV2023/html/Cai_Retinexformer_One-stage_Retinex-based_Transformer_for_Low-light_Image_Enhancement_ICCV_2023_paper.html

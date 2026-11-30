@@ -1088,6 +1088,14 @@ paper_labels:
   description: Estimating, transferring, editing, or generating illumination, reflectance, shadows, or appearance
     under novel lighting.
   aliases: []
+- name: Super Resolution
+  description: Methods, datasets, evaluation and surveys for still-image restoration in three directions.
+    Reference-based SR uses an additional reference image to recover detail. Single-image SR reconstructs
+    a higher-resolution image from one low-resolution observation, including blind and generative SR.
+    Low-light image enhancement (LLIE) restores visibility, color or detail in underexposed images and
+    does not require upscaling. Include joint tasks with evidence for each. Exclude incidental resizing,
+    video-only or 3D super-resolution, and low-light perception without image enhancement.
+  aliases: []
 json_gitpage_path: ./content/papers/archive.json
 html_gitpage_path: ./docs/index.html
 output_root: ./docs
@@ -1314,6 +1322,27 @@ keywords:
     - shadow removal
     - environment map estimation
     - illumination harmonization
+  Super Resolution:
+    fields:
+    - ti
+    - abs
+    filters:
+    - super-resolution
+    - super resolution
+    - superresolution
+    - RefSR
+    - SISR
+    - Real-ISR
+    - image upscaling
+    - image super-resolving
+    - low-light image enhancement
+    - low light enhancement
+    - low-light enhancement
+    - low light image enhancement
+    - low-light image restoration
+    - underexposed image enhancement
+    - image exposure correction
+    - LLIE
 collection:
   huggingface:
     enabled: true
@@ -1359,6 +1388,10 @@ paper_tag_groups:
     description: A diffusion or other generative prior is central to depth inference.
   - name: Optimization/Rendering-Based
     description: Depth is recovered through explicit optimization or rendering consistency.
+  - name: Texture Transfer
+    description: The method matches and transfers texture features from a separate reference image.
+  - name: Convolutional Restoration
+    description: A convolutional reconstruction network is the central restoration mechanism.
   condition:
   - name: Text Conditioning
     description: Natural-language prompts are the primary image condition.
@@ -1368,6 +1401,8 @@ paper_tag_groups:
     description: Pose, edge, depth, segmentation or layout provides structural control.
   - name: Multi-Condition Control
     description: Multiple distinct control signals are jointly supported.
+  - name: Degradation Conditioning
+    description: Estimated or supplied blur, noise or other degradation parameters condition reconstruction.
   - name: Text Conditioned
     description: Text is the primary condition for video generation or editing.
   - name: Image Conditioned
@@ -1391,6 +1426,8 @@ paper_tag_groups:
     description: A discrete visual tokenizer or codebook representation is central.
   - name: Continuous Latents
     description: A continuous learned latent representation is central.
+  - name: Retinex Decomposition
+    description: The image is explicitly modeled in terms of illumination and reflectance for enhancement.
   - name: NeRF
     description: A neural radiance field represents 3D geometry and appearance.
   - name: Gaussian Splatting
@@ -1478,6 +1515,16 @@ paper_tag_groups:
     description: Training combines limited labels with weak, pseudo or unlabeled supervision.
   - name: Zero-Shot/Foundation Model
     description: Large-scale pretraining targets cross-domain zero-shot depth generalization.
+  subtopic:
+  - name: Reference-based SR
+    description: Super-resolution uses one or more additional reference images at inference to recover detail.
+      Includes retrieved references. Training targets and self-similarity within the input alone do not qualify.
+  - name: Single-image SR
+    description: Reconstruct a higher-resolution still image from one low-resolution image without an additional
+      reference image, including blind, arbitrary-scale and generative image super-resolution.
+  - name: Low-light Image Enhancement (LLIE)
+    description: Enhance the visibility, color, exposure or detail of still images captured in low light.
+      Spatial upscaling is optional. Includes paired and unpaired enhancement.
   legacy:
   - name: Masked Modeling
     description: Legacy tag retained only so existing public annotations remain readable.
@@ -1585,7 +1632,29 @@ paper_topic_tag_dimensions:
     - Reference-Guided
     - Text-Guided
     - Spatially-Varying Lighting
+  Super Resolution:
+    subtopic:
+    - Reference-based SR
+    - Single-image SR
+    - Low-light Image Enhancement (LLIE)
+    method:
+    - Convolutional Restoration
+    - Texture Transfer
+    - Diffusion
+    - Flow Matching
+    - GAN
+    representation:
+    - Pixel Space
+    - Continuous Latents
+    - Retinex Decomposition
+    condition:
+    - Reference Conditioning
+    - Degradation Conditioning
 taxonomy_sources:
+- title: Learning Texture Transformer Network for Image Super-Resolution
+  url: https://openaccess.thecvf.com/content_CVPR_2020/papers/Yang_Learning_Texture_Transformer_Network_for_Image_Super-Resolution_CVPR_2020_paper.pdf
+- title: 'HVI: A New Color Space for Low-light Image Enhancement'
+  url: https://arxiv.org/abs/2502.20272
 - title: 'Text to Image Generation and Editing: A Survey'
   url: https://arxiv.org/abs/2505.02527
 - title: 'Video Diffusion Models: A Survey'

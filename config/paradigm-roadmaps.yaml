@@ -1,5 +1,5 @@
 schema_version: 1
-verified_at: '2026-11-05'
+verified_at: '2026-11-30'
 topics:
   image-gen-edit:
   - year: 2014
@@ -228,3 +228,40 @@ topics:
     contribution: 在扩散重光照训练中施加光传输线性叠加一致性约束，减少修改照明时对固有外观的破坏。
     branch: 生成式重光照
     transition: 将生成模型的广泛图像先验与物理一致性结合，拓展文本及背景条件下的照明编辑。
+  super-resolution:
+  - year: 2014
+    title: SRCNN
+    url: https://mmlab.ie.cuhk.edu.hk/projects/SRCNN.html
+    contribution: 以卷积网络端到端学习从低分辨率单图到高分辨率图像的映射。
+    branch: 单图超分
+    transition: 把特征提取和重建放进同一训练目标，为比较单图恢复方法提供了基线。
+  - year: 2020
+    title: TTSR
+    url: https://openaccess.thecvf.com/content_CVPR_2020/papers/Yang_Learning_Texture_Transformer_Network_for_Image_Super-Resolution_CVPR_2020_paper.pdf
+    contribution: 在低分辨率输入和外部参考图之间匹配深层特征，用硬注意力传递纹理、软注意力融合纹理。
+    branch: 参考图像超分
+    transition: 额外参考图提供了输入中缺失的细节，也引入了匹配错误时移植错误纹理的问题。
+  - year: 2020
+    title: Zero-DCE
+    url: https://openaccess.thecvf.com/content_CVPR_2020/html/Guo_Zero-Reference_Deep_Curve_Estimation_for_Low-Light_Image_Enhancement_CVPR_2020_paper.html
+    contribution: 逐像素估计高阶亮度调整曲线，使用无参考损失训练低照度增强网络。
+    branch: 低照度图像增强
+    transition: 把暗光增强写成动态范围调整问题，无需成对的正常曝光目标，也无需放大图像。
+  - year: 2021
+    title: Real-ESRGAN
+    url: https://arxiv.org/abs/2107.10833
+    contribution: 通过高阶退化合成训练图像对，以对抗训练进行真实场景的盲超分。
+    branch: 单图超分
+    transition: 从固定降采样扩展到复杂混合退化，训练时模拟的退化是否贴近真实相机成为重要变量。
+  - year: 2024
+    title: OSEDiff
+    url: https://arxiv.org/abs/2406.08177
+    contribution: 从低质量输入出发，以潜空间分数蒸馏约束微调扩散模型，一步完成真实图像超分。
+    branch: 单图超分
+    transition: 将多步生成先验压缩到一次推理，可以在同一输入上比较耗时、感知细节与保真度。
+  - year: 2025
+    title: HVI-CIDNet
+    url: https://arxiv.org/abs/2502.20272
+    contribution: 在 HVI 色彩空间分别处理色度与强度，减轻低照度图像提亮时的色偏与暗部伪影。
+    branch: 低照度图像增强
+    transition: 除了估计曝光，还从颜色表示本身处理增强过程中放大的噪声与颜色不稳定性。
