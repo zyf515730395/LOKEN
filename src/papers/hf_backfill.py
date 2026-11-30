@@ -229,21 +229,37 @@ def mark_existing(start, end, config):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=('plan', 'cache', 'apply', 'mark-existing', 'review', 'apply-reviewed'))
+    parser.add_argument('command', choices=('plan', 'cache', 'apply', 'mark-existing', 'review', 'apply-reviewed', 'review-topic'))
     parser.add_argument('--start', type=dt.date.fromisoformat, default=dt.date(2024, 1, 1))
     parser.add_argument('--end', type=dt.date.fromisoformat, default=dt.date(2025, 12, 31))
     parser.add_argument('--limit', type=int, default=31, help='maximum new cache days or review papers per slice (1–31)')
     parser.add_argument('--repair-manifest', type=Path, help='explicit private held-review repair scope; normal routine admission required')
+    parser.add_argument('--manifest', type=Path, help='frozen HF or conference topic materials under build/reports')
+    parser.add_argument('--manifest-sha256', help='expected SHA-256 of the frozen topic manifest bytes')
+    parser.add_argument('--status-only', action='store_true', help='validate topic material and cached decisions without inference')
     args = parser.parse_args(argv)
     if args.repair_manifest is not None and args.command not in ('review', 'apply-reviewed'):
         parser.error('--repair-manifest is only valid for review/apply-reviewed')
+    if args.command == 'review-topic' and not args.manifest:
+        parser.error('review-topic requires --manifest')
+    if args.command == 'review-topic' and not args.status_only and not args.manifest_sha256:
+        parser.error('review-topic inference requires --manifest-sha256 from the frozen manifest')
+    if args.command != 'review-topic' and (args.manifest or args.manifest_sha256 or args.status_only):
+        parser.error('frozen topic manifest options require review-topic')
     if not dt.date(2024, 1, 1) <= args.start <= args.end <= dt.date(2025, 12, 31):
         parser.error('date range must be within 2024–2025')
     if not 1 <= args.limit <= 31:
         parser.error('limit must be 1–31')
     if sys.platform != 'linux':
         parser.error('Run inside the shared WSL/Linux environment')
-    if args.command == 'plan':
+    if args.command == 'review-topic':
+        from papers.topic_history_review import read_results, review
+        try:
+            result = (read_results(args.manifest, manifest_sha256=args.manifest_sha256) if args.status_only
+                      else review(args.manifest, limit=args.limit, manifest_sha256=args.manifest_sha256))
+        except (ValueError, OSError, RuntimeError, subprocess.SubprocessError, yaml.YAMLError) as error:
+            result = {'status':'failed', 'reason':str(error)}
+    elif args.command == 'plan':
         result = plan(args.start, args.end)
     else:
         from papers.runtime import lock
