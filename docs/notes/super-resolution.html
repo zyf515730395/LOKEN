@@ -13,6 +13,53 @@
       <h1>Super Resolution · 论文要点</h1>
     </header>
     <div class="summary-topic-list">
+    <article class="summary-article summary-topic-entry" id="summary-2612.04965" data-arxiv-id="2612.04965" data-status="ready">
+<h1>[2612.04965] CAMSR: Content-Aware State Space Model for Lightweight Image Super-Resolution</h1>
+<p><a href="https://arxiv.org/abs/2612.04965" rel="nofollow">arXiv 原文</a></p>
+<h2>一句话结论</h2>
+<p>该论文提出了一种名为CAMSR的内容感知状态空间模型，旨在通过结合内容感知的全局序列建模与局部空间特征提取，解决轻量级图像超分辨率中在有限计算资源下高效建模长程依赖的挑战。</p>
+<h2>解决的问题</h2>
+<p>现有轻量级图像超分辨率方法面临核心挑战：在显著降低网络规模、计算复杂度和内存消耗的同时保持或提升重建质量。虽然CNN紧凑高效，自注意力机制能捕获全局依赖但计算量大，且基于Mamba的方法因固有的因果性导致视觉任务中空间位置信息建模困难，多方向扫描增加计算负担且存在特征冗余，难以通过精确聚合和高效交互远距离相似像素来高效建模全局信息。</p>
+<h2>创新点</h2>
+<ul>
+<li>提出了CAMSR，一种基于Mamba的轻量级图像超分辨率网络，整合了内容感知的全局序列建模与局部空间特征提取，在恢复性能和计算效率之间取得了良好的平衡。</li>
+<li>提出了内容感知状态空间模型（CA-SSM），通过允许内容相似的令牌在单次扫描中交互，缓解了标准Mamba的单方向因果约束，支持高效的细粒度长程依赖建模和全局信息聚合。</li>
+<li>提出了基于类K-means聚类策略的内容感知序列生成器（CASG），利用共享的全局聚类中心对语义相似的特征令牌进行分组，并生成内容感知的重排序序列用于后续状态空间建模。</li>
+<li>设计了残差内容感知注意力块（RCAB），在CA-SSM基础上通过增强空间注意力模块建模空间依赖，并使用卷积前馈网络加强通道级特征交互，以进一步提升模型性能。</li>
+<li>采用了渐进式训练策略，逐步优化模型以进一步提高其超分辨率重建能力，最终实现了最先进的性能。</li>
+</ul>
+</article>
+    <article class="summary-article summary-topic-entry" id="summary-2612.04969" data-arxiv-id="2612.04969" data-status="ready">
+<h1>[2612.04969] AgriTATSR: Agricultural Task-Aware Thermal Super-Resolution for Crop Water Stress Assessment</h1>
+<p><a href="https://arxiv.org/abs/2612.04969" rel="nofollow">arXiv 原文</a></p>
+<h2>一句话结论</h2>
+<p>针对农业热成像中分辨率与诊断需求之间的差距，本文提出了一种名为 AgriTATSR 的统一双流架构，旨在通过联合优化热重建保真度与作物水分胁迫指数（CWSI）的生理一致性，实现高精度的作物水分胁迫评估。</p>
+<h2>解决的问题</h2>
+<p>现有基于引导超分辨率的方法主要在内景深度数据集上设计，侧重于重建保真度而非下游作物水分胁迫评估，且难以应对农业环境中因光照变化导致的鲁棒性问题，导致热重建质量提升不足以支持可靠的 CWSI 估算。</p>
+<h2>创新点</h2>
+<ul>
+<li>提出了 AgriTATSR 双流架构，利用分层 RGB 引导来保留具有诊断价值的热成像信息。</li>
+<li>引入了高效空间处理组（ESPG），用于实现轻量级的空间维度和通道维度特征细化。</li>
+<li>采用多目标优化策略，联合提升重建保真度与基于 CWSI 的生理一致性。</li>
+<li>通过大量实验及在 NVIDIA Jetson Nano 4GB 上的实时部署，验证了 AgriTATSR 的有效性。</li>
+</ul>
+</article>
+    <article class="summary-article summary-topic-entry" id="summary-2612.06155" data-arxiv-id="2612.06155" data-status="ready">
+<h1>[2612.06155] Preference-guided Pareto enhancement for complementary low-light object detection</h1>
+<p><a href="https://arxiv.org/abs/2612.06155" rel="nofollow">arXiv 原文</a></p>
+<h2>一句话结论</h2>
+<p>该研究提出了一种偏好引导的帕累托增强框架，通过生成具有检测器感知特性的多样化低光图像增强表示，利用目标层面的互补性提升低光条件下的物体检测性能。</p>
+<h2>解决的问题</h2>
+<p>现有低光图像增强方法通常依据图像质量指标或整体检测准确率进行评估，未能明确考察不同帕累托解生成的表示是否保留了用于下游检测的互补物体信息，且缺乏在预测融合前评估目标层面互补性的机制。</p>
+<h2>创新点</h2>
+<ul>
+<li>提出了一种轻量级零参考LE-CE架构，分离光照和对比度增强，并使用噪声感知、内容依赖的融合来控制两者的交互。</li>
+<li>构建了一种检测器感知的六目标公式，将增强和检测损失保留为独立目标，以便在保持检测指导的同时探索不同的增强权衡。</li>
+<li>应用了偏好引导的帕累托探索程序，从初始帕累托关键解生成一组受控的、目标多样化且具备检测器感知特性的表示。</li>
+<li>设计了一种验证引导的程序，用于选择生成的表示中紧凑且特定于数据集的子集，为完整族推理提供了更低成本的替代方案。</li>
+<li>利用超越原始、家族独占和神谕恢复进行了表示互补性的目标层面分析，并结合受控的多曝光、预测融合和跨检测器比较进行了验证。</li>
+</ul>
+</article>
     <article class="summary-article summary-topic-entry" id="summary-2612.00983" data-arxiv-id="2612.00983" data-status="ready">
 <h1>[2612.00983] Let Diffusion Turn to Fidelity: A One-Step x-Prediction Diffusion Model for Faithful Real-World Image Super-Resolution</h1>
 <p><a href="https://arxiv.org/abs/2612.00983" rel="nofollow">arXiv 原文</a></p>
@@ -348,6 +395,6 @@
 </article>
     </div>
   </main>
-  <script type="application/json" id="summary-catalog">{"papers":{"2401.01461":{"status":"ready","url":"notes/super-resolution.html#summary-2401.01461"},"2401.16468":{"status":"ready","url":"notes/super-resolution.html#summary-2401.16468"},"2403.14614":{"status":"ready","url":"notes/super-resolution.html#summary-2403.14614"},"2503.13074":{"status":"ready","url":"notes/super-resolution.html#summary-2503.13074"},"2505.18600":{"status":"ready","url":"notes/super-resolution.html#summary-2505.18600"},"2507.07105":{"status":"ready","url":"notes/super-resolution.html#summary-2507.07105"},"2603.05940":{"status":"ready","url":"notes/super-resolution.html#summary-2603.05940"},"2604.08172":{"status":"ready","url":"notes/super-resolution.html#summary-2604.08172"},"2605.12556":{"status":"ready","url":"notes/super-resolution.html#summary-2605.12556"},"2605.23264":{"status":"ready","url":"notes/super-resolution.html#summary-2605.23264"},"2606.16396":{"status":"ready","url":"notes/super-resolution.html#summary-2606.16396"},"2610.39617":{"status":"ready","url":"notes/super-resolution.html#summary-2610.39617"},"2611.16269":{"status":"ready","url":"notes/super-resolution.html#summary-2611.16269"},"2611.31506":{"status":"ready","url":"notes/super-resolution.html#summary-2611.31506"},"2611.32144":{"status":"ready","url":"notes/super-resolution.html#summary-2611.32144"},"2611.37728":{"status":"ready","url":"notes/super-resolution.html#summary-2611.37728"},"2611.40957":{"status":"ready","url":"notes/super-resolution.html#summary-2611.40957"},"2611.41664":{"status":"ready","url":"notes/super-resolution.html#summary-2611.41664"},"2612.00983":{"status":"ready","url":"notes/super-resolution.html#summary-2612.00983"},"2612.01466":{"status":"ready","url":"notes/super-resolution.html#summary-2612.01466"},"2612.01662":{"status":"ready","url":"notes/super-resolution.html#summary-2612.01662"},"2612.01952":{"status":"ready","url":"notes/super-resolution.html#summary-2612.01952"}},"topic":"Super Resolution","version":1}</script>
+  <script type="application/json" id="summary-catalog">{"papers":{"2401.01461":{"status":"ready","url":"notes/super-resolution.html#summary-2401.01461"},"2401.16468":{"status":"ready","url":"notes/super-resolution.html#summary-2401.16468"},"2403.14614":{"status":"ready","url":"notes/super-resolution.html#summary-2403.14614"},"2503.13074":{"status":"ready","url":"notes/super-resolution.html#summary-2503.13074"},"2505.18600":{"status":"ready","url":"notes/super-resolution.html#summary-2505.18600"},"2507.07105":{"status":"ready","url":"notes/super-resolution.html#summary-2507.07105"},"2603.05940":{"status":"ready","url":"notes/super-resolution.html#summary-2603.05940"},"2604.08172":{"status":"ready","url":"notes/super-resolution.html#summary-2604.08172"},"2605.12556":{"status":"ready","url":"notes/super-resolution.html#summary-2605.12556"},"2605.23264":{"status":"ready","url":"notes/super-resolution.html#summary-2605.23264"},"2606.16396":{"status":"ready","url":"notes/super-resolution.html#summary-2606.16396"},"2610.39617":{"status":"ready","url":"notes/super-resolution.html#summary-2610.39617"},"2611.16269":{"status":"ready","url":"notes/super-resolution.html#summary-2611.16269"},"2611.31506":{"status":"ready","url":"notes/super-resolution.html#summary-2611.31506"},"2611.32144":{"status":"ready","url":"notes/super-resolution.html#summary-2611.32144"},"2611.37728":{"status":"ready","url":"notes/super-resolution.html#summary-2611.37728"},"2611.40957":{"status":"ready","url":"notes/super-resolution.html#summary-2611.40957"},"2611.41664":{"status":"ready","url":"notes/super-resolution.html#summary-2611.41664"},"2612.00983":{"status":"ready","url":"notes/super-resolution.html#summary-2612.00983"},"2612.01466":{"status":"ready","url":"notes/super-resolution.html#summary-2612.01466"},"2612.01662":{"status":"ready","url":"notes/super-resolution.html#summary-2612.01662"},"2612.01952":{"status":"ready","url":"notes/super-resolution.html#summary-2612.01952"},"2612.04965":{"status":"ready","url":"notes/super-resolution.html#summary-2612.04965"},"2612.04969":{"status":"ready","url":"notes/super-resolution.html#summary-2612.04969"},"2612.06155":{"status":"ready","url":"notes/super-resolution.html#summary-2612.06155"}},"topic":"Super Resolution","version":1}</script>
 </body>
 </html>
