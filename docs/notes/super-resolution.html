@@ -13,6 +13,67 @@
       <h1>Super Resolution · 论文要点</h1>
     </header>
     <div class="summary-topic-list">
+    <article class="summary-article summary-topic-entry" id="summary-2612.00983" data-arxiv-id="2612.00983" data-status="ready">
+<h1>[2612.00983] Let Diffusion Turn to Fidelity: A One-Step x-Prediction Diffusion Model for Faithful Real-World Image Super-Resolution</h1>
+<p><a href="https://arxiv.org/abs/2612.00983" rel="nofollow">arXiv 原文</a></p>
+<h2>一句话结论</h2>
+<p>该论文提出了一种名为XSR的一步x-prediction扩散模型，通过直接预测干净潜变量并结合渐进式训练策略，解决了现有扩散模型在真实世界图像超分辨率中因强先验导致的保真度不足问题。</p>
+<h2>解决的问题</h2>
+<p>现有基于扩散模型的真实世界图像超分辨率方法通常继承自生成骨干网络的噪声或速度预测目标，这些目标与场景无关且仅隐式关联低分辨率输入，导致强先验往往覆盖弱证据，产生看似真实但改变原始场景内容（如字符笔画或局部几何）的幻觉内容，从而损害重建保真度。</p>
+<h2>创新点</h2>
+<ul>
+<li>观察到现有基于扩散模型的真实世界图像超分辨率模型可能合成合理的细节但损害重建保真度，并将此问题归因于其预测目标。</li>
+<li>受JiT启发，提出了XSR模型，通过直接预测图像的干净潜变量来恢复图像，使预测目标与受低分辨率输入约束的量相一致。</li>
+<li>开发了一种渐进式训练流水线，将基于SD3.5的速度预测器转化为一步x-prediction超分辨率模型，包括注入低分辨率引导、逐步转换预测目标以及蒸馏为一步模型。</li>
+<li>设计了x-Predict转换块和X-LoRA适配器以实现预测目标的转换，并利用分布匹配蒸馏与成对重建监督生成一步模型。</li>
+<li>大量实验表明，XSR在真实世界图像超分辨率基准上以单步扩散实现了最先进的重建保真度和感知质量。</li>
+</ul>
+</article>
+    <article class="summary-article summary-topic-entry" id="summary-2612.01466" data-arxiv-id="2612.01466" data-status="ready">
+<h1>[2612.01466] ScaleSR: Tiling-Free 4K Super-Resolution via Scale-Aligned One-Step Pixel Diffusion</h1>
+<p><a href="https://arxiv.org/abs/2612.01466" rel="nofollow">arXiv 原文</a></p>
+<h2>一句话结论</h2>
+<p>ScaleSR 提出了一种无需分块的 4K 超分辨率方法，通过 ScaleSR 架构及 SLR、IVPM 和 VES 技术，在单次前向传播中解决训练与测试分辨率不匹配问题，实现了比现有分块推理更快且质量更高的 4K 图像恢复。</p>
+<h2>解决的问题</h2>
+<p>现有基于扩散模型的实时图像超分辨率方法在扩展到 4K 分辨率时面临训练与测试分辨率不匹配的问题，直接应用小补丁微调模型会导致质量下降，而依赖分块推理虽然能保持局部质量但计算成本高昂且存在拼接缝隙，缺乏一种能在单次前向传播中恢复整幅 4K 图像且保持空间连续性的方法。</p>
+<h2>创新点</h2>
+<ul>
+<li>提出 ScaleSR 和 SLR 模块，通过在内部网络中对齐尺度敏感操作与训练分辨率，结合滑动窗口自注意力与窗口匹配的噪声尺度条件，解决了训练与测试尺度不匹配问题，使模型能在单次前向传播中恢复整幅 4K 图像。</li>
+<li>引入 IVPM 训练策略，通过训练同一退化图像的重叠视图对并鼓励其在共享区域的低频预测一致，进一步提升了整幅图像的恢复质量。</li>
+<li>提出 VES 输出阶段技术，将一步预测的全局欧拉步推广为基于频率带和空间位置的自适应步长，以优化最终输出。</li>
+<li>实验表明 ScaleSR 在 512x512 到 4K 分辨率下均实现了领先的感知质量，且在 4096x4096 分辨率下比一步 VOSR 快 3.8 倍，在 12 项指标中的 11 项上得分更高，单 GPU 即可在单次前向传播中恢复 10240x10240 图像。</li>
+</ul>
+</article>
+    <article class="summary-article summary-topic-entry" id="summary-2612.01662" data-arxiv-id="2612.01662" data-status="ready">
+<h1>[2612.01662] Evaluating Super-Resolution Models for Real-World Sentinel-2 Applications: A Case Study</h1>
+<p><a href="https://arxiv.org/abs/2612.01662" rel="nofollow">arXiv 原文</a></p>
+<h2>一句话结论</h2>
+<p>本研究针对Sentinel-2卫星影像，通过适配16位单波段数据并评估基于Transformer和扩散模型的超分辨率方法，旨在解决开源卫星数据分辨率不足的问题，并验证其在下游任务中的实用性与可靠性。</p>
+<h2>解决的问题</h2>
+<p>开源卫星数据如Sentinel-2的空间分辨率较粗，无法满足精细尺度任务需求，且现有超分辨率模型主要面向8位RGB图像，难以直接处理具有16位表面反射率、多光谱波段及高动态范围的卫星科学数据，同时需避免产生违背物理现实的伪影以确保持续的科学可信度。</p>
+<h2>创新点</h2>
+<ul>
+<li>提出了一种波段无关的方法，将最先进的超分辨率模型适配用于处理16位单波段卫星影像，并解决了大瓦片的基于补丁的处理问题。</li>
+<li>针对遥感数据特性，详细阐述了适配超分辨率模型、评估指标及数据管道以支持16位高动态范围域的方法论。</li>
+<li>构建了综合基准测试，不仅评估了定量保真度（PSNR、SSIM）和感知质量（FID、NIQE），还通过下游田块边界检测任务验证了超分辨率作为预处理步骤的实际影响。</li>
+<li>聚焦于两个具有操作相关性的场景，即原生将Sentinel-2数据从20米上采样至10米以及从10米上采样至5米，以平衡质量增强与伪影最小化。</li>
+</ul>
+</article>
+    <article class="summary-article summary-topic-entry" id="summary-2612.01952" data-arxiv-id="2612.01952" data-status="ready">
+<h1>[2612.01952] Use What Helps, Ignore What Doesn&#x27;t: Utility-Aware One-Step Diffusion for Reference-Based Super-Resolution</h1>
+<p><a href="https://arxiv.org/abs/2612.01952" rel="nofollow">arXiv 原文</a></p>
+<h2>一句话结论</h2>
+<p>该论文提出了一种效用感知的一步扩散超分辨率模型 URefSR，通过定义参考效用指标并利用期望最大化算法进行两阶段训练，使模型能够自主判断参考图像的相关性，从而在提升相关参考图像利用效率的同时完全忽略无关参考图像。</p>
+<h2>解决的问题</h2>
+<p>现有基于参考图像的超分辨率方法存在参考坍缩现象，即模型输出主要依赖自身先验而非参考图像，导致即使参考图像高度相关甚至为真值时性能提升也微乎其微；同时，标准的无分类器引导机制无法区分参考图像的相关性，导致无关参考图像会进一步降低扩散模型输出质量，且现有方法缺乏对参考图像效用的量化评估及自适应利用机制。</p>
+<h2>创新点</h2>
+<ul>
+<li>定义了参考效用指标，将其量化为添加参考图像后输出质量相对于无参考图像输出的相对变化，揭示了现有扩散超分辨率方法在真实世界退化下的参考坍缩问题。</li>
+<li>提出了效用感知训练策略，将未标记候选参考图像的选择建模为隐变量问题，通过单步期望最大化算法推导出两阶段训练流程，使模型无需相关性标签即可通过损失差值自行评估候选参考图像的效用。</li>
+<li>开发了 URefSR 模型，这是首个接近目标效用曲线的参考超分辨率模型，其输出质量随参考图像相关性的增加而提升，且不会因无关参考图像而退化。</li>
+<li>在四个参考超分辨率基准测试中，URefSR 在大多数指标上优于当前最先进的方法，证明了该方法在提升参考图像利用率和鲁棒性方面的有效性。</li>
+</ul>
+</article>
     <article class="summary-article summary-topic-entry" id="summary-2611.40957" data-arxiv-id="2611.40957" data-status="ready">
 <h1>[2611.40957] OTTER: One-Step Teacher-Free Image Restoration via Nonparametric Score Distillation</h1>
 <p><a href="https://arxiv.org/abs/2611.40957" rel="nofollow">arXiv 原文</a></p>
@@ -287,6 +348,6 @@
 </article>
     </div>
   </main>
-  <script type="application/json" id="summary-catalog">{"papers":{"2401.01461":{"status":"ready","url":"notes/super-resolution.html#summary-2401.01461"},"2401.16468":{"status":"ready","url":"notes/super-resolution.html#summary-2401.16468"},"2403.14614":{"status":"ready","url":"notes/super-resolution.html#summary-2403.14614"},"2503.13074":{"status":"ready","url":"notes/super-resolution.html#summary-2503.13074"},"2505.18600":{"status":"ready","url":"notes/super-resolution.html#summary-2505.18600"},"2507.07105":{"status":"ready","url":"notes/super-resolution.html#summary-2507.07105"},"2603.05940":{"status":"ready","url":"notes/super-resolution.html#summary-2603.05940"},"2604.08172":{"status":"ready","url":"notes/super-resolution.html#summary-2604.08172"},"2605.12556":{"status":"ready","url":"notes/super-resolution.html#summary-2605.12556"},"2605.23264":{"status":"ready","url":"notes/super-resolution.html#summary-2605.23264"},"2606.16396":{"status":"ready","url":"notes/super-resolution.html#summary-2606.16396"},"2610.39617":{"status":"ready","url":"notes/super-resolution.html#summary-2610.39617"},"2611.16269":{"status":"ready","url":"notes/super-resolution.html#summary-2611.16269"},"2611.31506":{"status":"ready","url":"notes/super-resolution.html#summary-2611.31506"},"2611.32144":{"status":"ready","url":"notes/super-resolution.html#summary-2611.32144"},"2611.37728":{"status":"ready","url":"notes/super-resolution.html#summary-2611.37728"},"2611.40957":{"status":"ready","url":"notes/super-resolution.html#summary-2611.40957"},"2611.41664":{"status":"ready","url":"notes/super-resolution.html#summary-2611.41664"}},"topic":"Super Resolution","version":1}</script>
+  <script type="application/json" id="summary-catalog">{"papers":{"2401.01461":{"status":"ready","url":"notes/super-resolution.html#summary-2401.01461"},"2401.16468":{"status":"ready","url":"notes/super-resolution.html#summary-2401.16468"},"2403.14614":{"status":"ready","url":"notes/super-resolution.html#summary-2403.14614"},"2503.13074":{"status":"ready","url":"notes/super-resolution.html#summary-2503.13074"},"2505.18600":{"status":"ready","url":"notes/super-resolution.html#summary-2505.18600"},"2507.07105":{"status":"ready","url":"notes/super-resolution.html#summary-2507.07105"},"2603.05940":{"status":"ready","url":"notes/super-resolution.html#summary-2603.05940"},"2604.08172":{"status":"ready","url":"notes/super-resolution.html#summary-2604.08172"},"2605.12556":{"status":"ready","url":"notes/super-resolution.html#summary-2605.12556"},"2605.23264":{"status":"ready","url":"notes/super-resolution.html#summary-2605.23264"},"2606.16396":{"status":"ready","url":"notes/super-resolution.html#summary-2606.16396"},"2610.39617":{"status":"ready","url":"notes/super-resolution.html#summary-2610.39617"},"2611.16269":{"status":"ready","url":"notes/super-resolution.html#summary-2611.16269"},"2611.31506":{"status":"ready","url":"notes/super-resolution.html#summary-2611.31506"},"2611.32144":{"status":"ready","url":"notes/super-resolution.html#summary-2611.32144"},"2611.37728":{"status":"ready","url":"notes/super-resolution.html#summary-2611.37728"},"2611.40957":{"status":"ready","url":"notes/super-resolution.html#summary-2611.40957"},"2611.41664":{"status":"ready","url":"notes/super-resolution.html#summary-2611.41664"},"2612.00983":{"status":"ready","url":"notes/super-resolution.html#summary-2612.00983"},"2612.01466":{"status":"ready","url":"notes/super-resolution.html#summary-2612.01466"},"2612.01662":{"status":"ready","url":"notes/super-resolution.html#summary-2612.01662"},"2612.01952":{"status":"ready","url":"notes/super-resolution.html#summary-2612.01952"}},"topic":"Super Resolution","version":1}</script>
 </body>
 </html>
