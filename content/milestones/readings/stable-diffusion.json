@@ -1,0 +1,132 @@
+{
+  "family": "stable-diffusion",
+  "releases": {
+    "sd-1": {
+      "article_html": "<h1>[2112.10752] Stable Diffusion · Stable Diffusion 1.x</h1>\n<p>日期口径：1.x 官方公开发布日；1.5 只作代内变体，不虚构其精确日期。</p>\n<h2>一句话结论</h2>\n<p>把扩散过程移入压缩潜空间，使高质量文生图能在更有限的算力上运行。</p>\n<h2>解决的问题</h2>\n<p>直接在像素空间反复去噪开销高，需要保留图像细节而显著缩小扩散状态。</p>\n<h2>创新点</h2>\n<ul>\n<li>将感知压缩与语义生成分开，减少高分辨率扩散的计算负担。</li>\n</ul>\n<h2>文章精读</h2>\n<h3>版本</h3>\n<ul>\n<li><strong>Stable Diffusion 1.4</strong>：2022 年 8 月公开发布的 1.x 主线权重，采用 512 级图像训练。</li>\n<li><strong>Stable Diffusion 1.5</strong>：官方后续 1.x 检查点，由 1.2 继续训练；此处作为同代变体比较，不把 8 月 22 日当作 1.5 的发布日期。</li>\n</ul>\n<h3>训练数据</h3>\n<p>使用 LAION 图文数据及其高分辨率、美学筛选子集，逐阶段提高训练分辨率和图像质量。</p>\n<h3>VAE 结构</h3>\n<p>自编码器把 RGB 图像压缩为空间缩小 8 倍、4 通道的潜表示；扩散完成后解码回图像。</p>\n<h3>Text Encoder</h3>\n<p>冻结的 CLIP ViT-L/14 文本编码器，通过交叉注意力给去噪网络提供条件。</p>\n<h3>生成主体网络</h3>\n<p>潜空间 U-Net，卷积层处理局部结构，注意力与交叉注意力连接全局及文本条件。</p>\n<h3>训练 Trick</h3>\n<ul>\n<li>阶段性训练和文本条件随机丢弃支持 classifier-free guidance。</li>\n</ul>\n<h3>新提出的创新点</h3>\n<ul>\n<li>将感知压缩与语义生成分开，减少高分辨率扩散的计算负担。</li>\n</ul>\n<h3>局限性</h3>\n<ul>\n<li>无法稳定绘制可读文字，复杂的物体组合与空间关系容易出错，人物及面部也可能生成不正确。</li>\n<li>主要用英文描述训练，非英语提示的效果较弱；图像自编码器为有损压缩。<a href=\"https://github.com/CompVis/stable-diffusion/blob/main/Stable_Diffusion_v1_Model_Card.md#limitations-and-bias\" rel=\"nofollow\">官方模型卡</a></li>\n</ul>\n<h2>资料来源</h2>\n<ul>\n<li><a href=\"https://arxiv.org/abs/2112.10752\" rel=\"nofollow\">arxiv</a></li>\n<li><a href=\"https://stability.ai/news-updates/stable-diffusion-public-release\" rel=\"nofollow\">official_blog</a></li>\n<li><a href=\"https://github.com/CompVis/stable-diffusion\" rel=\"nofollow\">official_repository</a></li>\n<li><a href=\"https://github.com/CompVis/stable-diffusion/blob/main/Stable_Diffusion_v1_Model_Card.md\" rel=\"nofollow\">official_limitations</a></li>\n</ul>",
+      "fields_html": {
+        "Text Encoder": "<p>冻结的 CLIP ViT-L/14 文本编码器，通过交叉注意力给去噪网络提供条件。</p>",
+        "VAE 结构": "<p>自编码器把 RGB 图像压缩为空间缩小 8 倍、4 通道的潜表示；扩散完成后解码回图像。</p>",
+        "局限性": "<ul>\n<li>无法稳定绘制可读文字，复杂的物体组合与空间关系容易出错，人物及面部也可能生成不正确。</li>\n<li>主要用英文描述训练，非英语提示的效果较弱；图像自编码器为有损压缩。<a href=\"https://github.com/CompVis/stable-diffusion/blob/main/Stable_Diffusion_v1_Model_Card.md#limitations-and-bias\" rel=\"nofollow\">官方模型卡</a></li>\n</ul>",
+        "新提出的创新点": "<ul>\n<li>将感知压缩与语义生成分开，减少高分辨率扩散的计算负担。</li>\n</ul>",
+        "版本": "<ul>\n<li><strong>Stable Diffusion 1.4</strong>：2022 年 8 月公开发布的 1.x 主线权重，采用 512 级图像训练。</li>\n<li><strong>Stable Diffusion 1.5</strong>：官方后续 1.x 检查点，由 1.2 继续训练；此处作为同代变体比较，不把 8 月 22 日当作 1.5 的发布日期。</li>\n</ul>",
+        "生成主体网络": "<p>潜空间 U-Net，卷积层处理局部结构，注意力与交叉注意力连接全局及文本条件。</p>",
+        "训练 Trick": "<ul>\n<li>阶段性训练和文本条件随机丢弃支持 classifier-free guidance。</li>\n</ul>",
+        "训练数据": "<p>使用 LAION 图文数据及其高分辨率、美学筛选子集，逐阶段提高训练分辨率和图像质量。</p>"
+      },
+      "ready": true
+    },
+    "sd-2": {
+      "article_html": "<h1>[2211.24XXX] Stable Diffusion · Stable Diffusion 2.0</h1>\n<h2>一句话结论</h2>\n<p>第二代保留潜空间扩散路线，更换文本条件并扩展分辨率与专用生成任务。</p>\n<h2>解决的问题</h2>\n<p>基础生成之外，还需要在更高分辨率下保留语义，并支持结构控制、放大和修复。</p>\n<h2>创新点</h2>\n<ul>\n<li>OpenCLIP 条件与更高原生分辨率扩展了基础生成主线。</li>\n</ul>\n<h2>文章精读</h2>\n<h3>版本</h3>\n<ul>\n<li><strong>Stable Diffusion 2.0 Base</strong>：512 级文生图，使用 OpenCLIP 条件。</li>\n<li><strong>Stable Diffusion 2.0 768-v</strong>：768 级生成，采用 v-prediction。</li>\n<li><strong>Stable Diffusion 2 Depth-to-Image</strong>：以预测深度作为附加条件，支持保持结构的图像变化。</li>\n<li><strong>Stable Diffusion 2 Upscaler / Inpainting</strong>：官方同时提供放大和局部重绘的专用模型。</li>\n</ul>\n<h3>训练数据</h3>\n<p>使用经过过滤的 LAION 数据训练，官方发布说明强调新的数据处理与文本编码。</p>\n<h3>VAE 结构</h3>\n<p>/</p>\n<h3>Text Encoder</h3>\n<p>OpenCLIP 替代 1.x 的 CLIP 文本编码器。</p>\n<h3>生成主体网络</h3>\n<p>潜空间扩散 U-Net；768-v 与 512 Base 的预测目标不同。</p>\n<h3>训练 Trick</h3>\n<ul>\n<li>768 模型使用 v-prediction；专用模型引入深度、低分辨率图像或重绘条件。</li>\n</ul>\n<h3>新提出的创新点</h3>\n<ul>\n<li>OpenCLIP 条件与更高原生分辨率扩展了基础生成主线。</li>\n</ul>\n<h3>局限性</h3>\n<ul>\n<li>/</li>\n</ul>\n<h2>资料来源</h2>\n<ul>\n<li><a href=\"https://stability.ai/news-updates/stable-diffusion-v2-release\" rel=\"nofollow\">official_blog</a></li>\n</ul>",
+      "fields_html": {
+        "Text Encoder": "<p>OpenCLIP 替代 1.x 的 CLIP 文本编码器。</p>",
+        "VAE 结构": "<span class=\"milestone-value is-undisclosed\">/</span>",
+        "局限性": "<ul>\n<li>/</li>\n</ul>",
+        "新提出的创新点": "<ul>\n<li>OpenCLIP 条件与更高原生分辨率扩展了基础生成主线。</li>\n</ul>",
+        "版本": "<ul>\n<li><strong>Stable Diffusion 2.0 Base</strong>：512 级文生图，使用 OpenCLIP 条件。</li>\n<li><strong>Stable Diffusion 2.0 768-v</strong>：768 级生成，采用 v-prediction。</li>\n<li><strong>Stable Diffusion 2 Depth-to-Image</strong>：以预测深度作为附加条件，支持保持结构的图像变化。</li>\n<li><strong>Stable Diffusion 2 Upscaler / Inpainting</strong>：官方同时提供放大和局部重绘的专用模型。</li>\n</ul>",
+        "生成主体网络": "<p>潜空间扩散 U-Net；768-v 与 512 Base 的预测目标不同。</p>",
+        "训练 Trick": "<ul>\n<li>768 模型使用 v-prediction；专用模型引入深度、低分辨率图像或重绘条件。</li>\n</ul>",
+        "训练数据": "<p>使用经过过滤的 LAION 数据训练，官方发布说明强调新的数据处理与文本编码。</p>"
+      },
+      "ready": true
+    },
+    "sd-2-1": {
+      "article_html": "<h1>[2212.07XXX] Stable Diffusion · Stable Diffusion 2.1</h1>\n<h2>一句话结论</h2>\n<p>通过数据处理和继续训练修正 2.0 的部分生成表现，架构仍属于第二代。</p>\n<h2>解决的问题</h2>\n<p>训练数据筛选会改变模型可表达的主体和风格，需要与视觉质量一起调整。</p>\n<h2>创新点</h2>\n<ul>\n<li>用数据筛选调整和继续训练迭代同代模型。</li>\n</ul>\n<h2>文章精读</h2>\n<h3>版本</h3>\n<ul>\n<li><strong>Stable Diffusion 2.1 Base</strong>：512 级后续检查点，延续 2.0 架构。</li>\n<li><strong>Stable Diffusion 2.1 768</strong>：768 级后续检查点，主要更新训练数据过滤与生成表现。</li>\n</ul>\n<h3>训练数据</h3>\n<p>官方说明调整数据过滤策略并继续训练。</p>\n<h3>VAE 结构</h3>\n<p>/</p>\n<h3>Text Encoder</h3>\n<p>延续 2.0 的 OpenCLIP 条件编码。</p>\n<h3>生成主体网络</h3>\n<p>延续 2.0 潜空间扩散主干。</p>\n<h3>训练 Trick</h3>\n<ul>\n<li>/</li>\n</ul>\n<h3>新提出的创新点</h3>\n<ul>\n<li>用数据筛选调整和继续训练迭代同代模型。</li>\n</ul>\n<h3>局限性</h3>\n<ul>\n<li>/</li>\n</ul>\n<h2>资料来源</h2>\n<ul>\n<li><a href=\"https://stability.ai/news-updates/stablediffusion2-1-release7-dec-2022\" rel=\"nofollow\">official_blog</a></li>\n</ul>",
+      "fields_html": {
+        "Text Encoder": "<p>延续 2.0 的 OpenCLIP 条件编码。</p>",
+        "VAE 结构": "<span class=\"milestone-value is-undisclosed\">/</span>",
+        "局限性": "<ul>\n<li>/</li>\n</ul>",
+        "新提出的创新点": "<ul>\n<li>用数据筛选调整和继续训练迭代同代模型。</li>\n</ul>",
+        "版本": "<ul>\n<li><strong>Stable Diffusion 2.1 Base</strong>：512 级后续检查点，延续 2.0 架构。</li>\n<li><strong>Stable Diffusion 2.1 768</strong>：768 级后续检查点，主要更新训练数据过滤与生成表现。</li>\n</ul>",
+        "生成主体网络": "<p>延续 2.0 潜空间扩散主干。</p>",
+        "训练 Trick": "<ul>\n<li>/</li>\n</ul>",
+        "训练数据": "<p>官方说明调整数据过滤策略并继续训练。</p>"
+      },
+      "ready": true
+    },
+    "sd-3": {
+      "article_html": "<h1>[2403.03206] Stable Diffusion · Stable Diffusion 3 · API 上线</h1>\n<p>日期口径：官方 API 开放日；另明确记录预告日。</p>\n<h2>一句话结论</h2>\n<p>从 U-Net 转向多模态 Diffusion Transformer，用 rectified flow 统一学习图像与文本的生成关系。</p>\n<h2>解决的问题</h2>\n<p>复杂指令与文字绘制需要更充分的跨模态交互，也需要能随规模扩展的主干。</p>\n<h2>创新点</h2>\n<ul>\n<li>扩展 MMDiT 和流匹配，使架构更适合统一图文与规模扩展。</li>\n</ul>\n<h2>文章精读</h2>\n<h3>版本</h3>\n<ul>\n<li><strong>Stable Diffusion 3</strong>：官方 API 基础版本；2 月 22 日为预告，4 月 17 日为 API 开放。</li>\n<li><strong>Stable Diffusion 3 Turbo</strong>：同日开放的速度档，具体独立训练和结构差异：/。</li>\n</ul>\n<h3>训练数据</h3>\n<p>大规模图文数据经过过滤与重新描述；论文研究数据、模型规模和采样目标对高分辨率合成的影响。</p>\n<h3>VAE 结构</h3>\n<p>空间压缩 8 倍、16 通道的图像潜变量，增加每个潜空间位置的信息容量。</p>\n<h3>Text Encoder</h3>\n<p>CLIP-L、OpenCLIP-G 与 T5-XXL 三路文本编码。</p>\n<h3>生成主体网络</h3>\n<p>MMDiT 为文本和图像保留独立参数，再进行联合注意力；采用 rectified flow 建模噪声到图像的运输。</p>\n<h3>训练 Trick</h3>\n<ul>\n<li>研究时间步分布重加权以集中学习较有效的噪声阶段。</li>\n<li>图文各自变换与联合注意力兼顾模态特性和交互。</li>\n</ul>\n<h3>新提出的创新点</h3>\n<ul>\n<li>扩展 MMDiT 和流匹配，使架构更适合统一图文与规模扩展。</li>\n</ul>\n<h3>局限性</h3>\n<ul>\n<li>/</li>\n</ul>\n<h2>资料来源</h2>\n<ul>\n<li><a href=\"https://arxiv.org/abs/2403.03206\" rel=\"nofollow\">arxiv</a></li>\n<li><a href=\"https://stability.ai/news-updates/stable-diffusion-3\" rel=\"nofollow\">official_blog</a></li>\n<li><a href=\"https://stability.ai/news-updates/stable-diffusion-3-api\" rel=\"nofollow\">official_blog</a></li>\n</ul>",
+      "fields_html": {
+        "Text Encoder": "<p>CLIP-L、OpenCLIP-G 与 T5-XXL 三路文本编码。</p>",
+        "VAE 结构": "<p>空间压缩 8 倍、16 通道的图像潜变量，增加每个潜空间位置的信息容量。</p>",
+        "局限性": "<ul>\n<li>/</li>\n</ul>",
+        "新提出的创新点": "<ul>\n<li>扩展 MMDiT 和流匹配，使架构更适合统一图文与规模扩展。</li>\n</ul>",
+        "版本": "<ul>\n<li><strong>Stable Diffusion 3</strong>：官方 API 基础版本；2 月 22 日为预告，4 月 17 日为 API 开放。</li>\n<li><strong>Stable Diffusion 3 Turbo</strong>：同日开放的速度档，具体独立训练和结构差异：/。</li>\n</ul>",
+        "生成主体网络": "<p>MMDiT 为文本和图像保留独立参数，再进行联合注意力；采用 rectified flow 建模噪声到图像的运输。</p>",
+        "训练 Trick": "<ul>\n<li>研究时间步分布重加权以集中学习较有效的噪声阶段。</li>\n<li>图文各自变换与联合注意力兼顾模态特性和交互。</li>\n</ul>",
+        "训练数据": "<p>大规模图文数据经过过滤与重新描述；论文研究数据、模型规模和采样目标对高分辨率合成的影响。</p>"
+      },
+      "ready": true
+    },
+    "sd-3-5-large": {
+      "article_html": "<h1>[2410.22XXX] Stable Diffusion · Stable Diffusion 3.5 Large</h1>\n<h2>一句话结论</h2>\n<p>用更稳定的 MMDiT 训练与独立速度档，改善第三代模型的质量和定制体验。</p>\n<h2>解决的问题</h2>\n<p>扩大模型和进行下游微调时，需要兼顾训练稳定性、输出多样性与推理成本。</p>\n<h2>创新点</h2>\n<ul>\n<li>在高质量基础模型之外提供明确的少步速度变体。</li>\n</ul>\n<h2>文章精读</h2>\n<h3>版本</h3>\n<ul>\n<li><strong>Stable Diffusion 3.5 Large</strong>：8.1B 模型，面向高质量与可定制性。</li>\n<li><strong>Stable Diffusion 3.5 Large Turbo</strong>：Large 的少步蒸馏版本，4 步生成以降低延迟。</li>\n</ul>\n<h3>训练数据</h3>\n<p>官方模型卡说明使用合成数据和过滤后的公开数据。</p>\n<h3>VAE 结构</h3>\n<p>官方参考实现使用 16 通道 VAE 解码器，去掉 post-quant convolution；同一仓库明确列出该版本权重及对应推理入口。<a href=\"https://github.com/Stability-AI/sd3.5\" rel=\"nofollow\">Stability AI 官方参考实现</a></p>\n<h3>Text Encoder</h3>\n<p>CLIP-L、OpenCLIP-G、T5-XXL 三个固定文本编码器。</p>\n<h3>生成主体网络</h3>\n<p>8.1B MMDiT；引入 QK normalization 以改善注意力训练稳定性。</p>\n<h3>训练 Trick</h3>\n<ul>\n<li>QK normalization 稳定训练与微调。</li>\n<li>Turbo 通过蒸馏缩短到 4 步。</li>\n</ul>\n<h3>新提出的创新点</h3>\n<ul>\n<li>在高质量基础模型之外提供明确的少步速度变体。</li>\n</ul>\n<h3>局限性</h3>\n<ul>\n<li>官方说明在提示不充分时，较大的生成多样性也可能带来不确定性和审美变化。</li>\n</ul>\n<h2>资料来源</h2>\n<ul>\n<li><a href=\"https://stability.ai/news-updates/introducing-stable-diffusion-3-5\" rel=\"nofollow\">official_blog</a></li>\n<li><a href=\"https://huggingface.co/stabilityai/stable-diffusion-3.5-large\" rel=\"nofollow\">official_model_page</a></li>\n<li><a href=\"https://github.com/Stability-AI/sd3.5\" rel=\"nofollow\">official_repository</a></li>\n</ul>\n<h2>补充资料（2026-09-16）</h2>\n<ul>\n<li><a href=\"https://github.com/Stability-AI/sd3.5\" rel=\"nofollow\">资料 1</a></li>\n<li><a href=\"https://stability.ai/news-updates/introducing-stable-diffusion-3-5\" rel=\"nofollow\">资料 2</a></li>\n<li><a href=\"https://huggingface.co/stabilityai/stable-diffusion-3.5-large\" rel=\"nofollow\">资料 3</a></li>\n</ul>",
+      "fields_html": {
+        "Text Encoder": "<p>CLIP-L、OpenCLIP-G、T5-XXL 三个固定文本编码器。</p>",
+        "VAE 结构": "<p>官方参考实现使用 16 通道 VAE 解码器，去掉 post-quant convolution；同一仓库明确列出该版本权重及对应推理入口。<a href=\"https://github.com/Stability-AI/sd3.5\" rel=\"nofollow\">Stability AI 官方参考实现</a></p>",
+        "局限性": "<ul>\n<li>官方说明在提示不充分时，较大的生成多样性也可能带来不确定性和审美变化。</li>\n</ul>",
+        "新提出的创新点": "<ul>\n<li>在高质量基础模型之外提供明确的少步速度变体。</li>\n</ul>",
+        "版本": "<ul>\n<li><strong>Stable Diffusion 3.5 Large</strong>：8.1B 模型，面向高质量与可定制性。</li>\n<li><strong>Stable Diffusion 3.5 Large Turbo</strong>：Large 的少步蒸馏版本，4 步生成以降低延迟。</li>\n</ul>",
+        "生成主体网络": "<p>8.1B MMDiT；引入 QK normalization 以改善注意力训练稳定性。</p>",
+        "训练 Trick": "<ul>\n<li>QK normalization 稳定训练与微调。</li>\n<li>Turbo 通过蒸馏缩短到 4 步。</li>\n</ul>",
+        "训练数据": "<p>官方模型卡说明使用合成数据和过滤后的公开数据。</p>"
+      },
+      "ready": true
+    },
+    "sd-3-5-medium": {
+      "article_html": "<h1>[2410.29XXX] Stable Diffusion · Stable Diffusion 3.5 Medium</h1>\n<h2>一句话结论</h2>\n<p>以不同规模与 MMDiT-X 结构提供第三代的中型部署档。</p>\n<h2>解决的问题</h2>\n<p>较小模型需要在显存成本、语义表达和不同输出分辨率之间取舍。</p>\n<h2>创新点</h2>\n<ul>\n<li>在 3.5 主线中提供中型网络和更灵活的分辨率档位。</li>\n</ul>\n<h2>文章精读</h2>\n<h3>版本</h3>\n<ul>\n<li><strong>Stable Diffusion 3.5 Medium</strong>：2.5B MMDiT-X，面向较低资源部署，支持从约 0.25 到 2 百万像素的生成范围。</li>\n</ul>\n<h3>训练数据</h3>\n<p>包含合成数据及经过筛选的公开数据；Medium 的训练分布与 Large 不同，官方未在该模型卡公开规模或完整配比。<a href=\"https://huggingface.co/stabilityai/stable-diffusion-3.5-medium\" rel=\"nofollow\">官方模型卡</a></p>\n<h3>VAE 结构</h3>\n<p>官方参考实现使用 16 通道 VAE 解码器，去掉 post-quant convolution；同一仓库明确列出该版本权重及对应推理入口。<a href=\"https://github.com/Stability-AI/sd3.5\" rel=\"nofollow\">Stability AI 官方参考实现</a></p>\n<h3>Text Encoder</h3>\n<p>CLIP-L、OpenCLIP-G 与 T5-XXL 条件编码。</p>\n<h3>生成主体网络</h3>\n<p>2.5B MMDiT-X；区别于 Large 的模型规模与主干配置。</p>\n<h3>训练 Trick</h3>\n<p>QK normalization 稳定训练；分辨率按 256→512→768→1024→1440 渐进提升，最后混合多尺度训练；扩大位置嵌入范围，并随机裁剪位置嵌入以增强对分辨率和宽高比的适应性。<a href=\"https://huggingface.co/stabilityai/stable-diffusion-3.5-medium\" rel=\"nofollow\">官方 Implementation Details</a></p>\n<h3>新提出的创新点</h3>\n<ul>\n<li>在 3.5 主线中提供中型网络和更灵活的分辨率档位。</li>\n</ul>\n<h3>局限性</h3>\n<p>T5 提示词超过 256 tokens 时可能出现图像边缘伪影；与 Large 的训练分布不同，同一提示词不保证相同响应，官方建议用 Skip Layer Guidance 改善结构和人体一致性。<a href=\"https://huggingface.co/stabilityai/stable-diffusion-3.5-medium\" rel=\"nofollow\">官方 Usage &amp; Limitations</a></p>\n<h2>资料来源</h2>\n<ul>\n<li><a href=\"https://stability.ai/news-updates/introducing-stable-diffusion-3-5\" rel=\"nofollow\">official_blog</a></li>\n<li><a href=\"https://huggingface.co/stabilityai/stable-diffusion-3.5-medium\" rel=\"nofollow\">official_model_page</a></li>\n</ul>\n<h2>补充资料（2026-09-16）</h2>\n<ul>\n<li><a href=\"https://huggingface.co/stabilityai/stable-diffusion-3.5-medium\" rel=\"nofollow\">资料 1</a></li>\n<li><a href=\"https://github.com/Stability-AI/sd3.5\" rel=\"nofollow\">资料 2</a></li>\n<li><a href=\"https://stability.ai/news-updates/introducing-stable-diffusion-3-5\" rel=\"nofollow\">资料 3</a></li>\n</ul>",
+      "fields_html": {
+        "Text Encoder": "<p>CLIP-L、OpenCLIP-G 与 T5-XXL 条件编码。</p>",
+        "VAE 结构": "<p>官方参考实现使用 16 通道 VAE 解码器，去掉 post-quant convolution；同一仓库明确列出该版本权重及对应推理入口。<a href=\"https://github.com/Stability-AI/sd3.5\" rel=\"nofollow\">Stability AI 官方参考实现</a></p>",
+        "局限性": "<p>T5 提示词超过 256 tokens 时可能出现图像边缘伪影；与 Large 的训练分布不同，同一提示词不保证相同响应，官方建议用 Skip Layer Guidance 改善结构和人体一致性。<a href=\"https://huggingface.co/stabilityai/stable-diffusion-3.5-medium\" rel=\"nofollow\">官方 Usage &amp; Limitations</a></p>",
+        "新提出的创新点": "<ul>\n<li>在 3.5 主线中提供中型网络和更灵活的分辨率档位。</li>\n</ul>",
+        "版本": "<ul>\n<li><strong>Stable Diffusion 3.5 Medium</strong>：2.5B MMDiT-X，面向较低资源部署，支持从约 0.25 到 2 百万像素的生成范围。</li>\n</ul>",
+        "生成主体网络": "<p>2.5B MMDiT-X；区别于 Large 的模型规模与主干配置。</p>",
+        "训练 Trick": "<p>QK normalization 稳定训练；分辨率按 256→512→768→1024→1440 渐进提升，最后混合多尺度训练；扩大位置嵌入范围，并随机裁剪位置嵌入以增强对分辨率和宽高比的适应性。<a href=\"https://huggingface.co/stabilityai/stable-diffusion-3.5-medium\" rel=\"nofollow\">官方 Implementation Details</a></p>",
+        "训练数据": "<p>包含合成数据及经过筛选的公开数据；Medium 的训练分布与 Large 不同，官方未在该模型卡公开规模或完整配比。<a href=\"https://huggingface.co/stabilityai/stable-diffusion-3.5-medium\" rel=\"nofollow\">官方模型卡</a></p>"
+      },
+      "ready": true
+    },
+    "sd-3-medium": {
+      "article_html": "<h1>[2406.12XXX] Stable Diffusion · Stable Diffusion 3 Medium</h1>\n<h2>一句话结论</h2>\n<p>将第三代 MMDiT 主线落实为可本地运行的中型权重。</p>\n<h2>解决的问题</h2>\n<p>API 上线不等于可获取权重，本地部署需要独立的模型发布节点。</p>\n<h2>创新点</h2>\n<ul>\n<li>以中等规模权重提供本地第三代生成能力。</li>\n</ul>\n<h2>文章精读</h2>\n<h3>版本</h3>\n<ul>\n<li><strong>Stable Diffusion 3 Medium</strong>：公开的 2B 权重档，面向本地运行与定制；与 API 服务版本分开记录。</li>\n</ul>\n<h3>训练数据</h3>\n<p>合成数据与经过筛选的公开数据；预训练使用 10 亿张图像，微调包括 3000 万张高质量美学图像及 300 万张偏好数据图像。<a href=\"https://huggingface.co/stabilityai/stable-diffusion-3-medium-diffusers\" rel=\"nofollow\">官方模型卡</a></p>\n<h3>VAE 结构</h3>\n<p>官方参考实现使用 16 通道 VAE 解码器，去掉 post-quant convolution；同一仓库明确列出该版本权重及对应推理入口。<a href=\"https://github.com/Stability-AI/sd3.5\" rel=\"nofollow\">Stability AI 官方参考实现</a></p>\n<h3>Text Encoder</h3>\n<p>CLIP-L、OpenCLIP-G 和 T5-XXL 三路条件。</p>\n<h3>生成主体网络</h3>\n<p>2B MMDiT，属于 SD3 的 rectified flow 路线。</p>\n<h3>训练 Trick</h3>\n<ul>\n<li>/</li>\n</ul>\n<h3>新提出的创新点</h3>\n<ul>\n<li>以中等规模权重提供本地第三代生成能力。</li>\n</ul>\n<h3>局限性</h3>\n<p>并非以真实还原人物或事件为训练目标；仍可能产生不准确或带偏见的内容，官方安全测试主要覆盖英语。<a href=\"https://huggingface.co/stabilityai/stable-diffusion-3-medium-diffusers\" rel=\"nofollow\">官方模型卡</a></p>\n<h2>资料来源</h2>\n<ul>\n<li><a href=\"https://stability.ai/news-updates/stable-diffusion-3-medium\" rel=\"nofollow\">official_blog</a></li>\n</ul>\n<h2>补充资料（2026-09-16）</h2>\n<ul>\n<li><a href=\"https://huggingface.co/stabilityai/stable-diffusion-3-medium-diffusers\" rel=\"nofollow\">资料 1</a></li>\n<li><a href=\"https://github.com/Stability-AI/sd3.5\" rel=\"nofollow\">资料 2</a></li>\n<li><a href=\"https://stability.ai/news-updates/stable-diffusion-3-medium\" rel=\"nofollow\">资料 3</a></li>\n</ul>",
+      "fields_html": {
+        "Text Encoder": "<p>CLIP-L、OpenCLIP-G 和 T5-XXL 三路条件。</p>",
+        "VAE 结构": "<p>官方参考实现使用 16 通道 VAE 解码器，去掉 post-quant convolution；同一仓库明确列出该版本权重及对应推理入口。<a href=\"https://github.com/Stability-AI/sd3.5\" rel=\"nofollow\">Stability AI 官方参考实现</a></p>",
+        "局限性": "<p>并非以真实还原人物或事件为训练目标；仍可能产生不准确或带偏见的内容，官方安全测试主要覆盖英语。<a href=\"https://huggingface.co/stabilityai/stable-diffusion-3-medium-diffusers\" rel=\"nofollow\">官方模型卡</a></p>",
+        "新提出的创新点": "<ul>\n<li>以中等规模权重提供本地第三代生成能力。</li>\n</ul>",
+        "版本": "<ul>\n<li><strong>Stable Diffusion 3 Medium</strong>：公开的 2B 权重档，面向本地运行与定制；与 API 服务版本分开记录。</li>\n</ul>",
+        "生成主体网络": "<p>2B MMDiT，属于 SD3 的 rectified flow 路线。</p>",
+        "训练 Trick": "<ul>\n<li>/</li>\n</ul>",
+        "训练数据": "<p>合成数据与经过筛选的公开数据；预训练使用 10 亿张图像，微调包括 3000 万张高质量美学图像及 300 万张偏好数据图像。<a href=\"https://huggingface.co/stabilityai/stable-diffusion-3-medium-diffusers\" rel=\"nofollow\">官方模型卡</a></p>"
+      },
+      "ready": true
+    },
+    "sdxl": {
+      "article_html": "<h1>[2307.01952] Stable Diffusion · SDXL 1.0</h1>\n<h2>一句话结论</h2>\n<p>扩展 U-Net、文本条件与分辨率条件，使潜空间扩散更适合高分辨率和多种宽高比。</p>\n<h2>解决的问题</h2>\n<p>放大旧模型容易暴露裁切和比例偏差，需要让训练时的图像尺寸、裁切位置进入条件。</p>\n<h2>创新点</h2>\n<ul>\n<li>把数据预处理中的尺寸和裁切信息显式作为生成条件。</li>\n<li>Base 与 Refiner 分工，且基础模型不依赖 Refiner 才能出图。</li>\n</ul>\n<h2>文章精读</h2>\n<h3>版本</h3>\n<ul>\n<li><strong>SDXL 1.0 Base</strong>：1024 级基础生成模型，可独立完成生成。</li>\n<li><strong>SDXL 1.0 Refiner</strong>：可选的低噪声精修模型，接续 Base 潜变量细化图像。</li>\n</ul>\n<h3>训练数据</h3>\n<p>高质量图文数据按多分辨率、多宽高比训练，并区分基础模型与精修阶段。</p>\n<h3>VAE 结构</h3>\n<p>沿用潜空间自编码器路线，改进训练以提高重建质量。</p>\n<h3>Text Encoder</h3>\n<p>CLIP ViT-L 与 OpenCLIP ViT-bigG 双编码器；序列特征与 pooled 文本特征共同提供条件。</p>\n<h3>生成主体网络</h3>\n<p>显著增大的 U-Net；Base 负责主要生成，可选 Refiner 在低噪声阶段细化局部。</p>\n<h3>训练 Trick</h3>\n<ul>\n<li>原始尺寸、裁切坐标和目标尺寸的 micro-conditioning 减少训练裁切偏差。</li>\n<li>多宽高比训练与分阶段精修改善高分辨率输出。</li>\n</ul>\n<h3>新提出的创新点</h3>\n<ul>\n<li>把数据预处理中的尺寸和裁切信息显式作为生成条件。</li>\n<li>Base 与 Refiner 分工，且基础模型不依赖 Refiner 才能出图。</li>\n</ul>\n<h3>局限性</h3>\n<ul>\n<li>仍不能可靠绘制可读文字，复杂物体组合和空间关系具有困难；人物与面部可能失真。</li>\n<li>尚未达到完全照片级真实感，自编码器仍会造成信息损失。<a href=\"https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0#limitations\" rel=\"nofollow\">官方模型卡</a></li>\n</ul>\n<h2>资料来源</h2>\n<ul>\n<li><a href=\"https://arxiv.org/abs/2307.01952\" rel=\"nofollow\">arxiv</a></li>\n<li><a href=\"https://stability.ai/news-updates/stable-diffusion-sdxl-1-announcement\" rel=\"nofollow\">official_blog</a></li>\n<li><a href=\"https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0\" rel=\"nofollow\">official_limitations</a></li>\n</ul>",
+      "fields_html": {
+        "Text Encoder": "<p>CLIP ViT-L 与 OpenCLIP ViT-bigG 双编码器；序列特征与 pooled 文本特征共同提供条件。</p>",
+        "VAE 结构": "<p>沿用潜空间自编码器路线，改进训练以提高重建质量。</p>",
+        "局限性": "<ul>\n<li>仍不能可靠绘制可读文字，复杂物体组合和空间关系具有困难；人物与面部可能失真。</li>\n<li>尚未达到完全照片级真实感，自编码器仍会造成信息损失。<a href=\"https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0#limitations\" rel=\"nofollow\">官方模型卡</a></li>\n</ul>",
+        "新提出的创新点": "<ul>\n<li>把数据预处理中的尺寸和裁切信息显式作为生成条件。</li>\n<li>Base 与 Refiner 分工，且基础模型不依赖 Refiner 才能出图。</li>\n</ul>",
+        "版本": "<ul>\n<li><strong>SDXL 1.0 Base</strong>：1024 级基础生成模型，可独立完成生成。</li>\n<li><strong>SDXL 1.0 Refiner</strong>：可选的低噪声精修模型，接续 Base 潜变量细化图像。</li>\n</ul>",
+        "生成主体网络": "<p>显著增大的 U-Net；Base 负责主要生成，可选 Refiner 在低噪声阶段细化局部。</p>",
+        "训练 Trick": "<ul>\n<li>原始尺寸、裁切坐标和目标尺寸的 micro-conditioning 减少训练裁切偏差。</li>\n<li>多宽高比训练与分阶段精修改善高分辨率输出。</li>\n</ul>",
+        "训练数据": "<p>高质量图文数据按多分辨率、多宽高比训练，并区分基础模型与精修阶段。</p>"
+      },
+      "ready": true
+    },
+    "sdxl-turbo": {
+      "article_html": "<h1>[2311.17042] Stable Diffusion · SDXL Turbo / SD-Turbo</h1>\n<h2>一句话结论</h2>\n<p>用对抗式扩散蒸馏把多步生成压到极少步骤，同时保留教师模型的视觉先验。</p>\n<h2>解决的问题</h2>\n<p>多步扩散的交互延迟较高，单纯减少采样步数会损失质量。</p>\n<h2>创新点</h2>\n<ul>\n<li>将扩散蒸馏的语义先验与对抗训练的锐利细节结合。</li>\n</ul>\n<h2>文章精读</h2>\n<h3>版本</h3>\n<ul>\n<li><strong>SDXL Turbo</strong>：由 SDXL 蒸馏的 ADD 模型，面向 1–4 步快速生成。</li>\n<li><strong>SD-Turbo</strong>：同一官方加速路线下由 SD 2.1 蒸馏的较小模型，并非 SDXL 检查点。 此节点日对应 SDXL Turbo 公告，不据此推定 SD-Turbo 的精确发布日。</li>\n</ul>\n<h3>训练数据</h3>\n<p>/</p>\n<h3>VAE 结构</h3>\n<p>SDXL-Turbo：AutoencoderKL，4 通道潜变量，通道配置 [128,256,512,512]，scaling_factor=0.13025。<a href=\"https://huggingface.co/stabilityai/sdxl-turbo/blob/main/vae/config.json\" rel=\"nofollow\">官方配置</a></p>\n<p>SD-Turbo：同为 4 通道 AutoencoderKL，scaling_factor=0.18215；两者的 VAE 配置不可混用。<a href=\"https://huggingface.co/stabilityai/sd-turbo/blob/main/vae/config.json\" rel=\"nofollow\">官方配置</a></p>\n<h3>Text Encoder</h3>\n<p>SDXL-Turbo 使用双 CLIP 文本编码器：CLIPTextModel（768 隐藏维）与 CLIPTextModelWithProjection（1280 隐藏维），上下文均为 77 tokens。<a href=\"https://huggingface.co/stabilityai/sdxl-turbo/blob/main/text_encoder/config.json\" rel=\"nofollow\">编码器 1</a>、<a href=\"https://huggingface.co/stabilityai/sdxl-turbo/blob/main/text_encoder_2/config.json\" rel=\"nofollow\">编码器 2</a></p>\n<p>SD-Turbo 使用单 CLIPTextModel，1024 隐藏维、23 层、77 tokens。<a href=\"https://huggingface.co/stabilityai/sd-turbo/blob/main/text_encoder/config.json\" rel=\"nofollow\">官方配置</a></p>\n<h3>生成主体网络</h3>\n<p>学生沿用对应教师的潜空间扩散结构；SDXL Turbo 与 SD-Turbo 分别来自不同教师。</p>\n<h3>训练 Trick</h3>\n<ul>\n<li>ADD 联合扩散教师监督与对抗损失，使学生在少步采样下仍产生清晰图像。</li>\n</ul>\n<h3>新提出的创新点</h3>\n<ul>\n<li>将扩散蒸馏的语义先验与对抗训练的锐利细节结合。</li>\n</ul>\n<h3>局限性</h3>\n<ul>\n<li>SDXL Turbo 与 SD-Turbo 均不能可靠绘制可读文字，人物及面部可能失真，自编码器仍为有损压缩；官方以 512×512 为首选生成尺度。<a href=\"https://huggingface.co/stabilityai/sdxl-turbo#limitations\" rel=\"nofollow\">SDXL Turbo 模型卡</a></li>\n<li>SD-Turbo 的图像质量和提示对齐弱于 SDXL Turbo。<a href=\"https://huggingface.co/stabilityai/sd-turbo#limitations\" rel=\"nofollow\">SD-Turbo 模型卡</a></li>\n</ul>\n<h2>资料来源</h2>\n<ul>\n<li><a href=\"https://arxiv.org/abs/2311.17042\" rel=\"nofollow\">arxiv</a></li>\n<li><a href=\"https://stability.ai/news-updates/stability-ai-sdxl-turbo\" rel=\"nofollow\">official_blog</a></li>\n<li><a href=\"https://huggingface.co/stabilityai/sdxl-turbo\" rel=\"nofollow\">official_model_page</a></li>\n<li><a href=\"https://huggingface.co/stabilityai/sd-turbo\" rel=\"nofollow\">official_model_page</a></li>\n</ul>\n<h2>补充资料（2026-09-16）</h2>\n<ul>\n<li><a href=\"https://huggingface.co/stabilityai/sdxl-turbo/blob/main/vae/config.json\" rel=\"nofollow\">资料 1</a></li>\n<li><a href=\"https://huggingface.co/stabilityai/sd-turbo/blob/main/vae/config.json\" rel=\"nofollow\">资料 2</a></li>\n<li><a href=\"https://huggingface.co/stabilityai/sdxl-turbo/blob/main/text_encoder/config.json\" rel=\"nofollow\">资料 3</a></li>\n<li><a href=\"https://huggingface.co/stabilityai/sdxl-turbo/blob/main/text_encoder_2/config.json\" rel=\"nofollow\">资料 4</a></li>\n<li><a href=\"https://huggingface.co/stabilityai/sd-turbo/blob/main/text_encoder/config.json\" rel=\"nofollow\">资料 5</a></li>\n<li><a href=\"https://arxiv.org/abs/2311.17042\" rel=\"nofollow\">资料 6</a></li>\n<li><a href=\"https://stability.ai/news-updates/stability-ai-sdxl-turbo\" rel=\"nofollow\">资料 7</a></li>\n<li><a href=\"https://huggingface.co/stabilityai/sdxl-turbo\" rel=\"nofollow\">资料 8</a></li>\n<li><a href=\"https://huggingface.co/stabilityai/sd-turbo\" rel=\"nofollow\">资料 9</a></li>\n</ul>",
+      "fields_html": {
+        "Text Encoder": "<p>SDXL-Turbo 使用双 CLIP 文本编码器：CLIPTextModel（768 隐藏维）与 CLIPTextModelWithProjection（1280 隐藏维），上下文均为 77 tokens。<a href=\"https://huggingface.co/stabilityai/sdxl-turbo/blob/main/text_encoder/config.json\" rel=\"nofollow\">编码器 1</a>、<a href=\"https://huggingface.co/stabilityai/sdxl-turbo/blob/main/text_encoder_2/config.json\" rel=\"nofollow\">编码器 2</a></p>\n<p>SD-Turbo 使用单 CLIPTextModel，1024 隐藏维、23 层、77 tokens。<a href=\"https://huggingface.co/stabilityai/sd-turbo/blob/main/text_encoder/config.json\" rel=\"nofollow\">官方配置</a></p>",
+        "VAE 结构": "<p>SDXL-Turbo：AutoencoderKL，4 通道潜变量，通道配置 [128,256,512,512]，scaling_factor=0.13025。<a href=\"https://huggingface.co/stabilityai/sdxl-turbo/blob/main/vae/config.json\" rel=\"nofollow\">官方配置</a></p>\n<p>SD-Turbo：同为 4 通道 AutoencoderKL，scaling_factor=0.18215；两者的 VAE 配置不可混用。<a href=\"https://huggingface.co/stabilityai/sd-turbo/blob/main/vae/config.json\" rel=\"nofollow\">官方配置</a></p>",
+        "局限性": "<ul>\n<li>SDXL Turbo 与 SD-Turbo 均不能可靠绘制可读文字，人物及面部可能失真，自编码器仍为有损压缩；官方以 512×512 为首选生成尺度。<a href=\"https://huggingface.co/stabilityai/sdxl-turbo#limitations\" rel=\"nofollow\">SDXL Turbo 模型卡</a></li>\n<li>SD-Turbo 的图像质量和提示对齐弱于 SDXL Turbo。<a href=\"https://huggingface.co/stabilityai/sd-turbo#limitations\" rel=\"nofollow\">SD-Turbo 模型卡</a></li>\n</ul>",
+        "新提出的创新点": "<ul>\n<li>将扩散蒸馏的语义先验与对抗训练的锐利细节结合。</li>\n</ul>",
+        "版本": "<ul>\n<li><strong>SDXL Turbo</strong>：由 SDXL 蒸馏的 ADD 模型，面向 1–4 步快速生成。</li>\n<li><strong>SD-Turbo</strong>：同一官方加速路线下由 SD 2.1 蒸馏的较小模型，并非 SDXL 检查点。 此节点日对应 SDXL Turbo 公告，不据此推定 SD-Turbo 的精确发布日。</li>\n</ul>",
+        "生成主体网络": "<p>学生沿用对应教师的潜空间扩散结构；SDXL Turbo 与 SD-Turbo 分别来自不同教师。</p>",
+        "训练 Trick": "<ul>\n<li>ADD 联合扩散教师监督与对抗损失，使学生在少步采样下仍产生清晰图像。</li>\n</ul>",
+        "训练数据": "<span class=\"milestone-value is-undisclosed\">/</span>"
+      },
+      "ready": true
+    }
+  },
+  "version": 1
+}

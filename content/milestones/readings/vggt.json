@@ -1,0 +1,34 @@
+{
+  "family": "vggt",
+  "releases": {
+    "vggt": {
+      "article_html": "<h1>[2503.11651] VGGT · VGGT</h1>\n<p>日期口径：原始论文首次提交日；Commercial 增发日期在变体中单列。</p>\n<h2>一句话结论</h2>\n<p>用单次前馈网络联合恢复多视图几何，将传统重建流程中的多种估计任务共享建模。</p>\n<h2>解决的问题</h2>\n<p>相机、深度和对应关系互相依赖，独立估计再优化会增加复杂度和计算成本。</p>\n<h2>创新点</h2>\n<ul>\n<li>帧内与跨帧注意力交替，让局部图像特征直接交换多视图几何信息。</li>\n<li>多任务监督共享主干，避免将几何估计拆成独立模型。</li>\n</ul>\n<h2>文章精读</h2>\n<h3>版本</h3>\n<ul>\n<li><strong>VGGT-1B</strong>：原始前馈几何模型，同时预测相机、深度、点图与轨迹；论文模型总规模约 1.2B。</li>\n<li><strong>VGGT-1B-Commercial</strong>：官方于 2025 年 7 月 29 日增发的检查点，声明性能与原版本近似；具体结构变化：/。</li>\n</ul>\n<h3>训练数据</h3>\n<p>混合真实与合成几何数据，包括 Co3Dv2、BlendMVS、DL3DV、MegaDepth、ScanNet、Hypersim 等；监督来自传感器、渲染和 SfM。</p>\n<h3>VAE 结构</h3>\n<p>不适用：直接从图像预测几何属性，不是潜空间生成模型。 <a href=\"https://github.com/facebookresearch/vggt\" rel=\"nofollow\">官方资料</a>.</p>\n<h3>Text Encoder</h3>\n<p>不适用：核心重建网络以图像为输入，不依赖文本条件编码器。 <a href=\"https://github.com/facebookresearch/vggt\" rel=\"nofollow\">官方资料</a>.</p>\n<h3>生成主体网络</h3>\n<p>DINOv2 图像 token 加相机及寄存器 token，交替执行帧内与全局注意力，再由任务头预测相机、深度、点图和跟踪特征。这里是几何估计网络，不是扩散生成器。</p>\n<h3>训练 Trick</h3>\n<ul>\n<li>联合相机、深度、三维点和跟踪损失；对真值坐标统一尺度。</li>\n<li>随机抽取不同数量帧、宽高比和图像增强，训练可变长度输入。</li>\n</ul>\n<h3>新提出的创新点</h3>\n<ul>\n<li>帧内与跨帧注意力交替，让局部图像特征直接交换多视图几何信息。</li>\n<li>多任务监督共享主干，避免将几何估计拆成独立模型。</li>\n</ul>\n<h3>局限性</h3>\n<ul>\n<li>原始模型不支持鱼眼和全景图像；输入发生极端旋转时，重建效果下降。</li>\n<li>能处理轻微非刚性运动，但在大幅非刚性形变场景中会失败。<a href=\"https://arxiv.org/pdf/2503.11651#page=10\" rel=\"nofollow\">原论文第 5 节</a></li>\n</ul>\n<h2>资料来源</h2>\n<ul>\n<li><a href=\"https://arxiv.org/abs/2503.11651\" rel=\"nofollow\">arxiv</a></li>\n<li><a href=\"https://github.com/facebookresearch/vggt\" rel=\"nofollow\">official_repository</a></li>\n<li><a href=\"https://arxiv.org/pdf/2503.11651\" rel=\"nofollow\">official_limitations</a></li>\n</ul>\n<h2>补充资料（2026-09-16）</h2>\n<ul>\n<li><a href=\"https://github.com/facebookresearch/vggt\" rel=\"nofollow\">资料 1</a></li>\n<li><a href=\"https://arxiv.org/abs/2503.11651\" rel=\"nofollow\">资料 2</a></li>\n</ul>",
+      "fields_html": {
+        "Text Encoder": "<p>不适用：核心重建网络以图像为输入，不依赖文本条件编码器。 <a href=\"https://github.com/facebookresearch/vggt\" rel=\"nofollow\">官方资料</a>.</p>",
+        "VAE 结构": "<p>不适用：直接从图像预测几何属性，不是潜空间生成模型。 <a href=\"https://github.com/facebookresearch/vggt\" rel=\"nofollow\">官方资料</a>.</p>",
+        "局限性": "<ul>\n<li>原始模型不支持鱼眼和全景图像；输入发生极端旋转时，重建效果下降。</li>\n<li>能处理轻微非刚性运动，但在大幅非刚性形变场景中会失败。<a href=\"https://arxiv.org/pdf/2503.11651#page=10\" rel=\"nofollow\">原论文第 5 节</a></li>\n</ul>",
+        "新提出的创新点": "<ul>\n<li>帧内与跨帧注意力交替，让局部图像特征直接交换多视图几何信息。</li>\n<li>多任务监督共享主干，避免将几何估计拆成独立模型。</li>\n</ul>",
+        "版本": "<ul>\n<li><strong>VGGT-1B</strong>：原始前馈几何模型，同时预测相机、深度、点图与轨迹；论文模型总规模约 1.2B。</li>\n<li><strong>VGGT-1B-Commercial</strong>：官方于 2025 年 7 月 29 日增发的检查点，声明性能与原版本近似；具体结构变化：/。</li>\n</ul>",
+        "生成主体网络": "<p>DINOv2 图像 token 加相机及寄存器 token，交替执行帧内与全局注意力，再由任务头预测相机、深度、点图和跟踪特征。这里是几何估计网络，不是扩散生成器。</p>",
+        "训练 Trick": "<ul>\n<li>联合相机、深度、三维点和跟踪损失；对真值坐标统一尺度。</li>\n<li>随机抽取不同数量帧、宽高比和图像增强，训练可变长度输入。</li>\n</ul>",
+        "训练数据": "<p>混合真实与合成几何数据，包括 Co3Dv2、BlendMVS、DL3DV、MegaDepth、ScanNet、Hypersim 等；监督来自传感器、渲染和 SfM。</p>"
+      },
+      "ready": true
+    },
+    "vggt-omega": {
+      "article_html": "<h1>[2605.15195] VGGT · VGGT-Ω</h1>\n<h2>一句话结论</h2>\n<p>减少几何重建训练的显存开销，用更大规模的真实与动态视频数据扩展空间理解。</p>\n<h2>解决的问题</h2>\n<p>全局注意力和高分辨率预测头占用大量显存，限制模型和数据规模。</p>\n<h2>创新点</h2>\n<ul>\n<li>寄存器聚合跨视图信息，部分替代昂贵的全局 token 交互。</li>\n<li>用紧凑的相机和深度目标表达重建，减少预测头显存。</li>\n</ul>\n<h2>文章精读</h2>\n<h3>版本</h3>\n<ul>\n<li><strong>VGGT-Ω 1B</strong>：报告中的基础规模，使用寄存器注意力、精简预测头和扩大训练数据。</li>\n<li><strong>VGGT-Ω 10B</strong>：报告中的扩大规模模型；作为论文官方模型比较，不将论文评测等同于已开放全部权重。</li>\n</ul>\n<h3>训练数据</h3>\n<p>约 300 万有监督序列覆盖公开及内部静态、动态数据；另收集约 4000 万网络风格视频，筛选后用于自监督及几何伪标注。</p>\n<h3>VAE 结构</h3>\n<p>不适用：直接从图像预测几何属性，不是潜空间生成模型。 <a href=\"https://vggt-omega.github.io/\" rel=\"nofollow\">官方资料</a>.</p>\n<h3>Text Encoder</h3>\n<p>不适用：核心重建网络以图像为输入，不依赖文本条件编码器。 <a href=\"https://vggt-omega.github.io/\" rel=\"nofollow\">官方资料</a>.</p>\n<h3>生成主体网络</h3>\n<p>以 DINOv3 初始化，图像 patch 为 16；默认将 25% 全局注意力替换为仅寄存器间的注意力，使用轻量 MLP 与 pixel shuffle 预测头，直接输出相机和深度。</p>\n<h3>训练 Trick</h3>\n<ul>\n<li>保留点图与匹配监督，但去掉其独立预测输出，减少冗余。</li>\n<li>监督训练结合未标注视频的自监督和动态场景标注流水线。</li>\n</ul>\n<h3>新提出的创新点</h3>\n<ul>\n<li>寄存器聚合跨视图信息，部分替代昂贵的全局 token 交互。</li>\n<li>用紧凑的相机和深度目标表达重建，减少预测头显存。</li>\n</ul>\n<h3>局限性</h3>\n<ul>\n<li>论文消融显示，把全部全局注意力替换为寄存器注意力虽更快，却会降低重建精度；默认只替换部分层。</li>\n</ul>\n<h2>资料来源</h2>\n<ul>\n<li><a href=\"https://arxiv.org/abs/2605.15195\" rel=\"nofollow\">arxiv</a></li>\n<li><a href=\"https://github.com/facebookresearch/vggt\" rel=\"nofollow\">official_repository</a></li>\n<li><a href=\"https://vggt-omega.github.io/\" rel=\"nofollow\">official_blog</a></li>\n</ul>\n<h2>补充资料（2026-09-16）</h2>\n<ul>\n<li><a href=\"https://vggt-omega.github.io/\" rel=\"nofollow\">资料 1</a></li>\n<li><a href=\"https://arxiv.org/abs/2605.15195\" rel=\"nofollow\">资料 2</a></li>\n<li><a href=\"https://github.com/facebookresearch/vggt\" rel=\"nofollow\">资料 3</a></li>\n</ul>",
+      "fields_html": {
+        "Text Encoder": "<p>不适用：核心重建网络以图像为输入，不依赖文本条件编码器。 <a href=\"https://vggt-omega.github.io/\" rel=\"nofollow\">官方资料</a>.</p>",
+        "VAE 结构": "<p>不适用：直接从图像预测几何属性，不是潜空间生成模型。 <a href=\"https://vggt-omega.github.io/\" rel=\"nofollow\">官方资料</a>.</p>",
+        "局限性": "<ul>\n<li>论文消融显示，把全部全局注意力替换为寄存器注意力虽更快，却会降低重建精度；默认只替换部分层。</li>\n</ul>",
+        "新提出的创新点": "<ul>\n<li>寄存器聚合跨视图信息，部分替代昂贵的全局 token 交互。</li>\n<li>用紧凑的相机和深度目标表达重建，减少预测头显存。</li>\n</ul>",
+        "版本": "<ul>\n<li><strong>VGGT-Ω 1B</strong>：报告中的基础规模，使用寄存器注意力、精简预测头和扩大训练数据。</li>\n<li><strong>VGGT-Ω 10B</strong>：报告中的扩大规模模型；作为论文官方模型比较，不将论文评测等同于已开放全部权重。</li>\n</ul>",
+        "生成主体网络": "<p>以 DINOv3 初始化，图像 patch 为 16；默认将 25% 全局注意力替换为仅寄存器间的注意力，使用轻量 MLP 与 pixel shuffle 预测头，直接输出相机和深度。</p>",
+        "训练 Trick": "<ul>\n<li>保留点图与匹配监督，但去掉其独立预测输出，减少冗余。</li>\n<li>监督训练结合未标注视频的自监督和动态场景标注流水线。</li>\n</ul>",
+        "训练数据": "<p>约 300 万有监督序列覆盖公开及内部静态、动态数据；另收集约 4000 万网络风格视频，筛选后用于自监督及几何伪标注。</p>"
+      },
+      "ready": true
+    }
+  },
+  "version": 1
+}

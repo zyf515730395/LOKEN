@@ -1,0 +1,34 @@
+{
+  "family": "z-image",
+  "releases": {
+    "z-image-base": {
+      "article_html": "<h1>[2601.27XXX] Z-Image · Z-Image Base</h1>\n<h2>一句话结论</h2>\n<p>基础权重补齐可微调、高多样性生成档；编辑相关变体仍按官方待发布状态列出。</p>\n<h2>解决的问题</h2>\n<p>少步蒸馏模型与需要 CFG、负向提示及进一步训练的使用场景并不相同。</p>\n<h2>创新点</h2>\n<ul>\n<li>同一家族区分基础生成、少步生成与计划中的编辑训练阶段。</li>\n</ul>\n<h2>文章精读</h2>\n<h3>版本</h3>\n<ul>\n<li><strong>Z-Image</strong>：未经 Turbo 少步蒸馏的基础生成模型；官方建议 50 步、支持 CFG 与负向提示，便于多样化创作和微调。</li>\n<li><strong>Z-Image-Omni-Base · Announced</strong>：官方仓库列为待发布，面向生成与编辑的预训练基础模型；不把待发布说明当作权重已发布。</li>\n<li><strong>Z-Image-Edit · Announced</strong>：官方仓库列为待发布的编辑微调模型；实际发布日与新增技术细节：/。</li>\n</ul>\n<h3>训练数据</h3>\n<p>/</p>\n<h3>VAE 结构</h3>\n<p>官方 Base 权重采用 AutoencoderKL，16 通道潜变量，通道配置 [128,256,512,512]，scaling_factor=0.3611、shift_factor=0.1159。<a href=\"https://huggingface.co/Tongyi-MAI/Z-Image/blob/main/vae/config.json\" rel=\"nofollow\">Base 官方 VAE 配置</a></p>\n<h3>Text Encoder</h3>\n<p>官方 Base 权重使用 Qwen3ForCausalLM，36 层、隐藏维 2560、32 个查询头与 8 个 KV 头。<a href=\"https://huggingface.co/Tongyi-MAI/Z-Image/blob/main/text_encoder/config.json\" rel=\"nofollow\">Base 官方文本编码器配置</a></p>\n<h3>生成主体网络</h3>\n<p>6B S3-DiT；该节点的主模型是 Turbo 的基础生成模型。</p>\n<h3>训练 Trick</h3>\n<ul>\n<li>官方模型表说明基础版经过预训练和 SFT，未经过 Turbo 的 RL。</li>\n</ul>\n<h3>新提出的创新点</h3>\n<ul>\n<li>同一家族区分基础生成、少步生成与计划中的编辑训练阶段。</li>\n</ul>\n<h3>局限性</h3>\n<p>Base 的推荐采样为 28–50 步、CFG 3–5，推理开销高于 8 步 Turbo；需按 Base 设置调整采样，不能直接沿用 Turbo 的 guidance_scale=0。<a href=\"https://github.com/Tongyi-MAI/Z-Image\" rel=\"nofollow\">官方 Base 推理说明</a></p>\n<h2>资料来源</h2>\n<ul>\n<li><a href=\"https://github.com/Tongyi-MAI/Z-Image\" rel=\"nofollow\">official_repository</a></li>\n</ul>\n<h2>补充资料（2026-09-16）</h2>\n<ul>\n<li><a href=\"https://huggingface.co/Tongyi-MAI/Z-Image/blob/main/vae/config.json\" rel=\"nofollow\">资料 1</a></li>\n<li><a href=\"https://huggingface.co/Tongyi-MAI/Z-Image/blob/main/text_encoder/config.json\" rel=\"nofollow\">资料 2</a></li>\n<li><a href=\"https://github.com/Tongyi-MAI/Z-Image\" rel=\"nofollow\">资料 3</a></li>\n</ul>",
+      "fields_html": {
+        "Text Encoder": "<p>官方 Base 权重使用 Qwen3ForCausalLM，36 层、隐藏维 2560、32 个查询头与 8 个 KV 头。<a href=\"https://huggingface.co/Tongyi-MAI/Z-Image/blob/main/text_encoder/config.json\" rel=\"nofollow\">Base 官方文本编码器配置</a></p>",
+        "VAE 结构": "<p>官方 Base 权重采用 AutoencoderKL，16 通道潜变量，通道配置 [128,256,512,512]，scaling_factor=0.3611、shift_factor=0.1159。<a href=\"https://huggingface.co/Tongyi-MAI/Z-Image/blob/main/vae/config.json\" rel=\"nofollow\">Base 官方 VAE 配置</a></p>",
+        "局限性": "<p>Base 的推荐采样为 28–50 步、CFG 3–5，推理开销高于 8 步 Turbo；需按 Base 设置调整采样，不能直接沿用 Turbo 的 guidance_scale=0。<a href=\"https://github.com/Tongyi-MAI/Z-Image\" rel=\"nofollow\">官方 Base 推理说明</a></p>",
+        "新提出的创新点": "<ul>\n<li>同一家族区分基础生成、少步生成与计划中的编辑训练阶段。</li>\n</ul>",
+        "版本": "<ul>\n<li><strong>Z-Image</strong>：未经 Turbo 少步蒸馏的基础生成模型；官方建议 50 步、支持 CFG 与负向提示，便于多样化创作和微调。</li>\n<li><strong>Z-Image-Omni-Base · Announced</strong>：官方仓库列为待发布，面向生成与编辑的预训练基础模型；不把待发布说明当作权重已发布。</li>\n<li><strong>Z-Image-Edit · Announced</strong>：官方仓库列为待发布的编辑微调模型；实际发布日与新增技术细节：/。</li>\n</ul>",
+        "生成主体网络": "<p>6B S3-DiT；该节点的主模型是 Turbo 的基础生成模型。</p>",
+        "训练 Trick": "<ul>\n<li>官方模型表说明基础版经过预训练和 SFT，未经过 Turbo 的 RL。</li>\n</ul>",
+        "训练数据": "<span class=\"milestone-value is-undisclosed\">/</span>"
+      },
+      "ready": true
+    },
+    "z-image-turbo": {
+      "article_html": "<h1>[2511.22699] Z-Image · Z-Image-Turbo</h1>\n<h2>一句话结论</h2>\n<p>通过单流主干和后训练蒸馏，用较小模型实现少步图像生成。</p>\n<h2>解决的问题</h2>\n<p>快速出图需要减少网络评估次数，同时保留双语文字与语义遵循。</p>\n<h2>创新点</h2>\n<ul>\n<li>单流设计共享模态间计算，以提高参数利用率。</li>\n<li>区分 CFG 增强和分布匹配的作用，再联合 DMD 与 RL 优化。</li>\n</ul>\n<h2>文章精读</h2>\n<h3>版本</h3>\n<ul>\n<li><strong>Z-Image-Turbo</strong>：6B 少步蒸馏版本，8 次网络评估，无 CFG；官方模型表将其定位为高质量、较低多样性的快速生成档。</li>\n</ul>\n<h3>训练数据</h3>\n<p>分阶段训练使用清洗的图文数据，配合 Z-Captioner、OCR 与知识增强描述；从低分辨率逐渐扩展到更完整的生成任务。</p>\n<h3>VAE 结构</h3>\n<p>采用 FLUX VAE 将图像编码为潜变量。</p>\n<h3>Text Encoder</h3>\n<p>Qwen3-4B 编码文本；编辑路线额外使用 SigLIP2 视觉语义条件。</p>\n<h3>生成主体网络</h3>\n<p>6B S3-DiT 将文本、视觉语义和 VAE 图像 token 串接为统一序列；采用统一三维 RoPE。</p>\n<h3>训练 Trick</h3>\n<ul>\n<li>Decoupled-DMD 分离 CFG augmentation 与 distribution matching；DMDR 联合 DMD 与 RL 后训练。</li>\n<li>分阶段预训练、SFT 和后训练逐步扩展质量与指令能力。</li>\n</ul>\n<h3>新提出的创新点</h3>\n<ul>\n<li>单流设计共享模态间计算，以提高参数利用率。</li>\n<li>区分 CFG 增强和分布匹配的作用，再联合 DMD 与 RL 优化。</li>\n</ul>\n<h3>局限性</h3>\n<ul>\n<li>技术报告指出紧凑模型的世界知识、意图理解和复杂推理有限，需要提示词增强补偿。</li>\n</ul>\n<h2>资料来源</h2>\n<ul>\n<li><a href=\"https://arxiv.org/abs/2511.22699\" rel=\"nofollow\">arxiv</a></li>\n<li><a href=\"https://github.com/Tongyi-MAI/Z-Image\" rel=\"nofollow\">official_repository</a></li>\n</ul>",
+      "fields_html": {
+        "Text Encoder": "<p>Qwen3-4B 编码文本；编辑路线额外使用 SigLIP2 视觉语义条件。</p>",
+        "VAE 结构": "<p>采用 FLUX VAE 将图像编码为潜变量。</p>",
+        "局限性": "<ul>\n<li>技术报告指出紧凑模型的世界知识、意图理解和复杂推理有限，需要提示词增强补偿。</li>\n</ul>",
+        "新提出的创新点": "<ul>\n<li>单流设计共享模态间计算，以提高参数利用率。</li>\n<li>区分 CFG 增强和分布匹配的作用，再联合 DMD 与 RL 优化。</li>\n</ul>",
+        "版本": "<ul>\n<li><strong>Z-Image-Turbo</strong>：6B 少步蒸馏版本，8 次网络评估，无 CFG；官方模型表将其定位为高质量、较低多样性的快速生成档。</li>\n</ul>",
+        "生成主体网络": "<p>6B S3-DiT 将文本、视觉语义和 VAE 图像 token 串接为统一序列；采用统一三维 RoPE。</p>",
+        "训练 Trick": "<ul>\n<li>Decoupled-DMD 分离 CFG augmentation 与 distribution matching；DMDR 联合 DMD 与 RL 后训练。</li>\n<li>分阶段预训练、SFT 和后训练逐步扩展质量与指令能力。</li>\n</ul>",
+        "训练数据": "<p>分阶段训练使用清洗的图文数据，配合 Z-Captioner、OCR 与知识增强描述；从低分辨率逐渐扩展到更完整的生成任务。</p>"
+      },
+      "ready": true
+    }
+  },
+  "version": 1
+}

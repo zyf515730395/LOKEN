@@ -1,0 +1,132 @@
+{
+  "family": "qwen-image",
+  "releases": {
+    "qwen-image": {
+      "article_html": "<h1>[2508.02324] Qwen-Image · Qwen-Image</h1>\n<h2>一句话结论</h2>\n<p>把文字绘制作为预训练核心任务，让生成图像中的语言内容也能被精确控制。</p>\n<h2>解决的问题</h2>\n<p>通用文生图模型经常能画场景，却难以稳定绘制汉字、长文本和复杂版式。</p>\n<h2>创新点</h2>\n<ul>\n<li>将语义理解与视觉重建两条条件路径结合，兼顾编辑含义和输入外观。</li>\n<li>通过文字专门数据与课程学习加强中英文精确绘制。</li>\n</ul>\n<h2>文章精读</h2>\n<h3>版本</h3>\n<ul>\n<li><strong>Qwen-Image</strong>：20B 文字到图像基线，重点覆盖中英文文字绘制与复杂排版。</li>\n</ul>\n<h3>训练数据</h3>\n<p>包含自然图像、人物、设计和合成数据的大规模图文语料；通过分类清洗、重标注与逐步增加文本复杂度的课程训练，覆盖视觉与文字两类能力。</p>\n<h3>VAE 结构</h3>\n<p>图像 VAE 在空间维度压缩 8 倍，潜变量为 16 通道。</p>\n<h3>Text Encoder</h3>\n<p>Qwen2.5-VL-7B 提供文本与视觉语义条件；编辑任务还使用 VAE 图像编码保留外观。</p>\n<h3>生成主体网络</h3>\n<p>20B MMDiT：图像与文本各有参数，在联合注意力中交互；60 层主干使用多模态位置编码 MSRoPE。</p>\n<h3>训练 Trick</h3>\n<ul>\n<li>逐步提高分辨率与文字难度；把 T2I、I2I、TI2I 任务纳入训练。</li>\n<li>高质量监督微调与强化学习用于改善审美和指令遵循。</li>\n</ul>\n<h3>新提出的创新点</h3>\n<ul>\n<li>将语义理解与视觉重建两条条件路径结合，兼顾编辑含义和输入外观。</li>\n<li>通过文字专门数据与课程学习加强中英文精确绘制。</li>\n</ul>\n<h3>局限性</h3>\n<p>构图控制仍非完全可靠：报告中基础 Qwen-Image 的 GenEval 位置关系得分 0.76、属性绑定 0.77，低于单物体 0.99；这是该基准下的薄弱项，不能等同于所有使用场景的失败率。<a href=\"https://arxiv.org/html/2508.02324v1\" rel=\"nofollow\">技术报告 Table 4</a></p>\n<h2>资料来源</h2>\n<ul>\n<li><a href=\"https://arxiv.org/abs/2508.02324\" rel=\"nofollow\">arxiv</a></li>\n<li><a href=\"https://github.com/QwenLM/Qwen-Image\" rel=\"nofollow\">official_repository</a></li>\n</ul>\n<h2>补充资料（2026-09-16）</h2>\n<ul>\n<li><a href=\"https://arxiv.org/html/2508.02324v1\" rel=\"nofollow\">资料 1</a></li>\n<li><a href=\"https://arxiv.org/abs/2508.02324\" rel=\"nofollow\">资料 2</a></li>\n<li><a href=\"https://github.com/QwenLM/Qwen-Image\" rel=\"nofollow\">资料 3</a></li>\n</ul>",
+      "fields_html": {
+        "Text Encoder": "<p>Qwen2.5-VL-7B 提供文本与视觉语义条件；编辑任务还使用 VAE 图像编码保留外观。</p>",
+        "VAE 结构": "<p>图像 VAE 在空间维度压缩 8 倍，潜变量为 16 通道。</p>",
+        "局限性": "<p>构图控制仍非完全可靠：报告中基础 Qwen-Image 的 GenEval 位置关系得分 0.76、属性绑定 0.77，低于单物体 0.99；这是该基准下的薄弱项，不能等同于所有使用场景的失败率。<a href=\"https://arxiv.org/html/2508.02324v1\" rel=\"nofollow\">技术报告 Table 4</a></p>",
+        "新提出的创新点": "<ul>\n<li>将语义理解与视觉重建两条条件路径结合，兼顾编辑含义和输入外观。</li>\n<li>通过文字专门数据与课程学习加强中英文精确绘制。</li>\n</ul>",
+        "版本": "<ul>\n<li><strong>Qwen-Image</strong>：20B 文字到图像基线，重点覆盖中英文文字绘制与复杂排版。</li>\n</ul>",
+        "生成主体网络": "<p>20B MMDiT：图像与文本各有参数，在联合注意力中交互；60 层主干使用多模态位置编码 MSRoPE。</p>",
+        "训练 Trick": "<ul>\n<li>逐步提高分辨率与文字难度；把 T2I、I2I、TI2I 任务纳入训练。</li>\n<li>高质量监督微调与强化学习用于改善审美和指令遵循。</li>\n</ul>",
+        "训练数据": "<p>包含自然图像、人物、设计和合成数据的大规模图文语料；通过分类清洗、重标注与逐步增加文本复杂度的课程训练，覆盖视觉与文字两类能力。</p>"
+      },
+      "ready": true
+    },
+    "qwen-image-2": {
+      "article_html": "<h1>[2605.10730] Qwen-Image · Qwen-Image 2.0</h1>\n<h2>一句话结论</h2>\n<p>用统一生成编辑架构和更紧凑的视觉潜变量，把复杂指令与高分辨率输出放进同一训练流程。</p>\n<h2>解决的问题</h2>\n<p>高分辨率会增加视觉 token 开销，生成与编辑分开训练也会割裂两类能力。</p>\n<h2>创新点</h2>\n<ul>\n<li>提高潜空间压缩率，以控制原生 2K 的计算量。</li>\n<li>生成与编辑统一建模，数据改进围绕具体失败类型展开。</li>\n</ul>\n<h2>文章精读</h2>\n<h3>版本</h3>\n<ul>\n<li><strong>Qwen-Image-2.0</strong>：统一生成与编辑，原生 2K，支持更长指令；此节点采用官方发布日，技术报告于 5 月补充。</li>\n<li><strong>Qwen-Image-2.0-Pro</strong>：官方 API 提供的 Pro 变体；独立参数规模、训练差异与本体结构差异：/。</li>\n</ul>\n<h3>训练数据</h3>\n<p>按任务构造图文描述与编辑数据，结合高分辨率数据和合成样本；通过错误归因与反馈补充能力缺口。</p>\n<h3>VAE 结构</h3>\n<p>空间压缩由上一代 8 倍提高到 16 倍，减少高分辨率输出的潜变量数量。</p>\n<h3>Text Encoder</h3>\n<p>冻结的 Qwen3-VL 作为多模态条件编码器。</p>\n<h3>生成主体网络</h3>\n<p>MMDiT 主干使用 MSRoPE、QK RMSNorm、LayerNorm 和 SwiGLU；在统一框架中处理生成与编辑。</p>\n<h3>训练 Trick</h3>\n<ul>\n<li>多阶段、多分辨率训练逐步扩展生成与编辑能力。</li>\n<li>自动错误归因连接评估和数据改进，形成数据反馈循环。</li>\n</ul>\n<h3>新提出的创新点</h3>\n<ul>\n<li>提高潜空间压缩率，以控制原生 2K 的计算量。</li>\n<li>生成与编辑统一建模，数据改进围绕具体失败类型展开。</li>\n</ul>\n<h3>局限性</h3>\n<ul>\n<li>/</li>\n</ul>\n<h2>资料来源</h2>\n<ul>\n<li><a href=\"https://arxiv.org/abs/2605.10730\" rel=\"nofollow\">arxiv</a></li>\n<li><a href=\"https://github.com/QwenLM/Qwen-Image\" rel=\"nofollow\">official_repository</a></li>\n<li><a href=\"https://www.alibabacloud.com/help/en/model-studio/newly-released-models\" rel=\"nofollow\">official_release_notes</a></li>\n</ul>",
+      "fields_html": {
+        "Text Encoder": "<p>冻结的 Qwen3-VL 作为多模态条件编码器。</p>",
+        "VAE 结构": "<p>空间压缩由上一代 8 倍提高到 16 倍，减少高分辨率输出的潜变量数量。</p>",
+        "局限性": "<ul>\n<li>/</li>\n</ul>",
+        "新提出的创新点": "<ul>\n<li>提高潜空间压缩率，以控制原生 2K 的计算量。</li>\n<li>生成与编辑统一建模，数据改进围绕具体失败类型展开。</li>\n</ul>",
+        "版本": "<ul>\n<li><strong>Qwen-Image-2.0</strong>：统一生成与编辑，原生 2K，支持更长指令；此节点采用官方发布日，技术报告于 5 月补充。</li>\n<li><strong>Qwen-Image-2.0-Pro</strong>：官方 API 提供的 Pro 变体；独立参数规模、训练差异与本体结构差异：/。</li>\n</ul>",
+        "生成主体网络": "<p>MMDiT 主干使用 MSRoPE、QK RMSNorm、LayerNorm 和 SwiGLU；在统一框架中处理生成与编辑。</p>",
+        "训练 Trick": "<ul>\n<li>多阶段、多分辨率训练逐步扩展生成与编辑能力。</li>\n<li>自动错误归因连接评估和数据改进，形成数据反馈循环。</li>\n</ul>",
+        "训练数据": "<p>按任务构造图文描述与编辑数据，结合高分辨率数据和合成样本；通过错误归因与反馈补充能力缺口。</p>"
+      },
+      "ready": true
+    },
+    "qwen-image-2512": {
+      "article_html": "<h1>[2512.31XXX] Qwen-Image · Qwen-Image-2512</h1>\n<h2>一句话结论</h2>\n<p>同一文生图主线继续提高真实感、细节和文字表现。</p>\n<h2>解决的问题</h2>\n<p>人物和自然材质的重复性伪影、图内文本布局仍影响直接使用生成结果。</p>\n<h2>创新点</h2>\n<ul>\n<li>公开能力变化（实现未披露）：面向人物、自然纹理与图中文字进行整体质量更新。</li>\n</ul>\n<h2>文章精读</h2>\n<h3>版本</h3>\n<ul>\n<li><strong>Qwen-Image-2512</strong>：更新文生图基线，集中改善真实人物、自然纹理与文字排版。</li>\n</ul>\n<h3>训练数据</h3>\n<p>/</p>\n<h3>VAE 结构</h3>\n<p>官方该版本配置采用 AutoencoderKLQwenImage，16 维潜变量（z_dim=16），基础通道 96，通道倍率 [1,2,4,4]，配置 num_res_blocks=2。<a href=\"https://huggingface.co/Qwen/Qwen-Image-2512/blob/main/vae/config.json\" rel=\"nofollow\">官方 VAE 配置</a></p>\n<h3>Text Encoder</h3>\n<p>该版本官方配置指定 Qwen2.5-VL（Qwen2_5_VLForConditionalGeneration）作为条件编码器。<a href=\"https://huggingface.co/Qwen/Qwen-Image-2512/blob/main/model_index.json\" rel=\"nofollow\">官方版本配置</a></p>\n<h3>生成主体网络</h3>\n<p>官方该版本为 QwenImageTransformer2DModel：60 层、24 个注意力头、每头 128 维，patch_size=2。<a href=\"https://huggingface.co/Qwen/Qwen-Image-2512/blob/main/transformer/config.json\" rel=\"nofollow\">官方 Transformer 配置</a></p>\n<h3>训练 Trick</h3>\n<ul>\n<li>/</li>\n</ul>\n<h3>新提出的创新点</h3>\n<ul>\n<li>公开能力变化（实现未披露）：面向人物、自然纹理与图中文字进行整体质量更新。</li>\n</ul>\n<h3>局限性</h3>\n<ul>\n<li>/</li>\n</ul>\n<h2>资料来源</h2>\n<ul>\n<li><a href=\"https://github.com/QwenLM/Qwen-Image\" rel=\"nofollow\">official_repository</a></li>\n<li><a href=\"https://huggingface.co/Qwen/Qwen-Image-2512\" rel=\"nofollow\">official_model_page</a></li>\n</ul>\n<h2>补充资料（2026-09-16）</h2>\n<ul>\n<li><a href=\"https://huggingface.co/Qwen/Qwen-Image-2512/blob/main/vae/config.json\" rel=\"nofollow\">资料 1</a></li>\n<li><a href=\"https://huggingface.co/Qwen/Qwen-Image-2512/blob/main/transformer/config.json\" rel=\"nofollow\">资料 2</a></li>\n<li><a href=\"https://huggingface.co/Qwen/Qwen-Image-2512/blob/main/model_index.json\" rel=\"nofollow\">资料 3</a></li>\n<li><a href=\"https://github.com/QwenLM/Qwen-Image\" rel=\"nofollow\">资料 4</a></li>\n<li><a href=\"https://huggingface.co/Qwen/Qwen-Image-2512\" rel=\"nofollow\">资料 5</a></li>\n</ul>",
+      "fields_html": {
+        "Text Encoder": "<p>该版本官方配置指定 Qwen2.5-VL（Qwen2_5_VLForConditionalGeneration）作为条件编码器。<a href=\"https://huggingface.co/Qwen/Qwen-Image-2512/blob/main/model_index.json\" rel=\"nofollow\">官方版本配置</a></p>",
+        "VAE 结构": "<p>官方该版本配置采用 AutoencoderKLQwenImage，16 维潜变量（z_dim=16），基础通道 96，通道倍率 [1,2,4,4]，配置 num_res_blocks=2。<a href=\"https://huggingface.co/Qwen/Qwen-Image-2512/blob/main/vae/config.json\" rel=\"nofollow\">官方 VAE 配置</a></p>",
+        "局限性": "<ul>\n<li>/</li>\n</ul>",
+        "新提出的创新点": "<ul>\n<li>公开能力变化（实现未披露）：面向人物、自然纹理与图中文字进行整体质量更新。</li>\n</ul>",
+        "版本": "<ul>\n<li><strong>Qwen-Image-2512</strong>：更新文生图基线，集中改善真实人物、自然纹理与文字排版。</li>\n</ul>",
+        "生成主体网络": "<p>官方该版本为 QwenImageTransformer2DModel：60 层、24 个注意力头、每头 128 维，patch_size=2。<a href=\"https://huggingface.co/Qwen/Qwen-Image-2512/blob/main/transformer/config.json\" rel=\"nofollow\">官方 Transformer 配置</a></p>",
+        "训练 Trick": "<ul>\n<li>/</li>\n</ul>",
+        "训练数据": "<span class=\"milestone-value is-undisclosed\">/</span>"
+      },
+      "ready": true
+    },
+    "qwen-image-3": {
+      "article_html": "<h1>[2608.04XXX] Qwen-Image · Qwen-Image 3.0 · API 上线</h1>\n<p>日期口径：Model Studio API 上线日。</p>\n<h2>一句话结论</h2>\n<p>3.0 标准版补齐日常与批量图像创作的官方产品档位。</p>\n<h2>解决的问题</h2>\n<p>连续生成海报、网页和界面素材需要兼顾指令理解、图中文字与批量输出。</p>\n<h2>创新点</h2>\n<ul>\n<li>公开能力变化（实现未披露）：将 3.0 的图文创作能力扩展到标准服务档位。</li>\n</ul>\n<h2>文章精读</h2>\n<h3>版本</h3>\n<ul>\n<li><strong>Qwen-Image-3.0</strong>：标准版在官方 API 表于 8 月 4 日上线，面向持续创作和批量图像输出；与 Pro 的结构差异：/。</li>\n</ul>\n<h3>训练数据</h3>\n<p>/</p>\n<h3>VAE 结构</h3>\n<p>/</p>\n<h3>Text Encoder</h3>\n<p>/</p>\n<h3>生成主体网络</h3>\n<p>/</p>\n<h3>训练 Trick</h3>\n<ul>\n<li>/</li>\n</ul>\n<h3>新提出的创新点</h3>\n<ul>\n<li>公开能力变化（实现未披露）：将 3.0 的图文创作能力扩展到标准服务档位。</li>\n</ul>\n<h3>局限性</h3>\n<ul>\n<li>/</li>\n</ul>\n<h2>资料来源</h2>\n<ul>\n<li><a href=\"https://www.alibabacloud.com/help/en/model-studio/newly-released-models\" rel=\"nofollow\">official_release_notes</a></li>\n</ul>",
+      "fields_html": {
+        "Text Encoder": "<span class=\"milestone-value is-undisclosed\">/</span>",
+        "VAE 结构": "<span class=\"milestone-value is-undisclosed\">/</span>",
+        "局限性": "<ul>\n<li>/</li>\n</ul>",
+        "新提出的创新点": "<ul>\n<li>公开能力变化（实现未披露）：将 3.0 的图文创作能力扩展到标准服务档位。</li>\n</ul>",
+        "版本": "<ul>\n<li><strong>Qwen-Image-3.0</strong>：标准版在官方 API 表于 8 月 4 日上线，面向持续创作和批量图像输出；与 Pro 的结构差异：/。</li>\n</ul>",
+        "生成主体网络": "<span class=\"milestone-value is-undisclosed\">/</span>",
+        "训练 Trick": "<ul>\n<li>/</li>\n</ul>",
+        "训练数据": "<span class=\"milestone-value is-undisclosed\">/</span>"
+      },
+      "ready": true
+    },
+    "qwen-image-3-pro": {
+      "article_html": "<h1>[2607.20XXX] Qwen-Image · Qwen-Image 3.0 Pro · API 上线</h1>\n<p>日期口径：Model Studio API 上线日，非推测模型训练或首发日。</p>\n<h2>一句话结论</h2>\n<p>3.0 Pro 把复杂图文布局和小字号内容作为主要产品能力。</p>\n<h2>解决的问题</h2>\n<p>报纸、分镜和菜单等输出需要同时遵循长指令并组织密集视觉信息。</p>\n<h2>创新点</h2>\n<ul>\n<li>公开能力变化（实现未披露）：支持更长的图文指令和复杂版面；官方披露的能力变化不等于公开了训练架构。</li>\n</ul>\n<h2>文章精读</h2>\n<h3>版本</h3>\n<ul>\n<li><strong>Qwen-Image-3.0-Pro</strong>：官方 API 更新表记录 7 月 20 日上线；扩展长指令、密集信息排版与多语言图中文字。</li>\n</ul>\n<h3>训练数据</h3>\n<p>/</p>\n<h3>VAE 结构</h3>\n<p>/</p>\n<h3>Text Encoder</h3>\n<p>/</p>\n<h3>生成主体网络</h3>\n<p>/</p>\n<h3>训练 Trick</h3>\n<ul>\n<li>/</li>\n</ul>\n<h3>新提出的创新点</h3>\n<ul>\n<li>公开能力变化（实现未披露）：支持更长的图文指令和复杂版面；官方披露的能力变化不等于公开了训练架构。</li>\n</ul>\n<h3>局限性</h3>\n<ul>\n<li>/</li>\n</ul>\n<h2>资料来源</h2>\n<ul>\n<li><a href=\"https://www.alibabacloud.com/help/en/model-studio/newly-released-models\" rel=\"nofollow\">official_release_notes</a></li>\n</ul>",
+      "fields_html": {
+        "Text Encoder": "<span class=\"milestone-value is-undisclosed\">/</span>",
+        "VAE 结构": "<span class=\"milestone-value is-undisclosed\">/</span>",
+        "局限性": "<ul>\n<li>/</li>\n</ul>",
+        "新提出的创新点": "<ul>\n<li>公开能力变化（实现未披露）：支持更长的图文指令和复杂版面；官方披露的能力变化不等于公开了训练架构。</li>\n</ul>",
+        "版本": "<ul>\n<li><strong>Qwen-Image-3.0-Pro</strong>：官方 API 更新表记录 7 月 20 日上线；扩展长指令、密集信息排版与多语言图中文字。</li>\n</ul>",
+        "生成主体网络": "<span class=\"milestone-value is-undisclosed\">/</span>",
+        "训练 Trick": "<ul>\n<li>/</li>\n</ul>",
+        "训练数据": "<span class=\"milestone-value is-undisclosed\">/</span>"
+      },
+      "ready": true
+    },
+    "qwen-image-edit": {
+      "article_html": "<h1>[2508.18XXX] Qwen-Image · Qwen-Image-Edit</h1>\n<h2>一句话结论</h2>\n<p>把基础文生图能力转成同时理解编辑意图和保留原图细节的单图编辑模型。</p>\n<h2>解决的问题</h2>\n<p>编辑必须修改指定语义，同时避免把无需改动的人物、背景和文字一并重画。</p>\n<h2>创新点</h2>\n<ul>\n<li>语义条件与外观条件并行注入，使语义级和外观级编辑共享模型。</li>\n</ul>\n<h2>文章精读</h2>\n<h3>版本</h3>\n<ul>\n<li><strong>Qwen-Image-Edit</strong>：在 Qwen-Image 上扩展单图编辑；同时支持语义改动、外观保持和图内文字编辑。</li>\n</ul>\n<h3>训练数据</h3>\n<p>/</p>\n<h3>VAE 结构</h3>\n<p>官方该版本配置采用 AutoencoderKLQwenImage，16 维潜变量（z_dim=16），基础通道 96，通道倍率 [1,2,4,4]，配置 num_res_blocks=2。<a href=\"https://huggingface.co/Qwen/Qwen-Image-Edit/blob/main/vae/config.json\" rel=\"nofollow\">官方 VAE 配置</a></p>\n<h3>Text Encoder</h3>\n<p>输入图像分别进入 Qwen2.5-VL 和 VAE，提供语义与外观条件。</p>\n<h3>生成主体网络</h3>\n<p>基于 Qwen-Image 的 MMDiT 图像编辑模型。</p>\n<h3>训练 Trick</h3>\n<p>初代技术报告的编辑训练联合 T2I、TI2I 与 I2I 重建任务，利用输入图像的语义编码与 VAE 重建编码对齐文本、视觉和扩散空间；训练以原图细节保真与编辑指令遵循共同约束。<a href=\"https://arxiv.org/html/2508.02324v1\" rel=\"nofollow\">技术报告 §4.3</a></p>\n<h3>新提出的创新点</h3>\n<ul>\n<li>语义条件与外观条件并行注入，使语义级和外观级编辑共享模型。</li>\n</ul>\n<h3>局限性</h3>\n<p>全局生成式编辑不能保证未编辑区域逐像素不变；Qwen 团队后续分层论文明确指出 Qwen-Image-Edit 的这种一致性限制。<a href=\"https://arxiv.org/html/2512.15603v1\" rel=\"nofollow\">Qwen-Image-Layered §2.1</a></p>\n<h2>资料来源</h2>\n<ul>\n<li><a href=\"https://github.com/QwenLM/Qwen-Image\" rel=\"nofollow\">official_repository</a></li>\n<li><a href=\"https://qwenlm.github.io/blog/qwen-image-edit/\" rel=\"nofollow\">official_blog</a></li>\n</ul>\n<h2>补充资料（2026-09-16）</h2>\n<ul>\n<li><a href=\"https://huggingface.co/Qwen/Qwen-Image-Edit/blob/main/vae/config.json\" rel=\"nofollow\">资料 1</a></li>\n<li><a href=\"https://arxiv.org/html/2508.02324v1\" rel=\"nofollow\">资料 2</a></li>\n<li><a href=\"https://arxiv.org/html/2512.15603v1\" rel=\"nofollow\">资料 3</a></li>\n<li><a href=\"https://github.com/QwenLM/Qwen-Image\" rel=\"nofollow\">资料 4</a></li>\n<li><a href=\"https://qwenlm.github.io/blog/qwen-image-edit/\" rel=\"nofollow\">资料 5</a></li>\n</ul>",
+      "fields_html": {
+        "Text Encoder": "<p>输入图像分别进入 Qwen2.5-VL 和 VAE，提供语义与外观条件。</p>",
+        "VAE 结构": "<p>官方该版本配置采用 AutoencoderKLQwenImage，16 维潜变量（z_dim=16），基础通道 96，通道倍率 [1,2,4,4]，配置 num_res_blocks=2。<a href=\"https://huggingface.co/Qwen/Qwen-Image-Edit/blob/main/vae/config.json\" rel=\"nofollow\">官方 VAE 配置</a></p>",
+        "局限性": "<p>全局生成式编辑不能保证未编辑区域逐像素不变；Qwen 团队后续分层论文明确指出 Qwen-Image-Edit 的这种一致性限制。<a href=\"https://arxiv.org/html/2512.15603v1\" rel=\"nofollow\">Qwen-Image-Layered §2.1</a></p>",
+        "新提出的创新点": "<ul>\n<li>语义条件与外观条件并行注入，使语义级和外观级编辑共享模型。</li>\n</ul>",
+        "版本": "<ul>\n<li><strong>Qwen-Image-Edit</strong>：在 Qwen-Image 上扩展单图编辑；同时支持语义改动、外观保持和图内文字编辑。</li>\n</ul>",
+        "生成主体网络": "<p>基于 Qwen-Image 的 MMDiT 图像编辑模型。</p>",
+        "训练 Trick": "<p>初代技术报告的编辑训练联合 T2I、TI2I 与 I2I 重建任务，利用输入图像的语义编码与 VAE 重建编码对齐文本、视觉和扩散空间；训练以原图细节保真与编辑指令遵循共同约束。<a href=\"https://arxiv.org/html/2508.02324v1\" rel=\"nofollow\">技术报告 §4.3</a></p>",
+        "训练数据": "<span class=\"milestone-value is-undisclosed\">/</span>"
+      },
+      "ready": true
+    },
+    "qwen-image-edit-2509": {
+      "article_html": "<h1>[2509.22XXX] Qwen-Image · Qwen-Image-Edit-2509</h1>\n<h2>一句话结论</h2>\n<p>这一轮升级把编辑条件从一张图扩展到多张图，并集中改善主体一致性。</p>\n<h2>解决的问题</h2>\n<p>多张参考图合成时，需要保持各自主体特征并理解参考之间的关系。</p>\n<h2>创新点</h2>\n<ul>\n<li>公开能力变化（实现未披露）：支持多图联合编辑和更加稳定的主体保持。</li>\n</ul>\n<h2>文章精读</h2>\n<h3>版本</h3>\n<ul>\n<li><strong>Qwen-Image-Edit-2509</strong>：从单图扩展到多图编辑，强化人物与商品一致性；参考图可以组合使用。</li>\n</ul>\n<h3>训练数据</h3>\n<p>/</p>\n<h3>VAE 结构</h3>\n<p>官方该版本配置采用 AutoencoderKLQwenImage，16 维潜变量（z_dim=16），基础通道 96，通道倍率 [1,2,4,4]，配置 num_res_blocks=2。<a href=\"https://huggingface.co/Qwen/Qwen-Image-Edit-2509/blob/main/vae/config.json\" rel=\"nofollow\">官方 VAE 配置</a></p>\n<h3>Text Encoder</h3>\n<p>该版本官方配置指定 Qwen2.5-VL（Qwen2_5_VLForConditionalGeneration）作为条件编码器。<a href=\"https://huggingface.co/Qwen/Qwen-Image-Edit-2509/blob/main/model_index.json\" rel=\"nofollow\">官方版本配置</a></p>\n<h3>生成主体网络</h3>\n<p>官方该版本为 QwenImageTransformer2DModel：60 层、24 个注意力头、每头 128 维，patch_size=2。<a href=\"https://huggingface.co/Qwen/Qwen-Image-Edit-2509/blob/main/transformer/config.json\" rel=\"nofollow\">官方 Transformer 配置</a></p>\n<h3>训练 Trick</h3>\n<ul>\n<li>/</li>\n</ul>\n<h3>新提出的创新点</h3>\n<ul>\n<li>公开能力变化（实现未披露）：支持多图联合编辑和更加稳定的主体保持。</li>\n</ul>\n<h3>局限性</h3>\n<p>Qwen 团队后续论文的对比案例显示，2509 在布局修改、缩放、重新定位指令上仍会失误，并出现像素级偏移；这是论文展示的特定编辑案例结论。<a href=\"https://arxiv.org/html/2512.15603v1\" rel=\"nofollow\">官方论文 §4.4.2</a></p>\n<h2>资料来源</h2>\n<ul>\n<li><a href=\"https://github.com/QwenLM/Qwen-Image\" rel=\"nofollow\">official_repository</a></li>\n<li><a href=\"https://huggingface.co/Qwen/Qwen-Image-Edit-2509\" rel=\"nofollow\">official_model_page</a></li>\n</ul>\n<h2>补充资料（2026-09-16）</h2>\n<ul>\n<li><a href=\"https://huggingface.co/Qwen/Qwen-Image-Edit-2509/blob/main/vae/config.json\" rel=\"nofollow\">资料 1</a></li>\n<li><a href=\"https://huggingface.co/Qwen/Qwen-Image-Edit-2509/blob/main/transformer/config.json\" rel=\"nofollow\">资料 2</a></li>\n<li><a href=\"https://huggingface.co/Qwen/Qwen-Image-Edit-2509/blob/main/model_index.json\" rel=\"nofollow\">资料 3</a></li>\n<li><a href=\"https://arxiv.org/html/2512.15603v1\" rel=\"nofollow\">资料 4</a></li>\n<li><a href=\"https://github.com/QwenLM/Qwen-Image\" rel=\"nofollow\">资料 5</a></li>\n<li><a href=\"https://huggingface.co/Qwen/Qwen-Image-Edit-2509\" rel=\"nofollow\">资料 6</a></li>\n</ul>",
+      "fields_html": {
+        "Text Encoder": "<p>该版本官方配置指定 Qwen2.5-VL（Qwen2_5_VLForConditionalGeneration）作为条件编码器。<a href=\"https://huggingface.co/Qwen/Qwen-Image-Edit-2509/blob/main/model_index.json\" rel=\"nofollow\">官方版本配置</a></p>",
+        "VAE 结构": "<p>官方该版本配置采用 AutoencoderKLQwenImage，16 维潜变量（z_dim=16），基础通道 96，通道倍率 [1,2,4,4]，配置 num_res_blocks=2。<a href=\"https://huggingface.co/Qwen/Qwen-Image-Edit-2509/blob/main/vae/config.json\" rel=\"nofollow\">官方 VAE 配置</a></p>",
+        "局限性": "<p>Qwen 团队后续论文的对比案例显示，2509 在布局修改、缩放、重新定位指令上仍会失误，并出现像素级偏移；这是论文展示的特定编辑案例结论。<a href=\"https://arxiv.org/html/2512.15603v1\" rel=\"nofollow\">官方论文 §4.4.2</a></p>",
+        "新提出的创新点": "<ul>\n<li>公开能力变化（实现未披露）：支持多图联合编辑和更加稳定的主体保持。</li>\n</ul>",
+        "版本": "<ul>\n<li><strong>Qwen-Image-Edit-2509</strong>：从单图扩展到多图编辑，强化人物与商品一致性；参考图可以组合使用。</li>\n</ul>",
+        "生成主体网络": "<p>官方该版本为 QwenImageTransformer2DModel：60 层、24 个注意力头、每头 128 维，patch_size=2。<a href=\"https://huggingface.co/Qwen/Qwen-Image-Edit-2509/blob/main/transformer/config.json\" rel=\"nofollow\">官方 Transformer 配置</a></p>",
+        "训练 Trick": "<ul>\n<li>/</li>\n</ul>",
+        "训练数据": "<span class=\"milestone-value is-undisclosed\">/</span>"
+      },
+      "ready": true
+    },
+    "qwen-image-edit-2511": {
+      "article_html": "<h1>[2512.23XXX] Qwen-Image · Qwen-Image-Edit-2511</h1>\n<h2>一句话结论</h2>\n<p>进一步改善复杂参考条件下的编辑稳定性和几何理解。</p>\n<h2>解决的问题</h2>\n<p>多人、结构化产品和几何对象的编辑，要求模型同时保持身份和结构关系。</p>\n<h2>创新点</h2>\n<ul>\n<li>公开能力变化（实现未披露）：把常见编辑能力整合进模型，减少针对具体效果单独挂接适配器的需求。</li>\n</ul>\n<h2>文章精读</h2>\n<h3>版本</h3>\n<ul>\n<li><strong>Qwen-Image-Edit-2511</strong>：改善多人编辑一致性、工业设计和几何推理；官方发布时间为 12 月 23 日，不能从 2511 后缀推断发布日期。</li>\n</ul>\n<h3>训练数据</h3>\n<p>/</p>\n<h3>VAE 结构</h3>\n<p>官方该版本配置采用 AutoencoderKLQwenImage，16 维潜变量（z_dim=16），基础通道 96，通道倍率 [1,2,4,4]，配置 num_res_blocks=2。<a href=\"https://huggingface.co/Qwen/Qwen-Image-Edit-2511/blob/main/vae/config.json\" rel=\"nofollow\">官方 VAE 配置</a></p>\n<h3>Text Encoder</h3>\n<p>该版本官方配置指定 Qwen2.5-VL（Qwen2_5_VLForConditionalGeneration）作为条件编码器。<a href=\"https://huggingface.co/Qwen/Qwen-Image-Edit-2511/blob/main/text_encoder/config.json\" rel=\"nofollow\">官方版本配置</a></p>\n<h3>生成主体网络</h3>\n<p>官方该版本为 QwenImageTransformer2DModel：60 层、24 个注意力头、每头 128 维，patch_size=2。<a href=\"https://huggingface.co/Qwen/Qwen-Image-Edit-2511/blob/main/transformer/config.json\" rel=\"nofollow\">官方 Transformer 配置</a></p>\n<h3>训练 Trick</h3>\n<p>将选定的社区 LoRA 能力直接集成到基础模型中，包含光照调整与新视角生成；官方未披露具体权重融合或再训练算法。<a href=\"https://huggingface.co/Qwen/Qwen-Image-Edit-2511\" rel=\"nofollow\">2511 官方模型卡</a></p>\n<h3>新提出的创新点</h3>\n<ul>\n<li>公开能力变化（实现未披露）：把常见编辑能力整合进模型，减少针对具体效果单独挂接适配器的需求。</li>\n</ul>\n<h3>局限性</h3>\n<ul>\n<li>/</li>\n</ul>\n<h2>资料来源</h2>\n<ul>\n<li><a href=\"https://github.com/QwenLM/Qwen-Image\" rel=\"nofollow\">official_repository</a></li>\n<li><a href=\"https://huggingface.co/Qwen/Qwen-Image-Edit-2511\" rel=\"nofollow\">official_model_page</a></li>\n</ul>\n<h2>补充资料（2026-09-16）</h2>\n<ul>\n<li><a href=\"https://huggingface.co/Qwen/Qwen-Image-Edit-2511/blob/main/vae/config.json\" rel=\"nofollow\">资料 1</a></li>\n<li><a href=\"https://huggingface.co/Qwen/Qwen-Image-Edit-2511/blob/main/transformer/config.json\" rel=\"nofollow\">资料 2</a></li>\n<li><a href=\"https://huggingface.co/Qwen/Qwen-Image-Edit-2511/blob/main/text_encoder/config.json\" rel=\"nofollow\">资料 3</a></li>\n<li><a href=\"https://huggingface.co/Qwen/Qwen-Image-Edit-2511\" rel=\"nofollow\">资料 4</a></li>\n<li><a href=\"https://github.com/QwenLM/Qwen-Image\" rel=\"nofollow\">资料 5</a></li>\n</ul>",
+      "fields_html": {
+        "Text Encoder": "<p>该版本官方配置指定 Qwen2.5-VL（Qwen2_5_VLForConditionalGeneration）作为条件编码器。<a href=\"https://huggingface.co/Qwen/Qwen-Image-Edit-2511/blob/main/text_encoder/config.json\" rel=\"nofollow\">官方版本配置</a></p>",
+        "VAE 结构": "<p>官方该版本配置采用 AutoencoderKLQwenImage，16 维潜变量（z_dim=16），基础通道 96，通道倍率 [1,2,4,4]，配置 num_res_blocks=2。<a href=\"https://huggingface.co/Qwen/Qwen-Image-Edit-2511/blob/main/vae/config.json\" rel=\"nofollow\">官方 VAE 配置</a></p>",
+        "局限性": "<ul>\n<li>/</li>\n</ul>",
+        "新提出的创新点": "<ul>\n<li>公开能力变化（实现未披露）：把常见编辑能力整合进模型，减少针对具体效果单独挂接适配器的需求。</li>\n</ul>",
+        "版本": "<ul>\n<li><strong>Qwen-Image-Edit-2511</strong>：改善多人编辑一致性、工业设计和几何推理；官方发布时间为 12 月 23 日，不能从 2511 后缀推断发布日期。</li>\n</ul>",
+        "生成主体网络": "<p>官方该版本为 QwenImageTransformer2DModel：60 层、24 个注意力头、每头 128 维，patch_size=2。<a href=\"https://huggingface.co/Qwen/Qwen-Image-Edit-2511/blob/main/transformer/config.json\" rel=\"nofollow\">官方 Transformer 配置</a></p>",
+        "训练 Trick": "<p>将选定的社区 LoRA 能力直接集成到基础模型中，包含光照调整与新视角生成；官方未披露具体权重融合或再训练算法。<a href=\"https://huggingface.co/Qwen/Qwen-Image-Edit-2511\" rel=\"nofollow\">2511 官方模型卡</a></p>",
+        "训练数据": "<span class=\"milestone-value is-undisclosed\">/</span>"
+      },
+      "ready": true
+    },
+    "qwen-image-layered": {
+      "article_html": "<h1>[2512.15603] Qwen-Image · Qwen-Image-Layered</h1>\n<h2>一句话结论</h2>\n<p>把图像编辑对象从整张位图变成具有透明度的可分层素材。</p>\n<h2>解决的问题</h2>\n<p>局部编辑与设计复用需要独立图层，直接修改整张 RGB 图片容易影响其他内容。</p>\n<h2>创新点</h2>\n<ul>\n<li>共享 RGB/RGBA 表征，避免把透明度视为后处理结果。</li>\n<li>可变图层数量的扩散建模允许一次生成结构化图层。</li>\n</ul>\n<h2>文章精读</h2>\n<h3>版本</h3>\n<ul>\n<li><strong>Qwen-Image-Layered</strong>：将单张 RGB 图分解为数量可变的 RGBA 图层；每层可分别移动、缩放和编辑。</li>\n</ul>\n<h3>训练数据</h3>\n<p>使用原生多图层设计文件建立分层数据，并构造 RGB、RGBA 与多图层条件任务；训练覆盖最多 20 层的分解。</p>\n<h3>VAE 结构</h3>\n<p>RGBA-VAE 共用 RGB/RGBA 潜空间；输入和输出卷积由 3 通道扩到 4 通道，显式保存 alpha，图层维度不做压缩。</p>\n<h3>Text Encoder</h3>\n<p>沿用 Qwen 系列视觉语言条件编码；输入图像提供分层所需语义。</p>\n<h3>生成主体网络</h3>\n<p>VLD-MMDiT 在可变数量的图层潜变量上联合去噪，Layer3D RoPE 显式表示图层位置。</p>\n<h3>训练 Trick</h3>\n<ul>\n<li>按文本到 RGB、文本到 RGBA、文本到多层 RGBA、图像到多层 RGBA 逐步训练。</li>\n<li>使用流匹配训练分层生成过程。</li>\n</ul>\n<h3>新提出的创新点</h3>\n<ul>\n<li>共享 RGB/RGBA 表征，避免把透明度视为后处理结果。</li>\n<li>可变图层数量的扩散建模允许一次生成结构化图层。</li>\n</ul>\n<h3>局限性</h3>\n<p>技术分析：各 RGBA 层独立编码，层维度不压缩，且多层视觉序列共同参与注意力，增加输出层数会增加计算与存储负担；报告处理含数百层的 PSD 时合并空间不重叠层以降低复杂度。<a href=\"https://arxiv.org/html/2512.15603v1\" rel=\"nofollow\">论文 §3.1–3.2、§4.1</a></p>\n<h2>资料来源</h2>\n<ul>\n<li><a href=\"https://arxiv.org/abs/2512.15603\" rel=\"nofollow\">arxiv</a></li>\n<li><a href=\"https://github.com/QwenLM/Qwen-Image\" rel=\"nofollow\">official_repository</a></li>\n</ul>\n<h2>补充资料（2026-09-16）</h2>\n<ul>\n<li><a href=\"https://arxiv.org/html/2512.15603v1\" rel=\"nofollow\">资料 1</a></li>\n<li><a href=\"https://arxiv.org/abs/2512.15603\" rel=\"nofollow\">资料 2</a></li>\n<li><a href=\"https://github.com/QwenLM/Qwen-Image\" rel=\"nofollow\">资料 3</a></li>\n</ul>",
+      "fields_html": {
+        "Text Encoder": "<p>沿用 Qwen 系列视觉语言条件编码；输入图像提供分层所需语义。</p>",
+        "VAE 结构": "<p>RGBA-VAE 共用 RGB/RGBA 潜空间；输入和输出卷积由 3 通道扩到 4 通道，显式保存 alpha，图层维度不做压缩。</p>",
+        "局限性": "<p>技术分析：各 RGBA 层独立编码，层维度不压缩，且多层视觉序列共同参与注意力，增加输出层数会增加计算与存储负担；报告处理含数百层的 PSD 时合并空间不重叠层以降低复杂度。<a href=\"https://arxiv.org/html/2512.15603v1\" rel=\"nofollow\">论文 §3.1–3.2、§4.1</a></p>",
+        "新提出的创新点": "<ul>\n<li>共享 RGB/RGBA 表征，避免把透明度视为后处理结果。</li>\n<li>可变图层数量的扩散建模允许一次生成结构化图层。</li>\n</ul>",
+        "版本": "<ul>\n<li><strong>Qwen-Image-Layered</strong>：将单张 RGB 图分解为数量可变的 RGBA 图层；每层可分别移动、缩放和编辑。</li>\n</ul>",
+        "生成主体网络": "<p>VLD-MMDiT 在可变数量的图层潜变量上联合去噪，Layer3D RoPE 显式表示图层位置。</p>",
+        "训练 Trick": "<ul>\n<li>按文本到 RGB、文本到 RGBA、文本到多层 RGBA、图像到多层 RGBA 逐步训练。</li>\n<li>使用流匹配训练分层生成过程。</li>\n</ul>",
+        "训练数据": "<p>使用原生多图层设计文件建立分层数据，并构造 RGB、RGBA 与多图层条件任务；训练覆盖最多 20 层的分解。</p>"
+      },
+      "ready": true
+    }
+  },
+  "version": 1
+}

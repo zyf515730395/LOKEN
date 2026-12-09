@@ -1,0 +1,160 @@
+{
+  "family": "hunyuan3d",
+  "releases": {
+    "hunyuan3d-1": {
+      "article_html": "<h1>[2411.02293] Hunyuan3D · Hunyuan3D 1.0</h1>\n<h2>一句话结论</h2>\n<p>先生成六个一致视图，再一次性重建三维网格，把二维生成先验接到三维重建模型。</p>\n<h2>解决的问题</h2>\n<p>逐物体优化三维表示速度慢，多视图图像不一致又会破坏重建。</p>\n<h2>创新点</h2>\n<ul>\n<li>把多视图生成和稀疏视图重建联合设计。</li>\n<li>零仰角相机布置与视图感知引导改善重建条件。</li>\n</ul>\n<h2>文章精读</h2>\n<h3>版本</h3>\n<ul>\n<li><strong>Hunyuan3D 1.0 Lite</strong>：较小多视图生成档，生成视图组成 960×640 网格，再重建三维。</li>\n<li><strong>Hunyuan3D 1.0 Standard</strong>：更大多视图生成档，使用 1536×1024 视图网格；两档都支持文字或图像条件。</li>\n</ul>\n<h3>训练数据</h3>\n<p>内部三维资产数据经过场景复杂度、纹理与变形筛选，归一化后渲染 24 个零仰角视图；训练和目标视图组合从中构造。</p>\n<h3>VAE 结构</h3>\n<p>/</p>\n<h3>Text Encoder</h3>\n<p>/</p>\n<h3>生成主体网络</h3>\n<p>Lite 的多视图扩散主干来自 SD 2.1，Standard 来自 SDXL，均使用参考注意力；第二阶段以 DINO 提取图像特征，再由 Transformer 融合已知与未知姿态图像并预测 triplane。</p>\n<h3>训练 Trick</h3>\n<ul>\n<li>按视图调整 classifier-free guidance，协调几何稳定性与纹理细节。</li>\n<li>多视图扩散与重建分别训练；重建从 256 级输入训练后，以 512 级输入微调。</li>\n</ul>\n<h3>新提出的创新点</h3>\n<ul>\n<li>把多视图生成和稀疏视图重建联合设计。</li>\n<li>零仰角相机布置与视图感知引导改善重建条件。</li>\n</ul>\n<h3>局限性</h3>\n<ul>\n<li>/</li>\n</ul>\n<h2>资料来源</h2>\n<ul>\n<li><a href=\"https://arxiv.org/abs/2411.02293\" rel=\"nofollow\">arxiv</a></li>\n<li><a href=\"https://github.com/Tencent-Hunyuan/Hunyuan3D-1\" rel=\"nofollow\">official_repository</a></li>\n</ul>",
+      "fields_html": {
+        "Text Encoder": "<span class=\"milestone-value is-undisclosed\">/</span>",
+        "VAE 结构": "<span class=\"milestone-value is-undisclosed\">/</span>",
+        "局限性": "<ul>\n<li>/</li>\n</ul>",
+        "新提出的创新点": "<ul>\n<li>把多视图生成和稀疏视图重建联合设计。</li>\n<li>零仰角相机布置与视图感知引导改善重建条件。</li>\n</ul>",
+        "版本": "<ul>\n<li><strong>Hunyuan3D 1.0 Lite</strong>：较小多视图生成档，生成视图组成 960×640 网格，再重建三维。</li>\n<li><strong>Hunyuan3D 1.0 Standard</strong>：更大多视图生成档，使用 1536×1024 视图网格；两档都支持文字或图像条件。</li>\n</ul>",
+        "生成主体网络": "<p>Lite 的多视图扩散主干来自 SD 2.1，Standard 来自 SDXL，均使用参考注意力；第二阶段以 DINO 提取图像特征，再由 Transformer 融合已知与未知姿态图像并预测 triplane。</p>",
+        "训练 Trick": "<ul>\n<li>按视图调整 classifier-free guidance，协调几何稳定性与纹理细节。</li>\n<li>多视图扩散与重建分别训练；重建从 256 级输入训练后，以 512 级输入微调。</li>\n</ul>",
+        "训练数据": "<p>内部三维资产数据经过场景复杂度、纹理与变形筛选，归一化后渲染 24 个零仰角视图；训练和目标视图组合从中构造。</p>"
+      },
+      "ready": true
+    },
+    "hunyuan3d-2": {
+      "article_html": "<h1>[2501.12202] Hunyuan3D · Hunyuan3D 2.0</h1>\n<h2>一句话结论</h2>\n<p>从先画视图再重建，转向直接生成形状潜变量，并把纹理作为独立阶段。</p>\n<h2>解决的问题</h2>\n<p>几何与纹理需求不同，分开建模可以避免两者互相干扰并提高资产可编辑性。</p>\n<h2>创新点</h2>\n<ul>\n<li>直接对紧凑三维形状表示建模，替代纯多视图重建路径。</li>\n<li>解耦几何和纹理，使网格可单独生成或重绘材质。</li>\n</ul>\n<h2>文章精读</h2>\n<h3>版本</h3>\n<ul>\n<li><strong>Hunyuan3D-DiT v2.0</strong>：直接在三维形状潜空间进行流式扩散，先生成无纹理网格。</li>\n<li><strong>Hunyuan3D-Paint v2.0</strong>：以形状和参考图为条件生成多视图纹理，再烘焙回网格。</li>\n</ul>\n<h3>训练数据</h3>\n<p>清洗后的三维资产提供表面点、法向、SDF 和多视图渲染监督；几何与纹理分别准备训练目标。</p>\n<h3>VAE 结构</h3>\n<p>ShapeVAE 以表面点坐标和法向编码为连续向量集合，解码器预测 SDF，再用 marching cubes 得到三角网格。</p>\n<h3>Text Encoder</h3>\n<p>/</p>\n<h3>生成主体网络</h3>\n<p>形状阶段为基于流匹配的 Hunyuan3D-DiT；Paint 阶段采用参考图与几何条件约束的多视图扩散。</p>\n<h3>训练 Trick</h3>\n<ul>\n<li>重要性采样突出形状复杂区域，改善 ShapeVAE 细节重建。</li>\n<li>形状与纹理分阶段训练和推理。</li>\n</ul>\n<h3>新提出的创新点</h3>\n<ul>\n<li>直接对紧凑三维形状表示建模，替代纯多视图重建路径。</li>\n<li>解耦几何和纹理，使网格可单独生成或重绘材质。</li>\n</ul>\n<h3>局限性</h3>\n<ul>\n<li>/</li>\n</ul>\n<h2>资料来源</h2>\n<ul>\n<li><a href=\"https://arxiv.org/abs/2501.12202\" rel=\"nofollow\">arxiv</a></li>\n<li><a href=\"https://github.com/Tencent-Hunyuan/Hunyuan3D-2\" rel=\"nofollow\">official_repository</a></li>\n</ul>",
+      "fields_html": {
+        "Text Encoder": "<span class=\"milestone-value is-undisclosed\">/</span>",
+        "VAE 结构": "<p>ShapeVAE 以表面点坐标和法向编码为连续向量集合，解码器预测 SDF，再用 marching cubes 得到三角网格。</p>",
+        "局限性": "<ul>\n<li>/</li>\n</ul>",
+        "新提出的创新点": "<ul>\n<li>直接对紧凑三维形状表示建模，替代纯多视图重建路径。</li>\n<li>解耦几何和纹理，使网格可单独生成或重绘材质。</li>\n</ul>",
+        "版本": "<ul>\n<li><strong>Hunyuan3D-DiT v2.0</strong>：直接在三维形状潜空间进行流式扩散，先生成无纹理网格。</li>\n<li><strong>Hunyuan3D-Paint v2.0</strong>：以形状和参考图为条件生成多视图纹理，再烘焙回网格。</li>\n</ul>",
+        "生成主体网络": "<p>形状阶段为基于流匹配的 Hunyuan3D-DiT；Paint 阶段采用参考图与几何条件约束的多视图扩散。</p>",
+        "训练 Trick": "<ul>\n<li>重要性采样突出形状复杂区域，改善 ShapeVAE 细节重建。</li>\n<li>形状与纹理分阶段训练和推理。</li>\n</ul>",
+        "训练数据": "<p>清洗后的三维资产提供表面点、法向、SDF 和多视图渲染监督；几何与纹理分别准备训练目标。</p>"
+      },
+      "ready": true
+    },
+    "hunyuan3d-2-1": {
+      "article_html": "<h1>[2506.15442] Hunyuan3D · Hunyuan3D 2.1</h1>\n<h2>一句话结论</h2>\n<p>在几何生成之外补齐可用于物理渲染的材质，让结果更接近可用三维资产。</p>\n<h2>解决的问题</h2>\n<p>单张 RGB 纹理混合材质与光照，难以在新环境下获得一致的渲染效果。</p>\n<h2>创新点</h2>\n<ul>\n<li>将外观分解为可重光照的 PBR 材质通道。</li>\n</ul>\n<h2>文章精读</h2>\n<h3>版本</h3>\n<ul>\n<li><strong>Hunyuan3D-Shape 2.1</strong>：升级三维形状生成，并公开训练相关能力。</li>\n<li><strong>Hunyuan3D-Paint 2.1</strong>：将纹理升级为 PBR 材质，生成 albedo、metallic 和 roughness。</li>\n</ul>\n<h3>训练数据</h3>\n<p>三维资产提供几何表面、法线和渲染材质监督；PBR 训练分别监督反照率与金属度、粗糙度。</p>\n<h3>VAE 结构</h3>\n<p>ShapeVAE 以带法向的表面点压缩为向量集合，解码 SDF 后提取网格。</p>\n<h3>Text Encoder</h3>\n<p>/</p>\n<h3>生成主体网络</h3>\n<p>形状部分为潜空间流式 DiT；Paint 使用并行双分支 U-Net，通过跨视图和参考注意力生成 albedo 与 metallic-roughness。</p>\n<h3>训练 Trick</h3>\n<ul>\n<li>几何与材质分阶段训练。</li>\n<li>多视图与参考注意力约束不同视角的材质一致性。</li>\n</ul>\n<h3>新提出的创新点</h3>\n<ul>\n<li>将外观分解为可重光照的 PBR 材质通道。</li>\n</ul>\n<h3>局限性</h3>\n<ul>\n<li>/</li>\n</ul>\n<h2>资料来源</h2>\n<ul>\n<li><a href=\"https://arxiv.org/abs/2506.15442\" rel=\"nofollow\">arxiv</a></li>\n<li><a href=\"https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1\" rel=\"nofollow\">official_repository</a></li>\n</ul>",
+      "fields_html": {
+        "Text Encoder": "<span class=\"milestone-value is-undisclosed\">/</span>",
+        "VAE 结构": "<p>ShapeVAE 以带法向的表面点压缩为向量集合，解码 SDF 后提取网格。</p>",
+        "局限性": "<ul>\n<li>/</li>\n</ul>",
+        "新提出的创新点": "<ul>\n<li>将外观分解为可重光照的 PBR 材质通道。</li>\n</ul>",
+        "版本": "<ul>\n<li><strong>Hunyuan3D-Shape 2.1</strong>：升级三维形状生成，并公开训练相关能力。</li>\n<li><strong>Hunyuan3D-Paint 2.1</strong>：将纹理升级为 PBR 材质，生成 albedo、metallic 和 roughness。</li>\n</ul>",
+        "生成主体网络": "<p>形状部分为潜空间流式 DiT；Paint 使用并行双分支 U-Net，通过跨视图和参考注意力生成 albedo 与 metallic-roughness。</p>",
+        "训练 Trick": "<ul>\n<li>几何与材质分阶段训练。</li>\n<li>多视图与参考注意力约束不同视角的材质一致性。</li>\n</ul>",
+        "训练数据": "<p>三维资产提供几何表面、法线和渲染材质监督；PBR 训练分别监督反照率与金属度、粗糙度。</p>"
+      },
+      "ready": true
+    },
+    "hunyuan3d-2-5": {
+      "article_html": "<h1>[2506.16504] Hunyuan3D · Hunyuan3D 2.5 · 技术报告</h1>\n<p>日期口径：arXiv 首次提交日，明确技术报告节点。</p>\n<h2>一句话结论</h2>\n<p>扩大形状基础模型，并让多通道 PBR 共享空间对应关系以减少材质错位。</p>\n<h2>解决的问题</h2>\n<p>复杂网格需要同时保持细节、光滑表面和锐利边缘，纹理也必须准确贴合几何。</p>\n<h2>创新点</h2>\n<ul>\n<li>让 albedo 与金属度、粗糙度共享注意力位置关系，减少跨通道错位。</li>\n<li>形状模型规模扩展与材质空间对齐共同提高资产细节。</li>\n</ul>\n<h2>文章精读</h2>\n<h3>版本</h3>\n<ul>\n<li><strong>Hunyuan3D 2.5 LATTICE</strong>：形状基础模型扩展到报告中的最大 10B 规模，支持单图或四视图输入。</li>\n<li><strong>Hunyuan3D 2.5 PBR Paint</strong>：扩展多视图 PBR，增强通道间对齐及材质与几何的对应。</li>\n</ul>\n<h3>训练数据</h3>\n<p>扩大高质量复杂三维资产的数据、模型与计算规模；材质阶段使用多视图几何与 PBR 监督。</p>\n<h3>VAE 结构</h3>\n<p>/</p>\n<h3>Text Encoder</h3>\n<p>/</p>\n<h3>生成主体网络</h3>\n<p>LATTICE 为大规模形状扩散模型；纹理框架继承多视图 PBR 路线，使用 3D-aware RoPE 和双通道注意力。</p>\n<h3>训练 Trick</h3>\n<ul>\n<li>形状模型使用 guidance 与 step distillation。</li>\n<li>材质通道共享参考注意力的空间权重，但保留各自的 value 表征。</li>\n<li>光照不变一致性损失和两阶段分辨率提升，改善材质解耦与几何对齐。</li>\n</ul>\n<h3>新提出的创新点</h3>\n<ul>\n<li>让 albedo 与金属度、粗糙度共享注意力位置关系，减少跨通道错位。</li>\n<li>形状模型规模扩展与材质空间对齐共同提高资产细节。</li>\n</ul>\n<h3>局限性</h3>\n<ul>\n<li>/</li>\n</ul>\n<h2>资料来源</h2>\n<ul>\n<li><a href=\"https://arxiv.org/abs/2506.16504\" rel=\"nofollow\">arxiv</a></li>\n<li><a href=\"https://github.com/Tencent-Hunyuan/Hunyuan3D-2\" rel=\"nofollow\">official_repository</a></li>\n</ul>",
+      "fields_html": {
+        "Text Encoder": "<span class=\"milestone-value is-undisclosed\">/</span>",
+        "VAE 结构": "<span class=\"milestone-value is-undisclosed\">/</span>",
+        "局限性": "<ul>\n<li>/</li>\n</ul>",
+        "新提出的创新点": "<ul>\n<li>让 albedo 与金属度、粗糙度共享注意力位置关系，减少跨通道错位。</li>\n<li>形状模型规模扩展与材质空间对齐共同提高资产细节。</li>\n</ul>",
+        "版本": "<ul>\n<li><strong>Hunyuan3D 2.5 LATTICE</strong>：形状基础模型扩展到报告中的最大 10B 规模，支持单图或四视图输入。</li>\n<li><strong>Hunyuan3D 2.5 PBR Paint</strong>：扩展多视图 PBR，增强通道间对齐及材质与几何的对应。</li>\n</ul>",
+        "生成主体网络": "<p>LATTICE 为大规模形状扩散模型；纹理框架继承多视图 PBR 路线，使用 3D-aware RoPE 和双通道注意力。</p>",
+        "训练 Trick": "<ul>\n<li>形状模型使用 guidance 与 step distillation。</li>\n<li>材质通道共享参考注意力的空间权重，但保留各自的 value 表征。</li>\n<li>光照不变一致性损失和两阶段分辨率提升，改善材质解耦与几何对齐。</li>\n</ul>",
+        "训练数据": "<p>扩大高质量复杂三维资产的数据、模型与计算规模；材质阶段使用多视图几何与 PBR 监督。</p>"
+      },
+      "ready": true
+    },
+    "hunyuan3d-2-fast": {
+      "article_html": "<h1>[2502.03XXX] Hunyuan3D · Hunyuan3D 2.0 Fast</h1>\n<h2>一句话结论</h2>\n<p>在 2.0 形状模型上加入引导蒸馏，提高同代模型的生成速度。</p>\n<h2>解决的问题</h2>\n<p>分类器自由引导需要额外网络计算，蒸馏可降低这部分成本。</p>\n<h2>创新点</h2>\n<ul>\n<li>把引导效果压入学生网络，减少条件与无条件路径的额外计算。</li>\n</ul>\n<h2>文章精读</h2>\n<h3>版本</h3>\n<ul>\n<li><strong>Hunyuan3D-DiT v2.0 Fast</strong>：官方 guidance-distilled 版本，通过引导蒸馏减少推理开销。</li>\n</ul>\n<h3>训练数据</h3>\n<p>/</p>\n<h3>VAE 结构</h3>\n<p>/</p>\n<h3>Text Encoder</h3>\n<p>/</p>\n<h3>生成主体网络</h3>\n<p>由 Hunyuan3D 2.0 形状模型蒸馏。</p>\n<h3>训练 Trick</h3>\n<ul>\n<li>Guidance distillation。</li>\n</ul>\n<h3>新提出的创新点</h3>\n<ul>\n<li>把引导效果压入学生网络，减少条件与无条件路径的额外计算。</li>\n</ul>\n<h3>局限性</h3>\n<ul>\n<li>/</li>\n</ul>\n<h2>资料来源</h2>\n<ul>\n<li><a href=\"https://github.com/Tencent-Hunyuan/Hunyuan3D-2\" rel=\"nofollow\">official_repository</a></li>\n</ul>",
+      "fields_html": {
+        "Text Encoder": "<span class=\"milestone-value is-undisclosed\">/</span>",
+        "VAE 结构": "<span class=\"milestone-value is-undisclosed\">/</span>",
+        "局限性": "<ul>\n<li>/</li>\n</ul>",
+        "新提出的创新点": "<ul>\n<li>把引导效果压入学生网络，减少条件与无条件路径的额外计算。</li>\n</ul>",
+        "版本": "<ul>\n<li><strong>Hunyuan3D-DiT v2.0 Fast</strong>：官方 guidance-distilled 版本，通过引导蒸馏减少推理开销。</li>\n</ul>",
+        "生成主体网络": "<p>由 Hunyuan3D 2.0 形状模型蒸馏。</p>",
+        "训练 Trick": "<ul>\n<li>Guidance distillation。</li>\n</ul>",
+        "训练数据": "<span class=\"milestone-value is-undisclosed\">/</span>"
+      },
+      "ready": true
+    },
+    "hunyuan3d-2-mini-mv": {
+      "article_html": "<h1>[2503.18XXX] Hunyuan3D · Hunyuan3D 2 Mini / Multi-view</h1>\n<h2>一句话结论</h2>\n<p>在同一形状生成主线上补齐更小参数和多视图输入两种档位。</p>\n<h2>解决的问题</h2>\n<p>单图的背面歧义和大模型的部署成本，需要不同的模型变体处理。</p>\n<h2>创新点</h2>\n<ul>\n<li>以多视图输入约束不可见区域，同时提供更低资源的 Mini 档。</li>\n</ul>\n<h2>文章精读</h2>\n<h3>版本</h3>\n<ul>\n<li><strong>Hunyuan3D-2mini</strong>：0.6B 小型形状模型，降低模型规模。</li>\n<li><strong>Hunyuan3D-2mv</strong>：支持多视图条件的 1.1B 形状模型，利用多个角度约束几何。</li>\n</ul>\n<h3>训练数据</h3>\n<p>/</p>\n<h3>VAE 结构</h3>\n<p>Mini 为 512×64 的 ShapeVAE 潜变量；Multi-view 为 3072×64；两者解码器均为 16 层、宽度 1024。 <a href=\"https://huggingface.co/tencent/Hunyuan3D-2mini/raw/main/hunyuan3d-dit-v2-mini/config.yaml\" rel=\"nofollow\">Mini 配置</a> · <a href=\"https://huggingface.co/tencent/Hunyuan3D-2mv/raw/main/hunyuan3d-dit-v2-mv/config.yaml\" rel=\"nofollow\">Multi-view 配置</a></p>\n<h3>Text Encoder</h3>\n<p>/</p>\n<h3>生成主体网络</h3>\n<p>2.x 形状扩散主线；Mini 调整规模，MV 扩展多视图条件。</p>\n<h3>训练 Trick</h3>\n<ul>\n<li>/</li>\n</ul>\n<h3>新提出的创新点</h3>\n<ul>\n<li>以多视图输入约束不可见区域，同时提供更低资源的 Mini 档。</li>\n</ul>\n<h3>局限性</h3>\n<ul>\n<li>/</li>\n</ul>\n<h2>资料来源</h2>\n<ul>\n<li><a href=\"https://github.com/Tencent-Hunyuan/Hunyuan3D-2\" rel=\"nofollow\">official_repository</a></li>\n</ul>\n<h2>补充资料（2026-09-16）</h2>\n<ul>\n<li><a href=\"https://github.com/Tencent-Hunyuan/Hunyuan3D-2\" rel=\"nofollow\">资料 1</a></li>\n<li><a href=\"https://huggingface.co/tencent/Hunyuan3D-2mini/raw/main/hunyuan3d-dit-v2-mini/config.yaml\" rel=\"nofollow\">资料 2</a></li>\n<li><a href=\"https://huggingface.co/tencent/Hunyuan3D-2mv/raw/main/hunyuan3d-dit-v2-mv/config.yaml\" rel=\"nofollow\">资料 3</a></li>\n</ul>",
+      "fields_html": {
+        "Text Encoder": "<span class=\"milestone-value is-undisclosed\">/</span>",
+        "VAE 结构": "<p>Mini 为 512×64 的 ShapeVAE 潜变量；Multi-view 为 3072×64；两者解码器均为 16 层、宽度 1024。 <a href=\"https://huggingface.co/tencent/Hunyuan3D-2mini/raw/main/hunyuan3d-dit-v2-mini/config.yaml\" rel=\"nofollow\">Mini 配置</a> · <a href=\"https://huggingface.co/tencent/Hunyuan3D-2mv/raw/main/hunyuan3d-dit-v2-mv/config.yaml\" rel=\"nofollow\">Multi-view 配置</a></p>",
+        "局限性": "<ul>\n<li>/</li>\n</ul>",
+        "新提出的创新点": "<ul>\n<li>以多视图输入约束不可见区域，同时提供更低资源的 Mini 档。</li>\n</ul>",
+        "版本": "<ul>\n<li><strong>Hunyuan3D-2mini</strong>：0.6B 小型形状模型，降低模型规模。</li>\n<li><strong>Hunyuan3D-2mv</strong>：支持多视图条件的 1.1B 形状模型，利用多个角度约束几何。</li>\n</ul>",
+        "生成主体网络": "<p>2.x 形状扩散主线；Mini 调整规模，MV 扩展多视图条件。</p>",
+        "训练 Trick": "<ul>\n<li>/</li>\n</ul>",
+        "训练数据": "<span class=\"milestone-value is-undisclosed\">/</span>"
+      },
+      "ready": true
+    },
+    "hunyuan3d-2-turbo": {
+      "article_html": "<h1>[2503.19XXX] Hunyuan3D · Hunyuan3D 2 Turbo</h1>\n<h2>一句话结论</h2>\n<p>把少步蒸馏扩展到标准、Mini 与多视图模型。</p>\n<h2>解决的问题</h2>\n<p>不同条件与部署档位都需要减少三维生成的采样步骤。</p>\n<h2>创新点</h2>\n<ul>\n<li>为三类官方形状模型提供统一的速度变体。</li>\n</ul>\n<h2>文章精读</h2>\n<h3>版本</h3>\n<ul>\n<li><strong>Hunyuan3D-2 Turbo</strong>：2.0 形状主线的少步蒸馏版本。</li>\n<li><strong>Hunyuan3D-2mini Turbo</strong>：Mini 主线的少步蒸馏版本。</li>\n<li><strong>Hunyuan3D-2mv Turbo</strong>：多视图主线的少步蒸馏版本。</li>\n</ul>\n<h3>训练数据</h3>\n<p>/</p>\n<h3>VAE 结构</h3>\n<p>已核验 2 Turbo 与 2mv Turbo 的发布配置均为 3072×64 ShapeVAE，16 层解码器、宽度 1024；本条不外推至 2mini Turbo。 <a href=\"https://huggingface.co/tencent/Hunyuan3D-2/raw/main/hunyuan3d-dit-v2-0-turbo/config.yaml\" rel=\"nofollow\">2 Turbo 配置</a> · <a href=\"https://huggingface.co/tencent/Hunyuan3D-2mv/raw/main/hunyuan3d-dit-v2-mv-turbo/config.yaml\" rel=\"nofollow\">2mv Turbo 配置</a></p>\n<h3>Text Encoder</h3>\n<p>/</p>\n<h3>生成主体网络</h3>\n<p>各自从对应的 2.x 形状模型派生。</p>\n<h3>训练 Trick</h3>\n<ul>\n<li>Step distillation 减少去噪步骤。</li>\n</ul>\n<h3>新提出的创新点</h3>\n<ul>\n<li>为三类官方形状模型提供统一的速度变体。</li>\n</ul>\n<h3>局限性</h3>\n<ul>\n<li>/</li>\n</ul>\n<h2>资料来源</h2>\n<ul>\n<li><a href=\"https://github.com/Tencent-Hunyuan/Hunyuan3D-2\" rel=\"nofollow\">official_repository</a></li>\n</ul>\n<h2>补充资料（2026-09-16）</h2>\n<ul>\n<li><a href=\"https://github.com/Tencent-Hunyuan/Hunyuan3D-2\" rel=\"nofollow\">资料 1</a></li>\n<li><a href=\"https://huggingface.co/tencent/Hunyuan3D-2/raw/main/hunyuan3d-dit-v2-0-turbo/config.yaml\" rel=\"nofollow\">资料 2</a></li>\n<li><a href=\"https://huggingface.co/tencent/Hunyuan3D-2mv/raw/main/hunyuan3d-dit-v2-mv-turbo/config.yaml\" rel=\"nofollow\">资料 3</a></li>\n</ul>",
+      "fields_html": {
+        "Text Encoder": "<span class=\"milestone-value is-undisclosed\">/</span>",
+        "VAE 结构": "<p>已核验 2 Turbo 与 2mv Turbo 的发布配置均为 3072×64 ShapeVAE，16 层解码器、宽度 1024；本条不外推至 2mini Turbo。 <a href=\"https://huggingface.co/tencent/Hunyuan3D-2/raw/main/hunyuan3d-dit-v2-0-turbo/config.yaml\" rel=\"nofollow\">2 Turbo 配置</a> · <a href=\"https://huggingface.co/tencent/Hunyuan3D-2mv/raw/main/hunyuan3d-dit-v2-mv-turbo/config.yaml\" rel=\"nofollow\">2mv Turbo 配置</a></p>",
+        "局限性": "<ul>\n<li>/</li>\n</ul>",
+        "新提出的创新点": "<ul>\n<li>为三类官方形状模型提供统一的速度变体。</li>\n</ul>",
+        "版本": "<ul>\n<li><strong>Hunyuan3D-2 Turbo</strong>：2.0 形状主线的少步蒸馏版本。</li>\n<li><strong>Hunyuan3D-2mini Turbo</strong>：Mini 主线的少步蒸馏版本。</li>\n<li><strong>Hunyuan3D-2mv Turbo</strong>：多视图主线的少步蒸馏版本。</li>\n</ul>",
+        "生成主体网络": "<p>各自从对应的 2.x 形状模型派生。</p>",
+        "训练 Trick": "<ul>\n<li>Step distillation 减少去噪步骤。</li>\n</ul>",
+        "训练数据": "<span class=\"milestone-value is-undisclosed\">/</span>"
+      },
+      "ready": true
+    },
+    "hunyuan3d-3": {
+      "article_html": "<h1>[2509.16XXX] Hunyuan3D · Hunyuan3D 3.0</h1>\n<h2>一句话结论</h2>\n<p>服务主线进入 3.0，官方记录强调几何和纹理生成质量更新。</p>\n<h2>解决的问题</h2>\n<p>更复杂的资产需要更高质量的白模和纹理结果。</p>\n<h2>创新点</h2>\n<ul>\n<li>公开能力变化（实现未披露）：更新三维白模与纹理生成质量。</li>\n</ul>\n<h2>文章精读</h2>\n<h3>版本</h3>\n<ul>\n<li><strong>Hunyuan3D 3.0</strong>：腾讯云发布记录明确 9 月 16 日上线新代三维生成能力；模型内部结构未披露。</li>\n</ul>\n<h3>训练数据</h3>\n<p>/</p>\n<h3>VAE 结构</h3>\n<p>/</p>\n<h3>Text Encoder</h3>\n<p>/</p>\n<h3>生成主体网络</h3>\n<p>/</p>\n<h3>训练 Trick</h3>\n<ul>\n<li>/</li>\n</ul>\n<h3>新提出的创新点</h3>\n<ul>\n<li>公开能力变化（实现未披露）：更新三维白模与纹理生成质量。</li>\n</ul>\n<h3>局限性</h3>\n<ul>\n<li>/</li>\n</ul>\n<h2>资料来源</h2>\n<ul>\n<li><a href=\"https://cloud.tencent.com/document/product/1804/120694\" rel=\"nofollow\">official_release_notes</a></li>\n</ul>",
+      "fields_html": {
+        "Text Encoder": "<span class=\"milestone-value is-undisclosed\">/</span>",
+        "VAE 结构": "<span class=\"milestone-value is-undisclosed\">/</span>",
+        "局限性": "<ul>\n<li>/</li>\n</ul>",
+        "新提出的创新点": "<ul>\n<li>公开能力变化（实现未披露）：更新三维白模与纹理生成质量。</li>\n</ul>",
+        "版本": "<ul>\n<li><strong>Hunyuan3D 3.0</strong>：腾讯云发布记录明确 9 月 16 日上线新代三维生成能力；模型内部结构未披露。</li>\n</ul>",
+        "生成主体网络": "<span class=\"milestone-value is-undisclosed\">/</span>",
+        "训练 Trick": "<ul>\n<li>/</li>\n</ul>",
+        "训练数据": "<span class=\"milestone-value is-undisclosed\">/</span>"
+      },
+      "ready": true
+    },
+    "hunyuan3d-3-1": {
+      "article_html": "<h1>[2601.16XXX] Hunyuan3D · Hunyuan3D 3.1</h1>\n<h2>一句话结论</h2>\n<p>在 3.x 服务主线上加强多视图输入和资产细节。</p>\n<h2>解决的问题</h2>\n<p>增加参考视角可帮助表达单图没有呈现的结构，但具体网络如何处理仍未公开。</p>\n<h2>创新点</h2>\n<ul>\n<li>公开能力变化（实现未披露）：扩展多视图参考并改善几何、纹理。</li>\n</ul>\n<h2>文章精读</h2>\n<h3>版本</h3>\n<ul>\n<li><strong>Hunyuan3D 3.1</strong>：腾讯云发布记录明确 1 月 16 日上线；支持更多视图条件，升级几何与纹理表现。</li>\n</ul>\n<h3>训练数据</h3>\n<p>/</p>\n<h3>VAE 结构</h3>\n<p>/</p>\n<h3>Text Encoder</h3>\n<p>/</p>\n<h3>生成主体网络</h3>\n<p>/</p>\n<h3>训练 Trick</h3>\n<ul>\n<li>/</li>\n</ul>\n<h3>新提出的创新点</h3>\n<ul>\n<li>公开能力变化（实现未披露）：扩展多视图参考并改善几何、纹理。</li>\n</ul>\n<h3>局限性</h3>\n<ul>\n<li>/</li>\n</ul>\n<h2>资料来源</h2>\n<ul>\n<li><a href=\"https://cloud.tencent.com/document/product/1804/120694\" rel=\"nofollow\">official_release_notes</a></li>\n</ul>",
+      "fields_html": {
+        "Text Encoder": "<span class=\"milestone-value is-undisclosed\">/</span>",
+        "VAE 结构": "<span class=\"milestone-value is-undisclosed\">/</span>",
+        "局限性": "<ul>\n<li>/</li>\n</ul>",
+        "新提出的创新点": "<ul>\n<li>公开能力变化（实现未披露）：扩展多视图参考并改善几何、纹理。</li>\n</ul>",
+        "版本": "<ul>\n<li><strong>Hunyuan3D 3.1</strong>：腾讯云发布记录明确 1 月 16 日上线；支持更多视图条件，升级几何与纹理表现。</li>\n</ul>",
+        "生成主体网络": "<span class=\"milestone-value is-undisclosed\">/</span>",
+        "训练 Trick": "<ul>\n<li>/</li>\n</ul>",
+        "训练数据": "<span class=\"milestone-value is-undisclosed\">/</span>"
+      },
+      "ready": true
+    },
+    "hunyuan3d-buffalo": {
+      "article_html": "<h1>[2608.02711] Hunyuan3D · Hunyuan3D-Buffalo 1.0 · 技术报告</h1>\n<p>日期口径：arXiv 首次提交日，明确技术报告节点。</p>\n<h2>一句话结论</h2>\n<p>让理解三维内容的视觉语言模型通过连接器指导形状扩散，连接生成、理解与编辑。</p>\n<h2>解决的问题</h2>\n<p>三维模型既要可生成，也需要能被语言理解和修改，分离的任务模型难以共享语义。</p>\n<h2>创新点</h2>\n<ul>\n<li>把三维视觉语言理解结果用作扩散条件。</li>\n<li>统一三维任务数据及训练，允许语言驱动编辑。</li>\n</ul>\n<h2>文章精读</h2>\n<h3>版本</h3>\n<ul>\n<li><strong>Hunyuan3D-Buffalo 1.0</strong>：统一三维理解、文字到三维与编辑的多模态模型；此节点采用报告日，不宣称权重已开放。</li>\n</ul>\n<h3>训练数据</h3>\n<p>Nano3D v2 统一三维语料包含约 8700 万样本：2500 万理解、5000 万文字到三维、1200 万编辑对。</p>\n<h3>VAE 结构</h3>\n<p>形状生成分支沿用 Hunyuan3D 2.1 的三维潜表示路线。</p>\n<h3>Text Encoder</h3>\n<p>Hunyuan3D-VLM 建立多模态语义，三维结构与 RGB 外观经不同路径编码后与语言表征对齐。</p>\n<h3>生成主体网络</h3>\n<p>Hunyuan3D-VLM 与由 2.1 初始化的 3D-DiT 通过 MLP connector 连接；视觉语言语义作为三维生成条件。</p>\n<h3>训练 Trick</h3>\n<ul>\n<li>先冻结视觉语言模型对齐连接器，再进行联合指令微调。</li>\n<li>结构和外观分别编码，统一训练三维理解、生成与编辑。</li>\n</ul>\n<h3>新提出的创新点</h3>\n<ul>\n<li>把三维视觉语言理解结果用作扩散条件。</li>\n<li>统一三维任务数据及训练，允许语言驱动编辑。</li>\n</ul>\n<h3>局限性</h3>\n<p>当前主要处理几何编辑，端到端纹理编辑仍缺数据；自动描述存在歧义，编辑掩码内部未编辑区域的一致性也难保证。 <a href=\"https://arxiv.org/html/2608.02711\" rel=\"nofollow\">来源</a></p>\n<h2>资料来源</h2>\n<ul>\n<li><a href=\"https://arxiv.org/abs/2608.02711\" rel=\"nofollow\">arxiv</a></li>\n</ul>\n<h2>补充资料（2026-09-16）</h2>\n<ul>\n<li><a href=\"https://arxiv.org/html/2608.02711\" rel=\"nofollow\">资料 1</a></li>\n<li><a href=\"https://arxiv.org/abs/2608.02711\" rel=\"nofollow\">资料 2</a></li>\n</ul>",
+      "fields_html": {
+        "Text Encoder": "<p>Hunyuan3D-VLM 建立多模态语义，三维结构与 RGB 外观经不同路径编码后与语言表征对齐。</p>",
+        "VAE 结构": "<p>形状生成分支沿用 Hunyuan3D 2.1 的三维潜表示路线。</p>",
+        "局限性": "<p>当前主要处理几何编辑，端到端纹理编辑仍缺数据；自动描述存在歧义，编辑掩码内部未编辑区域的一致性也难保证。 <a href=\"https://arxiv.org/html/2608.02711\" rel=\"nofollow\">来源</a></p>",
+        "新提出的创新点": "<ul>\n<li>把三维视觉语言理解结果用作扩散条件。</li>\n<li>统一三维任务数据及训练，允许语言驱动编辑。</li>\n</ul>",
+        "版本": "<ul>\n<li><strong>Hunyuan3D-Buffalo 1.0</strong>：统一三维理解、文字到三维与编辑的多模态模型；此节点采用报告日，不宣称权重已开放。</li>\n</ul>",
+        "生成主体网络": "<p>Hunyuan3D-VLM 与由 2.1 初始化的 3D-DiT 通过 MLP connector 连接；视觉语言语义作为三维生成条件。</p>",
+        "训练 Trick": "<ul>\n<li>先冻结视觉语言模型对齐连接器，再进行联合指令微调。</li>\n<li>结构和外观分别编码，统一训练三维理解、生成与编辑。</li>\n</ul>",
+        "训练数据": "<p>Nano3D v2 统一三维语料包含约 8700 万样本：2500 万理解、5000 万文字到三维、1200 万编辑对。</p>"
+      },
+      "ready": true
+    },
+    "hunyuan3d-omni": {
+      "article_html": "<h1>[2509.21245] Hunyuan3D · Hunyuan3D-Omni · 技术报告</h1>\n<p>日期口径：arXiv 首次提交日，明确技术报告节点。</p>\n<h2>一句话结论</h2>\n<p>把不同粒度的三维控制条件接到统一形状生成模型，增加构型可控性。</p>\n<h2>解决的问题</h2>\n<p>单张图片不能完整表达形状布局，设计过程还会给出局部点、体块和姿态约束。</p>\n<h2>创新点</h2>\n<ul>\n<li>统一多种三维条件，允许从粗布局到细结构表达生成约束。</li>\n</ul>\n<h2>文章精读</h2>\n<h3>版本</h3>\n<ul>\n<li><strong>Hunyuan3D-Omni</strong>：以统一框架接收点、体素、三维包围盒与人体姿态等多种控制条件。</li>\n</ul>\n<h3>训练数据</h3>\n<p>姿态控制按 PoseMaster 构造跨帧图像—骨骼—网格对；其他控制采用 Hunyuan3D 2.1 数据，派生点云、体素和包围盒条件。 <a href=\"https://arxiv.org/html/2509.21245\" rel=\"nofollow\">来源</a></p>\n<h3>VAE 结构</h3>\n<p>报告明确继承 Hunyuan3D 2.1：ShapeVAE 以表面点的坐标和法向形成连续向量集合，解码 SDF 后提取网格。 <a href=\"https://arxiv.org/html/2509.21245\" rel=\"nofollow\">来源</a></p>\n<h3>Text Encoder</h3>\n<p>/</p>\n<h3>生成主体网络</h3>\n<p>基于 Hunyuan3D 2.1 扩展统一条件注入，使三维结构信号与形状扩散协同建模。</p>\n<h3>训练 Trick</h3>\n<p>随机抽取控制类型，并提高较少且难学的姿态数据采样率；batch size 1，AdamW、固定学习率 1e-5，联合训练扩散模型与控制编码器。 <a href=\"https://arxiv.org/html/2509.21245\" rel=\"nofollow\">来源</a></p>\n<h3>新提出的创新点</h3>\n<ul>\n<li>统一多种三维条件，允许从粗布局到细结构表达生成约束。</li>\n</ul>\n<h3>局限性</h3>\n<ul>\n<li>/</li>\n</ul>\n<h2>资料来源</h2>\n<ul>\n<li><a href=\"https://arxiv.org/abs/2509.21245\" rel=\"nofollow\">arxiv</a></li>\n</ul>\n<h2>补充资料（2026-09-16）</h2>\n<ul>\n<li><a href=\"https://arxiv.org/html/2509.21245\" rel=\"nofollow\">资料 1</a></li>\n<li><a href=\"https://arxiv.org/abs/2509.21245\" rel=\"nofollow\">资料 2</a></li>\n</ul>",
+      "fields_html": {
+        "Text Encoder": "<span class=\"milestone-value is-undisclosed\">/</span>",
+        "VAE 结构": "<p>报告明确继承 Hunyuan3D 2.1：ShapeVAE 以表面点的坐标和法向形成连续向量集合，解码 SDF 后提取网格。 <a href=\"https://arxiv.org/html/2509.21245\" rel=\"nofollow\">来源</a></p>",
+        "局限性": "<ul>\n<li>/</li>\n</ul>",
+        "新提出的创新点": "<ul>\n<li>统一多种三维条件，允许从粗布局到细结构表达生成约束。</li>\n</ul>",
+        "版本": "<ul>\n<li><strong>Hunyuan3D-Omni</strong>：以统一框架接收点、体素、三维包围盒与人体姿态等多种控制条件。</li>\n</ul>",
+        "生成主体网络": "<p>基于 Hunyuan3D 2.1 扩展统一条件注入，使三维结构信号与形状扩散协同建模。</p>",
+        "训练 Trick": "<p>随机抽取控制类型，并提高较少且难学的姿态数据采样率；batch size 1，AdamW、固定学习率 1e-5，联合训练扩散模型与控制编码器。 <a href=\"https://arxiv.org/html/2509.21245\" rel=\"nofollow\">来源</a></p>",
+        "训练数据": "<p>姿态控制按 PoseMaster 构造跨帧图像—骨骼—网格对；其他控制采用 Hunyuan3D 2.1 数据，派生点云、体素和包围盒条件。 <a href=\"https://arxiv.org/html/2509.21245\" rel=\"nofollow\">来源</a></p>"
+      },
+      "ready": true
+    }
+  },
+  "version": 1
+}
