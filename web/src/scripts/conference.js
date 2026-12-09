@@ -11,6 +11,58 @@
   let conf = null;
   let activeEdition = '';
   let query = '';
+  const expandedIds = new Set();
+
+  function hfEmojiMarkup(paper) {
+    if (window.LokenHfEmoji) return window.LokenHfEmoji(paper);
+    if (paper.hf_url) {
+      return ` <a class="hf-daily-link" href="${esc(paper.hf_url)}" title="在 Hugging Face 查看" aria-label="Hugging Face Daily Papers" target="_blank" rel="noopener noreferrer">🤗</a>`;
+    }
+    return '';
+  }
+
+  function renderConfFooter(paper) {
+    return `
+      <div class="inline-summary-foot">
+        <span class="mono" style="font-size:11px;color:var(--muted);">${esc(paper.display_id || paper.id)} · 可同时展开多篇对比</span>
+        <button type="button" class="btn btn-sm" data-toggle-conf-paper="${esc(paper.id)}">收起 ▴</button>
+      </div>
+    `;
+  }
+
+  function renderConfInlineHtml(paper) {
+    const summaryApi = window.LokenSummary;
+    const cached = summaryApi ? summaryApi.getCached(paper) : undefined;
+    if (!paper.summary_bucket) {
+      const blocks = summaryApi
+        ? summaryApi.renderBlocksHtml(paper, null)
+        : '<div class="summary-callout"><div class="summary-label">状态</div><p>暂无公开结构化要点。</p></div>';
+      return `${blocks}${renderConfFooter(paper)}`;
+    }
+    if (cached !== undefined) {
+      return `${summaryApi.renderBlocksHtml(paper, cached, '未在分片索引中检索到该论文的完整摘要正文，请点击标题查看原文。')}${renderConfFooter(paper)}`;
+    }
+    return `<p class="inline-summary-loading">正在加载结构化要点…</p>${renderConfFooter(paper)}`;
+  }
+
+  async function hydrateConfInline(paper) {
+    if (!paper || !paper.summary_bucket || !window.LokenSummary) return;
+    if (window.LokenSummary.getCached(paper) !== undefined) return;
+    const escCss = id => (window.CSS && CSS.escape ? CSS.escape(id) : String(id).replace(/[^a-zA-Z0-9_-]/g, '\\$&'));
+    try {
+      const item = await window.LokenSummary.fetch(paper);
+      if (!expandedIds.has(paper.id)) return;
+      const box = document.querySelector(`[data-conf-inline="${escCss(paper.id)}"]`);
+      if (!box) return;
+      const blocks = window.LokenSummary.renderBlocksHtml(paper, item, '未在分片索引中检索到该论文的完整摘要正文，请点击标题查看原文。');
+      box.innerHTML = `${blocks}${renderConfFooter(paper)}`;
+    } catch (_) {
+      if (!expandedIds.has(paper.id)) return;
+      const box = document.querySelector(`[data-conf-inline="${escCss(paper.id)}"]`);
+      if (!box) return;
+      box.innerHTML = `<p style="margin:0;color:var(--danger);font-size:13px;">摘要分片加载失败，请重试或点击标题访问原文。</p>${renderConfFooter(paper)}`;
+    }
+  }
 
   function renderEdition() {
     const ed = (conf.editions || []).find(e => e.edition === activeEdition) || conf.editions[0];
@@ -97,26 +149,37 @@
       <section>
         <div class="results-bar">
           <h3 style="font-family:var(--font-display);font-size:16px;margin:0;">已收录论文 (${papers.length})</h3>
-          <div style="display:flex;gap:8px;align-items:center;">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="conf-collapse-all" ${expandedIds.size > 0 ? '' : 'hidden'}>全部收起 (${expandedIds.size})</button>
             <input id="conf-paper-search" class="input" type="search" placeholder="筛选本届论文…" value="${esc(query)}">
             ${query ? '<button type="button" class="btn btn-sm" id="conf-clear-filters">清除筛选</button>' : ''}
           </div>
         </div>
         <div class="paper-list">
-          ${papers.slice(0, 120).map((p, idx) => `
-            <article class="paper-row">
-              <div class="paper-row-id"><span>${esc(p.display_id || p.id)}</span></div>
-              <div class="paper-row-main">
-                <h4 class="paper-row-title">${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>` : esc(p.title)}</h4>
-                <div class="paper-row-meta">
-                  ${(p.tags || []).slice(0, 4).map(t => `<span class="badge">${esc(t)}</span>`).join('')}
+          ${papers.slice(0, 120).map(p => {
+            const isOpen = expandedIds.has(p.id);
+            const actionBtn = p.has_summary
+              ? `<button type="button" class="btn btn-sm btn-summary-toggle" aria-expanded="${String(isOpen)}" data-toggle-conf-paper="${esc(p.id)}">${isOpen ? '收起 ▴' : '要点 ▾'}</button>`
+              : '<span class="badge">—</span>';
+            return `
+              <article class="paper-card-wrap${isOpen ? ' is-expanded' : ''}" data-paper-id="${esc(p.id)}">
+                <div class="paper-row">
+                  <div class="paper-row-id"><span>${esc(p.display_id || p.id)}</span></div>
+                  <div class="paper-row-main">
+                    <h4 class="paper-row-title">${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>` : esc(p.title)}${hfEmojiMarkup(p)}</h4>
+                    <div class="paper-row-meta">
+                      ${(p.tags || []).slice(0, 4).map(t => `<span class="badge">${esc(t)}</span>`).join('')}
+                    </div>
+                  </div>
+                  <div class="paper-row-actions">
+                    ${actionBtn}
+                    ${p.code_url ? `<a class="btn btn-sm" href="${esc(p.code_url)}" target="_blank" rel="noopener noreferrer">Code</a>` : ''}
+                  </div>
                 </div>
-              </div>
-              <div class="paper-row-actions">
-                ${p.has_summary ? `<button type="button" class="btn btn-sm btn-primary" data-open-conf-paper="${idx}">要点</button>` : '<span class="badge">—</span>'}
-              </div>
-            </article>
-          `).join('') || '<div style="padding:24px;text-align:center;color:var(--muted);">暂无匹配的已收录论文</div>'}
+                ${isOpen ? `<div class="inline-summary" data-conf-inline="${esc(p.id)}">${renderConfInlineHtml(p)}</div>` : ''}
+              </article>
+            `;
+          }).join('') || '<div style="padding:24px;text-align:center;color:var(--muted);">暂无匹配的已收录论文</div>'}
         </div>
       </section>
     `;
@@ -129,11 +192,24 @@
     if (clr) {
       clr.addEventListener('click', () => { query = ''; renderEdition(); });
     }
+    const collapseBtn = document.getElementById('conf-collapse-all');
+    if (collapseBtn) {
+      collapseBtn.addEventListener('click', () => { expandedIds.clear(); renderEdition(); });
+    }
 
-    body.querySelectorAll('[data-open-conf-paper]').forEach(btn => {
+    body.querySelectorAll('[data-toggle-conf-paper]').forEach(btn => {
       btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.openConfPaper);
-        window.LokenDrawer.open(papers[idx]);
+        const pid = btn.dataset.toggleConfPaper;
+        const paper = papers.find(item => item.id === pid);
+        if (!paper) return;
+        if (expandedIds.has(pid)) {
+          expandedIds.delete(pid);
+          renderEdition();
+        } else {
+          expandedIds.add(pid);
+          renderEdition();
+          hydrateConfInline(paper);
+        }
       });
     });
   }
@@ -160,7 +236,7 @@
 
       root.addEventListener('click', ev => {
         const tab = ev.target.closest('[data-edition-tab]');
-        if (tab) { activeEdition = tab.dataset.editionTab; query = ''; renderEdition(); }
+        if (tab) { activeEdition = tab.dataset.editionTab; query = ''; expandedIds.clear(); renderEdition(); }
       });
 
       renderEdition();

@@ -263,18 +263,26 @@ def _export_conferences(
                 for tag in r.get("tags", ()):
                     tag_counts[tag] = tag_counts.get(tag, 0) + 1
                 b_info = summary_buckets.get(r["id"])
-                papers_out.append({
+                hf_url = hf_daily_url(r)
+                paper_out: dict[str, Any] = {
                     "id": r["id"],
                     "display_id": str(r.get("display_id") or r["id"]),
                     "title": str(r["title"]),
                     "url": str(r.get("paper_url") or ""),
+                    "date": r["date"].isoformat(),
+                    "hf": bool(hf_url or r.get("hf_daily")),
                     "topics": t_slugs,
                     "tags": list(r.get("tags", ())),
                     "institutions": list(r.get("institutions", ())),
                     "has_summary": b_info is not None,
                     "summary_bucket": b_info[0] if b_info else None,
                     "teaser": b_info[1] if b_info else "",
-                })
+                }
+                if hf_url:
+                    paper_out["hf_url"] = str(hf_url)
+                if r.get("code_url"):
+                    paper_out["code_url"] = str(r["code_url"])
+                papers_out.append(paper_out)
 
             editions_payload.append({
                 "edition": meeting.edition,

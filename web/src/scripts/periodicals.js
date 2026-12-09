@@ -55,9 +55,10 @@
   }
 
   function hfEmoji(paper) {
+    if (window.LokenHfEmoji) return window.LokenHfEmoji(paper);
     if (!paper || (!paper.hf && !paper.hf_url && paper.source !== 'hf')) return '';
     if (paper.hf_url) {
-      return ` <a class="hf-daily-link" href="${esc(paper.hf_url)}" title="Hugging Face Daily Papers" aria-label="Hugging Face Daily Papers" target="_blank" rel="noopener noreferrer">🤗</a>`;
+      return ` <a class="hf-daily-link" href="${esc(paper.hf_url)}" title="在 Hugging Face 查看" aria-label="Hugging Face Daily Papers" target="_blank" rel="noopener noreferrer">🤗</a>`;
     }
     return ' <span class="hf-daily-link" title="Hugging Face Daily Papers">🤗</span>';
   }
@@ -201,11 +202,11 @@
       return;
     }
     container.innerHTML = list.map(p => `
-      <button type="button" class="ed-archive-row" data-open-paper="${esc(p.id)}">
+      <div class="ed-archive-row" role="button" tabindex="0" data-open-paper="${esc(p.id)}">
         <span class="ed-archive-id">${esc(p.display_id || p.id)}</span>
-        <span style="flex:1;min-width:0;">${esc(p.title)}${p.hf ? ' 🤗' : ''}</span>
+        <span style="flex:1;min-width:0;">${esc(p.title)}${hfEmoji(p)}</span>
         <span class="ed-archive-topic">${esc((p.topic_labels || []).join(' / '))}</span>
-      </button>
+      </div>
     `).join('');
   }
 
@@ -260,7 +261,7 @@
             const citesHtml = (tr.paper_ids || []).map(pid => {
               const p = cited[pid] || { id: pid, display_id: pid, title: pid };
               registerPaper(p, true);
-              return `<button type="button" class="ed-cite-btn" data-open-paper="${esc(pid)}" title="${esc(p.title)}">${esc(p.display_id || pid)}${p.hf ? ' 🤗' : ''}</button>`;
+              return `<span class="ed-cite-wrap"><button type="button" class="ed-cite-btn" data-open-paper="${esc(pid)}" title="${esc(p.title)}">${esc(p.display_id || pid)}</button>${hfEmoji(p)}</span>`;
             }).join('');
             return `
               <article class="ed-item">
@@ -517,6 +518,7 @@
 
     const articleEl = document.getElementById('per-article');
     articleEl.addEventListener('click', ev => {
+      if (ev.target.closest('a')) return;
       const paperBtn = ev.target.closest('[data-open-paper]');
       if (paperBtn) {
         openPaperById(paperBtn.dataset.openPaper);
@@ -541,6 +543,14 @@
         if (btn) btn.setAttribute('aria-expanded', String(fullTrendsOpen));
         if (caret) caret.textContent = fullTrendsOpen ? '收起 ▴' : '展开 ▾';
       }
+    });
+
+    articleEl.addEventListener('keydown', ev => {
+      if (ev.key !== 'Enter' && ev.key !== ' ') return;
+      const row = ev.target.closest('[role="button"][data-open-paper]');
+      if (!row || ev.target.closest('a')) return;
+      ev.preventDefault();
+      openPaperById(row.dataset.openPaper);
     });
 
     articleEl.addEventListener('input', ev => {

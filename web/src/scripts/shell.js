@@ -117,11 +117,111 @@
     }
   });
 
-  // ---------- Slide-Over Summary Reading Drawer ----------
+  // ---------- Hugging Face Link & Summary Rendering Helpers ----------
+  const HF_URL_RE = /^https:\/\/huggingface\.co\/papers\/[A-Za-z0-9][A-Za-z0-9._-]{0,199}$/;
+
+  function resolveHfUrl(paper) {
+    if (!paper) return '';
+    if (paper.hf_url && HF_URL_RE.test(paper.hf_url)) return paper.hf_url;
+    if (paper.hf || paper.source === 'hf') {
+      if (paper.url && HF_URL_RE.test(paper.url)) return paper.url;
+      const pid = String(paper.id || '');
+      if (/^\d{4}\.\d{4,5}(?:v\d+)?$/.test(pid)) {
+        return `https://huggingface.co/papers/${pid.replace(/v\d+$/, '')}`;
+      }
+      const disp = String(paper.display_id || '');
+      if (/^\d{4}\.\d{4,5}(?:v\d+)?$/.test(disp)) {
+        return `https://huggingface.co/papers/${disp.replace(/v\d+$/, '')}`;
+      }
+    }
+    return '';
+  }
+
+  function renderHfEmoji(paper) {
+    if (!paper || (!paper.hf_url && !paper.hf && paper.source !== 'hf')) return '';
+    const url = resolveHfUrl(paper);
+    if (url) {
+      return ` <a class="hf-daily-link" href="${esc(url)}" title="在 Hugging Face 查看" aria-label="Hugging Face Daily Papers" target="_blank" rel="noopener noreferrer">🤗</a>`;
+    }
+    return ' <span class="hf-daily-link" title="Hugging Face Daily Papers">🤗</span>';
+  }
+
+  window.LokenHfUrl = resolveHfUrl;
+  window.LokenHfEmoji = renderHfEmoji;
+
   const summaryCache = new Map();
   let drawerSeq = 0;
   let activeNavHandlers = { prev: null, next: null };
 
+  async function fetchSummaryBucket(bucket) {
+    if (!bucket) return null;
+    if (summaryCache.has(bucket)) return summaryCache.get(bucket);
+    const url = `${ROOT}data/summaries/${encodeURIComponent(bucket)}.json`;
+    const res = await fetch(url, { credentials: 'same-origin' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    summaryCache.set(bucket, data);
+    return data;
+  }
+
+  function getCachedSummaryItem(paper) {
+    if (!paper || !paper.summary_bucket || !summaryCache.has(paper.summary_bucket)) return undefined;
+    const shard = summaryCache.get(paper.summary_bucket);
+    return (shard && shard[paper.id]) || null;
+  }
+
+  async function fetchSummaryItem(paper) {
+    if (!paper || !paper.summary_bucket) return null;
+    const shard = await fetchSummaryBucket(paper.summary_bucket);
+    return (shard && shard[paper.id]) || null;
+  }
+
+  function renderSummaryBlocks(paper, item, emptyMsg = '该论文完整结构化摘要尚未生成或暂无公开正文，请点击标题查看原文。') {
+    if (item) {
+      const contribs = (item.contributions || []).map((c, idx) => `
+        <li class="contrib-item">
+          <span class="contrib-num">${String(idx + 1).padStart(2, '0')}</span>
+          <span>${esc(c)}</span>
+        </li>
+      `).join('');
+      return `
+        <div class="summary-callout">
+          <div class="summary-label">一句话结论</div>
+          <p>${esc(item.one_sentence)}</p>
+        </div>
+        <div class="summary-block">
+          <h4>解决的问题</h4>
+          <p>${esc(item.problem)}</p>
+        </div>
+        <div class="summary-block">
+          <h4>核心创新点</h4>
+          <ol class="contrib-list">${contribs}</ol>
+        </div>
+      `;
+    }
+    const blocks = [];
+    if (paper.text) {
+      blocks.push(`<div class="summary-callout"><div class="summary-label">一句话结论</div><p>${esc(paper.text)}</p></div>`);
+    }
+    if (paper.problem) {
+      blocks.push(`<div class="summary-block"><h4>解决的问题</h4><p>${esc(paper.problem)}</p></div>`);
+    }
+    if (paper.contribution) {
+      blocks.push(`<div class="summary-block"><h4>核心创新点</h4><p>${esc(paper.contribution)}</p></div>`);
+    }
+    if (!blocks.length) {
+      blocks.push(`<div class="summary-callout"><div class="summary-label">状态</div><p>${esc(emptyMsg)}</p></div>`);
+    }
+    return blocks.join('');
+  }
+
+  window.LokenSummary = {
+    getCached: getCachedSummaryItem,
+    fetch: fetchSummaryItem,
+    renderBlocksHtml: renderSummaryBlocks,
+  };
+
+  // ---------- Centered Summary Reader Modal (for inline citations) ----------
   function ensureDrawerDom() {
     let backdrop = document.getElementById('loken-drawer-backdrop');
     if (backdrop) return {
@@ -146,11 +246,11 @@
     panel.hidden = true;
     panel.innerHTML = `
       <header class="drawer-header">
-        <span class="mono" id="loken-drawer-meta" style="font-size:12px;color:var(--muted);">PAPER SUMMARY</span>
+        <span class="mono" id="loken-drawer-meta" style="font-size:12px;color:var(--accent);">PAPER SUMMARY</span>
         <div class="drawer-nav">
           <button type="button" class="btn btn-sm" id="loken-drawer-prev" title="上一篇 (←)">← 上一篇</button>
           <button type="button" class="btn btn-sm" id="loken-drawer-next" title="下一篇 (→)">下一篇 →</button>
-          <button type="button" class="icon-btn" id="loken-drawer-close" aria-label="关闭抽屉">✕</button>
+          <button type="button" class="icon-btn" id="loken-drawer-close" aria-label="关闭">✕</button>
         </div>
       </header>
       <div class="drawer-body" id="loken-drawer-body"></div>
@@ -189,17 +289,6 @@
     };
   }
 
-  async function fetchSummaryBucket(bucket) {
-    if (!bucket) return null;
-    if (summaryCache.has(bucket)) return summaryCache.get(bucket);
-    const url = `${ROOT}data/summaries/${encodeURIComponent(bucket)}.json`;
-    const res = await fetch(url, { credentials: 'same-origin' });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    summaryCache.set(bucket, data);
-    return data;
-  }
-
   window.LokenDrawer = {
     close() {
       const b = document.getElementById('loken-drawer-backdrop');
@@ -220,70 +309,43 @@
       ui.panel.hidden = false;
       document.body.style.overflow = 'hidden';
 
-      const extLinks = [];
-      if (paper.url) extLinks.push(`<a class="btn btn-sm btn-primary" href="${esc(paper.url)}" target="_blank" rel="noopener noreferrer">论文原文 ↗</a>`);
-      if (paper.hf_url) extLinks.push(`<a class="btn btn-sm" href="${esc(paper.hf_url)}" target="_blank" rel="noopener noreferrer">HF Daily ↗</a>`);
-      if (paper.code_url) extLinks.push(`<a class="btn btn-sm" href="${esc(paper.code_url)}" target="_blank" rel="noopener noreferrer">代码仓库 ↗</a>`);
+      const hfUrl = resolveHfUrl(paper);
+      const hfBadge = (paper.source === 'hf' || paper.hf || hfUrl)
+        ? (hfUrl
+            ? `<a class="badge badge-warn badge-link" href="${esc(hfUrl)}" target="_blank" rel="noopener noreferrer" title="在 Hugging Face 查看">🤗 HF Daily ↗</a>`
+            : '<span class="badge badge-warn">🤗 HF Daily</span>')
+        : '';
+
+      const codeLinks = paper.code_url
+        ? `<div class="drawer-links"><a class="btn btn-sm" href="${esc(paper.code_url)}" target="_blank" rel="noopener noreferrer">代码仓库 ↗</a></div>`
+        : '';
+
+      const titleHtml = paper.url
+        ? `<a href="${esc(paper.url)}" target="_blank" rel="noopener noreferrer">${esc(paper.title)}</a>`
+        : esc(paper.title);
 
       const headerHtml = `
         <div class="paper-row-meta" style="margin-bottom:6px;">
           ${paper.venue ? `<span class="badge badge-purple">${esc(paper.venue)}</span>` : ''}
-          ${(paper.source === 'hf' || paper.hf) ? '<span class="badge badge-warn">🤗 HF Daily</span>' : ''}
+          ${hfBadge}
           ${(paper.institutions || []).map(i => `<span class="badge">${esc(i)}</span>`).join('')}
         </div>
-        <h2 class="drawer-title">${esc(paper.title)}</h2>
-        <div class="drawer-links">${extLinks.join('')}</div>
+        <h2 class="drawer-title">${titleHtml}</h2>
+        ${codeLinks}
       `;
       ui.body.innerHTML = `${headerHtml}<p style="color:var(--muted);">正在加载结构化要点…</p>`;
 
-      const renderFallbackBoxes = emptyMsg => {
-        const blocks = [];
-        if (paper.text) {
-          blocks.push(`<div class="drawer-callout"><div class="drawer-callout-label">一句话结论</div><p style="margin:0;font-weight:500;">${esc(paper.text)}</p></div>`);
-        }
-        if (paper.problem) {
-          blocks.push(`<div class="drawer-section"><h3>解决的问题</h3><p>${esc(paper.problem)}</p></div>`);
-        }
-        if (paper.contribution) {
-          blocks.push(`<div class="drawer-section"><h3>主要创新与贡献</h3><p>${esc(paper.contribution)}</p></div>`);
-        }
-        if (!blocks.length) {
-          blocks.push(`<div class="drawer-callout"><div class="drawer-callout-label">状态</div><p style="margin:0;">${esc(emptyMsg)}</p></div>`);
-        }
-        ui.body.innerHTML = `${headerHtml}${blocks.join('')}`;
-      };
-
       if (!paper.summary_bucket) {
-        renderFallbackBoxes('该论文完整结构化摘要尚未生成或暂无公开正文，请点击上方链接查看原文。');
+        ui.body.innerHTML = `${headerHtml}${renderSummaryBlocks(paper, null)}`;
         return;
       }
       try {
-        const shard = await fetchSummaryBucket(paper.summary_bucket);
+        const item = await fetchSummaryItem(paper);
         if (seq !== drawerSeq) return;
-        const item = (shard && shard[paper.id]) || null;
-        if (!item) {
-          renderFallbackBoxes('未在分片索引中检索到该论文的完整摘要正文。');
-          return;
-        }
-        const contribs = (item.contributions || []).map(c => `<li>${esc(c)}</li>`).join('');
-        ui.body.innerHTML = `
-          ${headerHtml}
-          <div class="drawer-callout">
-            <div class="drawer-callout-label">一句话结论</div>
-            <p style="margin:0;font-weight:500;">${esc(item.one_sentence)}</p>
-          </div>
-          <div class="drawer-section">
-            <h3>解决的问题</h3>
-            <p>${esc(item.problem)}</p>
-          </div>
-          <div class="drawer-section">
-            <h3>主要创新与贡献</h3>
-            <ul>${contribs}</ul>
-          </div>
-        `;
+        ui.body.innerHTML = `${headerHtml}${renderSummaryBlocks(paper, item, '未在分片索引中检索到该论文的完整摘要正文，请点击标题查看原文。')}`;
       } catch (_) {
         if (seq !== drawerSeq) return;
-        ui.body.innerHTML = `${headerHtml}<p style="color:var(--danger);">摘要分片加载失败，请重试或直接访问原文。</p>`;
+        ui.body.innerHTML = `${headerHtml}<p style="color:var(--danger);">摘要分片加载失败，请重试或点击标题访问原文。</p>`;
       }
     },
   };

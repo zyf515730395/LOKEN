@@ -17,6 +17,7 @@
     sort: 'date_desc',
     page: 1,
     focusedIdx: -1,
+    expandedIds: new Set(),
   };
 
   let allPapers = [];
@@ -26,6 +27,7 @@
   let latestBatchDate = '';
   let filtered = [];
   let topicNameMap = new Map();
+  let pendingDeepLinkId = '';
 
   function getActiveNewDate() {
     let best = '';
@@ -68,18 +70,76 @@
 
   function sourceLabel(paper) {
     if (paper.source === 'conference') return '<span class="badge badge-purple">顶会</span>';
-    if (String(paper.id || '').startsWith('hf-')) return '<span class="badge">HF</span>';
+    if (String(paper.id || '').startsWith('hf-')) {
+      const hfUrl = window.LokenHfUrl ? window.LokenHfUrl(paper) : '';
+      return hfUrl
+        ? `<a class="badge badge-link" href="${esc(hfUrl)}" target="_blank" rel="noopener noreferrer" title="在 Hugging Face 查看">HF</a>`
+        : '<span class="badge">HF</span>';
+    }
     return '<span class="badge">arXiv</span>';
   }
 
   function hfEmojiMarkup(paper) {
+    if (window.LokenHfEmoji) return window.LokenHfEmoji(paper);
     if (paper.hf_url) {
-      return ` <a class="hf-daily-link" href="${esc(paper.hf_url)}" title="Hugging Face Daily Papers" aria-label="Hugging Face Daily Papers" target="_blank" rel="noopener noreferrer">🤗</a>`;
+      return ` <a class="hf-daily-link" href="${esc(paper.hf_url)}" title="在 Hugging Face 查看" aria-label="Hugging Face Daily Papers" target="_blank" rel="noopener noreferrer">🤗</a>`;
     }
     if (paper.source === 'hf' || paper.hf) {
       return ' <span class="hf-daily-link" title="Hugging Face Daily Papers">🤗</span>';
     }
     return '';
+  }
+
+  function renderInlineFooter(paper) {
+    return `
+      <div class="inline-summary-foot">
+        <span class="mono" style="font-size:11px;color:var(--muted);">${esc(paper.display_id || paper.id)} · 可同时展开多篇对比</span>
+        <button type="button" class="btn btn-sm" data-toggle-paper="${esc(paper.id)}">收起 ▴</button>
+      </div>
+    `;
+  }
+
+  function renderInlineSummaryHtml(paper) {
+    const summaryApi = window.LokenSummary;
+    const cached = summaryApi ? summaryApi.getCached(paper) : undefined;
+    if (!paper.summary_bucket) {
+      const blocks = summaryApi
+        ? summaryApi.renderBlocksHtml(paper, null)
+        : '<div class="summary-callout"><div class="summary-label">状态</div><p>暂无公开结构化要点。</p></div>';
+      return `${blocks}${renderInlineFooter(paper)}`;
+    }
+    if (cached !== undefined) {
+      const blocks = summaryApi.renderBlocksHtml(
+        paper,
+        cached,
+        '未在分片索引中检索到该论文的完整摘要正文，请点击标题查看原文。',
+      );
+      return `${blocks}${renderInlineFooter(paper)}`;
+    }
+    return `<p class="inline-summary-loading">正在加载结构化要点…</p>${renderInlineFooter(paper)}`;
+  }
+
+  async function hydrateInlineSummary(paper) {
+    if (!paper || !paper.summary_bucket || !window.LokenSummary) return;
+    if (window.LokenSummary.getCached(paper) !== undefined) return;
+    const escCss = id => (window.CSS && CSS.escape ? CSS.escape(id) : String(id).replace(/[^a-zA-Z0-9_-]/g, '\\$&'));
+    try {
+      const item = await window.LokenSummary.fetch(paper);
+      if (!state.expandedIds.has(paper.id)) return;
+      const box = document.querySelector(`[data-inline-summary="${escCss(paper.id)}"]`);
+      if (!box) return;
+      const blocks = window.LokenSummary.renderBlocksHtml(
+        paper,
+        item,
+        '未在分片索引中检索到该论文的完整摘要正文，请点击标题查看原文。',
+      );
+      box.innerHTML = `${blocks}${renderInlineFooter(paper)}`;
+    } catch (_) {
+      if (!state.expandedIds.has(paper.id)) return;
+      const box = document.querySelector(`[data-inline-summary="${escCss(paper.id)}"]`);
+      if (!box) return;
+      box.innerHTML = `<p style="margin:0;color:var(--danger);font-size:13px;">摘要分片加载失败，请重试或点击标题访问原文。</p>${renderInlineFooter(paper)}`;
+    }
   }
 
   function applyHashOrParams() {
@@ -107,14 +167,12 @@
       const match = allPapers.find(p => p.id === pid || (p.aliases && p.aliases.includes(pid)));
       if (match) {
         state.topic = 'all';
+        state.source = 'all';
+        state.tag = '';
+        state.month = '';
         state.query = '';
-        filtered = allPapers.slice();
-        const idx = filtered.indexOf(match);
-        state.page = Math.floor(idx / PAGE_SIZE) + 1;
-        state.focusedIdx = idx;
-        renderList();
-        window.LokenDrawer.open(match);
-        return;
+        state.expandedIds.add(match.id);
+        pendingDeepLinkId = match.id;
       }
     }
   }
@@ -192,16 +250,20 @@
     box.hidden = chips.length === 0;
   }
 
-  function openPaperAtIndex(idx) {
-    const paper = filtered[idx];
+  function toggleInlinePaper(paperId, rowIdx) {
+    const paper = filtered.find(p => p.id === paperId);
     if (!paper) return;
-    state.focusedIdx = idx;
-    state.page = Math.floor(idx / PAGE_SIZE) + 1;
-    renderList();
-    window.LokenDrawer.open(paper, {
-      onPrev: idx > 0 ? () => openPaperAtIndex(idx - 1) : null,
-      onNext: idx < filtered.length - 1 ? () => openPaperAtIndex(idx + 1) : null,
-    });
+    if (typeof rowIdx === 'number' && !Number.isNaN(rowIdx)) {
+      state.focusedIdx = rowIdx;
+    }
+    if (state.expandedIds.has(paperId)) {
+      state.expandedIds.delete(paperId);
+      renderList();
+    } else {
+      state.expandedIds.add(paperId);
+      renderList();
+      hydrateInlineSummary(paper);
+    }
   }
 
   function renderList() {
@@ -239,6 +301,16 @@
       ? `显示第 ${start + 1}–${end} 篇，共 ${total.toLocaleString()} 篇`
       : '没有符合当前筛选条件的论文';
 
+    const collapseBtn = document.getElementById('archive-collapse-all');
+    if (collapseBtn) {
+      if (state.expandedIds.size > 0) {
+        collapseBtn.hidden = false;
+        collapseBtn.textContent = `全部收起 (${state.expandedIds.size})`;
+      } else {
+        collapseBtn.hidden = true;
+      }
+    }
+
     document.querySelectorAll('[data-topic-nav]').forEach(link => {
       link.classList.toggle('is-active', link.dataset.topicNav === state.topic);
     });
@@ -258,38 +330,42 @@
       listEl.innerHTML = slice.map((p, i) => {
         const globalIdx = start + i;
         const focused = globalIdx === state.focusedIdx;
+        const isOpen = state.expandedIds.has(p.id);
         const topicBadges = (p.topics || []).slice(0, 3).map(slug => `<span class="badge">${esc(topicNameMap.get(slug) || slug)}</span>`).join('');
         const tagBadges = (p.tags || []).slice(0, 4).map(t => `<button type="button" class="badge" data-quick-tag="${esc(t)}" title="按标签筛选">${esc(t)}</button>`).join('');
         const newBadge = isDailyNew(p, activeNewDate)
           ? `<span class="new-badge" title="每日新增 · ${esc(p.added_date)}">NEW</span>`
           : '';
         const actionBtn = p.has_summary
-          ? `<button type="button" class="btn btn-sm btn-primary" data-open-paper="${globalIdx}">要点</button>`
+          ? `<button type="button" class="btn btn-sm btn-summary-toggle" aria-expanded="${String(isOpen)}" data-toggle-paper="${esc(p.id)}">${isOpen ? '收起 ▴' : '要点 ▾'}</button>`
           : p.pending
             ? '<span class="badge badge-info">待生成</span>'
             : '<span class="badge">—</span>';
         return `
-          <article class="paper-row${focused ? ' is-focused' : ''}" id="paper-${esc(p.id)}" data-row-idx="${globalIdx}">
-            <div class="paper-row-id">
-              <span>${esc(p.display_id || p.id)}</span>
-              <span class="paper-row-date">${esc(p.date)}</span>
-              <div>${sourceLabel(p)}</div>
-            </div>
-            <div class="paper-row-main">
-              <h3 class="paper-row-title">
-                ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>` : esc(p.title)}${hfEmojiMarkup(p)}${newBadge}
-              </h3>
-              <div class="paper-row-meta">
-                ${p.paper_type === 'survey' ? '<span class="badge badge-ok">Survey</span>' : ''}
-                ${p.venue ? `<span class="badge badge-purple">${esc(p.venue)}</span>` : ''}
-                ${topicBadges}
-                ${tagBadges}
+          <article class="paper-card-wrap${isOpen ? ' is-expanded' : ''}${focused ? ' is-focused' : ''}" id="paper-${esc(p.id)}" data-row-idx="${globalIdx}" data-paper-id="${esc(p.id)}">
+            <div class="paper-row">
+              <div class="paper-row-id">
+                <span>${esc(p.display_id || p.id)}</span>
+                <span class="paper-row-date">${esc(p.date)}</span>
+                <div>${sourceLabel(p)}</div>
+              </div>
+              <div class="paper-row-main">
+                <h3 class="paper-row-title">
+                  ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>` : esc(p.title)}${hfEmojiMarkup(p)}${newBadge}
+                </h3>
+                <div class="paper-row-meta">
+                  ${p.paper_type === 'survey' ? '<span class="badge badge-ok">Survey</span>' : ''}
+                  ${p.venue ? `<span class="badge badge-purple">${esc(p.venue)}</span>` : ''}
+                  ${topicBadges}
+                  ${tagBadges}
+                </div>
+              </div>
+              <div class="paper-row-actions">
+                ${actionBtn}
+                ${p.code_url ? `<a class="btn btn-sm" href="${esc(p.code_url)}" target="_blank" rel="noopener noreferrer">Code</a>` : ''}
               </div>
             </div>
-            <div class="paper-row-actions">
-              ${actionBtn}
-              ${p.code_url ? `<a class="btn btn-sm" href="${esc(p.code_url)}" target="_blank" rel="noopener noreferrer">Code</a>` : ''}
-            </div>
+            ${isOpen ? `<div class="inline-summary" data-inline-summary="${esc(p.id)}">${renderInlineSummaryHtml(p)}</div>` : ''}
           </article>
         `;
       }).join('');
@@ -387,6 +463,7 @@
 
       <div class="results-bar">
         <span id="archive-results-meta"></span>
+        <button type="button" class="btn btn-sm" id="archive-collapse-all" hidden>全部收起 (0)</button>
       </div>
 
       <section id="archive-paper-list" class="paper-list" aria-label="论文索引列表"></section>
@@ -413,9 +490,15 @@
         renderList();
         return;
       }
-      const openBtn = ev.target.closest('[data-open-paper]');
-      if (openBtn) {
-        openPaperAtIndex(Number(openBtn.dataset.openPaper));
+      const toggleBtn = ev.target.closest('[data-toggle-paper]');
+      if (toggleBtn) {
+        const card = toggleBtn.closest('[data-row-idx]');
+        toggleInlinePaper(toggleBtn.dataset.togglePaper, card ? Number(card.dataset.rowIdx) : undefined);
+        return;
+      }
+      if (ev.target.closest('#archive-collapse-all')) {
+        state.expandedIds.clear();
+        renderList();
         return;
       }
       const qTag = ev.target.closest('[data-quick-tag]');
@@ -486,25 +569,44 @@
       const cmdkOpen = !document.getElementById('loken-cmdk-backdrop')?.hidden;
       if (drawerOpen || cmdkOpen || !filtered.length) return;
 
-      if (ev.key === 'j' || ev.key === 'J') {
+      if (ev.key === 'j' || ev.key === 'J' || ev.key === 'ArrowDown') {
+        ev.preventDefault();
         state.focusedIdx = Math.min(filtered.length - 1, Math.max(0, state.focusedIdx + 1));
         state.page = Math.floor(state.focusedIdx / PAGE_SIZE) + 1;
         renderList();
-        document.querySelector('.paper-row.is-focused')?.scrollIntoView({ block: 'nearest' });
-      } else if (ev.key === 'k' || ev.key === 'K') {
+        document.querySelector('.paper-card-wrap.is-focused')?.scrollIntoView({ block: 'nearest' });
+      } else if (ev.key === 'k' || ev.key === 'K' || ev.key === 'ArrowUp') {
+        ev.preventDefault();
         state.focusedIdx = Math.max(0, state.focusedIdx - 1);
         state.page = Math.floor(state.focusedIdx / PAGE_SIZE) + 1;
         renderList();
-        document.querySelector('.paper-row.is-focused')?.scrollIntoView({ block: 'nearest' });
-      } else if (ev.key === 'Enter' && state.focusedIdx >= 0) {
-        openPaperAtIndex(state.focusedIdx);
+        document.querySelector('.paper-card-wrap.is-focused')?.scrollIntoView({ block: 'nearest' });
+      } else if (ev.key === 'Enter' && tag !== 'BUTTON' && tag !== 'A' && state.focusedIdx >= 0) {
+        const targetPaper = filtered[state.focusedIdx];
+        if (targetPaper && targetPaper.has_summary) {
+          toggleInlinePaper(targetPaper.id, state.focusedIdx);
+        }
       }
     });
+
+    function revealPendingDeepLink() {
+      if (!pendingDeepLinkId) return;
+      const idx = filtered.findIndex(p => p.id === pendingDeepLinkId);
+      const pid = pendingDeepLinkId;
+      pendingDeepLinkId = '';
+      if (idx < 0) return;
+      state.focusedIdx = idx;
+      state.page = Math.floor(idx / PAGE_SIZE) + 1;
+      renderList();
+      hydrateInlineSummary(filtered[idx]);
+      document.getElementById(`paper-${pid}`)?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }
 
     window.addEventListener('hashchange', () => {
       applyHashOrParams();
       computeFiltered();
       renderList();
+      revealPendingDeepLink();
     });
   }
 
@@ -525,6 +627,18 @@
       applyHashOrParams();
       computeFiltered();
       renderList();
+      if (pendingDeepLinkId) {
+        const idx = filtered.findIndex(p => p.id === pendingDeepLinkId);
+        const pid = pendingDeepLinkId;
+        pendingDeepLinkId = '';
+        if (idx >= 0) {
+          state.focusedIdx = idx;
+          state.page = Math.floor(idx / PAGE_SIZE) + 1;
+          renderList();
+          hydrateInlineSummary(filtered[idx]);
+          document.getElementById(`paper-${pid}`)?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        }
+      }
     } catch (err) {
       root.innerHTML = `<p style="color:var(--danger);">归档数据加载失败：${esc(err && err.message)}</p>`;
     }
