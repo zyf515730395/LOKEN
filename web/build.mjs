@@ -102,9 +102,9 @@ function renderLayout({
   }).join('');
 
   const scriptsHtml = [
-    `<script src="${rootPrefix}assets/js/shell.js?v=4" defer></script>`,
-    `<script src="${rootPrefix}assets/js/cmdk.js?v=4" defer></script>`,
-    ...extraScripts.map(src => `<script src="${rootPrefix}${escapeHtml(src)}?v=4" defer></script>`),
+    `<script src="${rootPrefix}assets/js/shell.js?v=5" defer></script>`,
+    `<script src="${rootPrefix}assets/js/cmdk.js?v=5" defer></script>`,
+    ...extraScripts.map(src => `<script src="${rootPrefix}${escapeHtml(src)}?v=5" defer></script>`),
   ].join('\n  ');
 
   return `<!doctype html>
@@ -119,7 +119,7 @@ function renderLayout({
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
   ${HEAD_BOOTSTRAP_SCRIPT}
-  <link rel="stylesheet" href="${rootPrefix}assets/css/geist.css?v=4">
+  <link rel="stylesheet" href="${rootPrefix}assets/css/geist.css?v=5">
 </head>
 <body>
   <div class="noir-atmosphere" aria-hidden="true"></div>
@@ -174,9 +174,23 @@ function renderLayout({
 
       <footer class="sidebar-footer">
         <div class="theme-switcher" role="group" aria-label="主题切换" data-theme-switcher>
-          <button type="button" class="theme-choice" data-theme-choice="light" aria-pressed="false" title="白天模式">☀ <span>白天</span></button>
-          <button type="button" class="theme-choice" data-theme-choice="dark" aria-pressed="false" title="夜晚模式">☾ <span>夜晚</span></button>
-          <button type="button" class="theme-choice" data-theme-choice="system" aria-pressed="true" title="跟随系统">◐ <span>跟随</span></button>
+          <button type="button" class="theme-choice" data-theme-choice="light" aria-pressed="false" aria-label="白天模式" title="白天模式">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <circle cx="8" cy="8" r="3"/>
+              <path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.05 1.05M11.55 11.55l1.05 1.05M12.6 3.4l-1.05 1.05M4.45 11.55L3.4 12.6"/>
+            </svg>
+          </button>
+          <button type="button" class="theme-choice" data-theme-choice="dark" aria-pressed="false" aria-label="夜晚模式" title="夜晚模式">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M13.2 10.1A5.6 5.6 0 0 1 5.9 2.8a5.6 5.6 0 1 0 7.3 7.3Z"/>
+            </svg>
+          </button>
+          <button type="button" class="theme-choice" data-theme-choice="system" aria-pressed="true" aria-label="跟随系统" title="跟随系统">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <circle cx="8" cy="8" r="5.5"/>
+              <path d="M8 2.5a5.5 5.5 0 0 1 0 11Z" fill="currentColor" stroke="none"/>
+            </svg>
+          </button>
         </div>
         <div class="sidebar-meta">
           <span>UPDATED</span>
@@ -233,13 +247,13 @@ export function buildSite(outDir) {
     path.join(outDir, 'index.html'),
     renderLayout({
       rootPrefix: './',
-      title: 'LOKEN · 论文归档索引',
-      description: '面向生成式视觉、多模态与世界模型的研究论文归档与精读索引。',
+      title: 'LOKEN · 全部方向',
+      description: '面向生成式视觉、多模态与世界模型的研究索引。',
       activeSection: 'learning',
       activeRoute: 'archive',
-      breadcrumbs: [{ label: '论文归档' }],
+      breadcrumbs: [{ label: '全部方向' }],
       meta,
-      bodyHtml: `<section id="loken-archive-root" class="card"><p style="color:var(--muted);">正在初始化归档工作区…</p></section>`,
+      bodyHtml: `<section id="loken-archive-root" class="card"><p style="color:var(--muted);">正在初始化研究索引…</p></section>`,
       extraScripts: ['assets/js/archive.js'],
     })
   );

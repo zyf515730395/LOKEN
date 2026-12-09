@@ -358,15 +358,20 @@ html.sidebar-collapsed .app-shell {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 4px 8px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted-2);
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--ink);
   cursor: pointer;
   user-select: none;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.nav-group-summary:hover {
+  background: var(--surface);
 }
 
 .nav-group-summary::-webkit-details-marker {
@@ -384,8 +389,9 @@ html.sidebar-collapsed .app-shell {
 
 .nav-list {
   list-style: none;
-  margin: 4px 0 0;
-  padding: 0;
+  margin: 4px 0 4px 12px;
+  padding: 0 0 0 8px;
+  border-left: 1px solid var(--line);
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -396,9 +402,10 @@ html.sidebar-collapsed .app-shell {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 6px 10px;
+  padding: 5px 10px;
   border-radius: var(--radius-sm);
-  font-size: 13px;
+  font-size: 12.5px;
+  font-weight: 450;
   color: var(--muted);
   border: 1px solid transparent;
   transition: background 120ms ease, color 120ms ease;
@@ -455,15 +462,20 @@ html.sidebar-collapsed .app-shell {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  height: 30px;
   border: 1px solid transparent;
   background: transparent;
-  padding: 5px 4px;
+  padding: 0;
   border-radius: 5px;
-  font-size: 11.5px;
   color: var(--muted);
   white-space: nowrap;
   transition: all 140ms ease;
+}
+
+.theme-choice svg {
+  width: 15px;
+  height: 15px;
+  display: block;
 }
 
 .theme-choice:hover {
@@ -519,6 +531,12 @@ html.sidebar-collapsed .nav-item-label {
 
 html.sidebar-collapsed .theme-switcher {
   grid-template-columns: 1fr;
+}
+
+html.sidebar-collapsed .nav-list {
+  margin-left: 0;
+  padding-left: 0;
+  border-left: 0;
 }
 
 /* ---------- Topbar & Main Canvas ---------- */
@@ -1140,6 +1158,23 @@ html.sidebar-collapsed .theme-switcher {
 
 .hf-daily-link:hover {
   transform: scale(1.18);
+}
+
+.new-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  vertical-align: middle;
+  color: var(--signal);
+  background: var(--signal-soft);
+  border: 1px solid rgba(230, 46, 216, 0.45);
 }
 
 .paper-row-id {

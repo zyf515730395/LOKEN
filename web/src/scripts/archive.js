@@ -23,8 +23,48 @@
   let topicsMeta = [];
   let monthlyDensity = [];
   let siteMeta = {};
+  let latestBatchDate = '';
   let filtered = [];
   let topicNameMap = new Map();
+
+  function getActiveNewDate() {
+    let best = '';
+    for (const p of allPapers) {
+      if (state.topic !== 'all' && !(p.topics || []).includes(state.topic)) continue;
+      if (p.added_date && p.added_date > best) best = p.added_date;
+    }
+    return best || latestBatchDate || siteMeta.latest_batch_date || '';
+  }
+
+  function isDailyNew(paper, newDate) {
+    return Boolean(newDate && paper && paper.added_date === newDate);
+  }
+
+  function paperTier(paper) {
+    if (paper.source === 'conference' || Boolean(paper.venue)) return 0;
+    if (paper.source === 'hf' || Boolean(paper.hf_url) || Boolean(paper.hf)) return 1;
+    return 2;
+  }
+
+  function compareByDateDesc(a, b) {
+    return (b.date || '').localeCompare(a.date || '')
+      || (b.added_date || '').localeCompare(a.added_date || '')
+      || b.id.localeCompare(a.id);
+  }
+
+  function compareDailyNew(a, b) {
+    return (paperTier(a) - paperTier(b)) || compareByDateDesc(a, b);
+  }
+
+  function compareBySortMode(a, b) {
+    if (state.sort === 'date_asc') {
+      return (a.date || '').localeCompare(b.date || '') || a.id.localeCompare(b.id);
+    }
+    if (state.sort === 'title') {
+      return (a.title || '').localeCompare(b.title || '');
+    }
+    return compareByDateDesc(a, b);
+  }
 
   function sourceLabel(paper) {
     if (paper.source === 'conference') return '<span class="badge badge-purple">顶会</span>';
@@ -81,9 +121,18 @@
 
   function computeFiltered() {
     const q = state.query.trim().toLowerCase();
+    const activeNewDate = getActiveNewDate();
     const list = allPapers.filter(p => {
       if (state.topic !== 'all' && !(p.topics || []).includes(state.topic)) return false;
-      if (state.source !== 'all' && p.source !== state.source) return false;
+      if (state.source === 'new') {
+        if (!isDailyNew(p, activeNewDate)) return false;
+      } else if (state.source === 'conference') {
+        if (p.source !== 'conference' && !p.venue) return false;
+      } else if (state.source === 'hf') {
+        if (p.source !== 'hf' && !p.hf_url && !p.hf) return false;
+      } else if (state.source === 'arxiv') {
+        if (p.source !== 'arxiv' || p.venue || p.hf_url) return false;
+      }
       if (state.tag && !(p.tags || []).includes(state.tag)) return false;
       if (state.month && !String(p.date || '').startsWith(state.month)) return false;
       if (q) {
@@ -93,12 +142,18 @@
       return true;
     });
 
-    if (state.sort === 'date_asc') {
-      list.sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
-    } else if (state.sort === 'title') {
-      list.sort((a, b) => a.title.localeCompare(b.title));
+    if (state.source === 'new') {
+      list.sort(compareDailyNew);
+    } else if (state.source === 'all') {
+      list.sort((a, b) => {
+        const aNew = isDailyNew(a, activeNewDate);
+        const bNew = isDailyNew(b, activeNewDate);
+        if (aNew !== bNew) return aNew ? -1 : 1;
+        if (aNew) return compareDailyNew(a, b);
+        return compareBySortMode(a, b);
+      });
     } else {
-      list.sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
+      list.sort(compareBySortMode);
     }
     filtered = list;
     state.page = 1;
@@ -126,8 +181,9 @@
     const box = document.getElementById('archive-active-chips');
     if (!box) return;
     const chips = [];
+    const sourceNames = { new: '每日新增', conference: '顶会', hf: '🤗 HF Daily', arxiv: 'arXiv' };
     if (state.topic !== 'all') chips.push(`<button type="button" class="filter-chip" data-clear-key="topic">方向：${esc(topicNameMap.get(state.topic) || state.topic)} ✕</button>`);
-    if (state.source !== 'all') chips.push(`<button type="button" class="filter-chip" data-clear-key="source">来源：${esc(state.source)} ✕</button>`);
+    if (state.source !== 'all') chips.push(`<button type="button" class="filter-chip" data-clear-key="source">分类：${esc(sourceNames[state.source] || state.source)} ✕</button>`);
     if (state.month) chips.push(`<button type="button" class="filter-chip" data-clear-key="month">月份：${esc(state.month)} ✕</button>`);
     if (state.tag) chips.push(`<button type="button" class="filter-chip" data-clear-key="tag">标签：${esc(state.tag)} ✕</button>`);
     if (state.query) chips.push(`<button type="button" class="filter-chip" data-clear-key="query">关键词：“${esc(state.query)}” ✕</button>`);
@@ -155,11 +211,22 @@
     const titleEl = document.getElementById('archive-page-title');
     if (!listEl) return;
 
+    const headingLabel = state.topic === 'all'
+      ? '全部方向'
+      : (topicNameMap.get(state.topic) || state.topic);
+
     if (titleEl) {
-      titleEl.textContent = state.topic === 'all'
-        ? '论文归档索引'
-        : `${topicNameMap.get(state.topic) || state.topic} · 论文归档`;
+      titleEl.textContent = headingLabel;
     }
+    const crumbEl = document.querySelector('.breadcrumb-current');
+    if (crumbEl) {
+      crumbEl.textContent = headingLabel;
+    }
+
+    const activeNewDate = getActiveNewDate();
+    const newCount = activeNewDate
+      ? allPapers.filter(p => (state.topic === 'all' || (p.topics || []).includes(state.topic)) && isDailyNew(p, activeNewDate)).length
+      : 0;
 
     const total = filtered.length;
     const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
@@ -177,6 +244,9 @@
     });
     document.querySelectorAll('[data-source-btn]').forEach(btn => {
       btn.setAttribute('aria-pressed', String(btn.dataset.sourceBtn === state.source));
+      if (btn.dataset.sourceBtn === 'new') {
+        btn.title = activeNewDate ? `最新批次 ${activeNewDate} · ${newCount} 篇` : '每日新增';
+      }
     });
 
     renderSparkbar();
@@ -190,6 +260,9 @@
         const focused = globalIdx === state.focusedIdx;
         const topicBadges = (p.topics || []).slice(0, 3).map(slug => `<span class="badge">${esc(topicNameMap.get(slug) || slug)}</span>`).join('');
         const tagBadges = (p.tags || []).slice(0, 4).map(t => `<button type="button" class="badge" data-quick-tag="${esc(t)}" title="按标签筛选">${esc(t)}</button>`).join('');
+        const newBadge = isDailyNew(p, activeNewDate)
+          ? `<span class="new-badge" title="每日新增 · ${esc(p.added_date)}">NEW</span>`
+          : '';
         const actionBtn = p.has_summary
           ? `<button type="button" class="btn btn-sm btn-primary" data-open-paper="${globalIdx}">要点</button>`
           : p.pending
@@ -204,7 +277,7 @@
             </div>
             <div class="paper-row-main">
               <h3 class="paper-row-title">
-                ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>` : esc(p.title)}${hfEmojiMarkup(p)}
+                ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>` : esc(p.title)}${hfEmojiMarkup(p)}${newBadge}
               </h3>
               <div class="paper-row-meta">
                 ${p.paper_type === 'survey' ? '<span class="badge badge-ok">Survey</span>' : ''}
@@ -246,7 +319,7 @@
     root.innerHTML = `
       <header class="page-header">
         <div>
-          <h1 class="page-title" id="archive-page-title">论文归档索引</h1>
+          <h1 class="page-title" id="archive-page-title">全部方向</h1>
         </div>
         <div style="display:flex;gap:8px;">
           <a class="btn" href="${ROOT}reports/daily.html">今日日报 →</a>
@@ -294,9 +367,10 @@
           </div>
           <div class="segmented" role="group" aria-label="来源筛选">
             <button type="button" data-source-btn="all" aria-pressed="true">全部</button>
-            <button type="button" data-source-btn="arxiv" aria-pressed="false">arXiv</button>
-            <button type="button" data-source-btn="hf" aria-pressed="false">🤗 HF Daily</button>
+            <button type="button" data-source-btn="new" aria-pressed="false">每日新增</button>
             <button type="button" data-source-btn="conference" aria-pressed="false">顶会</button>
+            <button type="button" data-source-btn="hf" aria-pressed="false">🤗 HF Daily</button>
+            <button type="button" data-source-btn="arxiv" aria-pressed="false">arXiv</button>
           </div>
           <select id="archive-tag-select" class="select" aria-label="按标签筛选">
             <option value="">全部标签</option>
@@ -443,6 +517,7 @@
       allPapers = indexPayload.papers || [];
       topicsMeta = indexPayload.topics || [];
       monthlyDensity = indexPayload.monthly_density || [];
+      latestBatchDate = indexPayload.latest_batch_date || '';
       siteMeta = metaPayload || {};
       topicNameMap = new Map(topicsMeta.map(t => [t.slug, t.name]));
 

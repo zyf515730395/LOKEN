@@ -52,6 +52,7 @@ from papers.digest_analysis import (
 from papers.digests import (
     DATE_NOTE,
     WEEKLY_NOTE,
+    _first_collected,
     digest_period_includes,
     load_digest_evidence,
     load_public_papers,
@@ -112,6 +113,7 @@ def _serialize_compact_paper(
     summary_buckets: dict[str, tuple[str, str]],
     candidate_statuses: dict[str, str],
     visible_topics_order: dict[str, int],
+    added_date: dt.date | None = None,
 ) -> dict[str, Any]:
     paper_id = row["id"]
     row_date: dt.date = row["date"]
@@ -166,6 +168,8 @@ def _serialize_compact_paper(
         "paper_type": str(row.get("paper_type") or "paper"),
         "has_summary": has_summary,
     }
+    if added_date is not None:
+        record["added_date"] = added_date.isoformat()
     if row.get("code_url"):
         record["code_url"] = str(row["code_url"])
     if hf_url:
@@ -1157,12 +1161,19 @@ def export_web(
     months_axis.reverse()
 
     for row in archive_rows:
+        pid = row["id"]
+        added_date = _first_collected(ledger.get("papers", {}).get(pid, {}).get("collected_at"))
+        if added_date is None and row.get("conference_library"):
+            added_date = _first_collected(library.get("papers", {}).get(pid, {}).get("first_seen_at"))
+        if added_date is None and _date_precision(row) == 3:
+            added_date = row["date"]
         item = _serialize_compact_paper(
             row,
             label_slugs=label_slugs,
             summary_buckets=summary_buckets,
             candidate_statuses=candidate_statuses,
             visible_topics_order=visible_topics_order,
+            added_date=added_date,
         )
         papers_out.append(item)
         for slug in item["topics"]:
@@ -1173,6 +1184,12 @@ def export_web(
                 density_map[ym]["total"] += 1
                 for slug in item["topics"]:
                     density_map[ym]["topics"][slug] = density_map[ym]["topics"].get(slug, 0) + 1
+
+    latest_added_date = max(
+        (item["added_date"] for item in papers_out if item.get("added_date")),
+        default=today.isoformat(),
+    )
+    latest_batch_count = sum(1 for item in papers_out if item.get("added_date") == latest_added_date)
 
     topics_meta = [
         {
@@ -1187,6 +1204,7 @@ def export_web(
         out / "data/papers-index.json",
         {
             "generated_on": today.isoformat(),
+            "latest_batch_date": latest_added_date,
             "topics": topics_meta,
             "monthly_density": [density_map[ym] for ym in months_axis],
             "papers": papers_out,
@@ -1288,11 +1306,9 @@ def export_web(
         json.dumps(togos_archive, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
     )
 
-    latest_date = max((row["date"] for row in archive_rows), default=today)
-    latest_batch_count = sum(row["date"] == latest_date for row in archive_rows)
     site_meta = {
         "generated_on": today.isoformat(),
-        "latest_batch_date": latest_date.isoformat(),
+        "latest_batch_date": latest_added_date,
         "latest_batch_count": latest_batch_count,
         "archived_count": len(archive_rows),
         "ready_summary_count": sum(1 for item in papers_out if item["has_summary"]),
