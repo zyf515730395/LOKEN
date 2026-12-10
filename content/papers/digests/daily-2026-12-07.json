@@ -3,35 +3,98 @@
   "kind": "daily",
   "period": "2026-12-07",
   "topics": {
-    "world-model": {
+    "video-gen-edit": {
       "contributions": {
-        "2612.07087": {
-          "text": "针对生成式世界动作模型因迭代去噪导致高计算成本且视觉生成与动作学习协同效应有限，提出VLD-WAM架构，通过前馈预测视觉潜在空间帧间特征差异并联合流匹配预测动作。",
-          "problem": "生成式世界动作模型因迭代去噪导致高计算成本且视觉生成与动作学习协同效应有限",
-          "contribution": "提出VLD-WAM架构，通过前馈预测视觉潜在空间帧间特征差异并联合流匹配预测动作",
-          "evidence_hash": "a031405de6db294afc38de1b6d3a5ddcab382d3d908b7d9dc20898ab8f30b74a",
+        "2612.07890": {
+          "text": "针对现有视频生成模型难以满足复杂组合约束，尤其在细粒度意图对齐、精确运动动态表达及跨镜头场景状态一致性方面存在不足，提出CodeV框架，通过层次化智能体编排实现约束解析与时空规划，结合约束感知自适应迭代修正，并以跨粒度代理训练与代理-提示对齐的通用渲染器实现精确时空控制与扩散视频合成。",
+          "problem": "现有视频生成模型难以满足复杂组合约束，尤其在细粒度意图对齐、精确运动动态表达及跨镜头场景状态一致性方面存在不足",
+          "contribution": "提出CodeV框架，通过层次化智能体编排实现约束解析与时空规划，结合约束感知自适应迭代修正，并以跨粒度代理训练与代理-提示对齐的通用渲染器实现精确时空控制与扩散视频合成",
+          "evidence_hash": "dd455633aa202f00e37f33f19324a2c68d902083c333d83a7dd0d3a6ce3d0072",
           "generator_version": "problem-contribution-v2",
-          "model": "PaperReader-Qwen3.8",
-          "generated_at": "2026-12-07T18:12:48.591051+08:00"
-        },
-        "2612.07941": {
-          "text": "针对端到端训练视频生成世界模型时，直接解冻编码器会导致其通过减少信息量降低去噪损失，从而引发表征坍缩，难以在真实世界规模上同时保持随机性与端到端学习能力，提出去噪预测编码框架，通过限制编码器仅接收来自干净上下文的梯度信号，避免表征坍缩，并设计单次前向传播布局将教师强制扩散模型转化为以去噪器为预测器的JEPA。",
-          "problem": "端到端训练视频生成世界模型时，直接解冻编码器会导致其通过减少信息量降低去噪损失，从而引发表征坍缩，难以在真实世界规模上同时保持随机性与端到端学习能力",
-          "contribution": "提出去噪预测编码框架，通过限制编码器仅接收来自干净上下文的梯度信号，避免表征坍缩，并设计单次前向传播布局将教师强制扩散模型转化为以去噪器为预测器的JEPA",
-          "evidence_hash": "3d50217d3bd7a4602464fdf8e8c3beb19d1f3f41b36f58773eb6adcb6f219bd6",
-          "generator_version": "problem-contribution-v2",
-          "model": "PaperReader-Qwen3.8",
-          "generated_at": "2026-12-07T18:12:49.395232+08:00"
+          "model": "PaperReader-Qwen4-35B-A3B",
+          "generated_at": "2026-12-10T11:56:11.488618+08:00"
         }
       },
       "trends": [],
       "generator_version": "problem-contribution-v2",
-      "model": "PaperReader-Qwen3.8",
-      "generated_at": "2026-12-07T18:12:50.916035+08:00",
+      "model": "PaperReader-Qwen4-35B-A3B",
+      "generated_at": "2026-12-10T11:58:55.778619+08:00",
+      "paper_ids": [
+        "2612.07890"
+      ]
+    },
+    "world-model": {
+      "contributions": {
+        "2612.07087": {
+          "text": "针对生成式世界动作模型因迭代去噪导致计算成本高，且生成视觉内容不必然对动作学习有用，视觉生成与动作学习协同有限，生成流描述噪声时间而非物理时间变化，提出视觉潜在动态（VLD）概念，以前馈方式预测潜在空间跨帧特征差异，设计VLD-WAM架构在统一MoT策略中联合学习VLD与动作，采用非生成式视觉教师绕过视觉生成建模。",
+          "problem": "生成式世界动作模型因迭代去噪导致计算成本高，且生成视觉内容不必然对动作学习有用，视觉生成与动作学习协同有限，生成流描述噪声时间而非物理时间变化",
+          "contribution": "提出视觉潜在动态（VLD）概念，以前馈方式预测潜在空间跨帧特征差异，设计VLD-WAM架构在统一MoT策略中联合学习VLD与动作，采用非生成式视觉教师绕过视觉生成建模",
+          "evidence_hash": "a031405de6db294afc38de1b6d3a5ddcab382d3d908b7d9dc20898ab8f30b74a",
+          "generator_version": "problem-contribution-v2",
+          "model": "PaperReader-Qwen4-35B-A3B",
+          "generated_at": "2026-12-10T11:57:55.666683+08:00"
+        },
+        "2612.07941": {
+          "text": "针对端到端训练视频生成世界模型时解冻编码器会导致表征坍缩，编码器通过减少信息量降低去噪损失而非学习预测性表征，提出去噪预测编码框架，限制编码器仅接收来自干净上下文的梯度信号，并设计单次前向传播布局将教师强制扩散模型转化为以去噪器为预测器的JEPA，辅以去噪若干帧后潜变量的辅助去噪头提供长时程预测目标。",
+          "problem": "端到端训练视频生成世界模型时解冻编码器会导致表征坍缩，编码器通过减少信息量降低去噪损失而非学习预测性表征",
+          "contribution": "提出去噪预测编码框架，限制编码器仅接收来自干净上下文的梯度信号，并设计单次前向传播布局将教师强制扩散模型转化为以去噪器为预测器的JEPA，辅以去噪若干帧后潜变量的辅助去噪头提供长时程预测目标",
+          "evidence_hash": "3d50217d3bd7a4602464fdf8e8c3beb19d1f3f41b36f58773eb6adcb6f219bd6",
+          "generator_version": "problem-contribution-v2",
+          "model": "PaperReader-Qwen4-35B-A3B",
+          "generated_at": "2026-12-10T11:57:55.328221+08:00"
+        }
+      },
+      "trends": [],
+      "generator_version": "problem-contribution-v2",
+      "model": "PaperReader-Qwen4-35B-A3B",
+      "generated_at": "2026-12-10T11:58:55.789650+08:00",
       "paper_ids": [
         "2612.07087",
         "2612.07941"
       ]
     }
+  },
+  "editorial": {
+    "editorial_version": "editorial-v2",
+    "model": "PaperReader-Qwen4-35B-A3B",
+    "generated_at": "2026-12-10T11:59:14.643881+08:00",
+    "evidence_hash": "b967277de5c71d0b9c0de1e34b412928c801b25e96268c1a5dce106bcea7bfd1",
+    "hero": {
+      "paper_id": "2612.07087",
+      "topic_slug": "world-model",
+      "kicker": "头条 · 世界模型 · HF Daily",
+      "headline": "VLD-WAM：跳过画面生成，直接预测潜空间帧间差异",
+      "summary": "世界动作模型靠迭代去噪出画面，又慢又对动作学习帮助有限。它改成前馈预测相邻帧的潜特征差异，与动作在统一策略里联合学，视觉教师不生成画面。"
+    },
+    "takeaways": [
+      "生成画面不等于有用表征：VLD 用非生成式教师绕开视觉生成建模。",
+      "生成流描述的是噪声时间而非物理时间，预测帧间潜差异更贴物理。",
+      "两篇世界模型工作指向同一件事：让视觉表征真正为动作服务。"
+    ],
+    "sections": [
+      {
+        "slug": "video-gen-edit",
+        "title": "Video Gen&Edit",
+        "items": [
+          {
+            "paper_id": "2612.07890",
+            "headline": "CodeV：用分层智能体把复杂约束拆成时空规划",
+            "summary": "复杂提示常对不上：细粒度意图、运动动态、跨镜头一致性都难。CodeV 分层解析约束、做时空规划，再用迭代修正与代理训练渲染器精确控制扩散视频。"
+          }
+        ]
+      },
+      {
+        "slug": "world-model",
+        "title": "World Model",
+        "items": [
+          {
+            "paper_id": "2612.07941",
+            "headline": "去噪预测编码：把扩散世界模型变成 JEPA 预测器",
+            "summary": "解冻编码器就坍缩：它靠丢信息压低去噪损失。新方法只让编码器从干净上下文取梯度，单次前向把教师强制扩散模型变成 JEPA，并加辅助去噪头做长时程预测。"
+          }
+        ]
+      }
+    ],
+    "briefs": []
   }
 }
