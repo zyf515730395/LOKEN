@@ -23,6 +23,7 @@ from papers.digest_analysis import (
     validate_weekly_editorial,
     weekly_editorial_evidence_hash,
 )
+from shared.loopback_chat import LoopbackChatError
 from shared.rendering import atomic_write_text
 
 VERSION = 'problem-contribution-v2'
@@ -152,7 +153,6 @@ def trend_schema(ids):
 
 
 def synthesize_topic(prompt,ids,contributions,summaries,client,model,reports,identity,should_continue=None,allow_skip=False):
-    from shared.loopback_chat import LoopbackChatError
     from papers.paradigms import OBSERVATION_VERSION, synthesis_instruction
     prompt += synthesis_instruction()
     output_budget = 6500
@@ -399,18 +399,28 @@ def synthesize_daily_editorial(
     )
     identity = evidence_hash(f'daily-editorial:{period}:{ev_hash}:{model}')[:16]
     last_error = ''
+    output_budget = 4096
+    effort = 'medium'
     for attempt in range(3):
         if should_continue and not should_continue():
             raise ValueError('Yielded before daily editorial synthesis')
         repair = '' if not last_error else f'\n上次输出未通过校验：{last_error}。请确保所有 paper_id 属于对应 topic 且不重复、字数严格在限制内。'
-        raw = client.complete(
-            [{'role': 'user', 'content': prompt + repair}],
-            model=model,
-            timeout=900,
-            max_tokens=4096,
-            json_schema=schema,
-            **_reasoning_kwargs(model, 'medium'),
-        )
+        try:
+            raw = client.complete(
+                [{'role': 'user', 'content': prompt + repair}],
+                model=model,
+                timeout=900,
+                max_tokens=output_budget,
+                json_schema=schema,
+                **_reasoning_kwargs(model, effort),
+            )
+        except LoopbackChatError as error:
+            if error.code != 'model_output_truncated' or attempt == 2:
+                raise
+            last_error = str(error)
+            output_budget = 8192
+            effort = 'off'
+            continue
         atomic_write_text(reports / f'daily-editorial-{period}-{identity}-a{attempt + 1}.json', raw)
         try:
             parsed = json.loads(raw)
@@ -476,18 +486,28 @@ def synthesize_weekly_editorial(
     )
     identity = evidence_hash(f'weekly-editorial:{period}:{ev_hash}:{model}')[:16]
     last_error = ''
+    output_budget = 4096
+    effort = 'high'
     for attempt in range(3):
         if should_continue and not should_continue():
             raise ValueError('Yielded before weekly editorial synthesis')
         repair = '' if not last_error else f'\n上次输出未通过校验：{last_error}。请严格检查字数与 paper_ids 所属主题。'
-        raw = client.complete(
-            [{'role': 'user', 'content': prompt + repair}],
-            model=model,
-            timeout=900,
-            max_tokens=4096,
-            json_schema=schema,
-            **_reasoning_kwargs(model, 'high'),
-        )
+        try:
+            raw = client.complete(
+                [{'role': 'user', 'content': prompt + repair}],
+                model=model,
+                timeout=900,
+                max_tokens=output_budget,
+                json_schema=schema,
+                **_reasoning_kwargs(model, effort),
+            )
+        except LoopbackChatError as error:
+            if error.code != 'model_output_truncated' or attempt == 2:
+                raise
+            last_error = str(error)
+            output_budget = 8192
+            effort = 'off'
+            continue
         atomic_write_text(reports / f'weekly-editorial-{period}-{identity}-a{attempt + 1}.json', raw)
         try:
             parsed = json.loads(raw)
@@ -722,7 +742,8 @@ def generate_recent(*,days=8,today=None,model=None,workers=4):
     days_list=[today-timedelta(days=n) for n in range(days)]
     periods=[('daily',d,d) for d in days_list]
     periods += [('weekly',s,min(today,s+timedelta(days=6))) for s in sorted({d-timedelta(days=d.weekday()) for d in days_list})]
-    return generate_periods(periods,today=today,model=model,workers=workers)
+    # Weekly synthesis includes every verified contribution within the model's context.
+    return generate_periods(periods,today=today,model=model,workers=workers,sentence_evidence_only=True)
 
 
 def main():
