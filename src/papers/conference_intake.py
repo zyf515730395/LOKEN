@@ -251,7 +251,7 @@ def screen(*, apply: bool = False) -> dict:
         dependencies = (LIBRARY, paths.ARCHIVE, paths.LEDGER)
         before = {str(p): _fingerprint(p) for p in dependencies}
         archive = json.loads(paths.ARCHIVE.read_text(encoding='utf-8'))
-        ledger = json.loads(paths.LEDGER.read_text(encoding='utf-8'))
+        ledger = load_candidate_ledger(paths.LEDGER)
         ids, titles = existing_identities(archive, ledger)
         library = load_library()
         original_library = json.loads(json.dumps(library))
@@ -450,7 +450,7 @@ def summarize(*, limit: int | None = 20, timeout: float = 900, model: str | None
                 library = load_library()
                 before = _fingerprint(LIBRARY)
                 archive = json.loads(paths.ARCHIVE.read_text(encoding='utf-8'))
-                ledger = json.loads(paths.LEDGER.read_text(encoding='utf-8'))
+                ledger = load_candidate_ledger(paths.LEDGER)
                 visible = {r['id'] for r in library_rows(library, archive, ledger, require_verified_month=False)}
                 state = json.loads(state_path.read_text(encoding='utf-8')) if state_path.exists() else {}
                 snapshot = PRIVATE / ('summary-state.pre-' + RECOVERY_VERSION + '.json')
