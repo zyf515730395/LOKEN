@@ -163,13 +163,8 @@
       "updated": "2026-11-27"
     },
     "2611.37241": {
-      "abstract": "Text-to-video diffusion models can generate remarkable videos, but still struggle when prompts involve multiple relations between objects, often missing or misplacing some of them. Existing approaches tackle this problem using box-based guidance to enforce the desired relations. However, this requires defining the scene layout in advance, manually or using an LLM, for every prompt. This makes the process impractical when scaling to more complex scenes, as it relies on a fixed layout that does not account for what the generator actually produces. We address these limitations by introducing GraphSteer, a plug-and-play method that uses scene graphs to guide generation towards satisfying multiple relations, without requiring any predefined layout. GraphSteer represents the prompt as a scene graph, whose nodes are objects and whose edges describe their spatial relations. We design a Graph Scorer Module that scores every edge directly from cross-attention, so all relations are optimized through a single joint loss. We also observe that existing text-to-video benchmarks are not designed to evaluate multiple relations jointly, making it difficult to identify individual relation failures or assess whether all relations hold in the same video. To address this, we introduce multi-relation prompts and a global preference score based on pairwise VLM judgments. On CogVideoX-5b, GraphSteer improves the T2V-CompBench spatial score from 0.545 to 0.631 and multi-relation per-edge accuracy from 0.225 to 0.392. Finally, we show that GraphSteer transfers zero-shot to different video generation architectures, including Wan2.2-A14B and HunyuanVideo, without retraining.",
-      "archive_rows": {
-        "Video Gen&Edit": "|**2026-11-27**|**Scene-Graph Steering for Video Diffusion Models**|Leonardo Stoppani et.al.|[2611.37241](https://arxiv.org/abs/2611.37241)|null|\n"
-      },
       "authors": "Leonardo Stoppani et.al.",
       "collected_at": "2026-12-10T13:32:55+00:00",
-      "decision_reason": null,
       "display_id": "2611.37241",
       "hf_daily": {
         "dates": [
@@ -185,12 +180,12 @@
       "paper_url": "https://arxiv.org/abs/2611.37241",
       "pdf_url": "https://arxiv.org/pdf/2611.37241.pdf",
       "published": "2026-11-27",
-      "reviewed_at": null,
-      "selected_topic": null,
+      "reviewed_at": "2026-12-10T13:43:26+00:00",
+      "selected_topic": "Video Gen&Edit",
       "sources": [
         "huggingface"
       ],
-      "status": "pending",
+      "status": "accepted",
       "title": "Scene-Graph Steering for Video Diffusion Models",
       "updated": "2026-11-27"
     },
@@ -33038,13 +33033,8 @@
       "updated": "2026-12-04"
     },
     "2612.07627": {
-      "abstract": "A key question in visual world modeling is how to represent objects to predict their motion and interactions. Many object-centric world models encode geometry implicitly in learned slots or estimate explicit geometric attributes with learned encoders. We introduce MaskWM, an object-centric world model that constructs one state for each tracked object from the masks of a frozen segmentation model. Each state combines explicit 5D geometry computed from the moments of the object's mask, capturing center, size, orientation, and elongation, with appearance features pooled within the same mask from a frozen visual encoder. A causal tracker maintains object correspondence across frames, and a Transformer-based dynamics predictor, trained without image reconstruction, autoregressively forecasts per-step changes in geometry and appearance. Compared with the evaluated object-centric world models, MaskWM reduces object-center trajectory error on synthetic and real-world videos, improves foreground mask overlap in future frames, and achieves higher accuracy on predictive questions in physical reasoning benchmarks. Ablations show that mask-derived geometry substantially reduces trajectory error and complements appearance features in physical reasoning.",
-      "archive_rows": {
-        "World Model": "|**2026-12-04**|**MaskWM: Object-Centric World Modeling via Mask-Derived Geometry**|Kyungrae Kang et.al.|[2612.07627](https://arxiv.org/abs/2612.07627)|null|\n"
-      },
       "authors": "Kyungrae Kang et.al.",
       "collected_at": "2026-12-10T13:22:04+00:00",
-      "decision_reason": null,
       "display_id": "2612.07627",
       "hf_daily": {
         "dates": [
@@ -33060,12 +33050,12 @@
       "paper_url": "https://arxiv.org/abs/2612.07627",
       "pdf_url": "https://arxiv.org/pdf/2612.07627.pdf",
       "published": "2026-12-04",
-      "reviewed_at": null,
-      "selected_topic": null,
+      "reviewed_at": "2026-12-10T13:43:26+00:00",
+      "selected_topic": "World Model",
       "sources": [
         "huggingface"
       ],
-      "status": "pending",
+      "status": "accepted",
       "title": "MaskWM: Object-Centric World Modeling via Mask-Derived Geometry",
       "updated": "2026-12-04"
     },
@@ -55464,138 +55454,90 @@
       "updated": "2026-12-09"
     },
     "2612.15351": {
-      "abstract": "Pretrained robot policies, such as Vision-Language-Action (VLA) models, can fail after supervised fine-tuning (SFT) when the task setup changes, especially on contact-rich tasks. Real-world reinforcement learning (RL) is widely used to adapt such policies, but when the SFT policy rarely succeeds in the target environment, existing real-world RL methods become inefficient and can fail to improve the policy. We study real-world RL in such out-of-distribution (OOD) target environments. Unlike most real-world RL methods, we collect no additional demonstrations in the OOD target environment, and instead reuse the demonstrations already collected for SFT. Our key insight is that the dynamics and the task progress captured by the demonstrations transfer to the OOD target environment even when the demonstrated actions do not. We propose DEPO, Dynamics-guided Exploration and Policy Optimization, which pretrains a dynamics model and a value function from the demonstrations, and uses both models to steer the exploration of the policy and to provide model-based gradients for optimizing flow-matching policies. On two contact-rich real-world tasks where the SFT policy has a near-zero success rate, DEPO reaches a success rate of 96.7% within 75 minutes of wall-clock training time and 73.3% within 54 minutes, while the strongest baseline reaches 56.7% and 13.3% with the same number of training episodes. Project page: https://um-arm-lab.github.io/DEPO/",
-      "archive_rows": {
-        "Image Gen&Edit": "|**2026-12-09**|**Efficient Real-World RL Post-Training in OOD Environments**|Fan Yang et.al.|[2612.15351](https://arxiv.org/abs/2612.15351)|null|\n",
-        "World Model": "|**2026-12-09**|**Efficient Real-World RL Post-Training in OOD Environments**|Fan Yang et.al.|[2612.15351](https://arxiv.org/abs/2612.15351)|null|\n"
-      },
-      "authors": "Fan Yang et.al.",
       "collected_at": "2026-12-10T13:34:00+00:00",
-      "decision_reason": null,
       "id": "2612.15351",
       "matched_topics": [
         "Image Gen&Edit",
         "World Model"
       ],
-      "paper_url": "https://arxiv.org/abs/2612.15351",
-      "pdf_url": "https://arxiv.org/pdf/2612.15351v1",
       "published": "2026-12-09",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-10T13:43:26+00:00",
       "selected_topic": null,
       "sources": [
         "arxiv"
       ],
-      "status": "pending",
+      "status": "rejected",
       "title": "Efficient Real-World RL Post-Training in OOD Environments",
       "updated": "2026-12-09"
     },
     "2612.15362": {
-      "abstract": "Diffusion models have emerged as an alternative for generating quantum-state ensembles and synthetic images. They rely on progressively corrupting the data and training a neural-network denoiser to guide the reverse process. We propose a denoiser based on quantum reservoir computing, in which a fixed reservoir extracts features from the noisy input and the diffusion time step, and a trained classical ridge readout estimates the clean representation. To assess this approach, we consider annealing-based reservoirs, using simulated quantum annealing and a D-Wave quantum processor, and simulated digital reservoirs. The benchmarks cover direct reconstruction of pure and thermal mixed quantum states from corrupted Pauli representations and iterative latent-space generation of Fashion-MNIST and BloodMNIST images. The results demonstrate the feasibility of quantum reservoir computing as a denoiser for quantum-state reconstruction and image generation, with training confined to a classical linear readout. A simulated digital reservoir with multi-basis encoding and a full Pauli readout improves on the classical ridge baseline in every benchmark. Experiments on a D-Wave processor further show that both tasks can be performed on current quantum annealing hardware, with hardware-derived features improving the mean reconstruction fidelity over the classical baseline for most quantum-state families.",
-      "archive_rows": {
-        "Image Gen&Edit": "|**2026-12-09**|**Quantum Reservoir Computing as a Denoiser for Diffusion-Based Quantum-State Reconstruction and Image Generation**|Giovanni S. Franco et.al.|[2612.15362](https://arxiv.org/abs/2612.15362)|null|\n"
-      },
-      "authors": "Giovanni S. Franco et.al.",
       "collected_at": "2026-12-10T13:33:08+00:00",
-      "decision_reason": null,
       "id": "2612.15362",
       "matched_topics": [
         "Image Gen&Edit"
       ],
-      "paper_url": "https://arxiv.org/abs/2612.15362",
-      "pdf_url": "https://arxiv.org/pdf/2612.15362v1",
       "published": "2026-12-09",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-10T13:43:26+00:00",
       "selected_topic": null,
       "sources": [
         "arxiv"
       ],
-      "status": "pending",
+      "status": "rejected",
       "title": "Quantum Reservoir Computing as a Denoiser for Diffusion-Based Quantum-State Reconstruction and Image Generation",
       "updated": "2026-12-09"
     },
     "2612.15377": {
-      "abstract": "Vision-language models, or VLMs, now do far more than describe images. They draw pictures and are starting to generate video. We ask whether this visual skill extends to a signal that is normally heard rather than seen, audio. Any audio clip can be turned into a picture called a spectrogram. Time runs from left to right, pitch runs from bottom to top, and loud parts are dark, so every speech sound leaves its own recognizable mark. We introduce SpectroBench, a benchmark of 500 items that tests two abilities, Read and Draw. In Read, a VLM sees only such a spectrogram and must say what was spoken or played. In Draw, a VLM writes code that draws the spectrogram of a requested word, phrase or melody, and we play the drawing back as audio to check whether it is correct. We test six frontier VLMs and find two things. First, VLMs can read audio. For example, given ten options, the four strongest models we test pick the word spoken by a real person 64% to 76% of the time. With no options at all they still name 6% to 11% of the words, so open-ended reading has emerged. However, a 2025 study found VLMs close to random guessing even with four options, which shows how fast these models are improving. Second, VLMs can draw audio, and they draw it far more reliably than they read it. The four strongest models we test recover only about one word in ten when reading a short phrase, but when they draw one, a speech recognizer hears half to four fifths of the words. They also draw melodies with every note in tune, and a VLM composer even draws complete songs with sung lyrics. To the best of our knowledge, this is the first work to show that general-purpose VLMs can both read sound content from spectrograms and draw spectrograms that become intelligible speech and music.",
-      "archive_rows": {
-        "Image Gen&Edit": "|**2026-12-09**|**SpectroBench: Can Vision-Language Models Read and Draw Voice?**|Jie Chu et.al.|[2612.15377](https://arxiv.org/abs/2612.15377)|null|\n",
-        "Video Gen&Edit": "|**2026-12-09**|**SpectroBench: Can Vision-Language Models Read and Draw Voice?**|Jie Chu et.al.|[2612.15377](https://arxiv.org/abs/2612.15377)|null|\n"
-      },
-      "authors": "Jie Chu et.al.",
       "collected_at": "2026-12-10T13:33:50+00:00",
-      "decision_reason": null,
       "id": "2612.15377",
       "matched_topics": [
         "Image Gen&Edit",
         "Video Gen&Edit"
       ],
-      "paper_url": "https://arxiv.org/abs/2612.15377",
-      "pdf_url": "https://arxiv.org/pdf/2612.15377v1",
       "published": "2026-12-09",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-10T13:43:26+00:00",
       "selected_topic": null,
       "sources": [
         "arxiv"
       ],
-      "status": "pending",
+      "status": "rejected",
       "title": "SpectroBench: Can Vision-Language Models Read and Draw Voice?",
       "updated": "2026-12-09"
     },
     "2612.15383": {
-      "abstract": "Recovering the 21-cm power spectrum from interferometric visibilities requires a faint cosmological signal to be distinguished from foreground emission many orders of magnitude brighter, after the chromatic instrumental response has mapped both into degenerate structures, particularly on the largest spectral scales. Physically motivated Bayesian forward models provide a principled framework for joint inference and rigorous uncertainty quantification, but can require $10^4$--$10^6$ parameters, rendering posterior exploration and Bayesian-evidence evaluation computationally prohibitive. We extend BayesEoR beyond its existing tangent-plane foreground treatment by parameterising wide-field emission directly in the spherical image domain. We then derive a Karhunen-Loève basis that preserves the noise-relevant prior-predictive foreground uncertainty by construction, reducing the dense system required for each marginal-likelihood evaluation. The retained rank therefore quantifies the noise-relevant dimensionality of foreground uncertainty in visibility space. Extending the model across the final $10^\\circ$ in zenith angle to the horizon increases this dimensionality by a factor of 4.63, demonstrating the disproportionate contribution of near-horizon emission and the need to propagate its uncertainty in cosmological inference. For the full-field analysis, under the instrumental configuration considered here, the method reduces the joint coefficient space from $306,163$ to just $9,551$, enabling accurate power-spectrum recovery and Bayesian-evidence evaluation in just $0.32$ GPU-hours, giving an estimated computational saving of $\\sim830$ relative to the unreduced GPU-resident implementation. Throughout, we highlight the importance of Bayesian validation, allowing robust cosmological recovery to be distinguished from apparently plausible but spurious detections caused by model misspecification.",
-      "archive_rows": {
-        "Image Gen&Edit": "|**2026-12-09**|**A Latent Space for Amortised Bayesian Uncertainty Quantification and Evidence Evaluation in Interferometric Visibilities**|Jacob L. Tutt et.al.|[2612.15383](https://arxiv.org/abs/2612.15383)|null|\n"
-      },
-      "authors": "Jacob L. Tutt et.al.",
       "collected_at": "2026-12-10T13:33:50+00:00",
-      "decision_reason": null,
       "id": "2612.15383",
       "matched_topics": [
         "Image Gen&Edit"
       ],
-      "paper_url": "https://arxiv.org/abs/2612.15383",
-      "pdf_url": "https://arxiv.org/pdf/2612.15383v1",
       "published": "2026-12-09",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-10T13:43:26+00:00",
       "selected_topic": null,
       "sources": [
         "arxiv"
       ],
-      "status": "pending",
+      "status": "rejected",
       "title": "A Latent Space for Amortised Bayesian Uncertainty Quantification and Evidence Evaluation in Interferometric Visibilities",
       "updated": "2026-12-09"
     },
     "2612.15386": {
-      "abstract": "We present a structural analysis of massive ($\\log(M_*/M_\\odot) > 10.6$) star-forming galaxies at $z_{\\rm spec}\\sim1.5$ in the rest-frame optical and near-infrared using JWST/NIRCam imaging from COSMOS-Web. We decompose the F444W images into bulge and disk components and evaluate the physical properties of the central regions (within 1 kpc) through SED fitting of JWST and HST photometry. The full sample was observed with ALMA in Band 7, allowing us to investigate the dust and gas properties in relation to the stellar distribution, particularly the prominence of the bulge. The bulge-to-total ratios (B/T) span a wide range, from $\\sim$0.1 to 0.8. We find little correlation between B/T and the galaxy-wide specific star formation rate (sSFR), gas fraction, or gas depletion time, suggesting that the build-up of a substantial bulge does not necessarily coincide with a reduced gas reservoir or star-formation efficiency. The ALMA dust emission is generally co-spatial with and comparable in size to the stellar bulges, and the central regions are systematically redder than the galaxies as a whole, consistent with ongoing obscured star formation. Galaxies with more prominent bulges tend to have higher central-to-galaxy-wide sSFR ratios, and their central stellar mass densities remain below those of quiescent galaxies at similar redshifts, suggesting that the bulges are still growing in situ rather than being quenched from the inside out. The central SFR-gas mass relation further suggests substantial galaxy-to-galaxy variation in the star-formation mode: while some galaxies exhibit short depletion times, many have values comparable to the galaxy-wide estimates of $\\sim$1 Gyr, suggesting that central star formation does not generally proceed in an extreme starburst mode.",
-      "archive_rows": {
-        "Image Gen&Edit": "|**2026-12-09**|**Bulge assembly and central star formation in massive star-forming galaxies at $z\\sim1.5$ with JWST and ALMA**|Daichi Kashino et.al.|[2612.15386](https://arxiv.org/abs/2612.15386)|null|\n"
-      },
-      "authors": "Daichi Kashino et.al.",
       "collected_at": "2026-12-10T13:33:50+00:00",
-      "decision_reason": null,
       "id": "2612.15386",
       "matched_topics": [
         "Image Gen&Edit"
       ],
-      "paper_url": "https://arxiv.org/abs/2612.15386",
-      "pdf_url": "https://arxiv.org/pdf/2612.15386v1",
       "published": "2026-12-09",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-10T13:43:26+00:00",
       "selected_topic": null,
       "sources": [
         "arxiv"
       ],
-      "status": "pending",
+      "status": "rejected",
       "title": "Bulge assembly and central star formation in massive star-forming galaxies at $z\\sim1.5$ with JWST and ALMA",
       "updated": "2026-12-09"
     },
     "2612.15409": {
-      "abstract": "The world evolves continuously, yet geometry foundation models reconstruct it only at the instants their input frames were captured, leaving the motion between and beyond them unmodeled. We present Aion, which encodes timestamped RGB frames into a global, continuous-time 4D scene representation. Queried at, between, or beyond the input frames, it locates any observed point at any time by modeling camera and object motion. Trained only on public data, it achieves state-of-the-art 3D tracking, video depth, and camera pose at the input frames, up to scale and in meters. Queried between frames, it learns directly from asynchronous sensor measurements such as LiDAR, and tracks sparsely encoded videos of thousands of frames more accurately and faster than dedicated long-video trackers. Queried beyond the last frame, it forecasts metric 3D tracks, outperforming the strongest baselines by about 30%.",
-      "archive_rows": {
-        "3D Gen&Recon": "|**2026-12-09**|**Aion: Unified 4D Reconstruction, Tracking, and Forecasting in Continuous Time**|Samuel Li et.al.|[2612.15409](https://arxiv.org/abs/2612.15409)|null|\n",
-        "Video Gen&Edit": "|**2026-12-09**|**Aion: Unified 4D Reconstruction, Tracking, and Forecasting in Continuous Time**|Samuel Li et.al.|[2612.15409](https://arxiv.org/abs/2612.15409)|null|\n"
-      },
       "authors": "Samuel Li et.al.",
       "collected_at": "2026-12-10T13:34:53+00:00",
-      "decision_reason": null,
       "id": "2612.15409",
       "matched_topics": [
         "3D Gen&Recon",
@@ -55604,76 +55546,52 @@
       "paper_url": "https://arxiv.org/abs/2612.15409",
       "pdf_url": "https://arxiv.org/pdf/2612.15409v1",
       "published": "2026-12-09",
-      "reviewed_at": null,
-      "selected_topic": null,
+      "reviewed_at": "2026-12-10T13:43:26+00:00",
+      "selected_topic": "3D Gen&Recon",
       "sources": [
         "arxiv"
       ],
-      "status": "pending",
+      "status": "accepted",
       "title": "Aion: Unified 4D Reconstruction, Tracking, and Forecasting in Continuous Time",
       "updated": "2026-12-09"
     },
     "2612.15422": {
-      "abstract": "In long-tailed recognition, the benchmarks Places-LT and ImageNet-LT provide a class-balanced validation split of 20 images per class, 7,300 and 20,000 labels in total. The classifier-stage comparisons we audited use it to select hyperparameters or checkpoints, to estimate the class prior, or to meta-learn example weights or augmentation covariances. However, none reports fitting a classifier on it alone. We audit this label use and compare fourteen classifier-stage mechanisms under one retraining routine, each using the split only for selection (selection-only), and ten of them also in a split-fitting variant that fits the classifier on the split as well. On our checkpoints, classifier retraining (cRT), warm-started from the first-stage classifier, gains 3.67 and 1.40 points in balanced accuracy from fitting on the split. These gains exceed the 2.54 and 0.26 points by which the strongest selection-only mechanism, an oracle comparator selected on test, leads cRT. With the same balanced labels and learning-rate selection, a refit of the checkpoint's classifier on the split alone and cRT trained on the long-tailed set plus the split differ by at most 0.20 points, within class-bootstrap intervals that include zero, and by at most 0.17 points on six released checkpoints. When the same k labels per class must serve fitting and selection alike, both overtake tuned logit adjustment from five to ten labels per class onward, with class-bootstrap support. Comparisons that mix split-fitting and selection-only methods may therefore conflate classifier-stage mechanisms with their balanced-label use. For benchmarks that provide the balanced split, we recommend separate tracks for selection-only and split-fitting methods. In addition, each method should report how it uses the split and be compared with baselines that use the same labels.",
-      "archive_rows": {
-        "Image Gen&Edit": "|**2026-12-09**|**What Are Twenty Balanced Labels per Class Worth in Long-Tailed Recognition?**|Thomas Gorges et.al.|[2612.15422](https://arxiv.org/abs/2612.15422)|null|\n"
-      },
-      "authors": "Thomas Gorges et.al.",
       "collected_at": "2026-12-10T13:33:50+00:00",
-      "decision_reason": null,
       "id": "2612.15422",
       "matched_topics": [
         "Image Gen&Edit"
       ],
-      "paper_url": "https://arxiv.org/abs/2612.15422",
-      "pdf_url": "https://arxiv.org/pdf/2612.15422v1",
       "published": "2026-12-09",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-10T13:43:26+00:00",
       "selected_topic": null,
       "sources": [
         "arxiv"
       ],
-      "status": "pending",
+      "status": "rejected",
       "title": "What Are Twenty Balanced Labels per Class Worth in Long-Tailed Recognition?",
       "updated": "2026-12-09"
     },
     "2612.15424": {
-      "abstract": "Multimodal models typically require a dedicated encoder and alignment training for each new modality. We introduce OmniSyntax, a training-free framework that represents images, video, audio, 3D scans, and robot scenes as executable programs. A coding agent, the reconstructor, writes and revises each program to reconstruct its input, and we verify the reconstruction by running the program without access to the source. A reasoning agent, the solver, can then read programs from multiple modalities together to answer questions or control a robot. To evaluate how well agents can write and interpret code representing multimodal contexts, we propose OmniRead, which tests reconstructors and solvers across five multimodal tasks. We found that OmniSyntax enables perception without a modality encoder, allowing models to reason over modalities they were never trained on: GPT-6-Astra, which cannot accept audio input, achieves 62% accuracy on a video-audio question answering subtask, comparable to the performance of the native multimodal model Gemini 4 Argon at 64%. OmniSyntax also enhances cross-modal fusion: for GPT-6-Astra, it outperforms the original context by 3.0, 4.0 and 16.7 points on image-table, image-3D and image-robot-state fusion, respectively. Together, these results establish executable code as a unified, universal, inspectable medium for multimodal perception and fusion.",
-      "archive_rows": {
-        "3D Gen&Recon": "|**2026-12-09**|**OmniSyntax: Code as a Unified Multimodal Representation for Agents**|Yuanhao Ban et.al.|[2612.15424](https://arxiv.org/abs/2612.15424)|null|\n",
-        "Image Gen&Edit": "|**2026-12-09**|**OmniSyntax: Code as a Unified Multimodal Representation for Agents**|Yuanhao Ban et.al.|[2612.15424](https://arxiv.org/abs/2612.15424)|null|\n",
-        "Video Gen&Edit": "|**2026-12-09**|**OmniSyntax: Code as a Unified Multimodal Representation for Agents**|Yuanhao Ban et.al.|[2612.15424](https://arxiv.org/abs/2612.15424)|null|\n"
-      },
-      "authors": "Yuanhao Ban et.al.",
       "collected_at": "2026-12-10T13:33:50+00:00",
-      "decision_reason": null,
       "id": "2612.15424",
       "matched_topics": [
         "3D Gen&Recon",
         "Image Gen&Edit",
         "Video Gen&Edit"
       ],
-      "paper_url": "https://arxiv.org/abs/2612.15424",
-      "pdf_url": "https://arxiv.org/pdf/2612.15424v1",
       "published": "2026-12-09",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-10T13:43:26+00:00",
       "selected_topic": null,
       "sources": [
         "arxiv"
       ],
-      "status": "pending",
+      "status": "rejected",
       "title": "OmniSyntax: Code as a Unified Multimodal Representation for Agents",
       "updated": "2026-12-09"
     },
     "2612.15426": {
-      "abstract": "3D reconstruction from images is a fundamentally ambiguous task. Ground-truth 3D representations are rarely available, and reconstructions are vulnerable to errors and uncertainties arising from multiple sources, including sparse views, occlusions, and optimization effects. Existing uncertainty methods provide a variety of scores, but are often designed around particular sources of error or downstream applications. We instead propose conformal prediction as a flexible and unifying approach for calibrating such scores in the predictive image space, where ground-truth views are available. Our approach accommodates a wide range of uncertainty scores and yields pixel-wise prediction sets for novel views with finite-sample, distribution-free coverage guarantees. Applied to 3D Gaussian Splatting, we demonstrate its use through calibrated uncertainty maps and downstream tasks such as active view selection, free-space assertion, and risk-controlled pruning. Overall, our results position conformal prediction as a convenient framework for uncertainty-aware decision-making in 3D reconstruction.",
-      "archive_rows": {
-        "3D Gen&Recon": "|**2026-12-09**|**Conformal Uncertainty Calibration for 3D Gaussian Splatting**|Melis Ocal et.al.|[2612.15426](https://arxiv.org/abs/2612.15426)|null|\n",
-        "Image Gen&Edit": "|**2026-12-09**|**Conformal Uncertainty Calibration for 3D Gaussian Splatting**|Melis Ocal et.al.|[2612.15426](https://arxiv.org/abs/2612.15426)|null|\n"
-      },
       "authors": "Melis Ocal et.al.",
       "collected_at": "2026-12-10T13:22:04+00:00",
-      "decision_reason": null,
       "display_id": "2612.15426",
       "hf_daily": {
         "dates": [
@@ -55690,24 +55608,19 @@
       "paper_url": "https://arxiv.org/abs/2612.15426",
       "pdf_url": "https://arxiv.org/pdf/2612.15426v1",
       "published": "2026-12-09",
-      "reviewed_at": null,
-      "selected_topic": null,
+      "reviewed_at": "2026-12-10T13:43:26+00:00",
+      "selected_topic": "3D Gen&Recon",
       "sources": [
         "arxiv",
         "huggingface"
       ],
-      "status": "pending",
+      "status": "accepted",
       "title": "Conformal Uncertainty Calibration for 3D Gaussian Splatting",
       "updated": "2026-12-09"
     },
     "2612.15428": {
-      "abstract": "Few-step distillation of diffusion models is widely performed with distribution matching distillation (DMD), which achieves high visual quality at the cost of sample diversity. Recently, $π$-Flow has emerged as a promising alternative that preserves diversity by training a velocity policy to imitate the teacher along student-generated trajectories, yet it still lags behind DMD in visual quality, especially at 2 NFE. In this work, we show that this gap stems from state-dependent teacher reliability: while $π$-Flow queries the teacher at student-generated states, a diffusion teacher is reliable only near its own trajectories, and errors accumulated over a long jump carry queries into regions where teacher supervision breaks down. Building on this analysis, we introduce $π^2$-Flow, a progressive $π$-Flow distillation framework that keeps supervision within reliable regions. To learn a strong 4-NFE model, $π^2$-Flow trains the student with on-policy $π$-Flow under a jump-length curriculum that gradually expands queries from short to long jumps. To avoid querying the teacher after long jumps at fewer steps, we further distill this 4-NFE model into a 1-2 NFE student by imitating the frozen 4-NFE policy along a small, fixed set of its trajectories. Across Qwen-Image and Wan2.1 (1.3B and 14B), $π^2$-Flow outperforms prior $π$-Flow-based methods and closes the quality gap with DMD at 4 and 2 NFE (1 NFE on Qwen-Image), while preserving higher overall sample diversity.",
-      "archive_rows": {
-        "Image Gen&Edit": "|**2026-12-09**|**$π^2$-Flow: Analyzing and Improving $π$-Flow**|Yong-Hyun Park et.al.|[2612.15428](https://arxiv.org/abs/2612.15428)|null|\n"
-      },
       "authors": "Yong-Hyun Park et.al.",
       "collected_at": "2026-12-10T13:33:50+00:00",
-      "decision_reason": null,
       "id": "2612.15428",
       "matched_topics": [
         "Image Gen&Edit"
@@ -55715,168 +55628,114 @@
       "paper_url": "https://arxiv.org/abs/2612.15428",
       "pdf_url": "https://arxiv.org/pdf/2612.15428v1",
       "published": "2026-12-09",
-      "reviewed_at": null,
-      "selected_topic": null,
+      "reviewed_at": "2026-12-10T13:43:26+00:00",
+      "selected_topic": "Image Gen&Edit",
       "sources": [
         "arxiv"
       ],
-      "status": "pending",
+      "status": "accepted",
       "title": "$π^2$-Flow: Analyzing and Improving $π$-Flow",
       "updated": "2026-12-09"
     },
     "2612.15437": {
-      "abstract": "Self-supervised cross-view geo-localization aims to learn cross-view representations without using paired training data. Existing synthesis-assisted methods leverage a synthetic view to initialize cross-view correspondence and further train on real images with self-supervised or semi-supervised approaches. However, the inconsistent reliability within synthetic views is overlooked. While the spatial layout of roads and buildings is relatively stable, local appearance is often distorted by synthesizer-induced artifacts. The direct use of synthetic views introduces noisy supervision, which biases the initial representation and reduces the quality of subsequent pair mining. To address this, we propose RSGeo, a reliability-guided self-supervised framework with two training stages. Firstly, Structure-Centric Training captures reliable coarse spatial structures in synthetic views, and discriminative and view-consistent regions in panoramas, providing structure-centric cross-view representations. Furthermore, Progressive Discriminant Learning gradually expands the panorama-satellite pair training set while alleviating noisy supervision from incorrect pairs, allowing the model to learn fine-grained discriminative features from real satellite images. Experiments on CVUSA and CVACT show that RSGeo outperforms existing self-supervised methods and demonstrates stronger generalization ability.",
-      "archive_rows": {
-        "Image Gen&Edit": "|**2026-12-09**|**Sketch First, Details Later: Reliability-Guided Self-Supervised Cross-View Geo-Localization**|Hongrui Yin et.al.|[2612.15437](https://arxiv.org/abs/2612.15437)|null|\n"
-      },
-      "authors": "Hongrui Yin et.al.",
       "collected_at": "2026-12-10T13:33:50+00:00",
-      "decision_reason": null,
       "id": "2612.15437",
       "matched_topics": [
         "Image Gen&Edit"
       ],
-      "paper_url": "https://arxiv.org/abs/2612.15437",
-      "pdf_url": "https://arxiv.org/pdf/2612.15437v1",
       "published": "2026-12-09",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-10T13:43:26+00:00",
       "selected_topic": null,
       "sources": [
         "arxiv"
       ],
-      "status": "pending",
+      "status": "rejected",
       "title": "Sketch First, Details Later: Reliability-Guided Self-Supervised Cross-View Geo-Localization",
       "updated": "2026-12-09"
     },
     "2612.15439": {
-      "abstract": "Imaging searches for faint Milky Way satellites are complicated by the Sagittarius stream, whose old, metal-poor stars resemble satellite populations at similar distances. We report Virgo IV, a diffuse Milky Way satellite coincident with the Sagittarius leading arm, identified and characterized with Legacy Surveys imaging, Gaia astrometry, and DESI spectroscopy. RR Lyrae stars place it at 56.0 +/- 3.9 kpc, near the Sagittarius stream's distance in this region. It has M_V = -3.8 +/- 0.5, a circularized half-light radius of 149 (+25/-21) pc, and a mean surface brightness within this radius of mu_V = 30.6 +/- 0.5 mag/arcsec^2. Stars selected by their DESI velocities and Gaia proper motions, without using their positions, coincide with the photometric overdensity. Their systemic velocity, 162.2 (+1.9/-1.5) km/s, is 97 km/s above the median of nearby Sagittarius stream stars; together with the proper motion, it implies counter-rotation relative to Sagittarius, strongly disfavoring a Sagittarius-debris origin. The seven member giants have mean [Fe/H] = -2.2 +/- 0.3 and an intrinsic metallicity spread of 0.78 dex. The data favor a nonzero velocity dispersion at 2.5 sigma, with sigma_v = 3.7 (+2.2/-1.5) km/s, consistent with dwarf galaxies of similar luminosity and size. If the system is in dynamical equilibrium, this dispersion implies a mass-to-light ratio within the half-light radius of order 10^3 M_sun/L_sun, indicating a dark-matter-dominated galaxy. Its large size, low surface brightness, kinematics, and metallicities together identify Virgo IV as a dwarf galaxy rather than a star cluster. Multi-epoch spectroscopy of more giants can refine the velocity dispersion, test for binaries, and constrain the metallicity spread; deeper imaging can test whether tides produced its diffuse structure.",
-      "archive_rows": {
-        "Image Gen&Edit": "|**2026-12-09**|**Virgo IV: A Diffuse Dwarf Galaxy Hidden in the Sagittarius Stream**|R. H. Wechsler et.al.|[2612.15439](https://arxiv.org/abs/2612.15439)|null|\n"
-      },
-      "authors": "R. H. Wechsler et.al.",
       "collected_at": "2026-12-10T13:33:50+00:00",
-      "decision_reason": null,
       "id": "2612.15439",
       "matched_topics": [
         "Image Gen&Edit"
       ],
-      "paper_url": "https://arxiv.org/abs/2612.15439",
-      "pdf_url": "https://arxiv.org/pdf/2612.15439v1",
       "published": "2026-12-09",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-10T13:43:26+00:00",
       "selected_topic": null,
       "sources": [
         "arxiv"
       ],
-      "status": "pending",
+      "status": "rejected",
       "title": "Virgo IV: A Diffuse Dwarf Galaxy Hidden in the Sagittarius Stream",
       "updated": "2026-12-09"
     },
     "2612.15442": {
-      "abstract": "We present a detailed observational study of the massive filament G351.77$-$0.53 (hereafter G351). The spatial distribution of young stellar objects (YSOs) indicates active star formation along the filament, with enhanced activity concentrated in localized regions. G351 hosts several massive clumps identified as potential or ongoing sites of massive star formation. The critical line-mass analysis suggests that the filament is near-critical to marginally supercritical, consistent with its relatively low star formation efficiency. The Spitzer 8$μ$m image reveals filamentary substructures in G351, while ALMA N$_2$H$^{+}$(1-0) observations reveal that the velocity-coherent filamentary structures exhibit an intertwined morphology within the massive filament. The intersections of these substructures are spatially associated with massive clumps and peaks in the YSO surface density. Using N$_2$H$^{+}$(1-0) data, we identify multiple parsec-scale candidate hub-filament systems (HFSs) in G351. Fitting the N$_2$H$^{+}$(1-0) spectra with SCOUSEPY reveals multiple Gaussian velocity components. The number of velocity components and the velocity dispersion both increase toward the hubs. In the outer filamentary regions, relative motions between distinct velocity components make a substantial contribution to the kinetic energy. These kinematic features are possibly associated with the merging of parsec-scale filaments during HFS formation. Overall, G351 is an intriguing massive filament with intertwined filamentary substructures and several parsec-scale candidate HFSs. These intertwined substructures, together with small-scale (~1 pc) filamentary gas flows, may contribute to the formation of high-density regions conducive to massive star formation.",
-      "archive_rows": {
-        "Image Gen&Edit": "|**2026-12-09**|**Intertwined Substructures and Hub-Filament Systems Associated with Star Formation in the Massive Filament G351.77$-$0.53**|A. K. Maity et.al.|[2612.15442](https://arxiv.org/abs/2612.15442)|null|\n"
-      },
-      "authors": "A. K. Maity et.al.",
       "collected_at": "2026-12-10T13:33:50+00:00",
-      "decision_reason": null,
       "id": "2612.15442",
       "matched_topics": [
         "Image Gen&Edit"
       ],
-      "paper_url": "https://arxiv.org/abs/2612.15442",
-      "pdf_url": "https://arxiv.org/pdf/2612.15442v1",
       "published": "2026-12-09",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-10T13:43:26+00:00",
       "selected_topic": null,
       "sources": [
         "arxiv"
       ],
-      "status": "pending",
+      "status": "rejected",
       "title": "Intertwined Substructures and Hub-Filament Systems Associated with Star Formation in the Massive Filament G351.77$-$0.53",
       "updated": "2026-12-09"
     },
     "2612.15457": {
-      "abstract": "Quantum field theory predicts that any two disjoint spatial regions are entangled in the vacuum, regardless of their separation. This structure has not been tested experimentally. We propose a protocol to measure entanglement between local field modes in atomic Bose--Einstein condensates (BECs) and quantum fluids of light, whose long-wavelength acoustic excitations realize a quantum field. The protocol combines existing Gaussian tomography techniques that reconstruct the state of this acoustic field with recent theoretical results on which localized modes are entangled. We assess it on the platforms used in three recent experiments, accounting for thermal noise and finite measurement precision. In the one- and two-dimensional atomic BECs, we find that temperature---rather than measurement precision---is the limiting factor. Subsystems made of many localized modes remain entangled up to 5.4 and 6.8 nK, respectively, and, using a Gaussian error model, we find that their entanglement can be detected at three standard deviations up to 4.8 and 5.6 nK, a factor of two to three below the operating temperatures. Both threshold temperatures are of the order of $\\hbar c_s/k_B R$, with $R$ the size of the modes and $c_s$ the speed of sound, so smaller modes raise the signal. In one dimension, an imaging resolution of about 1$μ$m would bring the detection threshold to 12 nK, close to the 14 nK at which the experiment operates. In a driven-dissipative polariton fluid, whose steady state is not thermal, the requirement is on precision instead. Neglecting the excitonic reservoir and the lattice phonons, and within the same error model, entanglement can be detected at three standard deviations for relative errors in the reconstructed second moments below 13\\%. Our analysis thus provides a quantitative roadmap toward the first direct observation of vacuum entanglement in quantum field simulators.",
-      "archive_rows": {
-        "Image Gen&Edit": "|**2026-12-09**|**Listen to the vacuum: quantum fluids as laboratories for quantum field entanglement**|Adrià Delhom et.al.|[2612.15457](https://arxiv.org/abs/2612.15457)|null|\n"
-      },
-      "authors": "Adrià Delhom et.al.",
       "collected_at": "2026-12-10T13:33:50+00:00",
-      "decision_reason": null,
       "id": "2612.15457",
       "matched_topics": [
         "Image Gen&Edit"
       ],
-      "paper_url": "https://arxiv.org/abs/2612.15457",
-      "pdf_url": "https://arxiv.org/pdf/2612.15457v1",
       "published": "2026-12-09",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-10T13:43:26+00:00",
       "selected_topic": null,
       "sources": [
         "arxiv"
       ],
-      "status": "pending",
+      "status": "rejected",
       "title": "Listen to the vacuum: quantum fluids as laboratories for quantum field entanglement",
       "updated": "2026-12-09"
     },
     "2612.15459": {
-      "abstract": "We show that for any increasing sequence $(m_k)_{k\\in\\mathbb{N}}$, the generic Lebesgue preserving automorphism $T:([0,1],\\mathcal B,μ)\\rightarrow ([0,1],\\mathcal B,μ)$ is sequentially whirly along a subsequence $(n_k)_{k\\in\\mathbb{N}}$ of $(m_k)_{k\\in\\mathbb{N}}$ meaning that (i) $T^{n_k}\\to\\text{Id}$, i.e., $T$ is rigid along $(n_k)_{k\\in\\mathbb{N}}$; and (ii) in every fully supported Polish model of $T$, almost every point has a dense orbit along $(n_k)_{k\\in\\mathbb{N}}$. Assuming (i), condition (ii) holds if and only if for every $A,B,C,D\\in\\mathcal B$ with positive measure, one can find $n_k$ such that $μ(A\\cap T^{-n_k}B)>0$ and $μ(C\\cap T^{-n_k}D)>0$ (which on its own implies weak mixing). We thereby establish that the seemingly incompatible rigid and weak mixing behaviors of the generic $T$ can be observed simultaneously along a single sequence.\n  We also show that whenever $T$ is sequentially whirly, there exists a common sequence along which each of the cartesian powers of $T$ is sequentially whirly. However, for the generic $T$ one can always find a sequence along which $T$ is sequentially whirly whereas $T\\times T$ is not. Moreover, our techniques connect with the notion of whirly near-actions and allow us to show that the product of whirly near-actions is whirly, solving a problem posed by Glasner and Weiss.",
-      "archive_rows": {
-        "World Model": "|**2026-12-09**|**Rigidity sequences with dense orbits**|Ioannis Kousek et.al.|[2612.15459](https://arxiv.org/abs/2612.15459)|null|\n"
-      },
-      "authors": "Ioannis Kousek et.al.",
       "collected_at": "2026-12-10T13:37:17+00:00",
-      "decision_reason": null,
       "id": "2612.15459",
       "matched_topics": [
         "World Model"
       ],
-      "paper_url": "https://arxiv.org/abs/2612.15459",
-      "pdf_url": "https://arxiv.org/pdf/2612.15459v1",
       "published": "2026-12-09",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-10T13:43:26+00:00",
       "selected_topic": null,
       "sources": [
         "arxiv"
       ],
-      "status": "pending",
+      "status": "rejected",
       "title": "Rigidity sequences with dense orbits",
       "updated": "2026-12-09"
     },
     "2612.15460": {
-      "abstract": "Brain tumors cause many serious diseases nowadays. While implementation with convolutional neural networks and deep learning frameworks is a feasible approach for accurately managing the classification of brain tumors from magnetic resonance imaging, it requires careful preprocessing steps and specialized architectural designs. The proposed work is based on tumor classification using deep learning algorithms. For deep learning, CNN and transfer learning approaches use most of the algorithms to achieve good classification performance from MRI images. So, we focused on a deep learning approach to create an efficient and effective transfer learning model using GoogLeNet, ResNet50, and EfficientNetB0. The objectives of the research are divided into several parts. We started with data preparation and then used the transfer learning approach model to show good accuracy in prediction. Since Transfer Learning approaches to image classification are commonly utilized, we aim to run experiments on our dataset using three pre-trained models to discover the best-performing model that fits our dataset. We will propose our best-performing model after assessing the experimental results of the Transfer Learning method.",
-      "archive_rows": {
-        "Image Gen&Edit": "|**2026-12-09**|**Performance Analysis of Deep Transfer Learning Model in Brain Tumor Classifications**|Anannya Paul et.al.|[2612.15460](https://arxiv.org/abs/2612.15460)|null|\n"
-      },
-      "authors": "Anannya Paul et.al.",
       "collected_at": "2026-12-10T13:33:50+00:00",
-      "decision_reason": null,
       "id": "2612.15460",
       "matched_topics": [
         "Image Gen&Edit"
       ],
-      "paper_url": "https://arxiv.org/abs/2612.15460",
-      "pdf_url": "https://arxiv.org/pdf/2612.15460v1",
       "published": "2026-12-09",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-10T13:43:26+00:00",
       "selected_topic": null,
       "sources": [
         "arxiv"
       ],
-      "status": "pending",
+      "status": "rejected",
       "title": "Performance Analysis of Deep Transfer Learning Model in Brain Tumor Classifications",
       "updated": "2026-12-09"
     },
     "2612.15464": {
-      "abstract": "Character image animation aims to animate a character in a still image using the motion from a reference video, and existing methods are designed to reproduce this motion faithfully. However, creators often need to modify specific motion attributes in real-world videos, such as the direction of movement or the pose of a limb, while preserving the rest of the motion. We present EditAnimate, a method that follows the reference video while making edits specified by a text instruction. We find that naively fine-tuning video generative models on pairs of videos with and without the requested edits leads to a failure we call the reference shortcut: the model tends to copy the reference motion and ignore the instruction. It occurs because the image and the reference video determine most of the target video, allowing the model to achieve a low training loss without following the instruction. To address this problem, we propose the instruction contrast, an additional term in the flow-matching objective that encourages the model to focus on fine-grained motion differences induced by the text instruction. Although fine-tuned only on rendered videos, EditAnimate generalizes to real people and filmed motions, as well as to cartoon and animal characters. On in-the-wild videos, it makes the requested edits while preserving the remaining reference motion better than all compared methods, including commercial systems.",
-      "archive_rows": {
-        "Image Gen&Edit": "|**2026-12-09**|**Beyond Motion Copying: Instruction-Guided Character Animation via Instruction Contrast**|Luchao Qi et.al.|[2612.15464](https://arxiv.org/abs/2612.15464)|null|\n",
-        "Video Gen&Edit": "|**2026-12-09**|**Beyond Motion Copying: Instruction-Guided Character Animation via Instruction Contrast**|Luchao Qi et.al.|[2612.15464](https://arxiv.org/abs/2612.15464)|null|\n"
-      },
       "authors": "Luchao Qi et.al.",
       "collected_at": "2026-12-10T13:33:08+00:00",
-      "decision_reason": null,
       "id": "2612.15464",
       "matched_topics": [
         "Image Gen&Edit",
@@ -55885,152 +55744,102 @@
       "paper_url": "https://arxiv.org/abs/2612.15464",
       "pdf_url": "https://arxiv.org/pdf/2612.15464v1",
       "published": "2026-12-09",
-      "reviewed_at": null,
-      "selected_topic": null,
+      "reviewed_at": "2026-12-10T13:43:26+00:00",
+      "selected_topic": "Video Gen&Edit",
       "sources": [
         "arxiv"
       ],
-      "status": "pending",
+      "status": "accepted",
       "title": "Beyond Motion Copying: Instruction-Guided Character Animation via Instruction Contrast",
       "updated": "2026-12-09"
     },
     "2612.15465": {
-      "abstract": "Deep learning has enabled large-scale cell segmentation and classification in hematoxylin and eosin (H&E) images. However, these models, particularly their cell classification performance, often degrade under domain shift. While supervised fine-tuning can mitigate this issue, it requires costly pathologist annotations. To address this limitation, we propose a lightweight unsupervised domain adaptation (UDA) framework, CellUDA, to improve cross-dataset cell classification. Built upon the mean-teacher paradigm, our method operates directly on cell-instance embeddings, introducing embedding space augmentations and a pseudo-label filtering strategy for selective consistency-weighted learning. These ideas enable more robust domain adaptation with minimal computational overhead and no additional annotations in the new domain. We evaluate our approach on multiple public benchmarks, including CoNSeP, BRCA-M2C, and PanopTILs. Across diverse transfer settings, CellUDA improves macro-F1 score by up to 5.6% over the best baseline, while at the same time speeding up training by at least 5x and reducing peak GPU memory usage by 10-40 GB compared with other UDA baselines. Our code is available at https://github.com/hp10086/CellUDA.",
-      "archive_rows": {
-        "Image Gen&Edit": "|**2026-12-09**|**CellUDA: Unsupervised Domain Adaptation for Cell Classification in Histopathology**|Haipeng Zhao et.al.|[2612.15465](https://arxiv.org/abs/2612.15465)|null|\n"
-      },
-      "authors": "Haipeng Zhao et.al.",
       "collected_at": "2026-12-10T13:33:50+00:00",
-      "decision_reason": null,
       "id": "2612.15465",
       "matched_topics": [
         "Image Gen&Edit"
       ],
-      "paper_url": "https://arxiv.org/abs/2612.15465",
-      "pdf_url": "https://arxiv.org/pdf/2612.15465v1",
       "published": "2026-12-09",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-10T13:43:26+00:00",
       "selected_topic": null,
       "sources": [
         "arxiv"
       ],
-      "status": "pending",
+      "status": "rejected",
       "title": "CellUDA: Unsupervised Domain Adaptation for Cell Classification in Histopathology",
       "updated": "2026-12-09"
     },
     "2612.15470": {
-      "abstract": "Turning generalist vision-language models into native robot-use agents via online reinforcement learning promises to unify reasoning and physical control without demonstrations or bespoke action heads. Yet existing end-to-end RL pipelines concatenate every past frame and thought into one growing transcript, spending 33k H100 GPU-hours on LIBERO while hitting 256k context limits, whereas distillation pipelines rely on closed-source teachers and external 3D tools that sacrifice native reasoning. We trace this bottleneck to two root causes: conflating per-turn deliberation depth with cross-turn transcript length, and applying single-state text RL across branching physical trajectories. We present Phycoder, a physical coding model trained directly from binary simulation rewards via SPARK, our efficient robot-use RL framework. Inside a constant Markov state of live RGB views and verified physical receipts, Phycoder compiles scene understanding into executable 6-DoF motion chunks while preserving native <think>, optimized by SPARK through state-aligned credit assignment, balanced thought-action gradients, and frontier self-replay with zero demonstrations, zero 3D tools, and zero manual curricula. Trained from the Qwen3.8-27B base model across all 40 LIBERO tasks from Step 0, Phycoder surpasses PEAR at 75.0% versus 74.4% in 3.1k H100 GPU-hours, using over 10x less compute, 6.8x fewer interaction rounds, and zero context overflow. It further reaches 72.5% zero-shot on LIBERO-Plus, leading PEAR by 10.3 percentage points overall and doubling initial-state robustness to 80.0%.",
-      "archive_rows": {
-        "3D Gen&Recon": "|**2026-12-09**|**Phycoder: Physical Coding Model via Efficient Reinforcement Learning for Generalizable and Native Robot-Use**|Xvyuan Liu et.al.|[2612.15470](https://arxiv.org/abs/2612.15470)|null|\n",
-        "World Model": "|**2026-12-09**|**Phycoder: Physical Coding Model via Efficient Reinforcement Learning for Generalizable and Native Robot-Use**|Xvyuan Liu et.al.|[2612.15470](https://arxiv.org/abs/2612.15470)|null|\n"
-      },
-      "authors": "Xvyuan Liu et.al.",
       "collected_at": "2026-12-10T13:35:24+00:00",
-      "decision_reason": null,
       "id": "2612.15470",
       "matched_topics": [
         "3D Gen&Recon",
         "World Model"
       ],
-      "paper_url": "https://arxiv.org/abs/2612.15470",
-      "pdf_url": "https://arxiv.org/pdf/2612.15470v1",
       "published": "2026-12-09",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-10T13:43:26+00:00",
       "selected_topic": null,
       "sources": [
         "arxiv"
       ],
-      "status": "pending",
+      "status": "rejected",
       "title": "Phycoder: Physical Coding Model via Efficient Reinforcement Learning for Generalizable and Native Robot-Use",
       "updated": "2026-12-09"
     },
     "2612.15477": {
-      "abstract": "We introduce a simple, spatially uniform nonreciprocal majority-vote rule on the Cayley tree that stabilizes long-range order (LRO) that cannot exist in equilibrium. The Ising model on a tree with free boundary conditions, like its one-dimensional counterpart, cannot host LRO in thermal equilibrium because it has no loops, so arbitrarily large domains can be flipped at a finite energy cost. This also limits memory times in both the chain and the tree to at most polynomial in the number of spins $N_s$, with memory loss on the tree driven by fluctuations at its extensive boundary. The possibility of overcoming such obstructions with active dynamics has a long history in one dimension, but known constructions involve complicated rules that either vary in space and time or require extremely large local state spaces. In contrast, we show that the Cayley tree provides an alternative setting in which a much simpler rule suffices: each spin just weights its parent by a factor $R$ relative to each of its $K$ children. For $R>1$, the dynamics is nonreciprocal and suppresses the inward propagation of errors, while $R< K$ preserves bulk erosion. The dynamics exhibits a rich hierarchical structure governed by nested, flipped subtrees growing and shrinking. Exploiting the self-similarity of these processes, we develop a self-consistent model that predicts an ordered phase with a strong emergent separation of timescales between successive generations, spontaneous magnetization, long-range correlations extending to the leaves, and a stretched-exponential memory time $τ_{\\mathrm{mem}} \\sim\\exp(aN_s^b)$, with $b=\\log_K R$. Numerical simulations support this picture and reveal a continuous transition out of the ordered phase. Our results demonstrate how simple local active dynamics can overcome geometric obstructions to equilibrium ordering.",
-      "archive_rows": {
-        "Image Gen&Edit": "|**2026-12-09**|**An Intrinsically Active Ordered Phase on a Tree**|Zac Tobias et.al.|[2612.15477](https://arxiv.org/abs/2612.15477)|null|\n"
-      },
-      "authors": "Zac Tobias et.al.",
       "collected_at": "2026-12-10T13:34:11+00:00",
-      "decision_reason": null,
       "id": "2612.15477",
       "matched_topics": [
         "Image Gen&Edit"
       ],
-      "paper_url": "https://arxiv.org/abs/2612.15477",
-      "pdf_url": "https://arxiv.org/pdf/2612.15477v1",
       "published": "2026-12-09",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-10T13:43:26+00:00",
       "selected_topic": null,
       "sources": [
         "arxiv"
       ],
-      "status": "pending",
+      "status": "rejected",
       "title": "An Intrinsically Active Ordered Phase on a Tree",
       "updated": "2026-12-09"
     },
     "2612.15479": {
-      "abstract": "Evaluating robot policies at scale remains a fundamental bottleneck: real-world testing is costly and difficult to reproduce, while simulation benchmarks require substantial environment engineering and manually designed task evaluators. We introduce RobotArena$\\infty$ 360, a framework for scalable, simulation-native evaluation of robot policies. Given a single image of a real manipulation environment, RobotArena$\\infty$ 360 constructs a fully 3D interactive digital twin by combining generative Gaussian reconstruction with metric alignment and collision-aware geometry, supporting arbitrary camera viewpoints including wrist cameras and exposing privileged physical state for evaluation. RobotArena$\\infty$ 360 further introduces agentic scoring: rather than using foundation models to evaluate rollout videos directly, we harness a coding agent to translate natural-language tasks into deterministic programs over simulator state. These programs decompose tasks into interpretable physical milestones and measure both binary success and continuous progress without model inference at evaluation time. We instantiate 20 environments from DROID and benchmark six state-of-the-art policies spanning diverse architectures. Our experiments uncover substantial performance differences obscured by binary success alone and show that agent-generated evaluators align more closely with human judgment than VLM-based scoring does. We also pinpoint key sources of simulation-evaluation mismatch, including shadows, controller dynamics, and inference latency. Together, RobotArena$\\infty$ 360 turns existing robot datasets into programmable evaluation platforms even under limited camera views or lack of complete environment or object scans, while substantially reducing human effort and cost.",
-      "archive_rows": {
-        "3D Gen&Recon": "|**2026-12-09**|**RobotArena$\\infty$ 360: Open-World Robot Evaluation with Simulation-Native Agentic Scoring**|Pang-Chi Lo et.al.|[2612.15479](https://arxiv.org/abs/2612.15479)|null|\n",
-        "Image Gen&Edit": "|**2026-12-09**|**RobotArena$\\infty$ 360: Open-World Robot Evaluation with Simulation-Native Agentic Scoring**|Pang-Chi Lo et.al.|[2612.15479](https://arxiv.org/abs/2612.15479)|null|\n",
-        "Video Gen&Edit": "|**2026-12-09**|**RobotArena$\\infty$ 360: Open-World Robot Evaluation with Simulation-Native Agentic Scoring**|Pang-Chi Lo et.al.|[2612.15479](https://arxiv.org/abs/2612.15479)|null|\n"
-      },
-      "authors": "Pang-Chi Lo et.al.",
       "collected_at": "2026-12-10T13:33:50+00:00",
-      "decision_reason": null,
       "id": "2612.15479",
       "matched_topics": [
         "3D Gen&Recon",
         "Image Gen&Edit",
         "Video Gen&Edit"
       ],
-      "paper_url": "https://arxiv.org/abs/2612.15479",
-      "pdf_url": "https://arxiv.org/pdf/2612.15479v1",
       "published": "2026-12-09",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-10T13:43:26+00:00",
       "selected_topic": null,
       "sources": [
         "arxiv"
       ],
-      "status": "pending",
+      "status": "rejected",
       "title": "RobotArena$\\infty$ 360: Open-World Robot Evaluation with Simulation-Native Agentic Scoring",
       "updated": "2026-12-09"
     },
     "2612.15482": {
-      "abstract": "Personal AI agents are gaining popularity, aiming to understand users' context and then act on their behalf, primarily through text-based interactions with users. Yet much of users' data and insights is multimodal, accumulated over years across their smart devices (e.g., photos, screenshots, videos, and slides). As a result, many user requests may involve reasoning over long-horizon multimodal personal data. In this paper, we study the setting where agents need to answer questions grounded in long personal photo histories. We first build a benchmark of 167,286 images from 213 people and 17,040 independently validated question--answer pairs guided by user-elicited needs. This benchmark reveals that long-horizon visual understanding is costly, and that the key to an effective personal AI agent is knowing how to find relevant evidence and decide when to escalate from textual memory to visual inspection. Motivated by these insights, we present camroll-agent, a trainable agent for question answering over personal photo histories. Our camroll-agent searches a hierarchy of summaries, image captions, and source images. To learn this evidence-acquisition policy, we introduce a modality-aware GRPO objective that relates textual and visual evidence use to answer quality while reweighting question groups. Our trained agent, using Qwen3.8-27B, performs on par with proprietary models, including Gemini 3.7 Flash, Claude Opus 5, and GPT 5.6 Sol.",
-      "archive_rows": {
-        "Image Gen&Edit": "|**2026-12-09**|**Learning to Reason over Long-Horizon Personal Visual Data**|Thao Nguyen et.al.|[2612.15482](https://arxiv.org/abs/2612.15482)|null|\n",
-        "Video Gen&Edit": "|**2026-12-09**|**Learning to Reason over Long-Horizon Personal Visual Data**|Thao Nguyen et.al.|[2612.15482](https://arxiv.org/abs/2612.15482)|null|\n"
-      },
-      "authors": "Thao Nguyen et.al.",
       "collected_at": "2026-12-10T13:33:08+00:00",
-      "decision_reason": null,
       "id": "2612.15482",
       "matched_topics": [
         "Image Gen&Edit",
         "Video Gen&Edit"
       ],
-      "paper_url": "https://arxiv.org/abs/2612.15482",
-      "pdf_url": "https://arxiv.org/pdf/2612.15482v1",
       "published": "2026-12-09",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-10T13:43:26+00:00",
       "selected_topic": null,
       "sources": [
         "arxiv"
       ],
-      "status": "pending",
+      "status": "rejected",
       "title": "Learning to Reason over Long-Horizon Personal Visual Data",
       "updated": "2026-12-09"
     },
     "2612.15485": {
-      "abstract": "Distractor-free 3D reconstruction aims to recover static scenes from casually captured images, where transient objects, or distractors, cause occlusions. Existing approaches filter out distractors, either as outliers during per-scene optimization, which requires dense captures, or as low-confidence regions in feed-forward 3D foundation models. Such filtering, however, only removes distractors without recovering the static content they occlude, leaving holes in the reconstruction. We present DiFF3R, a feed-forward framework that approaches distractor-free reconstruction as a completion task, performed directly in the representation space of a 3D foundation model. Our key insight is that this space inherently supports both identifying the distractor-corrupted tokens and retrieving the occluded content from other views. DiFF3R learns a flow-matching model that transports the features of each view toward their distractor-free counterparts, requiring no distractor masks at inference. A novel-view synthesis branch and distractor-aware supervised contrastive loss aid cross-view completion, while token-wise adaptive inference enables efficient sampling. We also construct Distract3D, a paired clean-distractor dataset where inserted objects act as transient distractors or as static objects, forcing the model to distinguish them by cross-view consistency. Experiments on real-world distractor benchmarks demonstrate the effectiveness of DiFF3R.",
-      "archive_rows": {
-        "3D Gen&Recon": "|**2026-12-09**|**DiFF3R: Distractor-Free Feed-Forward 3D Reconstruction via Cross-View Feature Completion**|Yeji Choi et.al.|[2612.15485](https://arxiv.org/abs/2612.15485)|null|\n",
-        "Image Gen&Edit": "|**2026-12-09**|**DiFF3R: Distractor-Free Feed-Forward 3D Reconstruction via Cross-View Feature Completion**|Yeji Choi et.al.|[2612.15485](https://arxiv.org/abs/2612.15485)|null|\n"
-      },
       "authors": "Yeji Choi et.al.",
       "collected_at": "2026-12-10T13:22:04+00:00",
-      "decision_reason": null,
       "display_id": "2612.15485",
       "hf_daily": {
         "dates": [
@@ -56047,25 +55856,19 @@
       "paper_url": "https://arxiv.org/abs/2612.15485",
       "pdf_url": "https://arxiv.org/pdf/2612.15485v1",
       "published": "2026-12-09",
-      "reviewed_at": null,
-      "selected_topic": null,
+      "reviewed_at": "2026-12-10T13:43:26+00:00",
+      "selected_topic": "3D Gen&Recon",
       "sources": [
         "arxiv",
         "huggingface"
       ],
-      "status": "pending",
+      "status": "accepted",
       "title": "DiFF3R: Distractor-Free Feed-Forward 3D Reconstruction via Cross-View Feature Completion",
       "updated": "2026-12-09"
     },
     "2612.15486": {
-      "abstract": "Recovering fine geometric detail such as thin structures and sharp object boundaries from videos remains a key challenge for feed-forward 3D and 4D reconstruction models. Reconstruction quality is ultimately bounded by representation quality: No decoder can recover fine details that were never captured by the encoder, regardless of query density. We introduce CROSSBOW, an efficient, lightweight adapter that refines the representation of a frozen, pretrained reconstruction model and thereby enabling fine-grained high-resolution reconstruction. Our core innovation is to decouple high-resolution spatial detail from multi-frame reasoning, by injecting features from a frozen 2D foundation model into intermediate encoder blocks. This enables the frozen decoder to read out sharp, high-resolution geometry without costly retraining and bypassing the need for scarce and expensive high-resolution 3D and 4D data. Applied to D4RT and without additional high-resolution supervision, CROSSBOW improves video depth and point map accuracy, yielding remarkably sharp geometry that recovers thin structures, separates visually similar surfaces, and delineates clean object boundaries against the sky.",
-      "archive_rows": {
-        "3D Gen&Recon": "|**2026-12-09**|**CROSSBOW: Efficient Cross-gated 4D Representation Refinement Built On Frozen Weights for High-Resolution Reconstruction**|Jisang Han et.al.|[2612.15486](https://arxiv.org/abs/2612.15486)|null|\n",
-        "Video Gen&Edit": "|**2026-12-09**|**CROSSBOW: Efficient Cross-gated 4D Representation Refinement Built On Frozen Weights for High-Resolution Reconstruction**|Jisang Han et.al.|[2612.15486](https://arxiv.org/abs/2612.15486)|null|\n"
-      },
       "authors": "Jisang Han et.al.",
       "collected_at": "2026-12-10T13:22:04+00:00",
-      "decision_reason": null,
       "display_id": "2612.15486",
       "hf_daily": {
         "dates": [
@@ -56082,25 +55885,19 @@
       "paper_url": "https://arxiv.org/abs/2612.15486",
       "pdf_url": "https://arxiv.org/pdf/2612.15486v1",
       "published": "2026-12-09",
-      "reviewed_at": null,
-      "selected_topic": null,
+      "reviewed_at": "2026-12-10T13:43:26+00:00",
+      "selected_topic": "3D Gen&Recon",
       "sources": [
         "arxiv",
         "huggingface"
       ],
-      "status": "pending",
+      "status": "accepted",
       "title": "CROSSBOW: Efficient Cross-gated 4D Representation Refinement Built On Frozen Weights for High-Resolution Reconstruction",
       "updated": "2026-12-09"
     },
     "2612.15487": {
-      "abstract": "Frontier coding agents such as GPT-6 Astra can now write a whole room as a Blender program, which makes them a promising route to real-to-sim (Real2Sim) reconstruction from a photo or a video. These agents work in a feedback-refinement loop: they render the scene, compare it with the input and edit the scene program. We systematically study this loop and find a problem in each of its two parts. In feedback, the agent struggles to locate errors: it does not know which objects and frames to inspect, and can overlook small misalignments. In refinement, it predicts numerical values, such as object poses and light powers, by trial and error, which is slow and imprecise. Both, however, are well-studied problems in 3D vision. We present AHa-3D, a harness that brings 3D vision into the agentic loop as tools and leaves the judgments to the agent. For feedback, we leverage 3D-based priority queues and frame proposals to tell the agent what to inspect and from which frames, and X-Ray overlays the depth difference and the object's edges on the input, so that even a few-pixel offset becomes visible. For refinement, numerical solvers fit object poses and light powers, and the agent accepts or rejects each fit. AHa-3D lowers the Chamfer Distance of the best prior method on HARMONY300 by 20% and its photometric loss by half, outperforms all the baselines on two video benchmarks, and builds complete rooms from in-the-wild RGB videos. The project page is at https://kevinxu02.github.io/real2sim-indoor-site/aha3d/.",
-      "archive_rows": {
-        "3D Gen&Recon": "|**2026-12-09**|**AHa-3D: 3D-Based Feedback and Refinement Loop for Agentic Real2Sim**|Congrong Xu et.al.|[2612.15487](https://arxiv.org/abs/2612.15487)|null|\n",
-        "Video Gen&Edit": "|**2026-12-09**|**AHa-3D: 3D-Based Feedback and Refinement Loop for Agentic Real2Sim**|Congrong Xu et.al.|[2612.15487](https://arxiv.org/abs/2612.15487)|null|\n"
-      },
       "authors": "Congrong Xu et.al.",
       "collected_at": "2026-12-10T13:34:53+00:00",
-      "decision_reason": null,
       "id": "2612.15487",
       "matched_topics": [
         "3D Gen&Recon",
@@ -56109,60 +55906,44 @@
       "paper_url": "https://arxiv.org/abs/2612.15487",
       "pdf_url": "https://arxiv.org/pdf/2612.15487v1",
       "published": "2026-12-09",
-      "reviewed_at": null,
-      "selected_topic": null,
+      "reviewed_at": "2026-12-10T13:43:26+00:00",
+      "selected_topic": "3D Gen&Recon",
       "sources": [
         "arxiv"
       ],
-      "status": "pending",
+      "status": "accepted",
       "title": "AHa-3D: 3D-Based Feedback and Refinement Loop for Agentic Real2Sim",
       "updated": "2026-12-09"
     },
     "2612.15489": {
-      "abstract": "Standard image captioning describes images in isolation, overlooking the personal context and connections across images that make them meaningful. We introduce pix2mem-agent, a memory-writing agent that learns to transform isolated image captions into contextualized visual memories. Our agent autonomously explores users' long-term photo histories, connects related observations across images and time, and enriches captions with personalized information. We train the agent using reinforcement learning with a dual reward that balances contextual informativeness and visual fidelity, without access to downstream questions. Experiments demonstrate a 12.3% improvement in downstream question-answering scores while reducing task-agent token usage. Our results highlight the importance of learning not just what to see, but what to remember for personal AI agents.",
-      "archive_rows": {
-        "Image Gen&Edit": "|**2026-12-09**|**Learning to Write Contextualized Visual Memories for Personal AI Agents**|Thao Nguyen et.al.|[2612.15489](https://arxiv.org/abs/2612.15489)|null|\n"
-      },
-      "authors": "Thao Nguyen et.al.",
       "collected_at": "2026-12-10T13:33:50+00:00",
-      "decision_reason": null,
       "id": "2612.15489",
       "matched_topics": [
         "Image Gen&Edit"
       ],
-      "paper_url": "https://arxiv.org/abs/2612.15489",
-      "pdf_url": "https://arxiv.org/pdf/2612.15489v1",
       "published": "2026-12-09",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-10T13:43:26+00:00",
       "selected_topic": null,
       "sources": [
         "arxiv"
       ],
-      "status": "pending",
+      "status": "rejected",
       "title": "Learning to Write Contextualized Visual Memories for Personal AI Agents",
       "updated": "2026-12-09"
     },
     "2612.15490": {
-      "abstract": "Proactive streaming video interaction requires systems to continuously execute monitoring requests and respond promptly when target events occur. Existing methods leave answer generation on the post-trigger critical path, while event coverage alone does not establish whether notification timing and frequency satisfy the monitoring request. To address these limitations, we propose StreamJIT (Just-in-Time), which decouples answer preparation from notification delivery to enable low-latency responses and accurate proactive notifications. Its duplex architecture advances perception and candidate answer generation in parallel on shared visual features, moving part of answer computation before triggering while maintaining continuous observation. A temporal notification module learns when to deliver these candidates through request-level sequence supervision, treating valid notification times for each event as alternatives while jointly constraining event coverage, response timing, and notification counts. We further introduce JIT-Respond and request fulfillment rate (RFR) to evaluate complete request fulfillment across single-occurrence, recurring-event, and no-event monitoring scenarios. On JIT-Respond, StreamJIT achieves an RFR of 38.96%, compared with 15.58% for its Qwen3-VL-4B-Instruct backbone baseline. This work highlights the effectiveness of duplex architecture for streaming video models, paving the way for future bounded-memory streaming systems.",
-      "archive_rows": {
-        "Video Gen&Edit": "|**2026-12-09**|**StreamJIT: Duplex inference for Timely Proactive Video Interaction**|Xuyi Yang et.al.|[2612.15490](https://arxiv.org/abs/2612.15490)|null|\n"
-      },
-      "authors": "Xuyi Yang et.al.",
       "collected_at": "2026-12-10T13:34:53+00:00",
-      "decision_reason": null,
       "id": "2612.15490",
       "matched_topics": [
         "Video Gen&Edit"
       ],
-      "paper_url": "https://arxiv.org/abs/2612.15490",
-      "pdf_url": "https://arxiv.org/pdf/2612.15490v1",
       "published": "2026-12-09",
-      "reviewed_at": null,
+      "reviewed_at": "2026-12-10T13:43:26+00:00",
       "selected_topic": null,
       "sources": [
         "arxiv"
       ],
-      "status": "pending",
+      "status": "rejected",
       "title": "StreamJIT: Duplex inference for Timely Proactive Video Interaction",
       "updated": "2026-12-09"
     }
