@@ -16,10 +16,10 @@ SUMMARY_SCHEMA = {
     'type': 'object', 'additionalProperties': False,
     'required': ['one_sentence', 'problem', 'contributions'],
     'properties': {
-        'one_sentence': {'type': 'string', 'minLength': 1, 'maxLength': 600, 'pattern': r'^[^"\\<>]*$'},
-        'problem': {'type': 'string', 'minLength': 1, 'maxLength': 1600, 'pattern': r'^[^"\\<>]*$'},
+        'one_sentence': {'type': 'string', 'minLength': 1, 'maxLength': 600},
+        'problem': {'type': 'string', 'minLength': 1, 'maxLength': 1600},
         'contributions': {'type': 'array', 'minItems': 3, 'maxItems': 6,
-                          'items': {'type': 'string', 'minLength': 1, 'maxLength': 1000, 'pattern': r'^[^"\\<>]*$'}},
+                          'items': {'type': 'string', 'minLength': 1, 'maxLength': 1000}},
     },
 }
 
@@ -47,11 +47,16 @@ def parse_summary(raw: str) -> PaperSummary:
             "invalid_summary", "model output violates the summary contract"
         )
     try:
-        return PaperSummary(
+        summary = PaperSummary(
             one_sentence=value["one_sentence"],
             problem=value["problem"],
             contributions=tuple(value["contributions"]),
         )
+        # XGrammar enforces string lengths. Check the excluded characters after decoding.
+        if any('"' in text or '\\' in text
+               for text in (summary.one_sentence, summary.problem, *summary.contributions)):
+            raise ValueError("summary text contains forbidden characters")
+        return summary
     except (TypeError, ValueError):
         raise PaperSummaryError(
             "invalid_summary", "model output violates the summary contract"
