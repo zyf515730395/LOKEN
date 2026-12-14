@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import nullcontext
 from dataclasses import asdict, replace
 from datetime import datetime, timezone
@@ -51,7 +52,7 @@ from papers.scope import excluded
 from papers.site import load_candidate_statuses
 from papers.summaries.models import PaperSummary, PaperSummaryError
 from papers.summaries.paths import private_path, run_lock
-from papers.summaries.store import load_ready_summary_ids, save_summaries
+from papers.summaries.store import load_all_summaries, load_ready_summary_ids, save_summaries
 
 
 ZONE = ZoneInfo("Asia/Shanghai")
@@ -178,8 +179,11 @@ def prepare_batches(
     *,
     limit: int | None = None,
     batch_size: int = DEFAULT_BATCH_SIZE,
+    modes: tuple[str, ...] | None = None,
     include_conferences: bool = False,
-    conf_limit: int = 20,
+    include_arxiv_conferences: bool = False,
+    conf_limit: int | None = 20,
+    workers: int = 6,
     fetch_remote: bool = True,
     days: int = 8,
     today=None,
@@ -196,6 +200,16 @@ def prepare_batches(
     """Sync deterministic digests and emit compact external-evidence batch packets for single-pass processing."""
     if batch_size < 1:
         raise ValueError("batch_size must be positive")
+    if workers < 1:
+        raise ValueError("workers must be positive")
+    active_modes = set(modes) if modes is not None else (
+        {"review_and_enrich", "enrich_only", "conference_enrich"}
+        if include_conferences
+        else {"review_and_enrich", "enrich_only"}
+    )
+    if "conference_enrich" in active_modes:
+        include_conferences = True
+
     now_utc = datetime.now(timezone.utc).replace(microsecond=0)
     stamp = datetime.now(ZONE).strftime("%Y%m%d-%H%M%S")
     run_dir = Path(out_dir) if out_dir is not None else private_path("unified-batches", stamp)
@@ -220,31 +234,35 @@ def prepare_batches(
     normalized_archive = normalize_archive_dict(archive)
     labels = load_annotation_definitions(config_path)
     annotations = load_annotation_catalog(annotation_path, labels)
-    ready_ids = load_ready_summary_ids(summaries_dir) if Path(summaries_dir).is_dir() else set()
+    all_summaries = load_all_summaries(summaries_dir) if Path(summaries_dir).is_dir() else {}
+    ready_ids = set(all_summaries)
     cutoff = scope_config.get("collection", {}).get("review_required_since")
     statuses = load_candidate_statuses(ledger_path, review_required_since=str(cutoff)) if cutoff is not None else {}
 
-    pending_items: list[tuple[str, dict[str, Any]]] = sorted(
-        (
-            (key, entry)
-            for key, entry in ledger.get("papers", {}).items()
-            if isinstance(entry, dict)
-            and entry.get("status") == "pending"
-            and not excluded(scope_config, key, entry.get("title", ""), entry.get("subtopics", []))
-            and _review_eligible(entry, now_utc)
-        ),
-        key=lambda pair: (pair[1].get("updated", ""), pair[0]),
-        reverse=True,
-    )
+    pending_items: list[tuple[str, dict[str, Any]]] = []
+    if "review_and_enrich" in active_modes:
+        pending_items = sorted(
+            (
+                (key, entry)
+                for key, entry in ledger.get("papers", {}).items()
+                if isinstance(entry, dict)
+                and entry.get("status") == "pending"
+                and not excluded(scope_config, key, entry.get("title", ""), entry.get("subtopics", []))
+                and _review_eligible(entry, now_utc)
+            ),
+            key=lambda pair: (pair[1].get("updated", ""), pair[0]),
+            reverse=True,
+        )
 
     missing_arxiv_ids: list[str] = []
-    for pid in sorted(normalized_archive, reverse=True):
-        if excluded(scope_config, pid, normalized_archive[pid].get("title", "")):
-            continue
-        if statuses and statuses.get(pid) != "accepted":
-            continue
-        if pid not in ready_ids or pid not in annotations:
-            missing_arxiv_ids.append(pid)
+    if "enrich_only" in active_modes:
+        for pid in sorted(normalized_archive, reverse=True):
+            if excluded(scope_config, pid, normalized_archive[pid].get("title", "")):
+                continue
+            if statuses and statuses.get(pid) != "accepted":
+                continue
+            if pid not in ready_ids or pid not in annotations:
+                missing_arxiv_ids.append(pid)
 
     pending_ids_set = {pid for pid, _ in pending_items}
     work_queue: list[dict[str, Any]] = []
@@ -282,6 +300,7 @@ def prepare_batches(
     if include_conferences and Path(conference_library_path).is_file():
         from papers.conference_intake import PRIVATE as CONF_PRIVATE, conference_work_records
         from papers.conference_library import library_rows, load_library
+        from papers.conference_retry import queue_for
 
         lib = load_library(conference_library_path)
         visible = {r["id"] for r in library_rows(lib, archive, ledger, require_verified_month=False)}
@@ -289,7 +308,26 @@ def prepare_batches(
         conf_state = json.loads(conf_state_path.read_text(encoding="utf-8")) if conf_state_path.is_file() else {}
         conf_records = conference_work_records(
             lib["papers"].values(), visible, conf_state, attempted=set(), skip_failed=False
-        )[:conf_limit]
+        )
+        seen_conf = {r["id"] for r in conf_records}
+        if include_arxiv_conferences:
+            for rec in lib["papers"].values():
+                cid = rec["id"]
+                if cid in seen_conf or cid not in visible:
+                    continue
+                if excluded(scope_config, cid, rec.get("title", ""), rec.get("subtopics", [])):
+                    continue
+                if not rec.get("arxiv_id"):
+                    continue
+                if rec.get("summary") and rec.get("annotation"):
+                    continue
+                err = str(conf_state.get(cid, {}).get("error") or "")
+                if err and queue_for(err) == "identity":
+                    continue
+                conf_records.append(rec)
+                seen_conf.add(cid)
+        if conf_limit is not None and conf_limit > 0:
+            conf_records = conf_records[:conf_limit]
         for rec in conf_records:
             work_queue.append({
                 "id": rec["id"],
@@ -317,9 +355,7 @@ def prepare_batches(
         arxiv_ids_for_openalex, cache_root=cache_root, fetch_remote=fetch_remote
     )
 
-    prepared_items: list[dict[str, Any]] = []
-    source_counts: Counter = Counter()
-    for item in work_queue:
+    def _acquire_item(item: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
         pid = item["id"]
         ax_id = pid if ARXIV_ID_RE.fullmatch(pid) else (
             normalize_arxiv_id(str(item["conf_record"]["arxiv_id"]))
@@ -327,16 +363,32 @@ def prepare_batches(
             and re.fullmatch(r"\d{4}\.\d{4,5}(?:v\d+)?", str(item["conf_record"].get("arxiv_id") or ""))
             else None
         )
+        pub_summary = None
+        item_fetch = fetch_remote
+        if item["mode"] == "enrich_only" and not item["needs_summary"] and pid in all_summaries:
+            pub_summary = all_summaries[pid]
+            item_fetch = False
         ev = acquire_unified_evidence(
             pid,
             item["title"],
             authors=item.get("authors", ""),
             ledger_entry=item.get("ledger_entry"),
             conf_record=item.get("conf_record"),
+            published_summary=pub_summary,
             institutions=inst_map.get(ax_id or "", []),
-            fetch_remote=fetch_remote,
+            fetch_remote=item_fetch,
             cache_root=cache_root,
         )
+        return item, ev
+
+    prepared_items: list[dict[str, Any]] = []
+    source_counts: Counter = Counter()
+    max_workers = max(1, min(workers, len(work_queue))) if work_queue else 1
+    with ThreadPoolExecutor(max_workers=max_workers) as pool:
+        acquired_pairs = list(pool.map(_acquire_item, work_queue))
+
+    for item, ev in acquired_pairs:
+        pid = item["id"]
         source_counts[ev["evidence_source"]] += 1
         compact_item: dict[str, Any] = {
             "id": pid,
@@ -619,6 +671,10 @@ def apply_results(
                 record = lib.get("papers", {}).get(cid)
                 if not isinstance(record, dict):
                     continue
+                if item.get("status") == "insufficient_evidence":
+                    continue
+                if item.get("summary") is None and item.get("annotation") is None:
+                    continue
                 if item.get("summary") is not None:
                     cleaned_sum = _clean_summary_payload(item["summary"])
                     record["summary"] = asdict(cleaned_sum)
@@ -719,8 +775,11 @@ def main(argv: list[str] | None = None) -> int:
     prep = sub.add_parser("prepare")
     prep.add_argument("--limit", type=int, default=None)
     prep.add_argument("--batch-size", type=int, default=DEFAULT_BATCH_SIZE)
+    prep.add_argument("--modes", default=None, help="comma-separated subset of review_and_enrich,enrich_only,conference_enrich")
     prep.add_argument("--include-conferences", action="store_true")
+    prep.add_argument("--include-arxiv-conferences", action="store_true")
     prep.add_argument("--conf-limit", type=int, default=20)
+    prep.add_argument("--workers", type=int, default=6)
     prep.add_argument("--no-fetch", action="store_true")
     prep.add_argument("--days", type=int, default=8)
 
@@ -737,11 +796,15 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "status":
         print(json.dumps(unified_status(), ensure_ascii=False, indent=2))
     elif args.command == "prepare":
+        parsed_modes = tuple(m.strip() for m in args.modes.split(",") if m.strip()) if args.modes else None
         res = prepare_batches(
             limit=args.limit,
             batch_size=args.batch_size,
+            modes=parsed_modes,
             include_conferences=args.include_conferences,
-            conf_limit=args.conf_limit,
+            include_arxiv_conferences=args.include_arxiv_conferences,
+            conf_limit=None if args.conf_limit == 0 else args.conf_limit,
+            workers=args.workers,
             fetch_remote=not args.no_fetch,
             days=args.days,
         )

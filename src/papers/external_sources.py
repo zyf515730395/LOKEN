@@ -331,6 +331,8 @@ def fetch_alphaxiv_evidence(
         overview_text = _flat(section.get_text(" ", strip=True))
     if len(overview_text) < 250 or overview_text.startswith("AI Overview No overview yet"):
         overview_text = ""
+    else:
+        overview_text = re.sub(r"^AI Overview(?:\s+Copy Edit)?\s*", "", overview_text).strip()
 
     abstract_text = ""
     abs_heading = soup.find(["h2", "h3"], string=lambda t: t and t.strip() == "Abstract")
@@ -489,6 +491,18 @@ def fetch_openalex_institutions_batch(
     return results
 
 
+def _cached_local_abstract(arxiv_id: str) -> str:
+    """Read locally cached arXiv abstract without network calls if already extracted."""
+    extracted_path = paths.ROOT / "build/paper-summaries/sources" / arxiv_id / "extracted.json"
+    if not extracted_path.is_file():
+        return ""
+    try:
+        doc = json.loads(extracted_path.read_text(encoding="utf-8")).get("document", {})
+        return _flat(str(doc.get("abstract") or ""))[:MAX_ABSTRACT_CHARS]
+    except (OSError, json.JSONDecodeError, UnicodeDecodeError):
+        return ""
+
+
 def acquire_unified_evidence(
     paper_id: str,
     title: str,
@@ -496,6 +510,7 @@ def acquire_unified_evidence(
     authors: str = "",
     ledger_entry: dict[str, Any] | None = None,
     conf_record: dict[str, Any] | None = None,
+    published_summary: dict[str, Any] | None = None,
     institutions: list[str] | None = None,
     fetch_remote: bool = True,
     session: requests.Session | None = None,
@@ -518,6 +533,45 @@ def acquire_unified_evidence(
         raw_ax = str(conf_record["arxiv_id"]).strip()
         if re.fullmatch(r"\d{4}\.\d{4,5}(?:v\d+)?", raw_ax):
             resolved_arxiv_id = normalize_arxiv_id(raw_ax)
+
+    # 0. Fast-path reuse of already-published Chinese summary (e.g., annotation-only backfill)
+    if (
+        isinstance(published_summary, dict)
+        and published_summary.get("one_sentence")
+        and published_summary.get("problem")
+    ):
+        abstract = ledger_abstract or (
+            _cached_local_abstract(resolved_arxiv_id) if resolved_arxiv_id else ""
+        )
+        parts = [
+            f"One-sentence: {_flat(str(published_summary['one_sentence']))}",
+            f"Problem: {_flat(str(published_summary['problem']))}",
+            "Contributions: " + "; ".join(_flat(str(c)) for c in (published_summary.get("contributions") or [])[:6]),
+        ]
+        if abstract:
+            parts.append(f"Abstract: {abstract}")
+        evidence_text = "\n".join(parts)[:MAX_EVIDENCE_CHARS]
+        inst_list = list(institutions or ())
+        if not inst_list and hf_meta.get("organization"):
+            inst_list = [str(hf_meta["organization"])]
+        out: dict[str, Any] = {
+            "id": paper_id,
+            "title": clean_title,
+            "evidence_source": "published_summary",
+            "evidence_text": evidence_text,
+            "abstract": abstract[:MAX_ABSTRACT_CHARS],
+            "hf_ai_summary": hf_meta.get("ai_summary", ""),
+            "ai_keywords": hf_meta.get("ai_keywords", []),
+            "github_repo": hf_meta.get("github_repo", ""),
+            "github_stars": hf_meta.get("github_stars"),
+            "upvotes": hf_meta.get("upvotes"),
+            "organization": hf_meta.get("organization", ""),
+            "institutions": inst_list[:5],
+            "evidence_sha256": hashlib.sha256((clean_title + "\0" + evidence_text).encode("utf-8")).hexdigest(),
+        }
+        if resolved_arxiv_id is not None:
+            out["arxiv_id"] = resolved_arxiv_id
+        return out
 
     # 1. Non-arXiv HF record
     if paper_id.startswith("hf-"):
@@ -612,7 +666,12 @@ def acquire_unified_evidence(
     if isinstance(conf_record, dict):
         from papers.conference_evidence import select_evidence
         from papers.conference_intake import conference_source_cache_root
-        from papers.conference_sources import acquire_conference_abstract, acquire_conference_paper
+        from papers.conference_sources import (
+            _html_document,
+            _pdf_document,
+            acquire_conference_abstract,
+            acquire_conference_paper,
+        )
 
         source_cache = conference_source_cache_root(
             conf_record, paths.ROOT / "build/conferences/intake/sources" / paper_id
@@ -620,26 +679,66 @@ def acquire_unified_evidence(
         evidence_text = ""
         abstract = ""
         evidence_source = "conference_unavailable"
-        try:
-            paper, _ = acquire_conference_paper(conf_record, source_cache, refresh=False)
-            abstract = _flat(paper.document.abstract)[:MAX_ABSTRACT_CHARS]
-            if paper.document.sections:
-                body = select_evidence(paper.document)
-                evidence_text = _flat(body["text"])[:MAX_EVIDENCE_CHARS]
-                evidence_source = f"conference_{body['basis']}"
-            elif abstract:
-                evidence_text = abstract[:MAX_EVIDENCE_CHARS]
-                evidence_source = "conference_official_abstract"
-        except PaperSummaryError:
+
+        # First check local cached evidence on disk (works cross-platform without Linux workers)
+        sel_path = source_cache / "selected-evidence.json"
+        if sel_path.is_file():
             try:
-                paper, _ = acquire_conference_abstract(
-                    conf_record, source_cache, refresh=False, allow_description=True
-                )
-                abstract = _flat(paper.document.abstract)[:MAX_ABSTRACT_CHARS]
-                evidence_text = abstract[:MAX_EVIDENCE_CHARS]
-                evidence_source = "conference_official_abstract"
-            except PaperSummaryError:
+                sel = json.loads(sel_path.read_text(encoding="utf-8"))
+                if isinstance(sel, dict) and sel.get("text"):
+                    evidence_text = _flat(str(sel["text"]))[:MAX_EVIDENCE_CHARS]
+                    evidence_source = f"conference_cached_{sel.get('basis', 'body')}"
+            except (OSError, json.JSONDecodeError, UnicodeDecodeError):
                 pass
+        if not evidence_text and (source_cache / "source.pdf").is_file():
+            try:
+                doc = _pdf_document((source_cache / "source.pdf").read_bytes(), clean_title, "", cache_root=source_cache)
+                abstract = _flat(doc.abstract)[:MAX_ABSTRACT_CHARS]
+                if doc.sections:
+                    body = select_evidence(doc)
+                    evidence_text = _flat(body["text"])[:MAX_EVIDENCE_CHARS]
+                    evidence_source = f"conference_cached_{body['basis']}"
+                elif abstract:
+                    evidence_text = abstract[:MAX_EVIDENCE_CHARS]
+                    evidence_source = "conference_cached_abstract"
+            except (OSError, PaperSummaryError, ValueError):
+                pass
+        if not evidence_text and (source_cache / "source.html").is_file():
+            try:
+                doc = _html_document((source_cache / "source.html").read_bytes(), clean_title, "")
+                if doc is not None:
+                    abstract = _flat(doc.abstract)[:MAX_ABSTRACT_CHARS]
+                    if doc.sections:
+                        body = select_evidence(doc)
+                        evidence_text = _flat(body["text"])[:MAX_EVIDENCE_CHARS]
+                        evidence_source = f"conference_cached_{body['basis']}"
+                    elif abstract:
+                        evidence_text = abstract[:MAX_EVIDENCE_CHARS]
+                        evidence_source = "conference_cached_abstract"
+            except (OSError, PaperSummaryError, ValueError):
+                pass
+
+        if not evidence_text and fetch_remote:
+            try:
+                paper, _ = acquire_conference_paper(conf_record, source_cache, refresh=False)
+                abstract = _flat(paper.document.abstract)[:MAX_ABSTRACT_CHARS]
+                if paper.document.sections:
+                    body = select_evidence(paper.document)
+                    evidence_text = _flat(body["text"])[:MAX_EVIDENCE_CHARS]
+                    evidence_source = f"conference_{body['basis']}"
+                elif abstract:
+                    evidence_text = abstract[:MAX_EVIDENCE_CHARS]
+                    evidence_source = "conference_official_abstract"
+            except PaperSummaryError:
+                try:
+                    paper, _ = acquire_conference_abstract(
+                        conf_record, source_cache, refresh=False, allow_description=True
+                    )
+                    abstract = _flat(paper.document.abstract)[:MAX_ABSTRACT_CHARS]
+                    evidence_text = abstract[:MAX_EVIDENCE_CHARS]
+                    evidence_source = "conference_official_abstract"
+                except PaperSummaryError:
+                    pass
         return {
             "id": paper_id,
             "title": clean_title,
