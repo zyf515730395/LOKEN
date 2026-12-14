@@ -1,17 +1,11 @@
-# 本地论文精读模块规则
+# 论文要点模块规则
 
-- 所有原始 HTML、PDF、抽取文本、模型输入输出、状态和报告只能写入 `build/paper-summaries/`。
-- V2 公开要点通过 `papers.summaries.store.save_summaries` 写入 `content/papers/summaries/YYYY-MM.json`。历史补齐按公开归档日期从近到远，只插入缺失项。不得修改论文筛选决定、历史元数据或手写生成页面。
-- arXiv/HF 要点优先取 alphaXiv MCP 默认返回的结构化报告。若返回全文或无报告，读取同一论文网页 AI Overview 正文，排除空栏和生成提示。两者均缺时依据已核验的摘要、引言等概述段落归纳。核对身份及版本，私下保留来源类别、证据和校验和，中文转述与自行归纳须可区分。网络错误不等于缺稿，证据不足留待重试。每日要点不使用本地模型。
-- 获取顺序必须是 arXiv HTML 优先。只有明确的 HTML 不可用状态或不可用正文才允许 PDF fallback；暂时性网络失败不得降级为 PDF。
-- 只允许固定 `https://arxiv.org/html/<id>` 和 `https://arxiv.org/pdf/<id>.pdf`，不得跟随跨站重定向或读取 ledger 中的任意下载 URL。
-- arXiv PDF 的规范化跳转仅允许同一 ID 从 `/pdf/<id>.pdf` 到固定 `https://arxiv.org/pdf/<id>`，最多一次；相对 Location 必须精确等于 `/pdf/<id>`。跨站、换 ID、端口、查询参数和其他跳转仍拒绝。模型摘要使用约束 JSON 输出，但仍需通过原有正文证据和字段校验。
-- HTML/PDF 缺失摘要时可读取固定 `https://arxiv.org/abs/<id>`，只提取官方摘要块，必须同时核验页面元数据中的 arXiv ID 和标题；身份不符保留失败，不降低标题阈值。摘要页不能替代引言。抽取修复只对待恢复论文重解析校验过的原文，保留重解析前的私有抽取快照，不批量使成功论文缓存失效。
-- 最新版标题不符时仅允许额外尝试同一 arXiv ID 的固定 `v1` HTML/PDF；仍执行同样标题阈值与来源限制。正文版本必须绑定在带校验和的缓存元数据中，摘要页跟随同一版本；source-edition.json 仅作辅助记录。不得搜索其他 ID、改变归档标题或绕过身份检查；v1 仍不匹配则保留失败。PDF 扩展名规范化跳转对同一显式 v1 同样适用。
-- 每篇论文失败后记录安全错误并继续；私有根、历史页面、manifest 或事务证据不安全时停止对应提交范围。
-- HF 无 arXiv 身份的 hf-<24 hex> 记录不进入本模块 arXiv 精读队列；由上层公开表格展示真实日期编号，不能构造 arXiv URL 或将 HF 摘要冒充引言。
-- 端侧模型只能通过共享 loopback transport 访问，浏览器与公共构建不得发起模型请求。
-- 兼容离线发布器读取旧批次回执时，必须先遵守候选账本的 `recheck_decisions`：旧回执不得覆盖全量复核的新决定，不能删除复核保留或证据不足的主题。全量复核本身的归档事务由上层 `papers.recheck` 负责。
-- 所有测试、fixture、mock 服务仅限本地，验证后删除；原文下载、缓存、状态和事务证据按根目录 AGENTS.md 保留，不得因提交或收尾清空。
-- PDF 抽取中的孤立 Unicode surrogate 仅替换为 U+FFFD 缺字标记，不猜测原字符；原始 PDF 保留。引言识别允许已核实的标题拼写错误 Introdution，但仍遵守原有章节边界。
-- 会议调用方可显式传入已经核验身份的正文证据和真实材料类型，用于缺少标准Introduction/Abstract的论文；不得将其冒充官方摘要或引言。显式证据使用独立的内容校验和缓存键；默认arXiv引言抽取和固定来源限制保持原契约。提示词必须标明材料类型，分片合并不得删除证据缺失的限定。
+- 所有原始 HTML、外部证据缓存、批量工作包、状态和报告只能写入已忽略的 `build/paper-summaries/`（特别是 `external-cache/` 与 `unified-batches/`）。
+- 公开要点真源通过 `papers.summaries.store.save_summaries` 写入 `content/papers/summaries/YYYY-MM.json`（`SUMMARY_STORE_VERSION = 1`）。不得修改论文筛选决定、历史元数据或手写生成静态页面。
+- **外部证据优先与零本地显卡策略**：
+  - arXiv 与带 `arxiv_id` 的会议论文优先通过 `papers.external_sources` 按瀑布流复用免费外部产物：**HF `/api/papers/{id}`**（`ai_summary`、`ai_keywords`、`githubRepo`、`organization`）→ **alphaXiv**（`/overview/{id}.md` 优先，其次 `/abs/{id}` AI Overview，必须校验标题/canonical 身份一致）→ **arXiv `/abs/{id}` 与 `/html/{id}`** 引言回退。
+  - 日常要点生成不再启动本地显卡模型服务；由 `papers.unified_daily` 准备精简证据包，在单次批量响应中同时输出中文 `one_sentence`、`problem`、`contributions` 与白名单标注并严格校验落盘。
+- 禁止在公共字段（`one_sentence`、`problem`、`contributions`）中输出 ASCII 双引号 `"`、反斜杠 `\` 或尖括号 `<` `>`；缺证据时明确标明或保留待补，不得仅凭标题捏造细节。
+- `hf-<24 hex>` 非 arXiv 记录不写入 `content/papers/summaries/*.json`，仅保留在候选账本并通过 overlay 展示。
+- 仅在显式需要本地正文兜底（如无外部摘要的纯会议 PDF）时使用 `acquisition.py`（固定 `https://arxiv.org/html/<id>` 与 `/pdf/<id>.pdf`，严格身份与版本校验）或 `conference_sources.py`。
+- 所有临时测试和 mock 仅放 `build/`，验证后删除，不得提交。原文与已核验缓存保留。
