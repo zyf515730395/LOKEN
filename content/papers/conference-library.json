@@ -898,7 +898,15 @@
       },
       "source_edition": "ICRA 2026",
       "source_version": "0ea616cbb2e90f488eb13bebe9ca8e159657f6b9d3873d15b58d114873a90cc0",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "基于多视图几何约束以图像渲染误差作为优化引导准则，在目标区域实施点校准以削弱错误高斯点对重建结果的负面影响。",
+          "提出多视图高斯属性优化方法，在提高 3D 高斯属性表征精度的同时有效防止模型对训练视角的过拟合。",
+          "在多个公开数据集的多种场景中开展定量实验与可视化分析，验证了其在外观与几何精度上的显著改进。"
+        ],
+        "one_sentence": "提出面向鲁棒 3D 高斯泼溅的多视图控制优化方法 MVC-GS，通过渲染误差引导的点校准与多视图属性优化抑制劣质初始点云引起的过拟合。",
+        "problem": "当初始点云质量较差时，3D 高斯泼溅缺乏有效剪枝策略清除错误高斯点，导致错误点累积并使模型过拟合特定训练视角，进而损害新视角合成的外观质量与几何精度。"
+      },
       "title": "Multi-View Control for Robust 3D Gaussian Splatting",
       "topic_review": {
         "decisions": {
@@ -2647,7 +2655,15 @@
       },
       "source_edition": "ICRA 2026",
       "source_version": "7695e5bb26b34baf6dc8fbe40b8cca6522eaa0eee1a323c8cfc6f28a02f3647a",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出基于高斯泼溅的端到端水下无监督视觉一致性增强与重建框架 GS-UVCE，避免重建前逐帧增强导致的泛化差与跨视角不一致问题。",
+          "设计 Medium-MLP 建模水体介质光学散射与衰减效应，并结合 Light-MLP 自适应校正光照以保持多视角照明一致性。",
+          "引入深度正则化约束以在多变水下场景中维持几何一致性，在多个水下数据集上取得超越现有先进方法的重建保真度与视觉增强效果。"
+        ],
+        "one_sentence": "提出端到端水下 3D 重建与视觉一致性增强框架 GS-UVCE，在 3D 高斯泼溅中联合建模水体介质、自适应光照校正与深度几何正则化。",
+        "problem": "水下半透明介质造成的光学畸变、散射和能见度退化严重阻碍 3D 场景重建，而先利用预训练模型逐视角增强再重建的常规方案往往泛化能力弱且多视角不一致。"
+      },
       "title": "GS-UVCE: Gaussian Splatting-Driven Unsupervised Visual Consistency Enhancement for Underwater 3D Scene Reconstruction",
       "topic_review": {
         "decisions": {
@@ -4488,7 +4504,16 @@
       },
       "source_edition": "IROS 2025",
       "source_version": "be1d5f3fc4219ac8a3751c4e81bc077e625ca55d0a657a7519a2d3b4ea22728e",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出可学习代价度量（LCM），利用稀疏点提示将多视图匹配相似度自适应聚合至 3D 代价体中，提升非朗伯、低纹理场景下的深度估计与重建质量，并降低显存占用与计算负担以支持高分辨率深度推理。",
+          "通过自底向上通路增强浅层特征传播，并采用适配的 focal loss 强化端到端监督，缓解样本不平衡带来的歧义。",
+          "在 DTU 与 BlendedMVS 基准数据集上取得领先重建性能，并在 Tanks and Temples 基准上展现出强泛化能力与有竞争力的表现。",
+          "将 LCM-MVSNet 部署于基于无人机的基础设施缺陷检测框架中，完成了面向基础设施三维重建与缺陷定位的实际验证。"
+        ],
+        "one_sentence": "提出结合可学习代价度量（LCM）的多视图立体网络 LCM-MVSNet，用于非朗伯、低纹理场景下的高精度高完整性稠密点云三维重建与基础设施缺陷定位。",
+        "problem": "多视图立体（MVS）方法在非朗伯反射与低纹理场景下难以自适应适配场景变化，影响深度估计与稠密点云重建的精度和完整性；同时高分辨率图像深度推理往往伴随较高的显存占用与计算开销，且浅层特征传播与样本不平衡监督仍待改进，制约了其在基础设施三维重建与缺陷定位中的实际部署。"
+      },
       "title": "Learnable Cost Metric-Based Multi-View Stereo for Point Cloud Reconstruction (I)",
       "topic_review": {
         "decisions": {
@@ -8479,7 +8504,15 @@
       },
       "source_edition": "IROS 2025",
       "source_version": "46e13ce55d69893baf79188b99dfbd4f5794a6f83ed2da7f718a66fd7f6d2b93",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出高效神经重建系统 DPR-Splat，针对稀疏视角场景快速准确地构建 3D 高斯模型。",
+          "设计专用的位姿精炼模块与深度精炼模块，对 MASt3R 输出的粗略相机位姿与深度图进行精细修正。",
+          "利用精炼后的位姿与深度渐进扩展 3D 高斯集合以构建更精准的场景模型；大量实验表明该方法在合成质量、位姿估计精度以及训练和渲染速度上均取得显著提升。"
+        ],
+        "one_sentence": "本文提出面向稀疏视角新视角合成的神经重建系统 DPR-Splat，通过专用位姿与深度精炼模块优化 MASt3R 粗输出并渐进扩展 3D 高斯模型。",
+        "problem": "3D 高斯泼溅在稠密图像下表现卓越，但在稀疏视角场景中由于难以获取精确相机位姿，且现有深度估计模型难以兼顾尺度一致性与丰富细节，导致新视角合成质量显著退化。"
+      },
       "title": "DPR-Splat: Depth and Pose Refinement with Sparse-View 3D Gaussian Splatting for Novel View Synthesis",
       "topic_review": {
         "decisions": {
@@ -8554,7 +8587,15 @@
       },
       "source_edition": "ICRA 2026",
       "source_version": "6fcacef7f6bacda72fe7b3e1a0518a29978b82da445088fb6042dba970b57d6c",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "设计包含双高斯子网络的多模态高斯网络（MGN），融合多传感器数据进行高斯聚合与联合优化。",
+          "提出几何表征引导（GRG）模块，进一步精细化并增强大尺度室外场景的几何结构细节与一致性。",
+          "引入具有可学习照明系数的光照增强（LE）模块以应对过曝和阴影变化并维持光照一致性，在大量实验上优于现有先进方法。"
+        ],
+        "one_sentence": "提出面向大规模自动驾驶场景重建的高斯泼溅模型 LSADS-Gaussian，通过多模态高斯聚合、几何表征引导与可学习光照增强提升复杂无界环境重建质量。",
+        "problem": "将 3D 高斯泼溅应用于复杂、大尺度且无界的自动驾驶场景重建时，面临视角有限且位姿多样性不足、几何结构细节刻画不充分以及过曝与阴影等复杂光照变化三大挑战。"
+      },
       "title": "LSADS-Gaussian: Gaussian Splatting for Large-Scale Autonomous Driving Scene Reconstruction",
       "topic_review": {
         "decisions": {
@@ -13543,7 +13584,15 @@
       },
       "source_edition": "ICRA 2026",
       "source_version": "87ef4fa6c494c76e6406fbc9dd03acb9904653f6990295915de39621ddbc80c4",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "在图像形成过程中融入声呐波传播物理建模，提出结合视觉图像与前视声呐（FLS）互补特性的水下高斯泼溅框架 Aqua-Splat。",
+          "提出面向声呐图像合成的体渲染技术，实现与光学视觉渲染相当的快速渲染效率。",
+          "设计声呐引导的高斯致密化策略优化水下三维表征，在仿真和实验室数据集上的几何精度与光度保真度均显著优于现有方法。"
+        ],
+        "one_sentence": "提出物理信息引导的声呐-相机融合高斯泼溅框架 Aqua-Splat，结合声呐波传播建模、快速体渲染与声呐引导致密化实现高保真水下 3D 重建。",
+        "problem": "仅依赖可见光图像的高斯泼溅方法在水下受光吸收与后向散射影响性能严重退化，亟需有效融合穿透力强的前视声呐与相机信息以实现物理一致的水下 3D 重建。"
+      },
       "title": "Aqua-Splat: Physically-Informed Sonar-Camera Gaussian Splatting for Underwater 3D Reconstruction",
       "topic_review": {
         "decisions": {
@@ -14184,7 +14233,15 @@
       },
       "source_edition": "IROS 2025",
       "source_version": "8f43b104d4bd770e7dd9bc15e39c916cbd1e7f0351385a0cb70781a9918f85d6",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出融合深度确定性策略梯度（DDPG）与三维卷积结构的强化学习框架，在连续空间内规划最优观测位姿，有效避免离散量化误差。",
+          "设计专用奖励函数以精准控制点云重叠率，同时在建模中显式纳入眼在手（eye-in-hand）机器人测量设备的约束条件。",
+          "真实实验表明，该方法在点云重叠率控制精度上较现有方法提升一个数量级，并能以更少的视点数量实现更高的曲面覆盖率。"
+        ],
+        "one_sentence": "本文提出基于 DDPG 与 3D 卷积神经网络的连续空间视点规划强化学习框架，用于高精度自由曲面零件的主动三维测量与重建。",
+        "problem": "自由曲面零件的高精度三维测量中，现有视点规划方法多在离散空间内求解，容易因量化误差丢失复杂曲面关键细节，同时难以有效控制点云重叠率，从而降低点云配准精度。"
+      },
       "title": "Viewpoint Planning for Active 3D Reconstruction of Freeform Surface Parts Based on DDPG-3DCNN (I)",
       "topic_review": {
         "decisions": {
@@ -21555,7 +21612,15 @@
       },
       "source_edition": "IROS 2025",
       "source_version": "fe8682e8103656d6855a83e3e6325ed9201100c506ed236a99a89a86c0064868",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出直接在三维空间利用几何先验约束高斯基元的 GPGS 框架，结合已配准的 LiDAR 扫描与图像构建显式区分平面与非平面结构的层级体素图。",
+          "设计分治正则化策略：在平面体素内通过位置与旋转约束将高斯对齐至估计平面，在结构复杂且存在测距噪声的非平面体素内则采用深度-法线一致性约束。",
+          "引入占据感知的密度控制策略，将高斯基元致密化限定在已占据体素内部以减少伪影；在真实世界数据集上超越现有先进方法。"
+        ],
+        "one_sentence": "本文提出面向结构化环境的几何先验引导 3D 高斯泼溅方法 GPGS，利用层级体素图中的 LiDAR 平面与非平面先验直接在三维空间分治约束高斯分布。",
+        "problem": "尽管 3D 高斯泼溅新视角合成逼真高效，但真实场景几何表征精度仍存挑战；以往借助二维图像深度-法线一致性正则化的方法在低纹理表面或有限训练视角下性能容易退化。"
+      },
       "title": "GPGS: Geometric Priors for 3D Gaussian Splatting in Structural Environments",
       "topic_review": {
         "decisions": {
@@ -22395,7 +22460,15 @@
       },
       "source_edition": "ICRA 2026",
       "source_version": "6b010d66a53ac240e4f1fdefb0246759cd32e860f00f0803a383248fbb7e6f7c",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出一种新型分块（patch-based）事件-深度跟踪算法，在无需真实相机位姿先验的情况下稳健处理长时间事件流。",
+          "将该跟踪算法无缝集成至基于 3D 高斯泼溅的建图流水线中，构建完整的 ED-SLAM 系统。",
+          "在合成与真实世界数据集上的广泛实验表明，该方法在位姿跟踪精度、长序列鲁棒性及 3D 重建效果上均获得显著提升。"
+        ],
+        "one_sentence": "提出无需真值位姿先验的事件-深度高斯泼溅 SLAM 系统 ED-SLAM，实现长事件流下的高精度相机位姿跟踪与高保真 3D 场景重建。",
+        "problem": "现有基于事件相机的高斯泼溅重建方法通常假设相机位姿已知，或在未知位姿下难以稳健处理长事件流以兼顾跟踪鲁棒性与重建保真度。"
+      },
       "title": "ED-SLAM: Event-Depth Gaussian Splatting SLAM",
       "topic_review": {
         "decisions": {
@@ -30780,7 +30853,15 @@
       },
       "source_edition": "ICRA 2026",
       "source_version": "6fc3639a4a3965868efcc22f6cc80fc10b15ca50365f5b16e2edd06e2ac10024",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "在前端将学习型稀疏跟踪与稀疏深度初始化和高斯建图紧耦合，并提出保真度感知高斯提议策略，依据重建完整度自适应增补高斯以避免冗余。",
+          "在后端设计聚焦与平衡（focus-and-balance）在线精炼策略，自适应挑选欠优化高斯进行重点精炼，并通过最大化视角覆盖保障全局均衡优化。",
+          "在 Replica、ScanNet 和 EuRoC 数据集上取得比肩或超过现有先进方法的轨迹精度、渲染精度与几何重建精度，同时保持高运行效率。"
+        ],
+        "one_sentence": "提出全在线自适应单目高斯 SLAM 系统 AMG-SLAM，通过稀疏跟踪与稠密高斯建图的紧耦合及自适应提议和精炼实现高效高质量表面重建。",
+        "problem": "单目稠密 SLAM 如何在无多传感器辅助下高效实现高精度位姿跟踪、高渲染真实感与完整精良的 3D 表面几何重建仍具挑战。"
+      },
       "title": "AMG-SLAM: Adaptive Monocular Gaussian SLAM for Efficient Surface Reconstruction",
       "topic_review": {
         "decisions": {
@@ -49789,7 +49870,15 @@
       },
       "source_edition": "ICRA 2026",
       "source_version": "45f4a38751b8752341379c352419f4ea715788e2a388b9b319cce4cc89b830be",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出无需训练的 S3TS 事件表征，将指数衰减时间表面重述为具有多尺度时间通道和类 Mamba 选择性衰减机制的对角状态空间模型。",
+          "将 S3TS 生成的伪 RGB 图像直接输入冻结的 OWLv2 检测器，仅凭事件流实现文本提示驱动的零样本目标检测，检测目标数量达到单通道事件表征的两倍以上。",
+          "在六自由度机械臂平台验证了近天底精细化纯事件抓取，并结合神经形态表面描述子通过多视角 TSDF 融合构建高质量三维工作空间网格。"
+        ],
+        "one_sentence": "提出无需训练的事件相机表征状态空间时间表面（S3TS），将事件流转为伪 RGB 图像以衔接冻结视觉基座模型，完成零样本抓取与稠密 3D 场景重建。",
+        "problem": "事件相机异步输出的亮度变化流与基于常规图像训练的视觉基座模型格式不兼容，阻碍了其在零样本开放词汇目标检测及稠密三维重建中的直接应用。"
+      },
       "title": "State-Space Time Surfaces for Event-Based Zero-Shot Robotic Grasping and Scene Reconstruction",
       "topic_review": {
         "decisions": {
@@ -50969,7 +51058,15 @@
       },
       "source_edition": "IROS 2025",
       "source_version": "63dd405544bd9831720eccb048d46d055ab8e8c277c3c478701673b0cc5f2750",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出利用基于视觉的触觉传感进行外接触面重建的新框架，通过标记追踪与运动学约束分析实现接触类型分类以及点接触和线接触位置估计。",
+          "系统对比混合向量法（MVA）、正交距离回归（ODR）与随机抽样一致（RANSAC）三种接触数据融合方法，验证 MVA 在整合接触数据与抑制随机性方面的精度优势。",
+          "在多种几何形状物体上的实验验证了方法的鲁棒性，取得了 4.15 毫米的平均位置误差和 4.58 度的角度偏差，为机器人操作提供了精确高效的物体形状估计途径。"
+        ],
+        "one_sentence": "本文提出基于视触觉传感的物体外接触面重建框架，通过标记追踪、运动学约束分析与混合向量法实现机器人操作中环境接触面的精确形状估计。",
+        "problem": "机器人操纵物体时不仅需要感知手部直接抓握的部位，还需精确估计物体与环境接触的外接触面（extrinsic contact surfaces），这对安全精准的机器人操作至关重要。"
+      },
       "title": "Object Extrinsic Contact Surface Reconstruction through Extrinsic Contact Sensing from Visuo-Tactile Measurements",
       "topic_review": {
         "decisions": {
@@ -66234,7 +66331,15 @@
       },
       "source_edition": "IROS 2025",
       "source_version": "f9f4f5881d2770bec05e54910ee35a3e61a1490ea9dcbe80444a869f4e0c9724",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出交互感知场景图（interaction-aware scene graph），合并具有层级交互关系的物体节点，有效缓解生成过程中的悬浮与穿插干涉问题。",
+          "结合精心设计的提示词利用大语言模型（LLM）实现指令驱动的三维布局生成。",
+          "利用三维大型生成模型为交互感知场景图各节点生成物体内容，并依据三维布局包围盒进行空间变换装配；实验证明该方法在三维室内场景生成及对象级精细控制上均达到领先水平。"
+        ],
+        "one_sentence": "本文提出基于交互感知场景图的通用三维室内场景生成方法 Graph2Scene，在高效构建仿真环境的同时兼顾高多样性与对象级精细可控性。",
+        "problem": "具身人工智能发展需要大量多样化的仿真环境，但基于多视图图像的三维重建场景缺乏多样性，而基于文本提示的场景生成又缺少细粒度控制，如何借助场景图同时实现高多样性与精细控制仍具挑战且研究不足。"
+      },
       "title": "Graph2Scene: Versatile 3D Indoor Scene Generation with Interaction-Aware Scene Graph",
       "topic_review": {
         "decisions": {
@@ -76428,7 +76533,15 @@
       },
       "source_edition": "ICRA 2026",
       "source_version": "70f5ff2506537060608c3d80b0f57d164b2170659c8ead50d663f3a4e5f01cb8",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出三维点级查询框架，通过对二维分割掩码进行跟踪建立语义一致的真值标签以蒸馏语言高斯。",
+          "引入真值锚定（GT-anchored）查询机制，先检索蒸馏得到的语义真值再基于该真值查询对应的三维高斯点。",
+          "在 LERF、3D-OVS 和 Replica 三个基准上显著超越现有先进方法，mIoU 分别提升 4.14、20.42 和 1.7 个百分点。"
+        ],
+        "one_sentence": "提出面向三维点级开放词汇查询的语义一致语言高斯泼溅框架，通过掩码跟踪构建一致真值并采用真值锚定检索提升 3D 语义查询精度。",
+        "problem": "现有用于开放词汇 3D 场景理解的语言高斯泼溅方法常受跨视角不一致的二维掩码监督困扰，且缺少鲁棒的三维点级检索机制。"
+      },
       "title": "Semantically Consistent Language Gaussian Splatting for 3D Point-Level Open-Vocabulary Querying",
       "topic_review": {
         "decisions": {
@@ -82531,7 +82644,15 @@
       },
       "source_edition": "ICRA 2026",
       "source_version": "dd7f1af355b7e89a5afe8966b8e524d55b3b432125e8eb6ecda3d3163319521f",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "构建基于视频扩散模型的自主物理轨迹生成流水线，在仿真环境中结合多样化资产库随机初始化任务状态并生成物理多样的机器人操作视频。",
+          "利用学习得到的目标条件规划器从生成的任务视频中提取紧密遵循视频行为的物理动作，无需人类示教即可泛化至未见物体与多任务场景。",
+          "基于该流水线构建包含 5000 余条仿真示教轨迹、覆盖 400 多种物体的 PHYSVIVID 数据集，并验证了其在操作策略训练中的有效性。"
+        ],
+        "one_sentence": "提出基于视频扩散模型的自动化物理仿真数据生成流水线，无需人类示教即可生成包含多样物体与物理交互的通用机器人操作数据集 PHYSVIVID。",
+        "problem": "现有通用机器人操作数据集在物体多样性与初始状态上存在局限，而人工采集包含丰富物理交互的真实轨迹耗时昂贵，限制了策略对未见物体形状、尺寸与位姿的泛化。"
+      },
       "title": "Physically-Grounded Data Generation Via Video Diffusion Models",
       "topic_review": {
         "decisions": {
@@ -87218,7 +87339,15 @@
       },
       "source_edition": "IROS 2025",
       "source_version": "47979b95994c1fc463538f2723659fedbd1d349687a8e6aec9198156ac132800",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出面向 3DGS 的稠密语义 SLAM 框架，设计轻量级投影层将低维语义特征高效映射至高维语义嵌入空间。",
+          "构建语义引导的由粗到精相机位姿追踪策略，并结合几何、光度与语义信息增量式细化高斯地图。",
+          "设计基于共视性的局部光束法平差（bundle adjustment）模块以联合优化相机位姿与高斯参数；在合成与真实室内数据集上均取得优异的重建质量、语义分割精度与有竞争力的相机位姿估计。"
+        ],
+        "one_sentence": "本文提出融合高维语义特征与显式 3D 高斯表征的稠密视觉语义 SLAM 框架 VSG-SLAM，实现高质量三维重建、高精度语义分割与稳健相机位姿估计。",
+        "problem": "尽管 3D 高斯泼溅为实时机器人 SLAM 带来了高质量视图合成与快速渲染能力，但如何构建稳健且一致的语义三维场景表征仍有待充分探索。"
+      },
       "title": "VSG-SLAM: A Dense Visual Semantic SLAM with Gaussian Splatting",
       "topic_review": {
         "decisions": {
@@ -96848,7 +96977,15 @@
       },
       "source_edition": "ICRA 2026",
       "source_version": "1dce58b023ed199a368346201572d812f5397ddea144a78804e5d865b5975ffd",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出两阶段预训练统一多模态三维形状生成架构 UM3D，首先优化基于有限标量量化的自编码器（FSQ-AE）学习紧凑隐式表征并提升码本利用率。",
+          "将草图特征编码至 CLIP 多模态嵌入空间以引入额外几何约束，形成支持多模态输入的统一条件空间。",
+          "设计实例归一化 Glow 模型（Glow-IN）对三维形状表征分布进行建模以缓解分布偏移，推理阶段支持文本、图像、草图及其组合输入生成高保真三维几何形状。"
+        ],
+        "one_sentence": "提出统一多模态三维形状生成模型 UM3D，通过 FSQ-AE 隐式表征、CLIP 多模态条件编码与 Glow-IN 分布建模支持文本、图像和草图组合生成 3D 形状。",
+        "problem": "受限于文本-三维配对数据稀缺以及几何形状固有的多义性，将二维多模态生成范式推广至统一的三维形状生成领域仍面临表征与分布偏移挑战。"
+      },
       "title": "UM3D: Towards a Unified Multimodal 3D Shape Generation Model",
       "topic_review": {
         "decisions": {
@@ -106017,6 +106154,16 @@
       "url": "https://openaccess.thecvf.com/content/CVPR2024/html/Shum_Language-driven_Object_Fusion_into_Neural_Radiance_Fields_with_Pose-Conditioned_Dataset_CVPR_2024_paper.html"
     },
     "conf-4a932187dd4deb00ce9d956d": {
+      "annotation": {
+        "institutions": [],
+        "paper_type": "paper",
+        "tags": [
+          "Diffusion"
+        ],
+        "topics": [
+          "Image Gen&Edit"
+        ]
+      },
       "arxiv_id": "2405.15754",
       "authors": [
         "Nikiforos Mimikos-Stamatopoulos",
@@ -106048,7 +106195,16 @@
       },
       "source_edition": "NeurIPS 2024",
       "source_version": "d3d837ba85a381097d1dbbd6a861287b5b385bbc54754fbf18df58d26c57ca7c",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出 Wasserstein 不确定性传播（WUP）定理，作为模型形式不确定性量化界，刻画分数函数学习的 L2 误差如何在 Fokker-Planck 方程演化下传播为真实数据分布周围的 Wasserstein-1 距离界。",
+          "利用 Hamilton-Jacobi-Bellman 偏微分方程的 Bernstein 估计与扩散过程正则化性质，证明随机性是确保 SGM 算法具备可证明鲁棒性的关键机制。",
+          "将 WUP 定理拓展至全变差距离和最大均值差异等积分概率度量，并由此直接推导出 Wasserstein-1 距离下的样本复杂度与泛化界。",
+          "在极少假设下（不依赖流形假设且无需目标分布绝对连续性假设），量化澄清了有限样本近似、早停、分数匹配目标、参数化表达能力与参考分布选取五类误差源之间的权衡关系。"
+        ],
+        "one_sentence": "从不确定性量化视角提出 Wasserstein 不确定性传播（WUP）定理，证明基于分数的生成模型在扩散随机性作用下对实际实现中的多类误差具有可证明鲁棒性。",
+        "problem": "实际部署基于分数的生成模型（SGM）时会引入有限样本、早停、目标函数选择、网络表达能力与参考分布等多重误差，亟需在弱假设下定量分析这些误差对生成分布质量的影响与权衡。"
+      },
       "title": "Score-based generative models are provably robust: an uncertainty quantification perspective",
       "topics": [
         "Image Gen&Edit"
@@ -114750,6 +114906,17 @@
       "url": "https://eccv.ecva.net/virtual/2026/poster/5362"
     },
     "conf-50a73902cb837facd5c69850": {
+      "annotation": {
+        "institutions": [],
+        "paper_type": "paper",
+        "tags": [
+          "Video Conditioned",
+          "Diffusion"
+        ],
+        "topics": [
+          "Video Gen&Edit"
+        ]
+      },
       "arxiv_id": "2311.15908",
       "authors": [
         "Claudio Rota",
@@ -114782,7 +114949,16 @@
       },
       "source_edition": "ECCV 2024",
       "source_version": "cedd4f35f78bd7ded958f072430d4c740a2730a75b8d32b0d4a24182715db9c7",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "基于预训练单图超分辨率潜空间扩散模型（Stable Diffusion ×4 Upscaler）构建视频超分框架 StableVSR，利用去噪 UNet 与 VAE 解码器在低分辨率输入引导下合成高分辨率视频。",
+          "引入时序条件模块（TCM），将面向单图超分的潜空间扩散模型转化为能够利用时序信息的视频超分辨率框架。",
+          "结合时序纹理引导与逐帧双向采样策略，在生成精细纹理细节的同时增强帧间时序一致性。",
+          "在 Vimeo-90K-T 和 REDS4 基准上从感知质量、时序一致性和重建精度三类指标开展评估，感知质量持续领先现有视频超分方法。"
+        ],
+        "one_sentence": "提出基于潜空间扩散模型的视频超分辨率方法 StableVSR，通过时序条件模块与逐帧双向采样兼顾高频细节合成的感知质量与时序一致性。",
+        "problem": "将预训练单图超分辨率潜空间扩散模型应用于视频超分辨率时，缺乏跨帧时序信息整合机制，容易导致帧间细节闪烁与时序不一致问题。"
+      },
       "title": "Enhancing Perceptual Quality in Video Super-Resolution through Temporally-Consistent Detail Synthesis using Diffusion Models",
       "topics": [
         "Video Gen&Edit"
@@ -115186,7 +115362,15 @@
       },
       "source_edition": "ICRA 2026",
       "source_version": "0a8786a1cf13210e265175e4d28e81066b12bfc083baf0befa1ad1ab27648dae",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出将运动感知重建、VR 可视化反馈与基于手指的控制界面紧密耦合的人机协同闭环框架 HIL-GS。",
+          "设计融合 RGB-D 与本体感觉传感器的运动感知 3D 高斯泼溅重建模块，在剧烈运动下实现无漂移的稳健建图。",
+          "构建基于 VR 的信息显示模块与指尖交互控制界面，实时渲染带上下文叠加反馈的 GS 地图并引导机器人以安全无冗余的路径前往高信息量视角，在仿真、真实实验与用户研究中均优于传统方法。"
+        ],
+        "one_sentence": "本文提出人机协同高斯泼溅框架 HIL-GS，在杂乱遥操作环境中实现安全、稳健且高效的实时三维场景重建。",
+        "problem": "安全精准的机器人遥操作需要能够完整展示碰撞间隙与关键几何结构的第三人称三维视角，但现有系统大多依赖视角受限、深度线索薄弱的实时相机视频流，难以揭示潜在碰撞风险与空间上下文；同时，尽管 3D 高斯泼溅可实现实时逼真渲染，但在杂乱遥操作场景中安全高效地采集所需多视角图像仍是瓶颈。"
+      },
       "title": "Human-In-The-Loop Gaussian Splatting for Robotic Teleoperation",
       "topic_review": {
         "decisions": {
@@ -115570,7 +115754,15 @@
       },
       "source_edition": "ICRA 2026",
       "source_version": "296befcd2d08a8c7bf272b3e289ee88ddb0ac05c5d3ba736518f86823ad8357f",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出利用平面结构先验的平面实例三维重建方法 PIPS，在减少标注依赖且无需特征优化的情况下实现高质量重建。",
+          "设计用于单视角平面分割的 SGPS 模块与用于多视角实例关联的 MVPI 模块，建立清晰的平面实例对应关系。",
+          "通过平面距离对平面实例点云进行正则化，并采用实例级平面网格化策略生成完整的平面网格；在数百个室内场景上的实验与消融研究验证了该方法及各模块的有效性。"
+        ],
+        "one_sentence": "本文提出利用平面结构先验的平面实例三维重建方法 PIPS，实现室内场景几何与语义一致的完整平面网格重建。",
+        "problem": "人工室内环境中广泛存在的平面结构有助于形成紧凑且准确的场景抽象，但现有将平面特征蒸馏到基于学习的多视图立体（MVS）几何中的方法缺乏显式的平面实例定义，导致语义与几何难以对齐，进而引发几何扭曲和语义错配。"
+      },
       "title": "PIPS: Planar Instance 3D Reconstruction Leveraging Planar Structural Priors",
       "topic_review": {
         "decisions": {
@@ -115835,7 +116027,15 @@
       },
       "source_edition": "ICRA 2026",
       "source_version": "72ce20f1584819a98af8478e32d11d15e35c069ffd349488e3baf382af99a3e4",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出核心模块 ROI-GSurFisher，在通过感兴趣区域（ROI）机制筛选出的高斯面元上计算 Fisher 信息，从而增强对几何信息增益的评估能力。",
+          "引入近前视角评分模块（close-front view scoring），优先筛选有利于高质量重建的观测视角。",
+          "通过最大化几何信息增益与近前视角评分之和确定最终 NBV，在多类物体与场景三维重建中取得一致的定性与定量提升，并可集成至 SLAM 系统中筛选更少但更具价值的关键帧。"
+        ],
+        "one_sentence": "本文提出面向主动高斯泼溅的下一最佳视角（NBV）选择方法 ROI-GSurFisher，基于感兴趣区域内高斯面元的 Fisher 信息提升三维几何重建质量。",
+        "problem": "下一最佳视角选择对未知环境中的高质量三维重建至关重要，但现有面向高斯泼溅的先进 NBV 方法主要致力于最小化高斯参数不确定性，往往未能优先选择有助于提升几何重建质量的视角。"
+      },
       "title": "ROI-GSurFisher: Next Best View Selection for Active Gaussian Splatting Via Fisher Information of ROI-Selected Gaussian Surfels",
       "topic_review": {
         "decisions": {
@@ -116074,7 +116274,15 @@
       },
       "source_edition": "IROS 2025",
       "source_version": "2562fe10a7b24e690ae60ab12f19dee560b353d89dac1961f778fd29968948cb",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出基于贝叶斯估计的逐元素概率更新算法，每个体素仅存储单一实例标签并依据后验概率动态更新以保持分割一致性，避免逐元素直方图聚合。",
+          "在三维分割后建立分片级（segment-wise）投票框架，令同一分片内的体素共享历史语义投票直方图以维持语义一致性。",
+          "实验表明该方法在保持与先进点云方案相当重建精度的同时，在桌面端（及嵌入式端）分别实现了 77%（85%）的内存降幅与 58%（6.12 倍）的速度提升。"
+        ],
+        "one_sentence": "本文提出面向资源受限设备的内存高效概率数据融合框架 MEFusion，在流式 RGB-D 语义三维重建中以极低内存开销实现高速且一致的语义融合。",
+        "problem": "从流式 RGB-D 数据进行在线语义三维建模需要一致地融合二维分割结果，但流行方法采用逐元素（点或体素）候选标签频次直方图聚合，给资源受限设备带来了极高的内存与计算开销。"
+      },
       "title": "MEFusion: Memory-Efficient Data Fusion for Real-Time 3D Reconstruction on Resource-Constrained Devices",
       "topic_review": {
         "decisions": {
@@ -126507,7 +126715,16 @@
       },
       "source_edition": "IROS 2025",
       "source_version": "361ce75686ba4292d288e058dd43e7c7586ee5b8ca6a5f4060389fb644a939a6",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出可微空间雕刻方法 DSC，通过渲染回波概率而非回波强度迭代雕刻空间，省去了常规 NeRF 模型中的强度网络。",
+          "利用渲染损失引导的反向传播机制，有效解决了声呐观测中占用状态与回波之间缺乏直接对应关系的难题。",
+          "结合占用概率网格与多分辨率哈希编码构建可微占用模型，相较于多层感知机实现更快的收敛速度。",
+          "在数值仿真环境与实验室水池数据集上开展实验，验证 DSC 重建速度约为现有 NeRF 方法的十倍且能恢复更多细节。"
+        ],
+        "one_sentence": "提出基于成像声呐的可微空间雕刻方法 DSC，通过渲染回波概率与多分辨率哈希编码占用概率网格，实现浑浊水下环境中约十倍于现有 NeRF 方法的快速高精度三维重建。",
+        "problem": "在浑浊水下环境中，水下机器人依赖成像声呐进行三维重建；由于声学回波测量缺乏仰角信息，NeRF 类方法的可微渲染需要对每个像素采样整个空间扇区而非单条射线，导致重建速度显著变慢且依赖强度网络。"
+      },
       "title": "Differentiable Space Carving for 3D Reconstruction Using Imaging Sonar",
       "topic_review": {
         "decisions": {
@@ -135004,7 +135221,15 @@
       },
       "source_edition": "IROS 2025",
       "source_version": "4590f2d80d5f0414b64a5fb910974b3b63626c5538d73b82bfde4859c46ef5ae",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出面向铰接物体的 3DGS 方法 Splatter Joint，聚焦关节建模以同时捕捉物体的外观与几何信息。",
+          "将关节参数以可微方式集成至 3DGS 渲染过程，支持在单视角少量图像输入下预测关节运动并提升外观重建精度。",
+          "在现有数据集与新建数据集上完成评估，验证该方法在同时建模铰接物体外观和几何方面的有效性。"
+        ],
+        "one_sentence": "提出面向铰接物体的三维高斯泼溅方法 Splatter Joint，将关节参数可微地融入渲染流程，仅凭单视角少量图像即可同时预测关节运动并高精度重建物体外观与几何。",
+        "problem": "虽然 3D Gaussian Splatting 在三维重建方面取得显著进展，但针对铰接物体的研究仍受限于其几何与动态复杂性，难以为多部件运动物体同时实现准确的几何结构与外观建模。"
+      },
       "title": "Splatter Joint: 3D Gaussian Splatting for Articulated Objects",
       "topic_review": {
         "decisions": {
@@ -135160,7 +135385,16 @@
       },
       "source_edition": "IROS 2025",
       "source_version": "25d9cde3dbbe1307804c9c3e320f64f40d698e774b073eaa697e74c6feb2b236",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出支持单目或视觉惯性输入的 LOG-SLAM 框架，利用跟踪过程中估计的深度与位姿渐进式构建三维高斯地图。",
+          "引入基于子图的大规模地图管理策略与回环检测模块，支持公里级室外环境重建并有效抑制累积误差。",
+          "提出基于渲染损失的动态物体剔除方法，减轻场景中动态目标对三维重建质量造成的干扰。",
+          "在 KITTI 与 KITTI-360 数据集上的实验表明，该方法在定位精度上可媲美传统 SLAM 系统，并在建图与渲染质量上优于近期基于 GS 与 NeRF 的 SLAM 方法。"
+        ],
+        "one_sentence": "提出面向大规模室外场景的 3D 高斯 SLAM 方法 LOG-SLAM，支持单目或视觉惯性输入，结合子图管理、回环检测与渲染损失动态物体剔除实现公里级环境的稠密建图与定位。",
+        "problem": "现有的三维高斯泼溅 SLAM 研究主要集中于室内环境，而少数室外高斯 SLAM 方法仍高度依赖昂贵的激光雷达传感器，在大规模室外场景中面临里程计漂移、地图规模扩展及动态物体干扰等挑战。"
+      },
       "title": "LOG-SLAM: Large-Scale Outdoor Gaussian SLAM for Dense Mapping and Loop Closure in Kilometer-Scale Scene Reconstruction",
       "topic_review": {
         "decisions": {
@@ -135662,7 +135896,15 @@
       },
       "source_edition": "ICRA 2026",
       "source_version": "e1a611142b10e4ce17de2d8b992a64a817a52927c4eb155873bc603c4323ad8d",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出跨视图自适应代价体聚合模块，在代价体构建阶段强化多视图几何线索的编码能力。",
+          "在三维点空间中引入邻近视角的真实深度线索进行学习阶段的深度一致性优化。",
+          "显式编码表面法线几何信息以在局部邻域内细化采样深度假设的一致性；在 DTU、Tanks and Temples 与 BlendedMVS 上取得领先性能，并在真实无人机大规模重建中在效率与效果上优于主流工业方案。"
+        ],
+        "one_sentence": "本文提出具备几何编码的多视图立体网络 GE-MVS，用于提升深度估计准确性、点云重建完整性及大规模无人机场景重建效率。",
+        "problem": "传统多视图立体（MVS）方法仅将光度与几何线索隐式编码到代价体中进行多视图匹配，传递的几何线索不足，难以充分支撑高精度深度估计与完整稠密三维重建。"
+      },
       "title": "Multi-View Stereo with Geometric Encoding for Large-Scale Dense Scene Reconstruction (I)",
       "topic_review": {
         "decisions": {
@@ -150191,7 +150433,15 @@
       },
       "source_edition": "ICRA 2026",
       "source_version": "eb02398fc6c3162d16bca9a7019a15013739e7a5659ea47825eab29cbc7b8933",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "系统界定并分析了 3DGS-SLAM 中的尺度适配问题，提出首个尺度自适应 RGB-D 稠密 SLAM 框架 SAGA-SLAM。",
+          "在位姿追踪与建图优化阶段引入 Polyak 步长与动量机制，实现跨不同尺度的稳健优化。",
+          "提出高斯分裂（gaussian fission）方法以解决新增 3D 高斯时的尺度适应难题；无需超参数调优即可在 KITTI、Replica 和 TUM-RGBD 等大小尺度数据集上取得领先性能。"
+        ],
+        "one_sentence": "本文提出首个基于 3D 高斯泼溅的尺度自适应 RGB-D 稠密视觉 SLAM 框架 SAGA-SLAM，无需超参数调优即可稳健适配不同尺度场景。",
+        "problem": "将 3D 高斯泼溅直接应用于视觉 SLAM 时存在根本性的尺度适配难题，即现有基于 3DGS 的 SLAM 方法难以同时应对追踪阶段不同幅度的相机位姿变化以及建图与新增高斯原语过程中的环境尺度差异。"
+      },
       "title": "SAGA-SLAM: Scale-Adaptive 3D Gaussian Splatting for Visual SLAM",
       "topic_review": {
         "decisions": {
@@ -154872,7 +155122,15 @@
       },
       "source_edition": "ICRA 2026",
       "source_version": "f831510cb79012553a127e7d97b2cf41c8eb76c0eb7a695c2ba43fbb316ec43f",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "设计作用于频谱分量的频率感知调制器，将传感器噪声与结构信号解耦并加以抑制，为三维重建提供干净输入。",
+          "提出由渲染贡献度与稳定性动态统计量引导的自适应去噪掩码，过滤噪声导致的瞬态伪影并保持模型紧凑以利于机载部署。",
+          "施加多视角频率一致性约束以保障重建外观的全局连贯性；在低光照数据集上取得领先重建质量，同时将模型存储体积缩减约 46.4% 并维持实时渲染速度。"
+        ],
+        "one_sentence": "本文提出频域引导的 3D 高斯泼溅框架，在极具挑战性的低光照环境下实现清晰、紧凑且多视角一致的场景重建与实时新视角合成。",
+        "problem": "自主机器人在低光照环境中进行三维场景理解时，传感器噪声与光照不一致会严重污染视觉输入，使常规 3DGS 产生不稳定且充满伪影的重建结果，限制了其在导航与建图中的可靠性。"
+      },
       "title": "Frequency-Guided 3D Gaussian Splatting for Challenging Low-Light View Synthesis",
       "topic_review": {
         "decisions": {
@@ -165949,7 +166207,15 @@
       },
       "source_edition": "IROS 2025",
       "source_version": "38255f0e875983307bdca1adbf7cc95f8a72e41cd9d9ec73b3aa7216431118be",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出融合边缘先验约束的 SLAM 框架，为高斯点增加边缘属性并引入边缘损失，从而更准确地重建物体边缘并抑制伪影。",
+          "提出针对局部高斯的图信号处理方法，在不规则分布的高斯间建立关联并提取几何特征，用于在几乎不损失跟踪与重建性能的前提下高效剔除冗余高斯。",
+          "在合成与真实世界数据集上的实验表明，该方法在保持跟踪和建图性能的同时，实现了超过 2 倍的内存压缩并使渲染速度提升近 250%。"
+        ],
+        "one_sentence": "提出内存高效的 3D 高斯 SLAM 框架 MeGS-SLAM，通过边缘先验约束抑制物体边缘伪影，并利用局部高斯图信号处理削减冗余高斯，在保持精度的同时实现内存减半以上与渲染提速近 250%。",
+        "problem": "现有基于 RGB-D 图像的 3DGS-SLAM 方法由于输入缺乏显式边缘信息，导致高斯难以准确建模物体边缘并产生伪影；同时，为获得精细地图而生成大量高斯点，带来渲染速度慢和存储开销高的问题。"
+      },
       "title": "MeGS-SLAM: Memory Efficient Gaussian Splatting SLAM with Graph Signal Processing",
       "topic_review": {
         "decisions": {
@@ -176074,7 +176340,15 @@
       },
       "source_edition": "ICRA 2026",
       "source_version": "6e5706226c265f8144c48945ed7923ff9afcf0ee558e5d4d38cbaacca8c9e891",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "利用多视角 RGB 参考图像重建目标的 3D 高斯模型，从而替代基础模型检测流程中的 CAD 模型，仅需极少改动即可将现有 RGB 未知物体 2D 与 6D 检测方法拓展至无模型设定。",
+          "提出结合视觉外壳（visual hull）初始化的投影感知透视裁剪（PAPC），加速高斯重建并统一适配针孔与鱼眼相机。",
+          "利用 PAPC 从鱼眼查询图像中精准提取针孔局部裁剪以改进粗略 6D 检测；在全部三个 BOP-H3 数据集上取得领先性能，建立了无模型 RGB 未知物体检测的强基准。"
+        ],
+        "one_sentence": "本文提出结合高斯泼溅与基础模型的无模型检测框架 GFreeDet2，仅用多视角 RGB 参考图像即可实现未知物体的 2D 与 6D 检测。",
+        "problem": "现有基于基础模型的未知物体 RGB 2D 与 6D 检测流程通常依赖精确的 CAD 模型，限制了在无 CAD 模型场景下的通用性，同时还需兼顾针孔相机与鱼眼相机等不同成像几何。"
+      },
       "title": "GFreeDet2: Exploiting Gaussian Splatting and Foundation Models for RGB-Based Model-Free 2D and 6D Detection of Unseen Objects",
       "topic_review": {
         "decisions": {
@@ -186078,7 +186352,15 @@
       },
       "source_edition": "ICRA 2026",
       "source_version": "4e1a921155d7d1821c648cf2a4d1b17aa567628f2a6b5b199c89209f5ba94f30",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "针对毫米波雷达特性设计基于神经辐射场的视图合成与隐式神经表征方案 mmNeRF，仅需环境中采集的雷达距离-角度热力图即可保证多视角一致性并生成高质量视图。",
+          "构建结合粒子滤波的 6DoF 位姿估计框架，通过查询神经辐射场模型执行扫描匹配操作以输出精确的 6DoF 位姿。",
+          "在六个不同室内环境采集的逾 50K 帧雷达数据上完成评估，单谱 6DoF 位姿估计的中位平移与旋转误差分别达到 0.34 米与 17.15 度，连续追踪的绝对轨迹误差（ATE）为 0.66 米与 0.81 弧度，显著优于现有方案。"
+        ],
+        "one_sentence": "本文提出面向毫米波雷达的神经辐射场系统 mmNeRF，仅凭雷达距离-角度热力图即可实现多视角一致的视图合成与高精度 6DoF 位姿估计。",
+        "problem": "光学相机在低光照、烟雾和浓雾等恶劣环境中易失效，而毫米波雷达虽具备全天候能力，但如何基于雷达数据构建多视角一致的三维神经表征并据此实现精准的 6DoF 位姿估计与连续追踪仍具挑战。"
+      },
       "title": "View Synthesis and 6DoF Pose Estimation in mmWave Radar Neural Radiance Fields",
       "topic_review": {
         "decisions": {
@@ -188448,7 +188730,15 @@
       },
       "source_edition": "ICRA 2026",
       "source_version": "c1fbe68c9676a31d2e7a04e91c8e7a54fcb9ec89ba525b99d406b79896a1a25b",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出「单规划多布局」管线，仅由大语言模型（LLM）生成单一声明式规划即可衍生出多个场景实例。",
+          "利用力导向物理仿真将该规划实例化为语义共享但几何布局各异的多样化物理一致三维场景。",
+          "在真实环境三维重建基准 Replica 的仿真迁移测试中验证了有效性，基于生成场景训练的导航智能体取得 0.84 的成功率。"
+        ],
+        "one_sentence": "本文提出「单规划多布局」三维场景生成方法，结合大语言模型规划与力导向物理仿真，为机器人仿真高效生成语义一致且几何多样的室内场景。",
+        "problem": "训练可泛化的具身机器人智能体需要大量多样化且物理一致的三维场景数据集，而现有文本到场景生成方法依赖昂贵的重复采样来生成不同布局，且难以在布局变化中保持策略学习所需的语义一致性。"
+      },
       "title": "One Prompt, Many Rooms: A Force-Directed Approach to 3D Scene Generation for Robotics Simulation",
       "topic_review": {
         "decisions": {
@@ -191599,7 +191889,15 @@
       },
       "source_edition": "ICRA 2026",
       "source_version": "90b4effa557f37fb6ecb27064769442c991a301dc2a0245e05666a000a9bab67",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出对多样化动态环境具有鲁棒性的静态神经建图框架，能够有效移除包括细微运动在内的动态物体并恢复被遮挡的静态背景。",
+          "设计在定位阶段有效处理查询图像中动态内容的机制，显著增强静态神经地图在动态条件下的位姿定位鲁棒性。",
+          "在公开数据集和自建数据集上开展广泛实验，验证了该方法在动态目标去除与动态条件下定位鲁棒性两方面的明显提升。"
+        ],
+        "one_sentence": "本文提出面向动态环境的不确定性引导静态神经辐射场建图框架 StaticNeRF，有效剔除动态干扰并恢复静态背景以提升机器人定位与导航鲁棒性。",
+        "problem": "真实环境普遍存在动态变化，现有基于动态观测学习静态神经场景表征的方法往往难以去除细微移动的物体并准确恢复被遮挡的静态背景，同时在使用静态神经地图进行定位时也缺少对查询图像中动态内容的有效处理。"
+      },
       "title": "Freeze-Frame with StaticNeRF: Uncertainty-Guided NeRF Map Reconstruction in Dynamic Scenes",
       "topic_review": {
         "decisions": {
@@ -195201,6 +195499,16 @@
       "url": "https://ojs.aaai.org/index.php/AAAI/article/view/37570"
     },
     "conf-8a3ea49f05a8f6a893bde31d": {
+      "annotation": {
+        "institutions": [],
+        "paper_type": "paper",
+        "tags": [
+          "Feed-Forward"
+        ],
+        "topics": [
+          "3D Gen&Recon"
+        ]
+      },
       "arxiv_id": "2308.06699",
       "authors": [
         "Jia Li",
@@ -195236,7 +195544,15 @@
       },
       "source_edition": "CVPR 2024",
       "source_version": "4f6a168d143af76c96e29c262d3e2b0a2e4446c91b3f038a7bc1ed61f3273d35",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出辐射解调（Radiance Demodulation）模块，将渲染图像分解为富含细节纹理的材质分量与相对平滑的光照分量，使超分网络在放大平滑光照分量时避免伪影并保留高分辨率材质纹理。",
+          "构建包含辐射解调、可靠重投影（Reliable Warping）、帧循环重建与最终重调制（Remodulation）的完整实时渲染超分架构 NSRD。",
+          "在七个多样化场景上持续超越 FRVSR、TecoGAN、BasicVSR++、TTVSR、RVRT 和 NSRR 六种先进方法，在 PSNR、SSIM、LPIPS 和 VMAF 指标上表现更优。"
+        ],
+        "one_sentence": "提出面向实时渲染的神经超分辨率框架 NSRD，利用辐射解调分离材质纹理与平滑光照，结合可靠重投影和帧循环重建显著提升细节保留能力。",
+        "problem": "现有实时渲染超分辨率方法直接在包含复杂纹理的辐射度图像上进行放大，难以在不引入伪影的情况下同时恢复高保真高频材质细节与光照一致性。"
+      },
       "title": "Neural Super-Resolution for Real-time Rendering with Radiance Demodulation",
       "topics": [
         "3D Gen&Recon"
@@ -197401,7 +197717,15 @@
       },
       "source_edition": "ICRA 2026",
       "source_version": "4a18529d1c5df0edb8b427ca4ebe0ac4874bbaca5b7928593195154f441ef07d",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出高效关键帧管理策略，减少冗余关键帧选择并通过赋予高权重优先优化关键帧，实现高效的全局场景覆盖。",
+          "设计包含补充致密化、补充全局建图与补充深度建图三部分的补充建图策略，分别针对表征不足的既往区域增补高斯基元、全局筛选关键帧优化全场景、利用估计深度优化缺失真实深度的区域。",
+          "在合成与真实世界数据集上进行了大量实验，证明 SupGS-SLAM 能够实现全场景的高质量渲染与重建。"
+        ],
+        "one_sentence": "本文提出结合高效关键帧策略与补充建图机制的 3D 高斯泼溅 SLAM 系统 SupGS-SLAM，解决相机远离已观测区域后的全场景渲染退化问题。",
+        "problem": "现有 3D 高斯泼溅 SLAM 方法通常只能在当前相机视点附近保持高保真渲染质量，当相机移离先前观测区域后（尤其在真实场景中）渲染质量会显著下降，其关键在于关键帧覆盖效率不足以及建图策略未能有效优化全场景。"
+      },
       "title": "SupGS-SLAM: Gaussian Splatting SLAM with Efficient Keyframe Strategy and Supplementary Mapping",
       "topic_review": {
         "decisions": {
@@ -197747,6 +198071,14 @@
       "url": "https://openaccess.thecvf.com/content/CVPR2024/html/Zhang_AVID_Any-Length_Video_Inpainting_with_Diffusion_Model_CVPR_2024_paper.html"
     },
     "conf-8c25be5a66e1cfe9b22dda44": {
+      "annotation": {
+        "institutions": [],
+        "paper_type": "paper",
+        "tags": [],
+        "topics": [
+          "Image Gen&Edit"
+        ]
+      },
       "conferences": [
         {
           "edition": "ICLR 2025",
@@ -197768,7 +198100,16 @@
       },
       "source_edition": "ICLR 2025",
       "source_version": "e88588db908ee211ce04c564de127600abc16247116831eb5f587a56f89a1699",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "基于强表征主要分布于 MIM 模型中间层的观察，将多个实例判别（ID）头分别连接至预训练 MIM 模型的不同中间层。",
+          "在每个 ID 头中采用最近邻实例判别目标构建语义聚类，仅经少量训练轮次即可将 MIM 特征精炼至先进水平，提升离线线性探测与微调性能。",
+          "将 MIM 与 ID 目标高效结合，能够以较低计算代价将实例判别目标扩展至十亿参数级模型。",
+          "在 ImageNet-1K 预训练 ViT-H（基于 data2vec 2.0）上取得 84.7% 的线性探测精度，并在少样本分类、长尾分类和语义分割基准上优于先前自监督模型。"
+        ],
+        "one_sentence": "提出 MIM-Refiner，通过在预训练掩码图像建模（MIM）模型的中间层接入多头实例判别目标进行短时对比精炼，显著提升离线表征与下游任务性能。",
+        "problem": "预训练掩码图像建模（MIM）模型的强表征通常分布在中间层而非最终层，导致其离线特征直接用于下游任务时表现受限，同时实例判别方法在十亿参数规模模型上扩展成本较高。"
+      },
       "title": "MIM-Refiner: A Contrastive Learning Boost from Intermediate Pre-Trained Masked Image Modeling Representations",
       "topics": [
         "Image Gen&Edit"
@@ -203357,7 +203698,15 @@
       },
       "source_edition": "IROS 2025",
       "source_version": "195512832a7673e462dc41f1c8de63b66f05e0968c1ffafb0b1b278f5166e44b",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出面向热感知新视角合成任务的 TeX-NeRF 框架，利用伪 TeX 视觉通过结构化映射流程有效转换热感知图像。",
+          "设计适配转换后表征的专用损失函数，并引入温度梯度嵌入以增强模型对热信息的捕获能力。",
+          "构建高质量热感知数据集 3D-TeX 用于方法验证，实验证明 TeX-NeRF 显著提升了热感知图像的位姿估计成功率并在 HADAR 新视角合成上优于现有方法。"
+        ],
+        "one_sentence": "提出基于热感知的神经辐射场框架 TeX-NeRF，结合伪 TeX 视觉映射、定制损失与温度梯度嵌入以及 3D-TeX 数据集，面向黑暗、弱光及恶劣天气场景实现高质量 HADAR 新视角合成。",
+        "problem": "现有 NeRF 方法大多依赖 RGB 图像作为输入，难以适用于黑暗、低照度或恶劣天气等视觉受限场景，限制了热感知条件下新视角合成与位姿估计的可用性。"
+      },
       "title": "TeX-NeRF: Neural Radiance Fields for Novel HADAR View Synthesis",
       "topic_review": {
         "decisions": {
@@ -213452,7 +213801,15 @@
       },
       "source_edition": "ICRA 2026",
       "source_version": "8a8089ef9e68a518b1d984f8fa03fc6bbbd7c4760ae877f2045a6789ef4c04da",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出统一的占据-语言-动作世界模型 OccLLaMA，采用语义占据作为统一的三维视觉表征，有效融合空间场景理解与未来状态预测。",
+          "设计专用场景分词器（scene tokenizer），通过自编码将语义占据可逆压缩为潜在词元。",
+          "增强 LLaMA 架构以在统一自回归框架中联合学习理解与生成任务，并结合多任务预训练与面向运动规划的微调；实验表明其在场景理解、占据预测与运动规划上均表现优异。"
+        ],
+        "one_sentence": "本文提出面向自动驾驶的统一占据-语言-动作世界模型 OccLLaMA，通过语义占据表征与多任务自回归学习协同提升场景理解、预测与运动规划能力。",
+        "problem": "自动驾驶中基于多模态大语言模型的场景理解往往忽视空间推理与世界动力学，而现有世界模型虽能刻画环境动态却缺乏全面的场景理解能力，二者难以像人类驾驶员那样将理解、预测与决策规划无缝融合。"
+      },
       "title": "OccLLaMA: A Unified Occupancy-Language-Action World Model for Enhancing Motion Planning Via Multi-Task Learning",
       "topic_review": {
         "decisions": {
@@ -216129,7 +216486,15 @@
       },
       "source_edition": "ICRA 2026",
       "source_version": "5ce75ff833c754bc0cf3643174560b2e694ab37f4c2fd2d82d6971b198617ae7",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出结合全息目标设定与自主无人机导航的混合现实（MR）控制器，使操作员可通过自然手势在飞行前预览并设定巡检目标，并在 MR 中叠加实时遥测与视频流以增强态势感知。",
+          "依托预建三维地图（如摄影测量或 LiDAR 重建）支持对覆盖不全或细节欠缺的感兴趣区域进行精细化补拍规划。",
+          "构建基于 LiDAR-RGB 3D 高斯泼溅的定位骨干网络，在室内外实现无标记的稠密持久空间配准；在 ModalAI Starling 无人机与 Microsoft HoloLens 2 实测中，室内外位置均方根误差分别达 0.090 米（中位数 0.084 米）与 0.119 米（中位数 0.118 米）。"
+        ],
+        "one_sentence": "本文提出融合混合现实交互与 3D 高斯泼溅定位的无人机巡检控制器 3DGS-Holo-Inspector，实现直观安全的目标设定与精准自主飞行检测。",
+        "problem": "传统的摇杆与第一人称视角（FPV）无人机操控方式在杂乱或安全关键的基础设施巡检场景中不够直观、易出错且认知负荷高，同时已有巡检流程在利用预建三维地图对覆盖不足或细节缺失区域进行补采时缺乏便捷精准的人机空间交互与对齐手段。"
+      },
       "title": "3DGS-Holo-Inspector: A Mixed Reality UAV Controller with 3D Gaussian Splatting Localization for Infrastructure Inspection",
       "topic_review": {
         "decisions": {
@@ -216998,7 +217363,16 @@
       },
       "source_edition": "IROS 2025",
       "source_version": "bca6240838a528f6ef7fde69430f02cff6aa0731db409b403eae0115b3f68868",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出上下文刺激加权融合模块以构建上下文感知代价体，在增强包含关键上下文信息像素的同时抑制无关或噪声信息。",
+          "基于相似外观像素通常具有相近深度的先验，设计上下文引导全局聚合模块，利用全局上下文线索隐式引导高置信度区域向低置信度区域传递深度细节。",
+          "两个模块协同工作，在不引入显著额外计算与时间开销的情况下大幅提升重建质量，实现极快的推理速度与极低的 GPU 显存占用。",
+          "大量实验验证其达到领先性能，并在 Tanks and Temples 高级基准测试的所有已发表方法中排名第二。"
+        ],
+        "one_sentence": "提出基于注意力上下文感知的高效多视图立体匹配网络 ACP-MVS，通过上下文加权融合与全局上下文引导聚合提升无纹理及反光区域重建质量，以最快推理速度与极低显存登上 Tanks and Temples 高级榜第二名。",
+        "problem": "多视图立体匹配在无纹理区域、重复纹理及反光表面等挑战性区域中难以找到精确的像素对应关系，容易导致三维重建质量下降，同时高精度网络常伴随较高的计算与显存开销。"
+      },
       "title": "ACP-MVS: Efficient Multi-View Stereo with Attention-Based Context Perception",
       "topics": [
         "3D Gen&Recon"
@@ -226393,7 +226767,15 @@
       },
       "source_edition": "ICRA 2026",
       "source_version": "e4b1586957e5c7b3565fc4a5c213bd80d1dddad9909b41a93a7528b34e8b42ee",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出热成像场（TIF）表征，专门在热红外辐射域中建模场景辐射特性，实现不依赖 RGB 的纯三维热重建。",
+          "设计热衰减感知密度控制策略（TADC），针对低纹理热红外输入产生的稀疏点云进行有效致密化。",
+          "引入边缘增强约束以减轻热扩散造成的边缘模糊；在包含室内外场景的 TI-NSD 数据集上取得领先性能。"
+        ],
+        "one_sentence": "本文提出热成像引导的 3D 高斯泼溅框架 TI-3DGS，在无 RGB 图像的极端环境下实现高质量纯三维热红外重建并缓解低纹理与边缘模糊问题。",
+        "problem": "热成像在低光照与恶劣环境下具备全天候感知优势，但直接将可见光三维重建方法应用于不依赖 RGB 的纯热红外图像时，会因热红外图像纹理稀疏以及热传导引起的强度扩散与边缘模糊而产生严重伪影。"
+      },
       "title": "TI-3DGS: 3D Thermal Reconstruction Via Thermal Imaging-Guided 3D Gaussian Splatting",
       "topic_review": {
         "decisions": {
@@ -230097,7 +230479,15 @@
       },
       "source_edition": "ICRA 2026",
       "source_version": "5096b1d9f6bf66c3b8873e909e120cc1d6566beadae032c177f76fa43cd551cc",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "将轨迹可控文本到 4D 资产生成框架由 NeRF 迁移至 4D 高斯泼溅（4DGS），显著突破计算效率瓶颈。",
+          "提出基于 HexPlane 的 4D 表征并结合关键节点控制方案，仅对控制节点计算形变并通过插值获得整体形变，在克服 4DGS 离散优化难题的同时保持外观与运动质量。",
+          "实验表明其生成效率较先前最优方案 TC4D 提升 13 倍（生成耗时由 26 小时缩短至 2 小时），并在生成物体的动态质量上取得更优表现。"
+        ],
+        "one_sentence": "本文提出高效轨迹可控文本生成 4D 高斯泼溅框架 Efficient TC4DGS，通过 HexPlane 与关键节点插值控制将生成速度提升 13 倍并改善动态质量。",
+        "problem": "现有文本到 4D 生成方法多局限于局部区域或缺乏空间轨迹可控性，而先驱方法 TC4D 虽通过分解全局变换与局部形变实现了轨迹可控 4D 资产生成，但受限于 NeRF 架构导致生成效率极低，而直接替换为离散的 4D 高斯泼溅又会因优化困难引发视觉与运动质量下降。"
+      },
       "title": "Efficient Trajectory-Conditioned Text-To-4D Gaussian Splatting",
       "topic_review": {
         "decisions": {
@@ -239901,7 +240291,15 @@
       },
       "source_edition": "ICRA 2026",
       "source_version": "dc4b1ea242ad34286ab4c41507d75641c5196aebadcf32adfbbcce01d1b8338b",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "利用基于 ViT 的多视图立体视觉先验模型 MASt3R 从无标定稀疏图像中生成点云与粗略相机位姿，用于初始化 3D 高斯泼溅模型。",
+          "提出包括点渲染 LPIPS 正则化、局部深度与法线几何正则化以及语义正则化在内的多维度正则化策略，提升重建质量与未知视角的泛化能力。",
+          "在训练与测试阶段对 MASt3R 输出的初始相机位姿进行持续优化；在 Tanks and Temples 与 MVImgNet 数据集上超越现有稀疏视角新视角合成与位姿估计方法。"
+        ],
+        "one_sentence": "本文提出无需真实相机位姿的高质量稀疏视角 3D 高斯泼溅重建框架，结合 MASt3R 先验初始化、多重正则化与联合位姿优化实现逼真新视角合成。",
+        "problem": "现有新视角合成方法通常依赖稠密输入图像和精确已知的相机位姿，这在仅能获取未经标定稀疏视角的实际应用场景中受到严重限制。"
+      },
       "title": "High-Quality Sparse-View Gaussian Splatting without Ground-Truth Camera Poses",
       "topic_review": {
         "decisions": {
@@ -256331,7 +256729,15 @@
       },
       "source_edition": "IROS 2025",
       "source_version": "0638e44abc432b805df3cb8616e2f4b308f4853cda55bf5955690bf8762c7bcf",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出面向回环检测的 SDF 引导关键帧选择算法，利用有符号距离场提供的几何线索精细挑选关键帧，有效降低噪声数据的负面影响。",
+          "通过提升回环检测的可靠性，优化三维地图重建精度并增强整个 SLAM 系统的稳定性。",
+          "在 Replica、ScanNet 与 Tum-RGBD 等数据集上验证其即插即用特性，并通过手持 LeTMC-520 相机的真实室内场景重建测试证实其实用性与有效性。"
+        ],
+        "one_sentence": "提出一种面向 SLAM 回环检测的 SDF 引导关键帧选择算法，利用有符号距离场的几何信息筛选可靠关键帧以应对光照剧变与运动模糊，可即插即用提升多种现有 NeRF SLAM 系统的建图精度与稳定性。",
+        "problem": "在同时定位与建图任务中，回环检测极易受到光照突变与运动模糊的影响，传感器采集数据中的不确定性和误差会严重削弱三维建图的一致性与系统整体鲁棒性。"
+      },
       "title": "SDF-Guided Keyframe Selection: Novel Boost for NeRF SLAM Loop Closure",
       "topic_review": {
         "decisions": {
@@ -261574,7 +261980,15 @@
       },
       "source_edition": "ICRA 2026",
       "source_version": "7618eca75183f16903453f8c75eee069b7029229ab76816b73f815a7a913a6d6",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出将世界模型与时序触觉信息耦合的 CG-THWM 框架，利用世界模型结合价值估计支撑高效长程规划，并通过时序触觉信号显式捕捉关键接触事件。",
+          "采用分阶段课程学习策略训练触觉世界模型，显著提升训练稳定性与跨几何条件的泛化能力。",
+          "构建涵盖不规则、倾斜及强干涉场景的复杂装配评测数据集；在仿真实验中于标准基线上达到 100% 成功率，并在常规强化学习失败的复杂场景中取得 70% 的平均成功率。"
+        ],
+        "one_sentence": "本文提出课程引导的时序触觉世界模型 CG-THWM，将时序触觉信息与长程世界模型规划相结合以攻克高精密轴孔装配难题。",
+        "problem": "精密公差下的轴孔装配涉及接触密集且非光滑的动力学过程，不规则几何形状、倾斜姿态以及紧配合干涉常导致常规无模型强化学习（RL）方法失效。"
+      },
       "title": "CG-THWM: Curriculum-Guided Temporal Haptic World Modeling for Peg-In-Hole Tasks",
       "topic_review": {
         "decisions": {
@@ -265164,6 +265578,16 @@
       "url": "https://ras.papercept.net/conferences/conferences/ICRA26/program/ICRA26_ContentListWeb_4.html#4483"
     },
     "conf-bb7bf73591cbd38d39b77409": {
+      "annotation": {
+        "institutions": [],
+        "paper_type": "paper",
+        "tags": [
+          "Diffusion"
+        ],
+        "topics": [
+          "Image Gen&Edit"
+        ]
+      },
       "arxiv_id": "2308.12469",
       "authors": [
         "Junjiao Tian",
@@ -265197,7 +265621,15 @@
       },
       "source_edition": "CVPR 2024",
       "source_version": "7345adf8e392118c1ebd720772f4bae006320625b37878b9d73230e611f698ed",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出无须额外训练与语言依赖的后处理零样本分割算法 DiffSeg，在单次前向传播中从预训练 Stable Diffusion U-Net 自注意力层提取多尺度空间注意力张量。",
+          "设计注意力聚合、基于 KL 散度的迭代注意力合并及非极大值抑制三阶段流水线，直接将自注意力关系聚合并转化为分割掩码。",
+          "在 COCO-Stuff-27 和 Cityscapes 基准上评估像素准确率与 mIoU，在无监督零样本图像分割设定下取得显著性能提升。"
+        ],
+        "one_sentence": "提出无需训练和文本提示的无监督零样本图像分割方法 DiffSeg，通过聚合与迭代 KL 散度合并 Stable Diffusion 自注意力图直接生成分割掩码。",
+        "problem": "如何在不依赖大规模像素标注、额外模型训练或语言提示条件的前提下，利用预训练扩散模型实现高质量的无监督零样本图像分割。"
+      },
       "title": "Diffuse Attend and Segment: Unsupervised Zero-Shot Segmentation using Stable Diffusion",
       "topics": [
         "Image Gen&Edit"
@@ -266677,7 +267109,15 @@
       },
       "source_edition": "ICRA 2026",
       "source_version": "f9c3f5fa39d11fcc48de10649e9d22577d7eb7545bf28b28266da7a4cb8ac3a6",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出从一批二维声呐图像中学习特征并预测多视角目标深度图的方法，将其转换为覆盖物体多角度的稠密三维点云以完成俯仰维度恢复与三维重建。",
+          "利用合成声呐数据弥补真实数据不足，并基于真实声呐图像训练 Cycle-GAN 将真实纹理风格迁移至合成图像，有效缩小仿真与真实环境差距。",
+          "在仿真及搭载水下航行器的真实水下环境中完成验证，相对于激光扫描真值实现了 0.06 米的平均倒角距离误差。"
+        ],
+        "one_sentence": "本文提出利用前视声呐多视角二维图像进行水下目标稠密三维重建的 MV3D 方法，结合跨视角深度估计与风格迁移仿真数据在实测中实现 0.06 米平均倒角距离误差。",
+        "problem": "声学传感器在水下环境比光学视觉传感器更可靠，但声呐输出为缺失俯仰角信息的二维图像，单帧难以还原完整三维几何，且水下真实三维训练数据集极其匮乏、存在仿真到真实域迁移鸿沟。"
+      },
       "title": "MV3D: Multi-View 3D Reconstruction of Objects Using Forward-Looking Sonar",
       "topic_review": {
         "decisions": {
@@ -266871,7 +267311,16 @@
       },
       "source_edition": "IROS 2025",
       "source_version": "bcff30cb9f9bbfacbe2c100a5bcd85bc566cac067d26bfd440ee570d33d49f23",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出专为机器人视觉任务设计的去模糊 3DGS 框架 MAD-GS，能够在真实不确定条件下有效缓解运动模糊与散焦模糊。",
+          "在优化三维场景重建的同时联合精修不精确的相机位姿，提升对真实机器人采集数据的适应能力。",
+          "引入模糊分割掩码以识别并自适应精修严重模糊区域，从而改善渲染视觉质量并支撑下游机器人感知与决策。",
+          "在合成与真实数据集上的大量实验表明，MAD-GS 在图像清晰度与保真度方面优于现有方法。"
+        ],
+        "one_sentence": "提出面向机器人视觉的去模糊 3D 高斯泼溅框架 MAD-GS，在存在运动模糊与散焦模糊及相机位姿不准的条件下联合优化模糊退化与位姿，并借助模糊分割掩码实现高质量场景重建。",
+        "problem": "3D Gaussian Splatting 高度依赖精确的相机位姿和清晰图像，而在真实机器人应用中常因运动模糊和散焦模糊导致输入退化与位姿不准，直接应用 3DGS 会引发严重的重建退化并制约导航与操作任务。"
+      },
       "title": "MAD-GS: 3D Gaussian Splatting for Motion and Defocus Images in Robotic Vision",
       "topic_review": {
         "decisions": {
@@ -273358,7 +273807,15 @@
       },
       "source_edition": "ICRA 2026",
       "source_version": "1c52128948e080ba048de9ffa964b07a8308fb3f551de8c1b8059ed50d89f663",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出将语义信息与 3D 高斯地图融合的环境感知定位算法，识别并提取稳健物体特征以提升动态干扰下的特征提取与位姿估计精度。",
+          "设计由粗到精的匹配策略：先基于高斯地图全局概览生成适配的候选视点以获取高质量匹配图像，再在后续阶段利用高斯地图渲染图像增强比对效果以确定最精确的相机位姿。",
+          "在多种类型室内数据集上开展实验，验证了该方法在复杂多变环境中的视觉定位能力。"
+        ],
+        "one_sentence": "本文提出融合语义信息与 3D 高斯地图的复杂室内视觉定位框架，通过语义过滤与由粗到精的高斯渲染视角匹配提升动态变化环境下的定位精度与鲁棒性。",
+        "problem": "传统视觉定位方法在场景频繁变化、存在遮挡、物体类别繁杂且结构复杂的室内环境中，特征一致性与匹配可靠性会急剧退化，导致相机位姿估计精度下降。"
+      },
       "title": "Semantic-Augmented 3D Gaussian Splatting for Visual Localization in Complex Indoor Environments",
       "topic_review": {
         "decisions": {
@@ -289464,7 +289921,16 @@
       },
       "source_edition": "IROS 2025",
       "source_version": "b1d19f1901f7b430f54d88f91997f9e44fa70532866e6e7b89debad1ecbac4ba",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出多粒度信息保留的开放词汇 3DGS 框架 OpenMIGS，同时支持物体级与部件级开放词汇场景理解。",
+          "构建物体级高斯场并采用两阶段聚类策略保证全局一致的物体标注，再通过码本将物体标签与未压缩的高维特征关联以降低存储成本。",
+          "基于物体高斯几何坐标构建轻量级隐式场，用于回归部件级高维特征，从而实现跨粒度的语义表征。",
+          "多数据集实验显示其在开放词汇理解与检索任务上优于现有方法，并支持灵活的多粒度语义场景编辑。"
+        ],
+        "one_sentence": "提出多粒度信息保留的开放词汇 3D 高斯泼溅框架 OpenMIGS，通过物体级码本映射与轻量级隐式场回归部件级特征，在不丢失高维语义保真度的前提下实现物体与部件级开放词汇理解与场景编辑。",
+        "problem": "面向机器人场景理解的现有开放词汇 3DGS 方法通常依赖压缩特征嵌入，导致语义保真度下降与细粒度理解受限；若直接集成未压缩的高维特征，又会带来难以承受的内存和计算开销。"
+      },
       "title": "OpenMIGS: Multi-Granularity Information-Preserving Open-Vocabulary 3D Gaussian Splatting",
       "topic_review": {
         "decisions": {
@@ -293291,7 +293757,15 @@
       "subtopics": [
         "Low-light Image Enhancement (LLIE)"
       ],
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "引入视觉状态空间模块（Visual State Space Module），在保持低模型复杂度的同时建立图像不同区域之间的长距离依赖关系。",
+          "构建空间特征模块以均衡全局光照分布，并有效抑制低光照增强过程中的噪声与伪影。",
+          "设计频域特征模块利用频域中的亮度退化信息增强图像对比度与清晰度，在九个常用基准数据集上展现出优于现有方法的性能与强泛化能力。"
+        ],
+        "one_sentence": "提出基于 Mamba 的低光照图像增强框架 MambaSFLNet，通过协同建模空间与频域特征在低复杂度下均衡光照、抑制噪声并提升对比度。",
+        "problem": "现有低光照图像增强方法中，CNN 难以捕捉长距离依赖而 Transformer 计算开销过大，同时既有方法尚未充分利用频域中包含的关键亮度退化信息。"
+      },
       "title": "MambaSFLNet: A Mamba-Based Model for Low-Light Image Enhancement with Spatial and Frequency Features",
       "topic_evidence": {
         "Super Resolution": {
@@ -294223,6 +294697,14 @@
       "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Nazarczuk_Charge_A_Comprehensive_Novel_View_Synthesis_Benchmark_and_Dataset_to_CVPR_2026_paper.html"
     },
     "conf-ce478539d01b0571358cef2c": {
+      "annotation": {
+        "institutions": [],
+        "paper_type": "paper",
+        "tags": [],
+        "topics": [
+          "Super Resolution"
+        ]
+      },
       "arxiv_id": "2412.06285",
       "authors": [
         "Meng Zhang",
@@ -294254,7 +294736,16 @@
       },
       "source_edition": "SIGGRAPH Asia 2024",
       "source_version": "10579e752ebb3422bc57aaf226c0725c694343430ee9f17e563ad25edce27d88",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "利用网格图网络（mesh-graph-net）从低分辨率服装动力学和服装-人体交互中提取超分辨率特征，并通过超网络（hyper-net）为每个粗网格三角面片构建细节褶皱残差的隐式函数。",
+          "针对粗糙服装形状对细节褶皱表现的影响，先修正粗糙服装几何形状，再叠加隐式函数预测的高频褶皱残差以生成高分辨率服装几何。",
+          "支持基于自身预测结果进行迭代滚动推理（roll-out），为后续连续帧稳定合成细粒度动态褶皱细节。",
+          "仅在小规模数据集上训练即可稳健泛化至未见人体体型、运动轨迹和服装款式，在高频细粒度褶皱重建质量上显著优于现有方法。"
+        ],
+        "one_sentence": "提出一种轻量级神经服装动态超分辨率方法，利用网格图网络与超网络隐式预测高频褶皱残差，从低分辨率模拟中高效生成高保真动态服装细节。",
+        "problem": "高保真、高分辨率服装物理模拟计算开销巨大，难以运行在智能手机等低预算设备上，而低分辨率模拟虽轻量却缺失高频褶皱细节，且现有学习方法难以泛化到未见体型、动作与服装类型。"
+      },
       "title": "Neural Garment Dynamic Super-Resolution",
       "topics": [
         "Super Resolution"
@@ -311543,7 +312034,16 @@
       },
       "source_edition": "IROS 2025",
       "source_version": "4d0dc70147b91e0ff8ab3b3c9a535b487f11a8252668eed5441badd0cfa58577",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出融合深度优化与动态物体剔除的机制，以较低计算开销鲁棒地重建基于面元的场景几何。",
+          "设计自适应渲染机制，能够在受限内存条件下针对大规模场景动态调整面元几何，并配套构建面向面元建图与渲染的超参数调优方法。",
+          "引入可选的基于 GAN 的图像修复模块，用于补全天空等缺失的背景区域。",
+          "在 KITTI 数据集与 CARLA 仿真器上的实验表明，该方法在图像质量上与主流 NeRF 和 3DGS 方法相当，同时计算效率显著提升，并公开了仿真数据集与源码。"
+        ],
+        "one_sentence": "提出面向大规模室外交通场景的自适应三维面元建图与实时新视角合成流程，通过深度优化、动态目标剔除与自适应渲染机制，在受限内存下实现媲美 NeRF 与 3DGS 的画质与显著提升的计算效率。",
+        "problem": "大规模室外自动驾驶交通场景的新视角图像合成面临深度测量不准、动态物体干扰、广角渲染需求以及高昂内存与计算开销等多重挑战。"
+      },
       "title": "Adaptive Large-Scale Novel View Image Synthesis for Autonomous Driving Datasets",
       "topic_review": {
         "decisions": {
@@ -313119,7 +313619,15 @@
       },
       "source_edition": "ICRA 2026",
       "source_version": "c898ff176878343a862c2be9cfd34c4065a4e8c6f0d98708ca520fa4a0807d6a",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "构建包含跨模态对齐、潜空间扩散模型与 3D 高斯泼溅优化三模块的音频条件三维形状合成架构。",
+          "采用对比学习策略将音频与三维形状表征对齐到统一嵌入空间，并以此条件引导潜空间扩散模型生成初始粗糙三维结构。",
+          "引入基于 3D 高斯泼溅的精细化优化阶段生成高保真三维形状，并通过广泛的定性与定量实验验证了音频生成语义连贯三维形状的有效性。"
+        ],
+        "one_sentence": "本文提出由音频驱动三维形状生成的新框架 Audio-2-Shape，融合跨模态对比对齐、潜空间扩散生成与 3D 高斯泼溅优化以从声音合成高保真三维形状。",
+        "problem": "声音是感知周围环境的重要模态，但如何直接根据音频信号生成语义连贯且几何精细的三维形状在具身智能与三维生成领域仍缺乏深入探索。"
+      },
       "title": "Audio-2-Shape: 3D Generation from What You Hear",
       "topic_review": {
         "decisions": {
@@ -315164,7 +315672,15 @@
       },
       "source_edition": "ICRA 2026",
       "source_version": "46f7c9e818130ddebb3a515ae6e8b2b5bb3c355966641695386529b3c6446cef",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "面向搭载 RGB-D 相机的移动机器人提出基于图的规划框架，利用三维骨架图捕捉完整空间连通性以突破二维拓扑抽象的局限。",
+          "引入鸟瞰图（BEV）增强的图推理机制为节点嵌入注入语义上下文，避免手工特征设计，并借助最大均值差异（MMD）项缓解特征注入前后的分布偏移以提升稳定性。",
+          "采用离线强化学习替代启发式规划进行数据驱动的决策优化；仿真与真实机器人实验验证了该策略的优异性能及零样本实景迁移能力。"
+        ],
+        "one_sentence": "本文提出融合三维骨架拓扑推理、鸟瞰图语义增强图推断与离线强化学习的主动场景重建规划框架，在移动机器人上实现可扩展且具备零样本迁移能力的精细重建。",
+        "problem": "现有基于二维拓扑或体素抽象的主动场景重建方法在大规模复杂未知环境中扩展性差，且高度依赖手工特征与启发式规则，限制了系统的鲁棒性与精细化重建能力。"
+      },
       "title": "Active Scene Reconstruction with Topological Reasoning and Semantic-Augmented Reinforcement Learning",
       "topic_review": {
         "decisions": {
@@ -321829,6 +322345,14 @@
       "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Shen_Scene_Graph_Guided_Generation_Enable_Accurate_Relations_Generation_in_Text-to-Image_ICCV_2025_paper.html"
     },
     "conf-e0ceb5c72253575e310f8af3": {
+      "annotation": {
+        "institutions": [],
+        "paper_type": "paper",
+        "tags": [],
+        "topics": [
+          "Super Resolution"
+        ]
+      },
       "arxiv_id": "2312.12833",
       "authors": [
         "Hongyuan Wang",
@@ -321865,7 +322389,15 @@
       },
       "source_edition": "ECCV 2024",
       "source_version": "5ba661931c1c7f56c82efc8a2b1ef3fbb816664b9b5035dfd79ff138e02ba034",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出光谱向不连续三维（SD3D）划分策略，融合空间连续划分与光谱不连续划分以统一建模高光谱图像的三维空间-光谱联合相关性。",
+          "设计动态低秩映射（DLRM）模块，通过动态计算低秩依赖图捕捉高光谱多 token 之间广泛存在的线性依赖关系。",
+          "将统一空间-光谱注意力与线性依赖建模整合为穷尽相关性 Transformer（ECT），在模拟和真实高光谱超分辨率数据上均取得先进性能。"
+        ],
+        "one_sentence": "提出穷尽相关性 Transformer（ECT），通过谱向不连续三维划分与动态低秩映射联合建模空间-光谱相关性及多 token 线性依赖关系，实现高光谱图像超分辨率。",
+        "problem": "现有基于 Transformer 的 RGB 至高光谱图像（HSI）光谱超分辨率方法通常分离处理空间与光谱相关性而破坏三维特征结构，且标准自注意力构建满秩成对关联矩阵，无法有效刻画高光谱数据中的多 token 线性依赖。"
+      },
       "title": "Learning Exhaustive Correlation for Spectral Super-Resolution: Where Spatial-Spectral Attention Meets Linear Dependence",
       "topics": [
         "Super Resolution"
@@ -338579,7 +339111,15 @@
       },
       "source_edition": "ICRA 2026",
       "source_version": "1431d98e4425a9c32b5e1ef589360820f440c7921d948f693995b5c0fd4bf153",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "设计以掩码视觉 Transformer（ViT）为编码器、以潜特征条件化神经辐射场（NeRF）为解码器的自编码器架构，通过跨视角补全训练隐式捕获细粒度三维几何表征。",
+          "引入时间对比损失（time contrastive loss）进一步约束不同视角下表征的一致性，赋予强化学习策略对视角变化的鲁棒性。",
+          "在部署阶段无需相机位姿或同步多视角图像、仅凭单视角 RGB 输入即可显著提升仿真与真实机器人操作性能，优于既有三维感知表征方法。"
+        ],
+        "one_sentence": "本文提出基于跨视角神经辐射场自编码器的单视角三维感知表征学习框架，使强化学习智能体在部署时仅凭单目 RGB 图像即可具备视角鲁棒的操控能力。",
+        "problem": "传统基于图像的机器人强化学习方法多局限于二维表征而忽略固有三维几何结构，而现有三维感知表征方法在下游部署阶段往往仍需依赖同步多视角图像或相机位姿，限制了实际部署。"
+      },
       "title": "Single-View 3D-Aware Representations for Reinforcement Learning by Cross-View Neural Radiance Fields",
       "topic_review": {
         "decisions": {
@@ -343157,7 +343697,15 @@
       "subtopics": [
         "Single-image SR"
       ],
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出重参数化尺度集成卷积（RepSConv），在训练阶段融入多尺度信息并增强骨干网络的尺度感知能力，深入挖掘高频特征。",
+          "设计交互式重参数化模块（IRM），融合历史高频与低频信息引导高频特征提取，显著提升热成像重建质量。",
+          "提出面向边缘光电部署的重参数化策略（EEDR），将所有模块等效转换为硬件友好的标准卷积以实现机载实时推理，并构建了城市街景热成像超分辨率基准 CS-TSR。"
+        ],
+        "one_sentence": "提出面向边缘光电设备的重参数化快速热成像超分辨率模型 EdgeSR，通过结构重参数化兼顾高质量热图重建与边缘端实时推理速度。",
+        "problem": "多数现有超分辨率网络在计算资源受限的边缘光电（EO）设备上难以同时满足高质量热成像重建与实时机载推理的性能需求。"
+      },
       "title": "EdgeSR: Reparameterization-Driven Fast Thermal Super-Resolution for Edge Electro-Optical Device",
       "topic_evidence": {
         "Super Resolution": {
@@ -345394,7 +345942,15 @@
       },
       "source_edition": "ICRA 2026",
       "source_version": "5cc044fba59ba9c431aba6c8a518a8360b752e617f5df49e3e6d8adf24be7377",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出融合学习几何先验与可微 3D 高斯泼溅的物体中心在线追踪与重建框架 MGS-Track。",
+          "设计掩码增强的 DUSt3R 网络（DUSt3R-M）建立成对对应关系并预测点图，作为在线 3DGS 表征的几何初始化与引导先验，并以由粗到精的方式联合优化高斯参数与 6DoF 物体位姿。",
+          "引入包含容量感知选择与掩码一致剪枝的自适应高斯管理机制以控制模型增长与保持效率；在 YCBInEOAT 与 HO3D 数据集上持续超越主流单目基线方法。"
+        ],
+        "one_sentence": "本文提出面向未知物体的单目在线 6DoF 位姿追踪与重建框架 MGS-Track，结合掩码增强 DUSt3R 几何先验与在线 3D 高斯泼溅实现高精度追踪与重建。",
+        "problem": "从单目 RGB 视频追踪未知物体的 6DoF 位姿在机器人操作中至关重要，但受限于深度歧义与物体中心视觉上下文不足；现有追踪器常依赖高精度深度传感器，而直接采用单目伪深度又容易引入几何误差从而降低追踪鲁棒性。"
+      },
       "title": "MGS-Track: Monocular 6DoF Pose Tracking Via Masked 3D Prior and Online Gaussian Splatting",
       "topic_review": {
         "decisions": {
@@ -349608,7 +350164,15 @@
       "subtopics": [
         "Low-light Image Enhancement (LLIE)"
       ],
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出完整退化感知 Retinex 框架（CCRF），不仅考虑高 ISO 与长曝光等成像过程退化，还显式建模增强算法自身引入的退化因素。",
+          "基于 CCRF 设计鲁棒退化感知损失（RCL），提升模型在极暗场景与复杂光物交互条件下的稳定性。",
+          "提出即插即用的亮图去噪（LMD）模块消除模型引入的扰动，可无缝集成至现有先进增强方法并显著增益低光照目标检测等下游任务。"
+        ],
+        "one_sentence": "提出完整退化感知 Retinex 框架 CCRF，通过联合建模成像退化与增强模型自身扰动并结合亮图去噪模块显著提升暗光图像增强鲁棒性。",
+        "problem": "基于传统及改进 Retinex 理论的低光照增强方法在极暗条件下仍易产出劣质结果，往往忽略了暗光成像退化及增强算法自身引入的二次扰动。"
+      },
       "title": "Complete Corruption-Aware Retinex Framework for Low-Light Image Enhancement",
       "topic_evidence": {
         "Super Resolution": {
@@ -350085,7 +350649,16 @@
       },
       "source_edition": "IROS 2025",
       "source_version": "af6e826dfc9c04e87f1f29af9098e25d286a4782c917ab5ea0953164a39262a0",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出融合多模态感知与 3D 高斯泼溅的开放词汇语义 SLAM 框架 OVSG-SLAM，结合 SAM 的 2D 开放词汇分割能力与视觉语言模型的特征提取能力。",
+          "提出可微身份感知编码策略以表征语义特征，在保障精准语义建图的同时降低计算开销。",
+          "采用身份损失替代传统语义损失来优化场景表征，缓解开放词汇嵌入歧义问题。",
+          "在 Replica 与 ScanNet 数据集上的大量实验验证，该方法在建图、跟踪和 3D 语义分割任务上均达到领先性能。"
+        ],
+        "one_sentence": "提出开放词汇语义高斯泼溅 SLAM 框架 OVSG-SLAM，结合 SAM 与视觉语言模型并设计可微身份感知编码与身份损失，摆脱封闭集语义类别限制，在建图、跟踪与 3D 语义分割任务上实现领先性能。",
+        "problem": "传统语义 SLAM 方法大多依赖预定义的封闭语义类别，限制了复杂场景下的语义理解灵活性；而在将视觉语言模型引入 3D 语义 SLAM 时，又会面临嵌入歧义和过高计算开销的问题。"
+      },
       "title": "OVSG-SLAM: Open-Vocabulary Semantic Gaussian Splatting SLAM",
       "topic_review": {
         "decisions": {
@@ -360598,7 +361171,16 @@
       },
       "source_edition": "IROS 2025",
       "source_version": "5363ed2a2de08b32626ba78d5248a5a07789f15404acfb317bcb9e3dda734b8b",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出 2D-3D 混合彩色点云上采样框架 GaussianPU，利用 3DGS 将三维点云与其二维渲染图像有效桥接起来。",
+          "设计双尺度渲染图像恢复网络将稀疏点云渲染图转换为稠密表征，并与精确相机位姿及插值稀疏点云一同输入 3DGS 以重建稠密彩色点云。",
+          "对标准 3DGS 进行多项改进以实现点数精确控制并提升上采样质量，支持在单张消费级 GPU 上直接处理整幅点云而无需分块切割。",
+          "在生成百万级点云数据的实验评估中验证了该框架在高质量稠密彩色点云重建上的有效性。"
+        ],
+        "one_sentence": "提出基于 3D 高斯泼溅的二维-三维混合彩色点云上采样框架 GaussianPU，无需将点云切分即可在单张消费级 GPU 上直接生成百万级稠密彩色点云，服务于机器人导航与操作任务。",
+        "problem": "现有的基于学习的点云上采样方法受限于计算资源与批处理策略，往往需要将完整点云切分为小块进行处理，由此引发的局部失真会降低点云的感知质量。"
+      },
       "title": "GaussianPU: Color Point Cloud Upsampling Via 3D Gaussian Splatting",
       "topic_review": {
         "decisions": {
@@ -361069,7 +361651,16 @@
       },
       "source_edition": "IROS 2025",
       "source_version": "b23f7f9c81af445ed8455eae29d341eeb7e53733d3b4198128ffa0bc290096d3",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "引入可部署于移动端的 YOLO 与数学推导的运动概率属性来标注高斯点，并将其反向映射至前端特征跟踪系统以修正动态物体的影响。",
+          "设计基于运动概率的惩罚项，直接剪枝动态高斯点从而消除移动目标对建图的干扰。",
+          "提出基于运动概率估计的边缘扭曲损失，即便在仅有粗糙分割掩码的条件下也能实现准确的伪影去除。",
+          "实验表明该方法显著提升了动态场景重建质量并超越基线方法，在高端 GPU 上达到超过 30 FPS 的运行速度。"
+        ],
+        "one_sentence": "提出基于运动概率的动态环境 3DGS-SLAM 方法 MPDG-SLAM，结合轻量级 YOLO 与数学推导的运动概率属性及边缘扭曲损失，无需高耗时光流即可有效剔除动态目标伪影并在高端 GPU 上实现超 30 FPS 运行。",
+        "problem": "面向动态环境的现有 3DGS-SLAM 方法通常依赖计算密集型的深度学习光流估计掩码与精确分割来消除动态干扰，不仅难以在移动设备上实时部署，且光流精度易受真实光照条件变化的影响。"
+      },
       "title": "MPDG-SLAM: Motion Probability-Based 3DGS-SLAM in Dynamic Environment",
       "topic_review": {
         "decisions": {
@@ -362354,7 +362945,16 @@
       },
       "source_edition": "IROS 2025",
       "source_version": "631da0edfc916a435cd3aebfa2eb55ef7fdc435ee2164edec80d1eec3b7c3fca",
-      "summary": null,
+      "summary": {
+        "contributions": [
+          "提出语义感知的预测性下一最佳视角规划方法 SemP-NBV，面向样本高效的三维植物表型重建。",
+          "在包含 12 类植物的高逼真仿真器中验证，平均仅用 8 张图像即可比均匀空间采样多观测 15.3% 的点数，并达到相当于 20 张均匀采样图像的重建质量。",
+          "验证现有针对人造结构设计的领先预测规划器在复杂植物结构上相较均匀采样无性能提升，凸显植物特定规划的必要性。",
+          "在三维重建过程中同步生成语义信息，减少对事后语义标注的需求，并将项目代码与资源公开。"
+        ],
+        "one_sentence": "提出面向自主植物三维表型重建的语义感知预测性下一最佳视角规划方法 SemP-NBV，仅用 8 张图像即可较均匀采样多观测 15.3% 点云并在 20 张均匀采样质量下同步产出语义信息，显著简化农业表型分析流程。",
+        "problem": "精准农业中的三维植物表型分析长期受制于人工干预频繁与冗余数据处理低效；而现有视角规划器多依赖静态采样或局限于特定植物器官，难以高效捕获复杂植物的完整三维结构，且面向人造结构的预测规划器在复杂植物上效果不佳。"
+      },
       "title": "SemP-NBV: Semantic-Aware Predictive Next-Best-View for Autonomous Plant 3D Reconstruction",
       "topic_review": {
         "decisions": {
