@@ -1,7 +1,8 @@
 # 本地论文精读模块规则
 
 - 所有原始 HTML、PDF、抽取文本、模型输入输出、状态和报告只能写入 `build/paper-summaries/`。
-- 公共写入目标只能是 `docs/notes/*.html`；允许为配置中的专题创建带标准页面外壳和 manifest 的新页面，历史页面名称和地址必须保留；不得从本模块修改论文筛选数据或历史论文元数据。
+- V2 公开要点通过 `papers.summaries.store.save_summaries` 写入 `content/papers/summaries/YYYY-MM.json`。历史补齐按公开归档日期从近到远，只插入缺失项。不得修改论文筛选决定、历史元数据或手写生成页面。
+- arXiv/HF 要点优先取 alphaXiv MCP 默认返回的结构化报告。若返回全文或无报告，读取同一论文网页 AI Overview 正文，排除空栏和生成提示。两者均缺时依据已核验的摘要、引言等概述段落归纳。核对身份及版本，私下保留来源类别、证据和校验和，中文转述与自行归纳须可区分。网络错误不等于缺稿，证据不足留待重试。每日要点不使用本地模型。
 - 获取顺序必须是 arXiv HTML 优先。只有明确的 HTML 不可用状态或不可用正文才允许 PDF fallback；暂时性网络失败不得降级为 PDF。
 - 只允许固定 `https://arxiv.org/html/<id>` 和 `https://arxiv.org/pdf/<id>.pdf`，不得跟随跨站重定向或读取 ledger 中的任意下载 URL。
 - arXiv PDF 的规范化跳转仅允许同一 ID 从 `/pdf/<id>.pdf` 到固定 `https://arxiv.org/pdf/<id>`，最多一次；相对 Location 必须精确等于 `/pdf/<id>`。跨站、换 ID、端口、查询参数和其他跳转仍拒绝。模型摘要使用约束 JSON 输出，但仍需通过原有正文证据和字段校验。
