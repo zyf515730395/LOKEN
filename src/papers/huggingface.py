@@ -6,7 +6,6 @@ import hashlib
 import re
 import time
 from urllib.parse import parse_qs, urlsplit
-from zoneinfo import ZoneInfo
 
 import requests
 
@@ -200,7 +199,7 @@ def collect_daily(config: dict, archive: dict, ledger: dict, ledger_path, now: d
     result = {'collected': 0, 'new_candidates': 0, 'failed_dates': []}
     if not settings.get('enabled', False):
         return ledger, result
-    today = now.astimezone(ZoneInfo('Asia/Shanghai')).date()
+    today = now.astimezone(dt.timezone.utc).date()
     start = dt.date.fromisoformat(str(settings.get('start_date', today)))
     receipt = ledger.get('huggingface_collection', {})
     cursor = dt.date.fromisoformat(receipt.get('completed_through', start.isoformat()))
