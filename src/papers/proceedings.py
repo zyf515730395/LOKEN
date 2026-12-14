@@ -353,9 +353,9 @@ def main(argv=None):
     if args.edition and set(args.edition) - known:
         parser.error('Unknown conference edition')
     catalog, report = refresh_catalog(config,load_catalog(),Fetcher(cache,args.refresh),date.today(),set(args.edition or []))
-    from papers.site import parse_entry
+    from papers.archive_store import normalize_archive_dict
     archive = json.loads((ROOT/'content/papers/archive.json').read_text(encoding='utf-8'))
-    rows = {pid:parse_entry(pid,entry) for entries in archive.values() for pid,entry in entries.items()}
+    rows = normalize_archive_dict(archive)
     matches = match_papers(list(rows.values()),catalog)
     report.update(archive_papers=len(rows),matched_papers=len(matches),matches=matches)
     atomic_write_text(cache/'report.json',json.dumps(report,ensure_ascii=False,indent=2)+'\n')
