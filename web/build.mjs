@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * LOKEN Zero-Dependency Static Site Builder (Cyberpunk Neon Noir)
+ * LOKEN Zero-Dependency Static Site Builder (Liquid Glass · Duoasa Design Spec)
  * Reads compiled JSON shards under `<out>/data/` and generates static HTML views.
  */
 import fs from 'node:fs';
@@ -53,7 +53,7 @@ function writeHtml(targetPath, html) {
   fs.writeFileSync(targetPath, html, 'utf8');
 }
 
-const HEAD_BOOTSTRAP_SCRIPT = `<script>(function(){try{var k='arxiv-theme',s='togos-secondary-sidebar-collapsed';var m=localStorage.getItem(k)||'system';var v=(m==='light'||m==='dark')?m:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var r=document.documentElement;r.dataset.themeMode=m;r.dataset.theme=v;if(localStorage.getItem(s)==='1')r.classList.add('sidebar-collapsed');}catch(_){}})();</script>`;
+const HEAD_BOOTSTRAP_SCRIPT = `<script>(function(){try{var k='arxiv-theme',s='togos-secondary-sidebar-collapsed',rt='loken-reduce-transparency';var m=localStorage.getItem(k)||'system';var v=(m==='light'||m==='dark')?m:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var r=document.documentElement;r.dataset.themeMode=m;r.dataset.theme=v;var rtv=localStorage.getItem(rt);var reduce=(rtv==='1'||rtv==='0')?(rtv==='1'):(window.matchMedia&&window.matchMedia('(prefers-reduced-transparency: reduce)').matches);r.dataset.reduceTransparency=String(Boolean(reduce));if(localStorage.getItem(s)==='1')r.classList.add('sidebar-collapsed');}catch(_){}})();</script>`;
 
 function renderLayout({
   rootPrefix,
@@ -102,9 +102,9 @@ function renderLayout({
   }).join('');
 
   const scriptsHtml = [
-    `<script src="${rootPrefix}assets/js/shell.js?v=5" defer></script>`,
-    `<script src="${rootPrefix}assets/js/cmdk.js?v=5" defer></script>`,
-    ...extraScripts.map(src => `<script src="${rootPrefix}${escapeHtml(src)}?v=5" defer></script>`),
+    `<script src="${rootPrefix}assets/js/shell.js?v=6" defer></script>`,
+    `<script src="${rootPrefix}assets/js/cmdk.js?v=6" defer></script>`,
+    ...extraScripts.map(src => `<script src="${rootPrefix}${escapeHtml(src)}?v=6" defer></script>`),
   ].join('\n  ');
 
   return `<!doctype html>
@@ -117,13 +117,12 @@ function renderLayout({
   <link rel="icon" type="image/png" href="${rootPrefix}assets/images/loken-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
   ${HEAD_BOOTSTRAP_SCRIPT}
-  <link rel="stylesheet" href="${rootPrefix}assets/css/geist.css?v=5">
+  <link rel="stylesheet" href="${rootPrefix}assets/css/geist.css?v=6">
 </head>
 <body>
-  <div class="noir-atmosphere" aria-hidden="true"></div>
-  <div class="noir-scanlines" aria-hidden="true"></div>
+  <div class="aurora-backdrop" aria-hidden="true"></div>
   <div class="app-shell">
     <aside class="sidebar" aria-label="站点导航">
       <div class="sidebar-brand">
@@ -210,6 +209,7 @@ function renderLayout({
             <span>搜索论文、模型、会议…</span>
             <span class="kbd">⌘K</span>
           </button>
+          <button type="button" class="topbar-reduce-btn" data-reduce-transparency-toggle aria-pressed="false" title="切换无障碍降低透明度实心降级模式">实心降级</button>
           <button type="button" class="topbar-theme-cycle" data-theme-cycle aria-label="切换主题">
             ◐ <span data-theme-cycle-label>跟随</span>
           </button>

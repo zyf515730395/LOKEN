@@ -3,6 +3,7 @@
 
   const THEME_KEY = 'arxiv-theme';
   const SIDEBAR_KEY = 'togos-secondary-sidebar-collapsed';
+  const REDUCE_TRANSPARENCY_KEY = 'loken-reduce-transparency';
   const NAV_GROUP_PREFIX = 'loken-nav-group:';
   const ROOT = document.documentElement.dataset.siteRoot || './';
 
@@ -62,10 +63,52 @@
     else if (media.addListener) media.addListener(onSystemChange);
   }
 
+  // ---------- Reduce Transparency Accessibility Mode ----------
+  const reduceMedia = window.matchMedia ? window.matchMedia('(prefers-reduced-transparency: reduce)') : null;
+
+  function readReduceTransparency() {
+    try {
+      const saved = localStorage.getItem(REDUCE_TRANSPARENCY_KEY);
+      if (saved === '1') return true;
+      if (saved === '0') return false;
+    } catch (_) {}
+    return Boolean(reduceMedia && reduceMedia.matches);
+  }
+
+  function applyReduceTransparency(enabled, persist = true) {
+    const active = Boolean(enabled);
+    document.documentElement.dataset.reduceTransparency = String(active);
+    if (persist) {
+      try { localStorage.setItem(REDUCE_TRANSPARENCY_KEY, active ? '1' : '0'); } catch (_) {}
+    }
+    document.querySelectorAll('[data-reduce-transparency-toggle]').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(active));
+      btn.textContent = active ? '玻璃恢复' : '实心降级';
+    });
+  }
+
+  applyReduceTransparency(readReduceTransparency(), false);
+  if (reduceMedia) {
+    const onReduceChange = () => {
+      try {
+        const saved = localStorage.getItem(REDUCE_TRANSPARENCY_KEY);
+        if (saved === '1' || saved === '0') return;
+      } catch (_) {}
+      applyReduceTransparency(reduceMedia.matches, false);
+    };
+    if (reduceMedia.addEventListener) reduceMedia.addEventListener('change', onReduceChange);
+    else if (reduceMedia.addListener) reduceMedia.addListener(onReduceChange);
+  }
+
   document.addEventListener('click', ev => {
     const choice = ev.target.closest('[data-theme-choice]');
     if (choice) {
       applyTheme(choice.dataset.themeChoice, true);
+      return;
+    }
+    if (ev.target.closest('[data-reduce-transparency-toggle]')) {
+      const current = document.documentElement.dataset.reduceTransparency === 'true';
+      applyReduceTransparency(!current, true);
       return;
     }
     if (ev.target.closest('[data-theme-cycle]')) {
