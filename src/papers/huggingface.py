@@ -43,6 +43,45 @@ def _arxiv_identity(paper: dict) -> str | None:
     return next(iter(identities), None)
 
 
+def extract_hf_metadata(paper: dict, item: dict | None = None) -> dict:
+    """Extract optional free enrichment fields from a Hugging Face paper payload."""
+    extra: dict = {}
+    ai_summary = paper.get('ai_summary')
+    if isinstance(ai_summary, str) and ai_summary.strip():
+        extra['ai_summary'] = ' '.join(ai_summary.split())
+    raw_keywords = paper.get('ai_keywords')
+    if raw_keywords is None:
+        raw_keywords = paper.get('aiKeywords')
+    if isinstance(raw_keywords, list):
+        keywords = [
+            ' '.join(k.split())
+            for k in raw_keywords
+            if isinstance(k, str) and k.strip()
+        ]
+        if keywords:
+            extra['ai_keywords'] = list(dict.fromkeys(keywords))[:20]
+    github_repo = paper.get('githubRepo')
+    if isinstance(github_repo, str) and github_repo.strip():
+        candidate_repo = github_repo.strip()
+        parsed_repo = urlsplit(candidate_repo)
+        if parsed_repo.scheme in ('http', 'https') and parsed_repo.netloc and not any(ord(c) < 33 for c in candidate_repo):
+            extra['github_repo'] = candidate_repo
+    github_stars = paper.get('githubStars')
+    if type(github_stars) is int and github_stars >= 0:
+        extra['github_stars'] = github_stars
+    upvotes = paper.get('upvotes')
+    if upvotes is None and isinstance(item, dict):
+        upvotes = item.get('upvotes')
+    if type(upvotes) is int and upvotes >= 0:
+        extra['upvotes'] = upvotes
+    org = paper.get('organization')
+    if isinstance(org, dict):
+        org_name = org.get('fullname') or org.get('name')
+        if isinstance(org_name, str) and org_name.strip():
+            extra['organization'] = ' '.join(org_name.split())
+    return extra
+
+
 def daily_records(items: list, config: dict, day: dt.date) -> list[dict]:
     """Discard unrelated items before persistence; local review remains authoritative."""
     if not isinstance(items, list):
@@ -92,14 +131,24 @@ def daily_records(items: list, config: dict, day: dt.date) -> list[dict]:
         # Archive rows are a legacy pipe format: keep data from breaking its delimiters.
         clean_title = ' '.join(title.split()).replace('|', '&#124;')
         clean_author = ' '.join(author.split()).replace('|', '&#124;')
+        extra = extract_hf_metadata(paper, item)
+        hf_daily = {
+            'dates': [day.isoformat()],
+            'url': url,
+            'evidence_sha256': hashlib.sha256((' '.join(title.split()) + '\0' + abstract).encode()).hexdigest(),
+            **extra,
+        }
+        code_url = extra.get('github_repo')
         for topic in matched:
-            records.append(dict(id=key, title=' '.join(title.split()), abstract=abstract,
+            rec = dict(id=key, title=' '.join(title.split()), abstract=abstract,
                 authors=author, published=date.isoformat(), updated=date.isoformat(), paper_url=paper_url,
                 pdf_url=f'https://arxiv.org/pdf/{arxiv_id}.pdf' if arxiv_id else '',
                 topic=topic, display_id=display, sources=['huggingface'],
-                hf_daily={'dates': [day.isoformat()], 'url': url,
-                    'evidence_sha256': hashlib.sha256((' '.join(title.split())+'\0'+abstract).encode()).hexdigest()},
-                archive_row=f'|**{date.isoformat()}**|**{clean_title}**|{clean_author}|[{display}]({paper_url})|null|\n'))
+                hf_daily=hf_daily,
+                archive_row=f'|**{date.isoformat()}**|**{clean_title}**|{clean_author}|[{display}]({paper_url})|null|\n')
+            if code_url:
+                rec['code_url'] = code_url
+            records.append(rec)
     return records
 
 

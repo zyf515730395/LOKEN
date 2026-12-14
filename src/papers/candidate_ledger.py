@@ -28,6 +28,7 @@ ACCEPTED_KEEP_FIELDS = (
     "updated",
     "paper_url",
     "pdf_url",
+    "code_url",
     "display_id",
     "matched_topics",
     "subtopics",
@@ -356,13 +357,20 @@ def merge_sources(target: dict, record: dict) -> None:
     )
     if record.get("hf_daily"):
         old = target.get("hf_daily", {})
-        target["hf_daily"] = {
-            **record["hf_daily"],
-            **old,
-            "dates": sorted(
-                set(old.get("dates", [])) | set(record["hf_daily"].get("dates", []))
-            ),
-        }
+        merged_hf = {**record["hf_daily"]}
+        for key, value in old.items():
+            if key == "dates":
+                continue
+            if value not in (None, "", [], {}) and key not in merged_hf:
+                merged_hf[key] = value
+        # Preserve authoritative original evidence hash and url when already recorded.
+        for pinned in ("url", "evidence_sha256"):
+            if old.get(pinned):
+                merged_hf[pinned] = old[pinned]
+        merged_hf["dates"] = sorted(
+            set(old.get("dates", [])) | set(record["hf_daily"].get("dates", []))
+        )
+        target["hf_daily"] = merged_hf
 
 
 def reopen_depth_candidate(entry: dict, record: dict) -> dict:
@@ -550,6 +558,8 @@ def merge_collected_candidates(
                 entry["abstract"] = record["abstract"]
         if record.get("published") and (not hf_only or not entry.get("published")):
             entry["published"] = record["published"]
+        if record.get("code_url") and not entry.get("code_url"):
+            entry["code_url"] = record["code_url"]
         merge_sources(entry, record)
         if record.get("display_id"):
             entry.setdefault("display_id", record["display_id"])

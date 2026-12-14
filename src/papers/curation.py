@@ -115,20 +115,23 @@ def apply_decisions(archive: dict, ledger: dict, decisions: list[dict], topics: 
         )
         if item["action"] == "accept" and not paper_id.startswith("hf-"):
             published_str = entry.get("published") or entry.get("updated") or reviewed[:10]
+            hf_repo = (entry.get("hf_daily") or {}).get("github_repo") if isinstance(entry.get("hf_daily"), dict) else None
+            code_url = entry.get("code_url") or hf_repo or None
             record = {
                 "id": paper_id,
                 "date": published_str[:10],
                 "title": " ".join(str(entry["title"]).split()),
                 "authors": " ".join(str(entry.get("authors") or "-").split()),
                 "paper_url": str(entry.get("paper_url") or f"https://arxiv.org/abs/{paper_id}"),
-                "code_url": None,
+                "code_url": code_url,
                 "topics": [item["topic"]],
             }
             if is_v2_archive and archive_papers is not None:
                 existing = archive_papers.get(paper_id)
                 if existing:
                     merged_topics = list(dict.fromkeys([*existing.get("topics", ()), item["topic"]]))
-                    archive_papers[paper_id] = {**existing, **record, "topics": merged_topics}
+                    merged_code = existing.get("code_url") or code_url
+                    archive_papers[paper_id] = {**existing, **record, "code_url": merged_code, "topics": merged_topics}
                 else:
                     archive_papers[paper_id] = record
             else:
