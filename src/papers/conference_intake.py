@@ -388,6 +388,18 @@ def conference_work_records(records, visible: set[str], state: dict, *, attempte
     return pending
 
 
+def prepare_conference_evidence(record: dict, *, fetch_remote: bool = True) -> dict:
+    """Acquire bounded conference evidence, preferring alphaXiv/HF when an arXiv ID is present."""
+    from papers.external_sources import acquire_unified_evidence
+
+    return acquire_unified_evidence(
+        record['id'],
+        record['title'],
+        conf_record=record,
+        fetch_remote=fetch_remote,
+    )
+
+
 def _evidence_source(paper, cache_root, evidence):
     """Public provenance excludes all private paths and raw model inputs."""
     from papers.conference_evidence import evidence_receipt

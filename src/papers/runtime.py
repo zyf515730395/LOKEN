@@ -172,7 +172,7 @@ def _verify_web_build():
         subprocess.run([node, '--check'], input=path.read_text(encoding='utf-8'), text=True, check=True)
 
 
-def publish(mode, *, expected_head, model=None):
+def publish(mode, *, expected_head, model=None, run_local_digests=False):
     digest_failed = False
     if git('branch', '--show-current', capture=True) != 'main' or git('rev-parse', 'HEAD', capture=True) != expected_head:
         raise RuntimeError('Another task changed the branch or committed during inference; preserve both results for review')
@@ -182,7 +182,7 @@ def publish(mode, *, expected_head, model=None):
     untracked = git('ls-files', '--others', '--exclude-standard', capture=True).splitlines()
     if any(not allowed_path(name) for name in names + staged + untracked):
         raise RuntimeError('unexpected public changes; preserve worktree for review')
-    if mode == 'daily arxiv':
+    if run_local_digests and mode == 'daily arxiv':
         from papers.digest_writer import generate_recent
         report = generate_recent(model=model)
         digest_failed = bool(report['failures'])
@@ -396,10 +396,81 @@ def _execute_daily_pass(args, model, common, expected_head):
     return 3 if partial else 0
 
 
+def execute_unified_daily(args, expected_head):
+    """Zero-GPU daily pipeline: deterministic digest sync, external-evidence batch prep, or unified apply & publish."""
+    from papers.candidate_ledger import atomic_write_json
+    from papers.digest_writer import sync_recent_digests_deterministic
+    from papers.scheduler import periods
+    from papers.unified_daily import apply_results, prepare_batches
+
+    period = periods(datetime.now(ZONE))['daily']
+    apply_paths = [Path(p) for p in (args.apply or ())]
+    editorial_path = Path(args.editorial) if args.editorial else None
+
+    if apply_paths or editorial_path is not None:
+        applied = apply_results(
+            apply_paths,
+            editorial_path=editorial_path,
+            days=args.days,
+        )
+        publish('daily unified', expected_head=expected_head, run_local_digests=False)
+        head = git('rev-parse', 'HEAD', capture=True)
+        state = {
+            'started_at': datetime.now(ZONE).isoformat(),
+            'completed_at': datetime.now(ZONE).isoformat(),
+            'phase': 'complete',
+            'mode': 'unified_apply',
+            'arxiv_period': period,
+            'arxiv_sha': head,
+            'applied': applied,
+        }
+        atomic_write_json(DAILY_STATE, state)
+        print(json.dumps({'mode': 'unified_apply', 'period': period, 'head': head, 'applied': applied}, ensure_ascii=False), flush=True)
+        return 0
+
+    sync_report = sync_recent_digests_deterministic(days=args.days)
+    if sync_report['written_files']:
+        publish('daily digests', expected_head=expected_head, run_local_digests=False)
+        expected_head = git('rev-parse', 'HEAD', capture=True)
+
+    manifest = prepare_batches(
+        limit=args.limit,
+        include_conferences=args.include_conferences,
+        fetch_remote=not args.no_fetch,
+        days=args.days,
+    )
+    state = {
+        'started_at': datetime.now(ZONE).isoformat(),
+        'completed_at': datetime.now(ZONE).isoformat(),
+        'phase': 'complete' if not manifest['action_needed'] else 'prepared',
+        'mode': 'unified_prepare',
+        'arxiv_period': period,
+        'arxiv_sha': expected_head,
+        'manifest_path': str(Path(manifest['run_dir']) / 'manifest.json'),
+        'action_needed': manifest['action_needed'],
+    }
+    atomic_write_json(DAILY_STATE, state)
+    print(json.dumps({
+        'mode': 'unified_prepare',
+        'period': period,
+        'head': expected_head,
+        'digest_sync': sync_report,
+        'total_items': manifest['total_items'],
+        'counts_by_mode': manifest['counts_by_mode'],
+        'counts_by_source': manifest['counts_by_source'],
+        'batch_files': manifest['batch_files'],
+        'digest_packet': manifest['digest_packet'],
+        'action_needed': manifest['action_needed'],
+    }, ensure_ascii=False), flush=True)
+    return 0
+
+
 def execute(mode, args):
     del mode
     clean_pull()
     expected_head = git('rev-parse', 'origin/main', capture=True)
+    if not getattr(args, 'legacy_local_model', False):
+        return execute_unified_daily(args, expected_head)
     with model_service(args.service) as model:
         common = ['--model', model, '--workers', str(args.workers), '--timeout', str(args.timeout)]
         return execute_daily(args, model, common, expected_head)
@@ -412,12 +483,28 @@ def main(argv=None):
     parser.add_argument('--workers', type=int, default=DEFAULT_MODEL_WORKERS)
     parser.add_argument('--timeout', type=float, default=DEFAULT_MODEL_TIMEOUT_SECONDS)
     parser.add_argument('--limit', type=int, default=None, help='optional bounded daily attempt limit; default all')
+    parser.add_argument('--days', type=int, default=8, help='digest sync window in days')
+    parser.add_argument('--apply', action='append', default=[], help='apply unified single-pass result JSON file(s) and publish')
+    parser.add_argument('--editorial', default=None, help='apply digest editorial/weekly packet JSON and publish')
+    parser.add_argument('--include-conferences', action='store_true', help='include actionable conference items in unified prepare')
+    parser.add_argument('--no-fetch', action='store_true', help='prepare from local caches only without remote HTTP calls')
+    parser.add_argument('--legacy-local-model', action='store_true', help='opt-in legacy local SGLang/vLLM GPU loop')
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args(argv)
     if (not 1 <= args.workers <= MAX_MODEL_WORKERS or (args.limit is not None and args.limit < 1) or args.timeout <= 0
-            or args.service not in ALLOWED_SERVICES):
-        parser.error(f'workers 1-{MAX_MODEL_WORKERS}, positive limit/timeout and configured model service required')
+            or args.service not in ALLOWED_SERVICES or not 1 <= args.days <= 30):
+        parser.error(f'workers 1-{MAX_MODEL_WORKERS}, positive limit/timeout, days 1-30 and configured model service required')
     if args.dry_run:
+        if not args.legacy_local_model:
+            print(json.dumps({
+                'mode': args.mode,
+                'engine': 'zero-gpu-unified',
+                'limit': args.limit,
+                'days': args.days,
+                'include_conferences': args.include_conferences,
+                'public_paths': PUBLIC,
+            }))
+            return 0
         expected_model = os.environ.get('TOGOS_WSL_LLM_MODEL') or expected_model_for_service(args.service)
         print(json.dumps({'mode': args.mode, 'service': args.service, 'model': expected_model,
                           'workers': args.workers, 'timeout': args.timeout,

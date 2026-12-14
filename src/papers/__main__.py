@@ -38,19 +38,26 @@ def build(out_dir=None):
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['collect', 'curate', 'build', 'export-web', 'status', 'daily'])
+    parser.add_argument('command', choices=['collect', 'curate', 'build', 'export-web', 'status', 'daily', 'prepare', 'apply', 'sync-digests'])
     parser.add_argument('--out', default='dist', help='output directory for export-web / build')
     parser.add_argument('--model', default=os.environ.get('TOGOS_WSL_LLM_MODEL', DEFAULT_MODEL))
     parser.add_argument('--base-url', default=os.environ.get('TOGOS_WSL_LLM_BASE_URL', 'http://127.0.0.1:8000/v1'))
     parser.add_argument('--timeout', type=float, default=DEFAULT_MODEL_TIMEOUT_SECONDS)
     parser.add_argument('--workers', type=int, default=DEFAULT_MODEL_WORKERS)
+    parser.add_argument('--days', type=int, default=8)
+    parser.add_argument('--batch-size', type=int, default=30)
+    parser.add_argument('--include-conferences', action='store_true')
+    parser.add_argument('--no-fetch', action='store_true')
+    parser.add_argument('--results', type=Path, action='append', default=[])
+    parser.add_argument('--editorial', type=Path, default=None)
+    parser.add_argument('--legacy-local-model', action='store_true')
     scope = parser.add_mutually_exclusive_group()
     scope.add_argument('--limit', type=int, default=100)
     scope.add_argument('--all', action='store_true', help='attempt every queued paper once')
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args(argv)
-    if args.limit < 1 or not 1 <= args.workers <= MAX_MODEL_WORKERS or args.timeout <= 0:
-        parser.error(f'limit/timeout must be positive; workers must be 1-{MAX_MODEL_WORKERS}')
+    if args.limit < 1 or not 1 <= args.workers <= MAX_MODEL_WORKERS or args.timeout <= 0 or not 1 <= args.days <= 30:
+        parser.error(f'limit/timeout must be positive; days 1-30; workers must be 1-{MAX_MODEL_WORKERS}')
     if args.all:
         args.limit = None
     if args.command == 'collect':
@@ -65,10 +72,49 @@ def main(argv=None):
             out_path = paths.ROOT / args.out if not os.path.isabs(args.out) else args.out
             print(json.dumps(export_web(out_path), ensure_ascii=False))
     elif args.command == 'status':
-        from papers.summaries.workflow import status_snapshot
-        from papers.curation import run
-        print(json.dumps({'curation': run(model=args.model, base_url=args.base_url, dry_run=True),
-                          'summaries': status_snapshot()}, ensure_ascii=False))
+        from papers.unified_daily import unified_status
+        print(json.dumps(unified_status(days=args.days), ensure_ascii=False, indent=2))
+    elif args.command == 'sync-digests':
+        from papers.digest_writer import sync_recent_digests_deterministic
+        if not args.dry_run:
+            print(json.dumps(sync_recent_digests_deterministic(days=args.days), ensure_ascii=False, indent=2))
+    elif args.command == 'prepare':
+        from papers.unified_daily import prepare_batches
+        if not args.dry_run:
+            print(json.dumps(prepare_batches(
+                limit=args.limit,
+                batch_size=args.batch_size,
+                include_conferences=args.include_conferences,
+                fetch_remote=not args.no_fetch,
+                days=args.days,
+            ), ensure_ascii=False, indent=2))
+    elif args.command == 'apply':
+        if not args.results and args.editorial is None:
+            parser.error('apply requires --results and/or --editorial')
+        from papers.unified_daily import apply_results
+        if not args.dry_run:
+            print(json.dumps(apply_results(
+                args.results,
+                editorial_path=args.editorial,
+                days=args.days,
+            ), ensure_ascii=False, indent=2))
+    elif args.command == 'daily' and not args.legacy_local_model:
+        from papers.digest_writer import sync_recent_digests_deterministic
+        from papers.unified_daily import prepare_batches
+        if args.dry_run:
+            print(json.dumps({'command': 'daily', 'engine': 'zero-gpu-unified', 'limit': args.limit, 'days': args.days}, ensure_ascii=False))
+            return 0
+        sync_res = sync_recent_digests_deterministic(days=args.days)
+        manifest = prepare_batches(
+            limit=args.limit,
+            batch_size=args.batch_size,
+            include_conferences=args.include_conferences,
+            fetch_remote=not args.no_fetch,
+            days=args.days,
+        )
+        print(json.dumps({'digest_sync': sync_res, 'manifest': manifest}, ensure_ascii=False, indent=2))
+        build()
+        return 0
     else:
         from papers.curation import run
         result = run(model=args.model, base_url=args.base_url, timeout=args.timeout, dry_run=args.dry_run)
