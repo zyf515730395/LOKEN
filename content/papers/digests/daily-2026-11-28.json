@@ -1483,5 +1483,121 @@
         "2512.18832"
       ]
     }
+  },
+  "editorial": {
+    "editorial_version": "editorial-v2",
+    "model": "alphaxiv-unified-v1",
+    "generated_at": "2026-12-14T20:51:38.749277+08:00",
+    "evidence_hash": "a807df7c01ce98cde8f7d4f03f4914cd411218417933a019733aac1cd25e6e5c",
+    "hero": {
+      "paper_id": "2411.07975",
+      "topic_slug": "image-gen-edit",
+      "kicker": "头条 · 统一多模态 · HF Daily",
+      "headline": "JanusFlow：整流流与大语言模型无缝融合统一理解生成",
+      "summary": "将整流流直接集成至大语言模型架构，配合独立视觉编码器与中间表征对齐策略消除多模态理解与生成间的任务干扰。"
+    },
+    "takeaways": [
+      "图像与视频基础模型集中推进流匹配直线化、单样本偏好对齐及分阶段一致性蒸馏，大幅削减采样与标注门槛。",
+      "流式视频与 MLLM 耦合走向显式潜在画布注入、双向/因果融合及音视频 MMDiT 统一多模态联合生成。",
+      "三维几何与具身世界模型依托无姿态互联网视频先验与因果历史压缩，在长序列在线重建与少样本策略上双双提速。"
+    ],
+    "sections": [
+      {
+        "slug": "image-gen-edit",
+        "title": "Image Gen&Edit",
+        "items": [
+          {
+            "paper_id": "2407.02398",
+            "headline": "一致性流匹配：速度场自一致性构建分段直线采样轨迹",
+            "summary": "在速度场空间显式强制自一致性并结合多段优化，在保持高质量的同时避开高昂的最优传输匹配计算开销。"
+          },
+          {
+            "paper_id": "2404.16022",
+            "headline": "PuLID：闪电快速采样分支计算身份损失实现高保真定制",
+            "summary": "引入快速分支精确计算身份与对比对齐损失，在免微调高保真还原人脸身份的同时最小化对原模型行为的干扰。"
+          }
+        ]
+      },
+      {
+        "slug": "video-gen-edit",
+        "title": "Video Gen&Edit",
+        "items": [
+          {
+            "paper_id": "2512.11464",
+            "headline": "MetaCanvas：可学习潜画布令 MLLM 在时空空间逐块规划",
+            "summary": "打破 LLM 全局文本条件局限，通过轻量连接器让 MLLM 直接在扩散时空潜空间逐补丁注入细粒度控制信号。"
+          },
+          {
+            "paper_id": "2510.27684",
+            "headline": "Phased DMD：分阶段分布匹配保留少步视频生成多样性",
+            "summary": "结合分阶段分布匹配与子区间分数匹配且无需干净样本，消除随机梯度截断导致的少步退化并压低显存占用。"
+          }
+        ]
+      },
+      {
+        "slug": "3d-gen-recon",
+        "title": "3D Gen&Recon",
+        "items": [
+          {
+            "paper_id": "2507.11539",
+            "headline": "StreamVGGT：因果注意力与历史记忆实现低延迟流式 3D",
+            "summary": "以时间因果注意力、隐式历史令牌记忆与教师蒸馏改造前馈几何网络，摆脱离线全局计算实现低延迟流式重建。"
+          },
+          {
+            "paper_id": "2412.06699",
+            "headline": "See3D：借像素视觉条件从海量无姿态互联网视频学 3D 先验",
+            "summary": "构建 WebVi3D 数据集并设计无姿态像素空间条件机制，绕开稀缺相机标注直接从开放视频学习通用三维生成。"
+          }
+        ]
+      },
+      {
+        "slug": "world-model",
+        "title": "World Model",
+        "items": [
+          {
+            "paper_id": "2505.09723",
+            "headline": "EVAC：多级动作注入与空间交叉注意力驱动策略仿真评估",
+            "summary": "精准建模智能体动作对环境的真实动力学响应，以高保真预测未来视觉观测支撑具身策略的低成本离线评测。"
+          },
+          {
+            "paper_id": "2511.20633",
+            "headline": "Prophet：少样本适应世界模型配合 FA-GRPO 强化 VLA 策略",
+            "summary": "利用具少样本迁移能力的动作条件世界模型生成轨迹，结合 FA-GRPO 抑制模仿学习在长时程中的分布偏移崩溃。"
+          }
+        ]
+      }
+    ],
+    "briefs": [
+      {
+        "paper_id": "2404.04465",
+        "topic_slug": "image-gen-edit",
+        "tag": "单样本二元对齐",
+        "headline": "Diffusion-KTO 利用单样本二元反馈对齐扩散模型且免全轨迹反传"
+      },
+      {
+        "paper_id": "2406.06525",
+        "topic_slug": "image-gen-edit",
+        "tag": "自回归视觉生成",
+        "headline": "高利用率分词器配合纯语言 Llama 架构及 vLLM 推理超越扩散基线"
+      },
+      {
+        "paper_id": "2405.11473",
+        "topic_slug": "video-gen-edit",
+        "tag": "无限长视频生成",
+        "headline": "FIFO-Diffusion 对角去噪免训练扩展预训练视频模型至任意长度"
+      },
+      {
+        "paper_id": "2512.01540",
+        "topic_slug": "3d-gen-recon",
+        "tag": "线性流式 VGGT",
+        "headline": "FlashVGGT 空间重采样压缩描述符实现低峰值显存长序列在线重建"
+      },
+      {
+        "paper_id": "2512.06628",
+        "topic_slug": "world-model",
+        "tag": "物理前瞻奖励",
+        "headline": "认知分层世界模型结合物理前瞻一致性奖励稳定长程操作视频"
+      }
+    ]
   }
 }

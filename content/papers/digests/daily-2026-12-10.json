@@ -4173,5 +4173,138 @@
         "2612.14707"
       ]
     }
+  },
+  "editorial": {
+    "editorial_version": "editorial-v2",
+    "model": "alphaxiv-unified-v1",
+    "generated_at": "2026-12-14T20:51:38.749277+08:00",
+    "evidence_hash": "bd58b71cef516eb0ac30eff3c937a00a96cdc7738f34e8750d76b005d87f0a2b",
+    "hero": {
+      "paper_id": "2612.06732",
+      "topic_slug": "image-gen-edit",
+      "kicker": "头条 · 统一多模态 · HF Daily",
+      "headline": "统一连续扩散框架：单一模型连续流匹配联合建模图文",
+      "summary": "以连续扩散在单一骨干内同步建模文本流匹配与视觉潜空间去噪，缓解跨模态梯度竞争并展现长文本并行全局规划优势。"
+    },
+    "takeaways": [
+      "统一多模态与局部编辑走向全连续流匹配、单次前向编辑词元定位与进化块级循环调度加速。",
+      "视频与世界模型在头级记忆筛选、视觉程序控制及单次前向动作特征回归上多点突破，兼顾长程与低延迟。",
+      "3D 原生多模态统一表征与层次物理依赖重建，配合无梯度代理逆光与单次 4K 超分显著拓宽下游可用性。"
+    ],
+    "sections": [
+      {
+        "slug": "image-gen-edit",
+        "title": "Image Gen&Edit",
+        "items": [
+          {
+            "paper_id": "2612.11698",
+            "headline": "Revelio：单次定位待编辑词元实现局部稀疏去噪",
+            "summary": "先预测编辑图定位修改区域再仅对目标词元去噪、其余直接复制，精确保留背景且计算量与编辑面积成正比。"
+          },
+          {
+            "paper_id": "2612.09015",
+            "headline": "JELLO：拉马克进化搜索 DiT 块级循环调度实现低耗对齐",
+            "summary": "联合搜索去噪步中各块的循环次数与适配器权重，在帕累托最优计算分配下以更低开销完成奖励对齐。"
+          }
+        ]
+      },
+      {
+        "slug": "video-gen-edit",
+        "title": "Video Gen&Edit",
+        "items": [
+          {
+            "paper_id": "2612.13205",
+            "headline": "JanusWorld：单模型内生记忆读写维持长视频一致性",
+            "summary": "在同一预训练视频扩散骨干内联合学习紧凑记忆编码与条件生成，摆脱独立编码器对齐难题与长程遗忘。"
+          },
+          {
+            "paper_id": "2612.13678",
+            "headline": "视觉程序控制视频生成：DSL 统一编译多实体 4D 运动",
+            "summary": "通过领域特定语言将多实体轨迹、旋转、相机与物理事件编译为单一控制视频，实现显式可编辑运动规约。"
+          }
+        ]
+      },
+      {
+        "slug": "3d-gen-recon",
+        "title": "3D Gen&Recon",
+        "items": [
+          {
+            "paper_id": "2612.09231",
+            "headline": "原生 3D 多模态统一空间：20 种 1D/2D/3D 模态共享词表",
+            "summary": "设计七种 3D 离散化策略将网格、NeRF 与 3DGS 映射至共享离散词表，实现跨维度任意到任意联合生成。"
+          },
+          {
+            "paper_id": "2612.11034",
+            "headline": "VibeShaping：层次物理依赖与可微沉降化解单图重建冲突",
+            "summary": "由因果场景锚定确定顺序放置依赖并在可微模拟器中沉降网格，在视觉对齐与物理防穿透稳定性间取得平衡。"
+          }
+        ]
+      },
+      {
+        "slug": "world-model",
+        "title": "World Model",
+        "items": [
+          {
+            "paper_id": "2612.07966",
+            "headline": "FAR：冻结视觉编码器单步回归动作挑战复杂世界模型",
+            "summary": "仅用多层冻结视觉特征与 L1 损失单次前向回归下一动作块，在熟悉任务上成功率持平主流 WAM 且提速约 5 倍。"
+          }
+        ]
+      },
+      {
+        "slug": "relighting",
+        "title": "Relighting",
+        "items": [
+          {
+            "paper_id": "2612.12511",
+            "headline": "AutoLight：构建可微代理在生产渲染器中反演光源配置",
+            "summary": "以多方向采样基础光照建立可微代理，在无梯度生产渲染器中交替精化与插入光源，从单图自动还原场景光照。"
+          }
+        ]
+      },
+      {
+        "slug": "super-resolution",
+        "title": "Super Resolution",
+        "items": [
+          {
+            "paper_id": "2612.12848",
+            "headline": "零空间引导流匹配：动态令牌粒度实现少步高保真超分",
+            "summary": "以零空间约束保持结构一致并按重建增益自适应分配粒度，解耦分布匹配与语义蒸馏获得清晰少步纹理。"
+          }
+        ]
+      }
+    ],
+    "briefs": [
+      {
+        "paper_id": "2612.12225",
+        "topic_slug": "image-gen-edit",
+        "tag": "端侧混合 DiT",
+        "headline": "0.39B 参数混合 DiT 骨干实现端侧文生图与单多图统一编辑"
+      },
+      {
+        "paper_id": "2612.10066",
+        "topic_slug": "video-gen-edit",
+        "tag": "多主体动作解耦",
+        "headline": "MoTIF 分离身份、轨迹与姿态实现空间不对齐视频运动迁移"
+      },
+      {
+        "paper_id": "2612.15486",
+        "topic_slug": "3d-gen-recon",
+        "tag": "高分辨率 3D/4D",
+        "headline": "Crossbow 门控注入 2D 基础视觉特征恢复 3D 重建细薄结构"
+      },
+      {
+        "paper_id": "2612.11702",
+        "topic_slug": "world-model",
+        "tag": "重访记忆基准",
+        "headline": "WorldRender 构建 461 场景重访数据集并设计遮挡感知几何记忆"
+      },
+      {
+        "paper_id": "2612.12336",
+        "topic_slug": "super-resolution",
+        "tag": "选择性纠错",
+        "headline": "诊断条件化残差修订逐词元预测修正强度，抑制超分局部幻觉"
+      }
+    ]
   }
 }

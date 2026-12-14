@@ -2363,5 +2363,138 @@
         "2612.04102"
       ]
     }
+  },
+  "editorial": {
+    "editorial_version": "editorial-v2",
+    "model": "alphaxiv-unified-v1",
+    "generated_at": "2026-12-14T20:51:38.749277+08:00",
+    "evidence_hash": "8d33cc08489d67c93a38973661b4e6fb71b50b5a33b63be6a8489381337df675",
+    "hero": {
+      "paper_id": "2612.03216",
+      "topic_slug": "image-gen-edit",
+      "kicker": "头条 · 统一多模态 · HF Daily",
+      "headline": "Beers：保留原生视觉编码器的像素空间 VLM 图像生成",
+      "summary": "通过维度瓶颈抑制残差捷径并恢复门控调制，在保留预训练 VLM 原生视觉编码器与语言骨干前提下实现像素空间去噪生成。"
+    },
+    "takeaways": [
+      "统一多模态与序列加速齐头并进，Beers 桥接原生 VLM 与像素去噪，希尔伯特分区将自回归峰值缓存压至对数级。",
+      "视频与世界模型强调因果训练、物理可验证测量及 3D 可见性表面检索，摆脱耗时双向预训练并稳固重访记忆。",
+      "高分辨率 3D 与重光照向秒级前馈、事件几何解耦及统一球面光照表示演进，显著降低 4K 渲染与多任务光照成本。"
+    ],
+    "sections": [
+      {
+        "slug": "image-gen-edit",
+        "title": "Image Gen&Edit",
+        "items": [
+          {
+            "paper_id": "2612.03308",
+            "headline": "希尔伯特顺序自回归：递归分区将视觉峰值缓存降至对数级",
+            "summary": "利用希尔伯特曲线最优空间局部性与四叉递归分区关联缓存条目，将自回归图像生成峰值缓存开销降至 O(log n)。"
+          },
+          {
+            "paper_id": "2612.03900",
+            "headline": "DiffusionPOND：免教师在线强化学习直接微调少步模型",
+            "summary": "通过对奖励排序样本构建正负分布并执行分布匹配，无需教师模型或奖励梯度即可直接强化少步扩散生成器。"
+          }
+        ]
+      },
+      {
+        "slug": "video-gen-edit",
+        "title": "Video Gen&Edit",
+        "items": [
+          {
+            "paper_id": "2612.04334",
+            "headline": "原生因果视频生成：梯度解耦实现免双向预训练少步合成",
+            "summary": "结合梯度解耦教师强制预训练、Muon 优化器与独立缓存写入器，跳过昂贵双向预训练直接训成少步因果模型。"
+          },
+          {
+            "paper_id": "2612.03471",
+            "headline": "PhysVideo：模拟-渲染-测量闭环以物理量替代主观裁判",
+            "summary": "将生成视频与自身物理模拟结果做可验证物理量比对，替代不稳定的 VLM 视觉判断以筛选并训练视频规划器。"
+          }
+        ]
+      },
+      {
+        "slug": "3d-gen-recon",
+        "title": "3D Gen&Recon",
+        "items": [
+          {
+            "paper_id": "2612.01299",
+            "headline": "视锥体体素高分 3DGS：两秒前馈重建支持 4K 新视角渲染",
+            "summary": "结合视锥体体素与误差引导稀疏细化，从不足十张输入图像在约两秒内重建 3D 高斯场景并支持 4K 分辨率渲染。"
+          },
+          {
+            "paper_id": "2612.03691",
+            "headline": "纯事件几何世界模型：几何引导融合单步预测未来 3D",
+            "summary": "解耦事件流中的场景结构与运动特征并在目标时间步单步直出未来几何，破解高速与低光下 RGB 模糊失效难题。"
+          }
+        ]
+      },
+      {
+        "slug": "world-model",
+        "title": "World Model",
+        "items": [
+          {
+            "paper_id": "2612.02942",
+            "headline": "3D 可见性引导记忆：遮挡感知表面检索消除重访外观失忆",
+            "summary": "结合代理引擎验证几何与表面可见性门控检索历史键值，赋予两步实时因果世界模型在遮挡重访下的外观持久性。"
+          }
+        ]
+      },
+      {
+        "slug": "relighting",
+        "title": "Relighting",
+        "items": [
+          {
+            "paper_id": "2612.02776",
+            "headline": "统一球面光照系统：参数化 ASG 打通估计、理解与重光照",
+            "summary": "在共享球面坐标系下以各向异性球面高斯统一编码可见与不可见光源，集成光照理解、HDR 估计与重光照编辑。"
+          }
+        ]
+      },
+      {
+        "slug": "super-resolution",
+        "title": "Super Resolution",
+        "items": [
+          {
+            "paper_id": "2612.01466",
+            "headline": "ScaleSR：单次前向无分块恢复整幅 4K 图像消弭拼接缝隙",
+            "summary": "对齐尺度敏感操作与训练分辨率并结合重叠视图对训练策略，实现整幅 4K 图像单次前向无分块连续超分。"
+          }
+        ]
+      }
+    ],
+    "briefs": [
+      {
+        "paper_id": "2612.01730",
+        "topic_slug": "image-gen-edit",
+        "tag": "具身多视角编辑",
+        "headline": "并行自回归编辑框架联合状态生成与 GRPO 实现多视角场景编辑"
+      },
+      {
+        "paper_id": "2612.04174",
+        "topic_slug": "video-gen-edit",
+        "tag": "编解码器记忆",
+        "headline": "CodecMem 将运动补偿编解码元作为自适应记忆节省 18 倍计算"
+      },
+      {
+        "paper_id": "2612.03790",
+        "topic_slug": "3d-gen-recon",
+        "tag": "子块像素注意力",
+        "headline": "PVGT 复用注意力头为子块通道，不增全局词元提升位姿深度精度"
+      },
+      {
+        "paper_id": "2612.00270",
+        "topic_slug": "world-model",
+        "tag": "因果可信审计",
+        "headline": "WM-TRUST 基准区分世界模型角色并揭示预测与因果充分性差距"
+      },
+      {
+        "paper_id": "2612.00983",
+        "topic_slug": "super-resolution",
+        "tag": "一步 x 预测",
+        "headline": "XSR 渐进转为直接预测干净潜变量，显著抑制少步超分幻觉内容"
+      }
+    ]
   }
 }
