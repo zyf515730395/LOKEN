@@ -4,13 +4,13 @@
 
 - LOKEN 是静态知识站。「学习一个」发布论文索引、会议时间线与看板、日报、周报和模型范式。「身经百战」发布模型系列及技术精读。生产分支为 `main`。[GitHub 仓库](https://github.com/zyf515730395/LOKEN) · [线上站点](https://zyf515730395.github.io/LOKEN/)
 - 按任务完整读取 `src/papers/AGENTS.md`、`src/milestones/AGENTS.md` 或 `content/papers/AGENTS.md`。期刊规则见 `content/papers/digests/AGENTS.md`，摘要与标注规则在 `src/papers/` 对应子目录。`ops/RUNBOOK.md` 提供主机上的启动命令、环境路径和故障恢复步骤。任务是否到期、持锁或发布，以当前 CLI、实际进程、回执和远端证据为准。
-- 业务处理、主检出写入和发布串行交给 `automation-3` 或已有明确授权的接手者。接手前检查 `git status --short --branch`、待发布事务（`build/paper-summaries/pending-runtime-push.json`）与当前调度状态。
+- 业务处理、主检出写入和发布串行交给「LOKEN 每日论文更新与总结」或已有明确授权的接手者。接手前检查 `git status --short --branch`、待发布事务（`build/paper-summaries/pending-runtime-push.json`）与当前调度状态。
 
 ## 公开边界与协作约定
 
 - 本仓仅公开学习一个与身经百战：论文、会议、模型精读与范式。文章、旅行、美股的源文件、工具、页面、索引及任务已迁出，不得重新生成或导入。
 - 私有主题历史已于2026-11-17定向改写，一次性强推例外已结束，后续遵守普通推送规则。旧检出不得通过合并或推送重新引入清理前历史；需要的公开改动须迁移到新 main。主检出的本机备份、commit-map 与验收记录见忽略的 `build/reports/history-cleanup-20261117/result.md`。
-- `automation-3` 仅负责 `daily`、`models`、`conferences` 与日常维护。迁出主题的任务和回执由私有侧独立维护。
+- 「LOKEN 每日论文更新与总结」仅负责 `daily`、`models`、`conferences` 与日常维护。迁出主题的任务和回执由私有侧独立维护。
 - neat-freak 的收尾报告、清理预览和清理结果默认使用中文；代码、命令、路径及 Git commit message 保留英文。
 
 ## 目录与内容真源
@@ -43,7 +43,7 @@ python -m papers.conference_intake retry-status
 
 ## 例行调度与发布
 
-唯一启用的本地 Codex heartbeat 为 `automation-3`，唤醒时间为北京时间 08:00、10:00、12:00、16:00、18:00。实际唤醒以保存的自动化为准，业务到期以 `papers.scheduler` 为准。协调器按 `daily` → `models` → `conferences` 串行处理到期项，每任务每轮最多尝试一次，无到期任务时静默退出。
+唯一启用的本地 Codex heartbeat 为「LOKEN 每日论文更新与总结」，唤醒时间为北京时间 10:15、13:15、18:15、21:15。上午接续缺口和周一会议，午后处理到期模型，18:15 优先处理当日论文与期刊，21:15 核验发布并按冷却时间补未完成项。云端采集在途时等待其结束再同步，避免并发写入 main。实际唤醒以保存的自动化为准，业务到期以 `papers.scheduler` 为准。协调器按 `daily` → `models` → `conferences` 串行处理到期项，每任务每轮最多尝试一次，无到期任务时静默退出。
 
 | 任务 | 北京时间 | 工作入口与结果 |
 | --- | --- | --- |
