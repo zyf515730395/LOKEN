@@ -5,8 +5,9 @@ name: Run LOKEN Daily
 on:
   workflow_dispatch:
   schedule:
-    # Beijing 08:00, 12:00, 16:00; refresh at each slot for the 18:00 local pass.
-    - cron: "0 0,4,8 * * *"
+    # Beijing 09:15, 12:00, 16:00 (cron uses UTC).
+    - cron: "15 1 * * *"
+    - cron: "0 4,8 * * *"
 
 permissions:
   contents: write

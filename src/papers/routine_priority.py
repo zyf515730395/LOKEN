@@ -10,7 +10,9 @@ import re
 from papers import paths
 from papers.scheduler import JOBS, ZONE, periods
 
-CHECKPOINT_HOURS = (8, 10, 12, 16, 18)
+COLLECTION_TIMES = ((9, 15), (12, 0), (16, 0))
+# Reserve time before cloud collection, business deadlines and local wake-ups.
+CHECKPOINT_TIMES = COLLECTION_TIMES + ((10, 0), (10, 15), (13, 15), (18, 0), (18, 15), (20, 0))
 PUBLICATION_RESERVE_SECONDS = 600
 
 
@@ -40,8 +42,8 @@ def check(at=None, *, root=None, reserve_seconds=PUBLICATION_RESERVE_SECONDS):
         raise ValueError('Aware time and nonnegative publication reserve required')
     at = at.astimezone(ZONE)
     root = Path(root) if root is not None else paths.ROOT
-    checkpoints = [at.replace(hour=h, minute=0, second=0, microsecond=0)
-                   + timedelta(days=d) for d in (0, 1) for h in CHECKPOINT_HOURS]
+    checkpoints = [at.replace(hour=h, minute=m, second=0, microsecond=0)
+                   + timedelta(days=d) for d in (0, 1) for h, m in CHECKPOINT_TIMES]
     boundary = min(value for value in checkpoints if value > at)
     reasons = []
     if (boundary - at).total_seconds() <= reserve_seconds:
@@ -67,8 +69,8 @@ def check(at=None, *, root=None, reserve_seconds=PUBLICATION_RESERVE_SECONDS):
         missing = Path(error.filename).name if getattr(error, 'filename', None) else ''
         reasons.append(f'routine_evidence_unavailable:{type(error).__name__}:{missing}')
     try:
-        collection_slots = [at.replace(hour=h, minute=0, second=0, microsecond=0)
-                            - timedelta(days=d) for d in (0, 1) for h in (8, 12, 16)]
+        collection_slots = [at.replace(hour=h, minute=m, second=0, microsecond=0)
+                            - timedelta(days=d) for d in (0, 1) for h, m in COLLECTION_TIMES]
         collection_period = max(value for value in collection_slots if value <= at)
         receipt = _read(root/'build/reports/collection-receipt.json')
         evidence = (root/receipt['evidence_path']).resolve()
