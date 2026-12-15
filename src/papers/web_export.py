@@ -43,18 +43,15 @@ from papers.conference_library import (
 )
 from papers.conferences import Conference, load_conferences
 from papers.digest_analysis import (
-    load_analysis,
     load_period_document,
     render_topic,
     validate_analysis,
-    validate_daily_editorial,
     validate_weekly_editorial,
 )
 from papers.digests import (
-    DATE_NOTE,
     WEEKLY_NOTE,
     _first_collected,
-    digest_period_includes,
+    remove_retired_daily_outputs,
     load_digest_evidence,
     load_public_papers,
     retained_weekly_limit,
@@ -407,196 +404,6 @@ def _paper_lookup_entry(
     return entry
 
 
-def _build_daily_editorial(
-    *,
-    sections: list[dict[str, Any]],
-    analyses: dict[str, Any],
-    raw_editorial: Any,
-    topic_titles: dict[str, str],
-) -> tuple[dict[str, Any], list[dict[str, Any]]]:
-    all_by_id: dict[str, dict[str, Any]] = {}
-    all_order: list[str] = []
-    for sec in sections:
-        slug = sec["slug"]
-        title = sec["topic"]
-        for item in sec.get("items", ()):
-            pid = item["id"]
-            if pid not in all_by_id:
-                all_order.append(pid)
-                all_by_id[pid] = {
-                    **item,
-                    "topic_slugs": [slug],
-                    "topic_labels": [title],
-                    "source": "hf" if item.get("hf") else "arxiv",
-                }
-            else:
-                if slug not in all_by_id[pid]["topic_slugs"]:
-                    all_by_id[pid]["topic_slugs"].append(slug)
-                    all_by_id[pid]["topic_labels"].append(title)
-                if not all_by_id[pid].get("contribution") and item.get("contribution"):
-                    all_by_id[pid].update({
-                        k: item[k] for k in ("problem", "contribution", "text") if item.get(k)
-                    })
-
-    all_papers = [all_by_id[pid] for pid in all_order]
-
-    def attach_paper(pid: str, headline: str = "", summary: str = "", extra: dict[str, Any] | None = None) -> dict[str, Any]:
-        base = all_by_id.get(pid, {"id": pid, "display_id": pid, "title": pid, "url": ""})
-        res = dict(base)
-        if headline:
-            res["headline"] = headline
-        if summary:
-            res["summary"] = summary
-        if extra:
-            res.update(extra)
-        return res
-
-    if isinstance(raw_editorial, dict):
-        try:
-            validate_daily_editorial(raw_editorial, analyses)
-            hero_raw = raw_editorial.get("hero")
-            hero = (
-                attach_paper(
-                    hero_raw["paper_id"],
-                    hero_raw["headline"],
-                    hero_raw["summary"],
-                    {"kicker": hero_raw["kicker"], "topic_slug": hero_raw["topic_slug"]},
-                )
-                if isinstance(hero_raw, dict)
-                else None
-            )
-            ed_sections = [
-                {
-                    "slug": s["slug"],
-                    "title": s["title"],
-                    "items": [
-                        attach_paper(it["paper_id"], it["headline"], it["summary"], {"topic_slug": s["slug"]})
-                        for it in s["items"]
-                    ],
-                }
-                for s in raw_editorial.get("sections", [])
-            ]
-            briefs = [
-                attach_paper(
-                    b["paper_id"],
-                    b["headline"],
-                    "",
-                    {"topic_slug": b["topic_slug"], "tag": b["tag"]},
-                )
-                for b in raw_editorial.get("briefs", [])
-            ]
-            return {
-                "source": "model",
-                "model": raw_editorial.get("model"),
-                "hero": hero,
-                "takeaways": list(raw_editorial.get("takeaways", [])),
-                "sections": ed_sections,
-                "briefs": briefs,
-            }, all_papers
-        except (ValueError, TypeError, KeyError):
-            pass
-
-    # Deterministic concise fallback so every historical day is readable in AIHOT style.
-    if not all_papers:
-        return {
-            "source": "auto",
-            "hero": None,
-            "takeaways": [],
-            "sections": [],
-            "briefs": [],
-        }, []
-
-    ranked = sorted(
-        all_papers,
-        key=lambda p: (
-            1 if p.get("hf") else 0,
-            1 if p.get("contribution") else 0,
-            1 if p.get("has_summary") else 0,
-            p["id"],
-        ),
-        reverse=True,
-    )
-    hero_p = ranked[0]
-    hero_slug = hero_p["topic_slugs"][0]
-    hero_topic = topic_titles.get(hero_slug, hero_slug)
-    hero_kicker = f"头条 · {hero_topic}" + (" · HF Daily" if hero_p.get("hf") else "")
-    hero_summary = _shorten_text(hero_p.get("contribution") or hero_p.get("text") or hero_p["title"], 95)
-    hero = attach_paper(
-        hero_p["id"],
-        _shorten_text(hero_p["title"], 72),
-        hero_summary,
-        {"kicker": hero_kicker, "topic_slug": hero_slug},
-    )
-
-    used_ids = {hero_p["id"]}
-    curated_sections: list[dict[str, Any]] = []
-    curated_total = 0
-    for sec in sections:
-        if curated_total >= 8:
-            break
-        slug = sec["slug"]
-        pool = sorted(
-            (all_by_id[it["id"]] for it in sec.get("items", ()) if it["id"] not in used_ids),
-            key=lambda p: (
-                1 if p.get("hf") else 0,
-                1 if p.get("contribution") else 0,
-                1 if p.get("has_summary") else 0,
-                p["id"],
-            ),
-            reverse=True,
-        )
-        picked: list[dict[str, Any]] = []
-        cap = 2 if len(sections) <= 4 else (2 if curated_total < 6 else 1)
-        for p in pool:
-            if len(picked) >= cap or curated_total >= 8:
-                break
-            used_ids.add(p["id"])
-            curated_total += 1
-            picked.append(
-                attach_paper(
-                    p["id"],
-                    _shorten_text(p["title"], 72),
-                    _shorten_text(p.get("contribution") or p.get("text") or "暂无一句话要点。", 88),
-                    {"topic_slug": slug},
-                )
-            )
-        if picked:
-            curated_sections.append({"slug": slug, "title": sec["topic"], "items": picked})
-
-    briefs: list[dict[str, Any]] = []
-    for p in ranked:
-        if len(briefs) >= 5:
-            break
-        if p["id"] in used_ids:
-            continue
-        used_ids.add(p["id"])
-        slug = p["topic_slugs"][0]
-        short_topic = topic_titles.get(slug, slug).replace("生成与编辑", "").replace("生成与重建", "")
-        tag = f"{short_topic} · HF" if p.get("hf") else short_topic
-        snippet = p.get("contribution") or p["title"]
-        briefs.append(
-            attach_paper(
-                p["id"],
-                _shorten_text(f"{p['title'].split(':', 1)[0]}：{snippet}", 78),
-                "",
-                {"topic_slug": slug, "tag": tag},
-            )
-        )
-
-    takeaways = []
-    for sec in curated_sections[:3]:
-        first_item = sec["items"][0]
-        takeaways.append(_shorten_text(f"{sec['title']}：{first_item['summary']}", 74))
-
-    return {
-        "source": "auto",
-        "hero": hero,
-        "takeaways": takeaways,
-        "sections": curated_sections,
-        "briefs": briefs,
-    }, all_papers
-
-
 def _build_weekly_editorial(
     *,
     sections: list[dict[str, Any]],
@@ -751,189 +558,146 @@ def _export_digests(
     summary_buckets: dict[str, tuple[str, str]],
     analysis_root: Path,
     today: dt.date,
-    daily_limit: int = 30,
     weekly_limit: int = 12,
 ) -> None:
     weekly_limit = retained_weekly_limit(analysis_root, today, weekly_limit)
     public_rows_by_id = {row["id"]: row for row in rows}
     topic_titles = {slug: name for name, slug in topics}
-    kinds_spec = [
-        ("daily", daily_limit, [row for row in rows if row.get("recent_visible", True)]),
-        ("weekly", weekly_limit, rows),
-    ]
-    for kind, limit, kind_rows in kinds_spec:
-        filtered_rows = [row for row in kind_rows if digest_period_includes(kind, row["id"])]
-        step = 1 if kind == "daily" else 7
-        anchor = today if kind == "daily" else today - dt.timedelta(days=today.weekday())
-        index_entries: list[dict[str, Any]] = []
-        latest_payload: dict[str, Any] | None = None
+    kind = "weekly"
+    anchor = today - dt.timedelta(days=today.weekday())
+    index_entries: list[dict[str, Any]] = []
+    latest_payload: dict[str, Any] | None = None
 
-        for offset in range(limit):
-            start = anchor - dt.timedelta(days=offset * step)
-            end = start + dt.timedelta(days=step - 1)
-            selected = {
-                row["id"]: row
-                for row in filtered_rows
-                if start <= row["digest_date"] <= min(end, today)
+    for offset in range(weekly_limit):
+        start = anchor - dt.timedelta(days=offset * 7)
+        end = start + dt.timedelta(days=6)
+        selected = {
+            row["id"]: row
+            for row in rows
+            if start <= row["digest_date"] <= min(end, today)
+        }
+        period_doc = load_period_document(analysis_root, kind, start.isoformat()) if analysis_root.is_dir() else {"topics": {}, "editorial": None}
+        analyses = period_doc["topics"]
+        raw_editorial = period_doc.get("editorial")
+        sections: list[dict[str, Any]] = []
+        for topic_name, slug in topics:
+            members = sorted(
+                (row for row in selected.values() if topic_name in row["topics"]),
+                key=lambda row: (row["digest_date"], row["id"]),
+                reverse=True,
+            )
+            if not members:
+                continue
+            an = analyses.get(slug)
+            ids = [row["id"] for row in members]
+            valid = False
+            if an:
+                try:
+                    validate_analysis(
+                        an,
+                        ids,
+                        digest_evidence,
+                        titles={row["id"]: row["title"] for row in members},
+                        require_trends=True,
+                    )
+                    valid = True
+                except (ValueError, TypeError, KeyError):
+                    valid = False
+            rendered_html = render_topic(members, digest_evidence, an)
+            section_obj: dict[str, Any] = {
+                "id": slug,
+                "slug": slug,
+                "topic": topic_name,
+                "label": f"{topic_name} · {len(members)}",
+                "count": len(members),
+                "valid": valid,
+                "html": rendered_html,
             }
-            period_doc = load_period_document(analysis_root, kind, start.isoformat()) if analysis_root.is_dir() else {"topics": {}, "editorial": None}
-            analyses = period_doc["topics"]
-            raw_editorial = period_doc.get("editorial")
-            sections: list[dict[str, Any]] = []
-            for topic_name, slug in topics:
-                members = sorted(
-                    (row for row in selected.values() if topic_name in row["topics"]),
-                    key=lambda row: (row["digest_date"], row["id"]),
-                    reverse=True,
-                )
-                if not members:
-                    continue
-                an = analyses.get(slug)
-                ids = [row["id"] for row in members]
-                valid = False
-                if an:
-                    try:
-                        validate_analysis(
-                            an,
-                            ids,
-                            digest_evidence,
-                            titles={row["id"]: row["title"] for row in members},
-                            require_trends=(kind == "weekly"),
-                        )
-                        valid = True
-                    except (ValueError, TypeError, KeyError):
-                        valid = False
-                rendered_html = render_topic(
-                    members,
-                    digest_evidence,
-                    an,
-                    include_papers=(kind == "daily"),
-                )
-                section_obj: dict[str, Any] = {
-                    "id": slug,
-                    "slug": slug,
-                    "topic": topic_name,
-                    "label": f"{topic_name} · {len(members)}",
-                    "count": len(members),
-                    "valid": valid,
-                    "html": rendered_html,
-                }
-                if kind == "daily":
-                    contributions = an.get("contributions", {}) if valid and isinstance(an, dict) else {}
-                    skipped = an.get("skipped_papers", {}) if valid and isinstance(an, dict) else {}
-                    items_out = []
-                    for member in members:
-                        pid = member["id"]
-                        c = contributions.get(pid) if isinstance(contributions, dict) else None
-                        base_item = _paper_lookup_entry(pid, member=member, summary_buckets=summary_buckets, contrib=c)
-                        base_item.update({
-                            "date_basis": member["date_basis"],
-                            "digest_date": member["digest_date"].isoformat(),
-                            "published_at": str(member.get("published_at") or member["date"].isoformat()),
-                            "problem": c.get("problem", "") if isinstance(c, dict) else "",
-                            "contribution": c.get("contribution", "") if isinstance(c, dict) else "",
-                            "text": c.get("text", "") if isinstance(c, dict) else "",
-                            "skipped": skipped.get(pid) if isinstance(skipped, dict) else None,
-                        })
-                        items_out.append(base_item)
-                    section_obj["items"] = items_out
-                else:
-                    cited_ids: list[str] = []
-                    seen_cited: set[str] = set()
-                    trends_out = []
-                    if valid and isinstance(an, dict):
-                        for tr in an.get("trends", []):
-                            refs = list(tr.get("paper_ids", ()))
-                            for ref in refs:
-                                if ref not in seen_cited:
-                                    seen_cited.add(ref)
-                                    cited_ids.append(ref)
-                            trends_out.append({
-                                "claim": tr.get("claim", ""),
-                                "reasoning": tr.get("reasoning", ""),
-                                "limitations": tr.get("limitations", ""),
-                                "paper_ids": refs,
-                            })
-                    contributions = an.get("contributions", {}) if isinstance(an, dict) else {}
-                    cited_papers = {}
-                    for cid in cited_ids:
-                        row = next((m for m in members if m["id"] == cid), public_rows_by_id.get(cid))
-                        cited_papers[cid] = _paper_lookup_entry(
-                            cid,
-                            member=row,
-                            summary_buckets=summary_buckets,
-                            contrib=contributions.get(cid) if isinstance(contributions, dict) else None,
-                        )
-                    section_obj["trends"] = trends_out
-                    section_obj["skipped_trend"] = an.get("skipped_trend") if valid and isinstance(an, dict) else None
-                    section_obj["skipped_papers"] = an.get("skipped_papers") if valid and isinstance(an, dict) else None
-                    section_obj["cited_papers"] = cited_papers
-
-                sections.append(section_obj)
-
-            label = start.isoformat() if kind == "daily" else f"{start.isoformat()} — {end.isoformat()}"
-            summary_count = sum(pid in digest_evidence for pid in selected)
-            period_id = start.isoformat()
-            period_filename = f"{kind}-{period_id}.json"
-            metadata = {
-                "note": DATE_NOTE if kind == "daily" else WEEKLY_NOTE,
-                "empty_message": (
-                    "本日没有符合公开条件的新论文。" if kind == "daily" else "本周没有符合公开条件的新论文。"
-                ),
-            }
-            period_payload: dict[str, Any] = {
-                "id": period_id,
-                "date": period_id,
-                "title": f"{label} · {'日报' if kind == 'daily' else '周报'}",
-                "subtitle": f"{len(selected)} 篇公开论文 · {summary_count} 篇已有摘要"
-                + (" · 本周更新中" if kind == "weekly" and today < end else ""),
-                "sections": sections,
-                "metadata": metadata,
-            }
-            if kind == "daily":
-                editorial, all_papers = _build_daily_editorial(
-                    sections=sections,
-                    analyses=analyses,
-                    raw_editorial=raw_editorial,
-                    topic_titles=topic_titles,
-                )
-                period_payload["editorial"] = editorial
-                period_payload["all_papers"] = all_papers
-            else:
-                period_payload["editorial"] = _build_weekly_editorial(
-                    sections=sections,
-                    analyses=analyses,
-                    raw_editorial=raw_editorial,
-                    public_rows_by_id=public_rows_by_id,
+            cited_ids: list[str] = []
+            seen_cited: set[str] = set()
+            trends_out = []
+            if valid and isinstance(an, dict):
+                for tr in an.get("trends", []):
+                    refs = list(tr.get("paper_ids", ()))
+                    for ref in refs:
+                        if ref not in seen_cited:
+                            seen_cited.add(ref)
+                            cited_ids.append(ref)
+                    trends_out.append({
+                        "claim": tr.get("claim", ""),
+                        "reasoning": tr.get("reasoning", ""),
+                        "limitations": tr.get("limitations", ""),
+                        "paper_ids": refs,
+                    })
+            contributions = an.get("contributions", {}) if isinstance(an, dict) else {}
+            cited_papers = {}
+            for cid in cited_ids:
+                row = next((m for m in members if m["id"] == cid), public_rows_by_id.get(cid))
+                cited_papers[cid] = _paper_lookup_entry(
+                    cid,
+                    member=row,
                     summary_buckets=summary_buckets,
-                    topic_titles=topic_titles,
+                    contrib=contributions.get(cid) if isinstance(contributions, dict) else None,
                 )
+            section_obj["trends"] = trends_out
+            section_obj["skipped_trend"] = an.get("skipped_trend") if valid and isinstance(an, dict) else None
+            section_obj["skipped_papers"] = an.get("skipped_papers") if valid and isinstance(an, dict) else None
+            section_obj["cited_papers"] = cited_papers
 
-            _write_compact_json(out_dir / "reports/periods" / period_filename, period_payload)
-            if offset == 0:
-                latest_payload = period_payload
+            sections.append(section_obj)
 
-            index_entries.append({
-                "id": period_id,
-                "date": period_id,
-                "title": period_payload["title"],
-                "subtitle": period_payload["subtitle"],
-                "paper_count": len(selected),
-                "summary_count": summary_count,
-                "data_url": f"periods/{period_filename}",
-                "section_labels": [s["label"] for s in sections],
-                "metadata": metadata,
-            })
-
-        _write_compact_json(
-            out_dir / "data/digests" / f"{kind}-index.json",
-            {
-                "kind": kind,
-                "generated_on": today.isoformat(),
-                "periods": index_entries,
-                "latest": latest_payload,
-            },
+        label = f"{start.isoformat()} — {end.isoformat()}"
+        summary_count = sum(pid in digest_evidence for pid in selected)
+        period_id = start.isoformat()
+        period_filename = f"{kind}-{period_id}.json"
+        metadata = {
+            "note": WEEKLY_NOTE,
+            "empty_message": "本周没有符合公开条件的新论文。",
+        }
+        period_payload: dict[str, Any] = {
+            "id": period_id,
+            "date": period_id,
+            "title": f"{label} · 周报",
+            "subtitle": f"{len(selected)} 篇公开论文 · {summary_count} 篇已有摘要"
+            + (" · 本周更新中" if today < end else ""),
+            "sections": sections,
+            "metadata": metadata,
+        }
+        period_payload["editorial"] = _build_weekly_editorial(
+            sections=sections,
+            analyses=analyses,
+            raw_editorial=raw_editorial,
+            public_rows_by_id=public_rows_by_id,
+            summary_buckets=summary_buckets,
+            topic_titles=topic_titles,
         )
+
+        _write_compact_json(out_dir / "reports/periods" / period_filename, period_payload)
+        if offset == 0:
+            latest_payload = period_payload
+
+        index_entries.append({
+            "id": period_id,
+            "date": period_id,
+            "title": period_payload["title"],
+            "subtitle": period_payload["subtitle"],
+            "paper_count": len(selected),
+            "summary_count": summary_count,
+            "data_url": f"periods/{period_filename}",
+            "section_labels": [s["label"] for s in sections],
+            "metadata": metadata,
+        })
+
+    _write_compact_json(
+        out_dir / "data/digests" / f"{kind}-index.json",
+        {
+            "kind": kind,
+            "generated_on": today.isoformat(),
+            "periods": index_entries,
+            "latest": latest_payload,
+        },
+    )
+    remove_retired_daily_outputs(out_dir)
 
 
 def _export_milestones(

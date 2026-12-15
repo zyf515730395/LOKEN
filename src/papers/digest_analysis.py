@@ -1,4 +1,4 @@
-"""Validate source-bound editorial analyses and render compact contribution tables."""
+"""Validate source-bound analyses and render weekly paper trends."""
 from __future__ import annotations
 import hashlib
 import html
@@ -12,26 +12,6 @@ def evidence_hash(value: str) -> str:
 
 
 EDITORIAL_VERSION = 'editorial-v2'
-
-
-def daily_editorial_evidence_hash(topics: dict) -> str:
-    payload = {}
-    for slug in sorted(topics):
-        item = topics.get(slug)
-        if not isinstance(item, dict):
-            continue
-        contribs = item.get('contributions') or {}
-        if not isinstance(contribs, dict):
-            continue
-        payload[slug] = {
-            pid: {
-                'evidence_hash': contribs[pid].get('evidence_hash'),
-                'text': contribs[pid].get('text'),
-            }
-            for pid in sorted(contribs)
-            if isinstance(contribs.get(pid), dict)
-        }
-    return evidence_hash(json.dumps(payload, sort_keys=True, ensure_ascii=False))
 
 
 def weekly_editorial_evidence_hash(topics: dict) -> str:
@@ -114,42 +94,20 @@ def validate_analysis(item: dict, ids: list[str], summaries: dict[str, str], *, 
             raise ValueError('Trend references must have published evidence in this topic and period')
 
 
-def render_topic(members: list[dict], summaries: dict[str, str], analysis: dict | None, *, include_papers: bool = True) -> str:
+def render_topic(members: list[dict], summaries: dict[str, str], analysis: dict | None) -> str:
     ids = [row['id'] for row in members]
     valid = False
     if analysis:
         try:
             validate_analysis(analysis, ids, summaries, titles={row['id']:row['title'] for row in members},
-                              require_trends=not include_papers)
+                              require_trends=True)
             valid = True
         except (ValueError, TypeError, KeyError):
             pass
     contributions = analysis['contributions'] if valid else {}
-    rows = []
-    urls = {}
-    for row in members:
-        key = row['id']
-        url = str(row.get('paper_url', ''))
-        title = html.escape(row['title'])
-        if url.startswith(('https://', 'http://')):
-            urls[key] = url
-            title = f'<a href="{html.escape(url, quote=True)}" target="_blank" rel="noopener noreferrer">{title}</a>'
-        if not include_papers:
-            continue
-        sentence = contributions.get(key, {}).get('text')
-        if sentence is None:
-            sentence = '问题与贡献待本地模型生成。' if key in summaries else '摘要证据暂缺，不推断问题与贡献。'
-            if key in summaries:
-                from papers.digest_writer import contribution
-                try:
-                    sentence = '原摘要结论（逐篇问题与贡献待更新）：' + contribution(summaries[key])
-                except ValueError:
-                    pass
-        basis = '首次采集' if row['date_basis'] == 'first_collected' else '发表日期'
-        rows.append(f'<tr><td>{title}<small>{html.escape(str(row.get("display_id", key)))}</small><small class="digest-paper-date">{row["digest_date"].isoformat()} · {basis}</small></td><td>{html.escape(sentence)}</td></tr>')
-    result = ('<div class="digest-table-wrap" role="region" aria-label="论文问题与贡献表" tabindex="0"><table class="digest-table"><thead><tr><th scope="col">论文</th><th scope="col">一句话：问题与贡献</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div>') if include_papers else ''
-    if include_papers:
-        return result
+    urls = {row['id']: row['paper_url'] for row in members
+            if str(row.get('paper_url', '')).startswith(('https://', 'http://'))}
+    result = ''
     if not valid:
         return result + '<p class="periodical-note">本期分析待生成或证据已更新；不以论文标题推断技术趋势。</p>'
     skipped = analysis.get('skipped_papers', {})
@@ -165,6 +123,8 @@ def render_topic(members: list[dict], summaries: dict[str, str], analysis: dict 
 
 
 def load_period_document(root: Path, kind: str, period: str) -> dict:
+    if kind != 'weekly' or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', period):
+        raise ValueError('Expected a weekly paper digest and ISO date')
     path = root / f'{kind}-{period}.json'
     if not path.exists():
         return {'topics': {}, 'editorial': None}
@@ -185,89 +145,6 @@ def _require_len_str(value: object, *, min_len: int = 1, max_len: int, field: st
     if not min_len <= len(cleaned) <= max_len:
         raise ValueError(f'Editorial field {field} length out of bounds ({len(cleaned)})')
     return cleaned
-
-
-def validate_daily_editorial(editorial: dict, topics: dict) -> None:
-    if not isinstance(editorial, dict) or editorial.get('editorial_version') != EDITORIAL_VERSION:
-        raise ValueError('Invalid daily editorial version')
-    for req in ('model', 'generated_at'):
-        _require_len_str(editorial.get(req), max_len=120, field=req)
-    if editorial.get('evidence_hash') != daily_editorial_evidence_hash(topics):
-        raise ValueError('Daily editorial evidence hash mismatch')
-
-    valid_by_topic: dict[str, set[str]] = {}
-    for slug, obj in topics.items():
-        if isinstance(obj, dict) and isinstance(obj.get('contributions'), dict):
-            valid_by_topic[slug] = set(obj['contributions'].keys())
-        else:
-            valid_by_topic[slug] = set()
-    all_valid = set().union(*valid_by_topic.values()) if valid_by_topic else set()
-
-    if not all_valid:
-        if editorial.get('hero') is not None or editorial.get('takeaways') != [] or editorial.get('sections') != [] or editorial.get('briefs') != []:
-            raise ValueError('Empty daily digest must have empty editorial')
-        return
-
-    hero = editorial.get('hero')
-    if not isinstance(hero, dict):
-        raise ValueError('Daily editorial requires hero')
-    hero_id = _require_len_str(hero.get('paper_id'), max_len=64, field='hero.paper_id')
-    hero_topic = _require_len_str(hero.get('topic_slug'), max_len=64, field='hero.topic_slug')
-    if hero_topic not in valid_by_topic or hero_id not in valid_by_topic[hero_topic]:
-        raise ValueError('Daily editorial hero paper must belong to its declared topic')
-    _require_len_str(hero.get('kicker'), max_len=60, field='hero.kicker')
-    _require_len_str(hero.get('headline'), max_len=80, field='hero.headline')
-    _require_len_str(hero.get('summary'), max_len=140, field='hero.summary')
-
-    takeaways = editorial.get('takeaways')
-    if not isinstance(takeaways, list) or len(takeaways) > 3:
-        raise ValueError('Daily editorial takeaways must be 0..3 items')
-    for idx, line in enumerate(takeaways):
-        _require_len_str(line, max_len=100, field=f'takeaways[{idx}]')
-
-    sections = editorial.get('sections')
-    if not isinstance(sections, list):
-        raise ValueError('Daily editorial sections must be a list')
-    seen_ids = {hero_id}
-    curated_count = 0
-    seen_topics: set[str] = set()
-    for sec in sections:
-        if not isinstance(sec, dict):
-            raise ValueError('Daily editorial section must be an object')
-        slug = _require_len_str(sec.get('slug'), max_len=64, field='sections.slug')
-        if slug not in valid_by_topic or slug in seen_topics:
-            raise ValueError(f'Invalid or duplicate daily editorial topic: {slug}')
-        seen_topics.add(slug)
-        _require_len_str(sec.get('title'), max_len=60, field='sections.title')
-        items = sec.get('items')
-        if not isinstance(items, list) or not items:
-            raise ValueError('Daily editorial section items must be non-empty')
-        for item in items:
-            if not isinstance(item, dict):
-                raise ValueError('Daily editorial item must be an object')
-            pid = _require_len_str(item.get('paper_id'), max_len=64, field='items.paper_id')
-            if pid not in valid_by_topic[slug] or pid in seen_ids:
-                raise ValueError(f'Invalid or duplicate daily curated paper: {pid}')
-            seen_ids.add(pid)
-            _require_len_str(item.get('headline'), max_len=80, field='items.headline')
-            _require_len_str(item.get('summary'), max_len=140, field='items.summary')
-            curated_count += 1
-    if curated_count > 10:
-        raise ValueError('Daily editorial curated items exceed 10')
-
-    briefs = editorial.get('briefs')
-    if not isinstance(briefs, list) or len(briefs) > 6:
-        raise ValueError('Daily editorial briefs must be 0..6 items')
-    for b in briefs:
-        if not isinstance(b, dict):
-            raise ValueError('Daily editorial brief must be an object')
-        pid = _require_len_str(b.get('paper_id'), max_len=64, field='briefs.paper_id')
-        slug = _require_len_str(b.get('topic_slug'), max_len=64, field='briefs.topic_slug')
-        if slug not in valid_by_topic or pid not in valid_by_topic[slug] or pid in seen_ids:
-            raise ValueError(f'Invalid or duplicate daily brief paper: {pid}')
-        seen_ids.add(pid)
-        _require_len_str(b.get('tag'), max_len=30, field='briefs.tag')
-        _require_len_str(b.get('headline'), max_len=90, field='briefs.headline')
 
 
 def validate_weekly_editorial(editorial: dict, topics: dict) -> None:

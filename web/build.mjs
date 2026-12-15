@@ -11,7 +11,6 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const WEB_SRC = path.join(__dirname, 'src');
 const PERIODICALS = [
   { kind: 'ai-daily', label: 'AI 日报', description: 'AI HOT 日报要闻与当日热门事件，按日期回看。' },
-  { kind: 'daily', label: '论文日报', description: '按日期浏览各研究方向的公开论文与分析。' },
   { kind: 'weekly', label: '论文周报', description: '按自然周浏览各研究方向的论文趋势与分析。' },
 ];
 
@@ -107,7 +106,7 @@ function renderLayout({
 
   const scriptsHtml = [
     `<script src="${rootPrefix}assets/js/shell.js?v=6" defer></script>`,
-    `<script src="${rootPrefix}assets/js/cmdk.js?v=7" defer></script>`,
+    `<script src="${rootPrefix}assets/js/cmdk.js?v=8" defer></script>`,
     ...extraScripts.map(src => `<script src="${rootPrefix}${escapeHtml(src)}?v=8" defer></script>`),
   ].join('\n  ');
 

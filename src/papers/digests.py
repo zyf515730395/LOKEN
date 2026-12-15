@@ -27,9 +27,6 @@ from shared.periodicals import render_periodical_page
 from shared.rendering import atomic_write_text
 from papers.digest_analysis import load_analysis, render_topic
 
-DATE_NOTE = ('日报只收录独立纳入 arXiv 或 Hugging Face 论文归档的公开论文，不纳入会议论文库独有条目。'
-             '按北京时间首次采集日期归档；无首次采集记录的历史论文按发表日期归档，逐篇标明。'
-             '仅月份或年份已知的记录不分配到某一天。逐篇问题与贡献依据公开摘要生成；技术趋势仅在周报展示。未更新的历史条目保留原摘要结论并明确标记。')
 WEEKLY_NOTE = ('周一至周日的技术趋势回顾，基于本期全部公开论文综合分析，保留支撑引用，不逐篇罗列。'
                '按北京时间首次采集日期归档；缺少采集记录的历史论文使用已核验发表日期。结论仅适用于本期样本。')
 
@@ -210,19 +207,21 @@ def load_digest_evidence(output_root: Path, analysis_root: Path) -> dict[str, st
     return summaries
 
 
-def digest_period_includes(kind: str, paper_id: str) -> bool:
-    # The canonical ID preserves provenance after conference metadata enriches
-    # independently admitted arXiv/HF rows. Display IDs and URLs do not.
-    return kind != 'daily' or not paper_id.startswith('conf-')
+def remove_retired_daily_outputs(root: Path) -> None:
+    """Remove only generated paper dailies, including leftovers from incremental builds."""
+    (root / 'reports/daily.html').unlink(missing_ok=True)
+    (root / 'data/digests/daily-index.json').unlink(missing_ok=True)
+    for path in (root / 'reports/periods').glob('daily-????-??-??.json'):
+        if re.fullmatch(r'daily-\d{4}-\d{2}-\d{2}\.json', path.name):
+            path.unlink()
 
 
 def build_digest_periods(rows: list[dict], topics: list[tuple[str, str]], summaries: dict[str, str], *, kind: str, today: date, limit: int, analysis_root: Path | None = None) -> list[dict]:
-    """Build calendar days or Monday–Sunday weeks with exact, deduplicated counts."""
-    if kind not in {'daily','weekly'} or limit < 1:
-        raise ValueError('Expected daily/weekly and a positive period limit')
-    rows = [row for row in rows if digest_period_includes(kind, row['id'])]
-    step = 1 if kind == 'daily' else 7
-    anchor = today if kind == 'daily' else today - timedelta(days=today.weekday())
+    """Build Monday–Sunday weeks with exact, deduplicated counts."""
+    if kind != 'weekly' or limit < 1:
+        raise ValueError('Expected weekly digests and a positive period limit')
+    step = 7
+    anchor = today - timedelta(days=today.weekday())
     periods = []
     for offset in range(limit):
         start = anchor - timedelta(days=offset * step)
@@ -234,14 +233,14 @@ def build_digest_periods(rows: list[dict], topics: list[tuple[str, str]], summar
             members = sorted((row for row in selected.values() if topic in row['topics']), key=lambda row: (row['digest_date'], row['id']), reverse=True)
             if members:
                 sections.append({'id': slug, 'label': f'{topic} · {len(members)}',
-                                 'html': render_topic(members, summaries, analyses.get(slug), include_papers=kind == 'daily')})
-        label = start.isoformat() if kind == 'daily' else f'{start.isoformat()} — {end.isoformat()}'
+                                 'html': render_topic(members, summaries, analyses.get(slug))})
+        label = f'{start.isoformat()} — {end.isoformat()}'
         summary_count = sum(key in summaries for key in selected)
         periods.append({'id': start.isoformat(), 'date': start.isoformat(),
-                        'title': f'{label} · {"日报" if kind == "daily" else "周报"}',
-                        'subtitle': f'{len(selected)} 篇公开论文 · {summary_count} 篇已有摘要' + (' · 本周更新中' if kind == 'weekly' and today < end else ''),
-                        'sections': sections, 'metadata': {'note': DATE_NOTE if kind == 'daily' else WEEKLY_NOTE,
-                            'empty_message': '本日没有符合公开条件的新论文。' if kind == 'daily' else '本周没有符合公开条件的新论文。'}})
+                        'title': f'{label} · 周报',
+                        'subtitle': f'{len(selected)} 篇公开论文 · {summary_count} 篇已有摘要' + (' · 本周更新中' if today < end else ''),
+                        'sections': sections, 'metadata': {'note': WEEKLY_NOTE,
+                            'empty_message': '本周没有符合公开条件的新论文。'}})
     return periods
 
 
@@ -260,10 +259,10 @@ def retained_weekly_limit(analysis_root: Path, today: date, minimum: int) -> int
 
 
 def publish_paper_digests(config_path: str | Path = CONFIG, *, output_root: str | Path | None = None,
-                         generated_on: date | None = None, daily_limit: int = 30, weekly_limit: int = 12,
+                         generated_on: date | None = None, weekly_limit: int = 12,
                          archive_path: str | Path | None = None, candidate_path: str | Path | None = None,
-                         annotation_path: str | Path | None = None, kinds: tuple[str, ...] = ('daily', 'weekly')) -> list[Path]:
-    """Publish daily and weekly lazy JSON, retaining backfilled weekly history.
+                         annotation_path: str | Path | None = None) -> list[Path]:
+    """Publish weekly lazy JSON, retaining backfilled weekly history.
 
     No dated HTML copies are created. Only managed digest JSON outside the bounded
     windows is removed, so excluded/rejected records cannot survive in old assets.
@@ -282,31 +281,28 @@ def publish_paper_digests(config_path: str | Path = CONFIG, *, output_root: str 
     results: list[Path] = []
     retained: set[Path] = set()
     documents = {}
-    if not kinds or set(kinds) - {'daily', 'weekly'}:
-        raise ValueError('Expected daily and/or weekly kinds')
     weekly_limit = retained_weekly_limit(config_file.parent.parent / 'content/papers/digests', today, weekly_limit)
-    for kind, limit in [('daily', daily_limit), ('weekly', weekly_limit)]:
-        if kind not in kinds:
-            continue
-        periods = build_digest_periods([row for row in rows if row.get('recent_visible',True)] if kind == 'daily' else rows, topics, summaries, kind=kind, today=today, limit=limit,
-                                      analysis_root=config_file.parent.parent / 'content/papers/digests')
-        catalog = []
-        for index, period in enumerate(periods):
-            data_path = reports / 'periods' / f'{kind}-{period["id"]}.json'
-            documents[data_path] = json.dumps(period, ensure_ascii=False, separators=(',', ':')) + '\n'
-            retained.add(data_path)
-            # The newest article is server-rendered; historical articles load on demand.
-            catalog.append({**period, 'sections': period['sections'] if index == 0 else [],
-                            'metadata': {**period['metadata'], **({'data_url': f'periods/{data_path.name}'} if index else {})}})
-        destination = reports / f'{kind}.html'
-        documents[destination] = render_periodical_page(output_file=destination, output_root=root, active_section='learning',
-            title='论文日报' if kind == 'daily' else '论文周报', kind=kind, periods=catalog, active_subtopic=kind)
+    kind = 'weekly'
+    periods = build_digest_periods(rows, topics, summaries, kind=kind, today=today, limit=weekly_limit,
+                                   analysis_root=config_file.parent.parent / 'content/papers/digests')
+    catalog = []
+    for index, period in enumerate(periods):
+        data_path = reports / 'periods' / f'{kind}-{period["id"]}.json'
+        documents[data_path] = json.dumps(period, ensure_ascii=False, separators=(',', ':')) + '\n'
+        retained.add(data_path)
+        # The newest article is server-rendered; historical articles load on demand.
+        catalog.append({**period, 'sections': period['sections'] if index == 0 else [],
+                        'metadata': {**period['metadata'], **({'data_url': f'periods/{data_path.name}'} if index else {})}})
+    destination = reports / f'{kind}.html'
+    documents[destination] = render_periodical_page(output_file=destination, output_root=root, active_section='learning',
+        title='论文周报', kind=kind, periods=catalog, active_subtopic=kind)
     # Build all documents before replacing anything; malformed input preserves output.
     for destination, document in documents.items():
         atomic_write_text(destination, document)
         results.append(destination)
-    for path in (reports / 'periods').glob('*.json'):
-        if re.fullmatch(r'(daily|weekly)-\d{4}-\d{2}-\d{2}\.json', path.name) and path.name.split('-')[0] in kinds and path not in retained:
+    remove_retired_daily_outputs(root)
+    for path in (reports / 'periods').glob('weekly-*.json'):
+        if re.fullmatch(r'weekly-\d{4}-\d{2}-\d{2}\.json', path.name) and path not in retained:
             path.unlink()
     return results
 
@@ -317,7 +313,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--output-root', type=Path)
     args = parser.parse_args(argv)
     paths = publish_paper_digests(args.config, output_root=args.output_root)
-    print(json.dumps({'published_files': len(paths), 'daily_periods': 30, 'weekly_periods': sum(path.name.startswith('weekly-') for path in paths)}, ensure_ascii=False))
+    print(json.dumps({'published_files': len(paths), 'weekly_periods': sum(path.name.startswith('weekly-') for path in paths)}, ensure_ascii=False))
     return 0
 
 

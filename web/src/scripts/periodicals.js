@@ -8,7 +8,6 @@
   const ROOT = window.LokenRoot || '../';
   const kind = root.dataset.kind;
   const edition = {
-    daily: { label: '论文日报', render: renderDailyEditorial },
     weekly: { label: '论文周报', render: renderWeeklyEditorial },
     'ai-daily': { label: 'AI 日报', render: renderAiDaily },
   }[kind];
@@ -21,9 +20,6 @@
   let observer = null;
   let reqSeq = 0;
 
-  // Per-period UI state & flat paper list for drawer Prev/Next navigation.
-  let archiveOpen = false;
-  let archiveQuery = '';
   let fullTrendsOpen = false;
   let activePapersByKey = new Map();
   let navigableCurated = [];
@@ -116,156 +112,6 @@
       ${hot.length ? items(hot, true) : '<p class="ed-item-desc">本期未能取得 AI HOT 热榜。</p>'}
     </section></div>`;
     return { html, toc };
-  }
-
-  function renderDailyEditorial(period) {
-    const ed = period.editorial;
-    const allPapers = Array.isArray(period.all_papers) ? period.all_papers : [];
-    if (!ed || (!ed.hero && !(ed.sections || []).length)) {
-      return { html: '', toc: [] };
-    }
-
-    allPapers.forEach(p => registerPaper(p, false));
-    if (ed.hero) registerPaper(ed.hero, true);
-    (ed.sections || []).forEach(sec => (sec.items || []).forEach(it => registerPaper(it, true)));
-    (ed.briefs || []).forEach(b => registerPaper(b, true));
-
-    const hfCount = allPapers.filter(p => p.hf).length;
-    const curatedCount = (ed.sections || []).reduce((acc, s) => acc + (s.items || []).length, 0);
-    const briefsCount = (ed.briefs || []).length;
-    const readMins = Math.max(1, Math.min(4, Math.ceil((1 + curatedCount) / 3)));
-    const sourceBadge = ed.source === 'model' ? 'Qwen 精编' : '自动精选';
-
-    const toc = [];
-    let html = `<div class="ed-stream">`;
-    html += `
-      <div class="ed-meta-bar">
-        <span>${hfCount ? `${hfCount} 篇 🤗 · ` : ''}${ed.hero ? '1 条头条 + ' : ''}${curatedCount} 篇精选${briefsCount ? ` + ${briefsCount} 条快讯` : ''} · 约 ${readMins} 分钟读完</span>
-        <span class="ed-source-tag">${esc(sourceBadge)}</span>
-      </div>
-    `;
-
-    if (ed.hero) {
-      toc.push({ id: 'ed-hero', label: '今日头条' });
-      const heroKicker = String(ed.hero.kicker || '头条推荐').replace(/\s*·\s*HF Daily/gi, '');
-      const heroHasSummary = Boolean(ed.hero.has_summary || ed.hero.summary_bucket);
-      html += `
-        <section class="ed-hero" id="ed-hero">
-          <div class="ed-hero-kicker">${esc(heroKicker)}</div>
-          <div class="ed-hero-title-row">
-            <button type="button" class="ed-hero-title" data-open-paper="${esc(ed.hero.id)}">${esc(ed.hero.headline || ed.hero.title)}</button>${hfEmoji(ed.hero)}
-          </div>
-          <p class="ed-hero-summary">${esc(ed.hero.summary || ed.hero.text || '')}</p>
-          <div class="ed-hero-foot">
-            <span class="mono">${esc(ed.hero.display_id || ed.hero.id)}</span>
-            ${heroHasSummary
-              ? `<button type="button" class="ed-link-btn" data-open-paper="${esc(ed.hero.id)}">查看要点 →</button>`
-              : '<button type="button" class="ed-link-btn" disabled aria-disabled="true" title="要点暂未生成">查看要点 →</button>'}
-          </div>
-        </section>
-      `;
-    }
-
-    if (ed.takeaways && ed.takeaways.length) {
-      html += `
-        <section class="ed-takeaways">
-          <h2 class="ed-sub-head">今日看点</h2>
-          <ul class="ed-takeaway-list">
-            ${ed.takeaways.map((line, i) => `<li><span class="ed-takeaway-num">0${i + 1}</span><span>${esc(line)}</span></li>`).join('')}
-          </ul>
-        </section>
-      `;
-    }
-
-    (ed.sections || []).forEach(sec => {
-      const secId = `ed-sec-${sec.slug}`;
-      toc.push({ id: secId, label: `${sec.title} · ${sec.items.length}` });
-      html += `
-        <section class="ed-section periodical-section" id="${esc(secId)}">
-          <h2 class="ed-section-title">
-            <span>${esc(sec.title)}</span>
-            <span class="ed-section-count">${sec.items.length} 篇精选</span>
-          </h2>
-          ${sec.items.map((it, idx) => `
-            <article class="ed-item">
-              <div class="ed-item-meta">
-                <span>${idx + 1}.</span>
-                <span>${esc(it.display_id || it.id)}</span>
-              </div>
-              <div class="ed-item-title-row">
-                <button type="button" class="ed-item-title" data-open-paper="${esc(it.id)}">${esc(it.headline || it.title)}</button>${hfEmoji(it)}
-              </div>
-              <p class="ed-item-desc">${esc(it.summary || it.text || '')}</p>
-            </article>
-          `).join('')}
-        </section>
-      `;
-    });
-
-    if (ed.briefs && ed.briefs.length) {
-      toc.push({ id: 'ed-briefs', label: `快讯 · ${ed.briefs.length}` });
-      html += `
-        <section class="ed-section periodical-section" id="ed-briefs">
-          <h2 class="ed-section-title"><span>快讯</span><span class="ed-section-count">${ed.briefs.length} 条速览</span></h2>
-          <ul class="ed-briefs">
-            ${ed.briefs.map(b => {
-              const cleanTag = String(b.tag || '速览').replace(/\s*·\s*HF/gi, '');
-              return `
-                <li>
-                  <div class="ed-brief-main">
-                    <span class="ed-brief-tag">[${esc(cleanTag)}]</span>
-                    <button type="button" class="ed-brief-title" data-open-paper="${esc(b.id)}">${esc(b.headline || b.title)}</button>${hfEmoji(b)}
-                  </div>
-                  <span class="ed-brief-id">${esc(b.display_id || b.id)}</span>
-                </li>
-              `;
-            }).join('')}
-          </ul>
-        </section>
-      `;
-    }
-
-    if (allPapers.length) {
-      toc.push({ id: 'ed-archive', label: `完整归档 (${allPapers.length})` });
-      html += `
-        <footer class="ed-archive" id="ed-archive">
-          <button type="button" class="ed-archive-btn" id="ed-archive-toggle" aria-expanded="${String(archiveOpen)}">
-            <span>完整归档索引：查看当日全部 ${allPapers.length} 篇收录</span>
-            <span class="mono" id="ed-archive-caret">${archiveOpen ? '收起 ▴' : '展开 ▾'}</span>
-          </button>
-          <div class="ed-archive-panel" id="ed-archive-panel" ${archiveOpen ? '' : 'hidden'}>
-            <input type="search" class="ed-archive-search" id="ed-archive-q" placeholder="按标题、arXiv ID 或关键词筛选当日 ${allPapers.length} 篇…" value="${esc(archiveQuery)}" />
-            <div id="ed-archive-rows"></div>
-          </div>
-        </footer>
-      `;
-    }
-
-    html += `</div>`;
-    return { html, toc };
-  }
-
-  function renderArchiveRows() {
-    const container = document.getElementById('ed-archive-rows');
-    if (!container || !currentPeriod) return;
-    const allPapers = Array.isArray(currentPeriod.all_papers) ? currentPeriod.all_papers : [];
-    const q = archiveQuery.trim().toLowerCase();
-    const list = allPapers.filter(p => !q
-      || p.id.toLowerCase().includes(q)
-      || (p.display_id || '').toLowerCase().includes(q)
-      || (p.title || '').toLowerCase().includes(q)
-      || (p.text || '').toLowerCase().includes(q));
-    if (!list.length) {
-      container.innerHTML = '<p style="font-size:13px;color:var(--muted);padding:10px 4px;">没有匹配的论文记录。</p>';
-      return;
-    }
-    container.innerHTML = list.map(p => `
-      <div class="ed-archive-row" role="button" tabindex="0" data-open-paper="${esc(p.id)}">
-        <span class="ed-archive-id">${esc(p.display_id || p.id)}</span>
-        <span style="flex:1;min-width:0;">${esc(p.title)}${hfEmoji(p)}</span>
-        <span class="ed-archive-topic">${esc((p.topic_labels || []).join(' / '))}</span>
-      </div>
-    `).join('');
   }
 
   function renderWeeklyEditorial(period) {
@@ -431,8 +277,6 @@
 
   function renderPeriod(period) {
     currentPeriod = period;
-    archiveOpen = false;
-    archiveQuery = '';
     fullTrendsOpen = false;
     activePapersByKey = new Map();
     navigableCurated = [];
@@ -451,7 +295,6 @@
       tocEl.innerHTML = '<span style="font-size:12px;color:var(--muted-2);">暂无目录</span>';
     } else {
       article.innerHTML = rendered.html;
-      if (kind === 'daily') renderArchiveRows();
       tocEl.innerHTML = `<span class="mono" style="font-size:10.5px;color:var(--muted-2);padding:2px 8px;">本期版面</span>`
         + rendered.toc.map(t => `<a href="#${esc(t.id)}">${esc(t.label)}</a>`).join('');
     }
@@ -582,16 +425,6 @@
         openPaperById(paperBtn.dataset.openPaper);
         return;
       }
-      if (ev.target.closest('#ed-archive-toggle')) {
-        archiveOpen = !archiveOpen;
-        const panel = document.getElementById('ed-archive-panel');
-        const btn = document.getElementById('ed-archive-toggle');
-        const caret = document.getElementById('ed-archive-caret');
-        if (panel) panel.hidden = !archiveOpen;
-        if (btn) btn.setAttribute('aria-expanded', String(archiveOpen));
-        if (caret) caret.textContent = archiveOpen ? '收起 ▴' : '展开 ▾';
-        return;
-      }
       if (ev.target.closest('#ed-raw-trends-toggle')) {
         fullTrendsOpen = !fullTrendsOpen;
         const panel = document.getElementById('ed-raw-trends-panel');
@@ -600,21 +433,6 @@
         if (panel) panel.hidden = !fullTrendsOpen;
         if (btn) btn.setAttribute('aria-expanded', String(fullTrendsOpen));
         if (caret) caret.textContent = fullTrendsOpen ? '收起 ▴' : '展开 ▾';
-      }
-    });
-
-    articleEl.addEventListener('keydown', ev => {
-      if (ev.key !== 'Enter' && ev.key !== ' ') return;
-      const row = ev.target.closest('[role="button"][data-open-paper]');
-      if (!row || ev.target.closest('a')) return;
-      ev.preventDefault();
-      openPaperById(row.dataset.openPaper);
-    });
-
-    articleEl.addEventListener('input', ev => {
-      if (ev.target && ev.target.id === 'ed-archive-q') {
-        archiveQuery = ev.target.value;
-        renderArchiveRows();
       }
     });
 

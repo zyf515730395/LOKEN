@@ -402,7 +402,6 @@
           <h1 class="page-title" id="archive-page-title">全部方向</h1>
         </div>
         <div style="display:flex;gap:8px;">
-          <a class="btn" href="${ROOT}reports/daily.html">今日日报 →</a>
           <a class="btn" href="${ROOT}reports/weekly.html">本周周报 →</a>
         </div>
       </header>

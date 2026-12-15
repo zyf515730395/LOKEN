@@ -6,7 +6,8 @@
 - Daily processing defaults to **zero local GPU** (`unified_daily.py` + `external_sources.py` + `digest_writer.sync_recent_digests_deterministic`):
   1. Reuse free external evidence from **alphaXiv** (`/overview/{id}.md`, `/abs/{id}` AI Overview), **Hugging Face** (`/api/daily_papers`, `/api/papers/{id}`: `ai_summary`, `ai_keywords`, `githubRepo`, `githubStars`, `upvotes`, `organization`), **arXiv** (`/abs/{id}`, `/html/{id}`), and **OpenAlex** (batch `institutions`).
   2. Prepare compact single-pass 4-in-1 batch packets (`review + Chinese summary + taxonomy tags + paper_type`), then atomically validate and publish with `apply` / `runtime.py --apply`.
-  3. Deterministically derive daily/weekly digest `contributions` from published Chinese summaries (`summary-reuse-v1`) with zero redundant per-paper LLM calls.
+  3. Deterministically derive weekly digest `contributions` from published Chinese summaries (`summary-reuse-v1`) with zero redundant per-paper LLM calls.
+- Paper digests are weekly only. Do not recreate daily paper editions through export, packet application, legacy inference or history upgrades. The daily collection, curation and per-paper summaries remain active.
 - Failure convergence uses `curation.py` (`guided-review-v2` hold/quarantine), `retries.py` (`retry-v2` dormant quarantine), and `conference_retry.py` (versioned conference failure queues).
 
 ## Sources, publication and taxonomy
