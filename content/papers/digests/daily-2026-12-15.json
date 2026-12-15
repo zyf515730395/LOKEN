@@ -5303,5 +5303,149 @@
       "model": "summary-reuse-v1",
       "generated_at": "2026-12-15T18:45:12.924452+08:00"
     }
+  },
+  "editorial": {
+    "editorial_version": "editorial-v2",
+    "model": "alphaxiv-unified-v1",
+    "generated_at": "2026-12-15T18:52:47.611639+08:00",
+    "evidence_hash": "b7f61cd4cdefceb63cd2594e3f1ecba7ae051b611db2a5ebad028ebe15876812",
+    "hero": {
+      "paper_id": "2612.22925",
+      "topic_slug": "3d-gen-recon",
+      "kicker": "多视图三维重建",
+      "headline": "GenMap 用视频生成先验做多视图三维重建",
+      "summary": "预训练的视频扩散 Transformer 接收少量未知位姿的图像，一次前向同时预测点图、相机参数和场景尺度。"
+    },
+    "takeaways": [
+      "从稀疏视图恢复三维，到长视频沿用预测几何，两项工作让视角变化受同一结构约束。",
+      "世界模型开始把对象行为、三维轨迹和画面分别建模，让遮挡期间的状态也能继续更新。",
+      "图像强化学习和视频编辑分别把误差追溯到量化更新与连续编辑链条。"
+    ],
+    "sections": [
+      {
+        "slug": "image-gen-edit",
+        "title": "图像生成与编辑",
+        "items": [
+          {
+            "paper_id": "2612.20643",
+            "headline": "TanPPO 在连续适配器空间度量低比特策略更新",
+            "summary": "低比特舍入会让微小更新突变。TanPPO 在连续适配器空间计算策略变化，缓和量化误差对扩散强化学习的影响。"
+          },
+          {
+            "paper_id": "2612.20373",
+            "headline": "FaithfulEdit 用源图约束局部编辑",
+            "summary": "以源图为中心的薛定谔桥为采样提供持续的回拉约束，兼顾目标区域的修改强度和其余内容的保真。"
+          }
+        ]
+      },
+      {
+        "slug": "video-gen-edit",
+        "title": "视频生成与编辑",
+        "items": [
+          {
+            "paper_id": "2612.21014",
+            "headline": "JAG 把预测几何带入后续视频片段",
+            "summary": "模型同步生成画面和几何，并在后续片段复用预测结构，约束长视频移动相机时的视点漂移。"
+          },
+          {
+            "paper_id": "2612.20174",
+            "headline": "MTVEdit-Bench 评估连续视频编辑的累积变化",
+            "summary": "逐轮追踪背景、亮度与声音，分开测量 VAE 重建、生成变化和媒体转码带来的损失。"
+          }
+        ]
+      },
+      {
+        "slug": "3d-gen-recon",
+        "title": "三维生成与重建",
+        "items": [
+          {
+            "paper_id": "2612.22443",
+            "headline": "COG4D 跨帧共享物体形状和尺度",
+            "summary": "为视频中每个物体补全统一几何，同时估计其跨帧尺度和连续姿态，让遮挡前后的重建可对齐。"
+          }
+        ]
+      },
+      {
+        "slug": "world-model",
+        "title": "世界模型",
+        "items": [
+          {
+            "paper_id": "2612.22951",
+            "headline": "JiT-World 用对象级状态组织可探索场景",
+            "summary": "编码代理维护对象布局和行为，视频模型按需生成连续画面。对象离开视野后，其状态仍可演化。"
+          },
+          {
+            "paper_id": "2612.22746",
+            "headline": "ReWAM 同架构比较九种驾驶世界表征",
+            "summary": "固定规划架构，比较不同未来表征对动作决策的影响，并测试推理阶段省去视频生成的可行性。"
+          }
+        ]
+      },
+      {
+        "slug": "relighting",
+        "title": "重光照",
+        "items": [
+          {
+            "paper_id": "2612.19850",
+            "headline": "SHINE 按边缘置信度去除局部镜面高光",
+            "summary": "同时估计高光掩码和边界不确定度，以置信度引导修补强度，减少把真实亮组织一同抹掉的风险。"
+          }
+        ]
+      },
+      {
+        "slug": "super-resolution",
+        "title": "超分辨率与低光增强",
+        "items": [
+          {
+            "paper_id": "2612.19553",
+            "headline": "PSIB 把正常光照语义压成小型先验",
+            "summary": "训练用正常光照图像的语义作为引导，推理从低光图像预测紧凑的潜先验，为增强模型提供信息。"
+          },
+          {
+            "paper_id": "2612.19565",
+            "headline": "FADIR 在扩散采样时调节保真与感知质量",
+            "summary": "把修复误差拆成预测与噪声两部分，通过可调采样噪声改变两者的取舍，低光增强是其验证场景之一。"
+          }
+        ]
+      }
+    ],
+    "briefs": [
+      {
+        "paper_id": "2612.22924",
+        "topic_slug": "video-gen-edit",
+        "tag": "全景视频",
+        "headline": "Surround 用稀疏透视图与持续点云生成 360° 可控视频"
+      },
+      {
+        "paper_id": "2612.22396",
+        "topic_slug": "video-gen-edit",
+        "tag": "反事实交互",
+        "headline": "HiDream 用可执行实体状态研究连续干预后的音画响应"
+      },
+      {
+        "paper_id": "2612.21383",
+        "topic_slug": "image-gen-edit",
+        "tag": "主体绑定",
+        "headline": "Token-wise LoRA 按词元路由适配器，减少多主体属性串扰"
+      },
+      {
+        "paper_id": "2612.21437",
+        "topic_slug": "3d-gen-recon",
+        "tag": "动态高斯",
+        "headline": "Fast4DGS 利用局部二阶结构和邻近视角残差加快拟合"
+      },
+      {
+        "paper_id": "2612.19475",
+        "topic_slug": "world-model",
+        "tag": "三维轨迹",
+        "headline": "Bri4Dge 联合预测未来视频和可在执行前修正的度量点轨迹"
+      },
+      {
+        "paper_id": "2612.19224",
+        "topic_slug": "world-model",
+        "tag": "规划搜索",
+        "headline": "FoBA 用目标侧生成的路径后缀引导可达性搜索"
+      }
+    ]
   }
 }
