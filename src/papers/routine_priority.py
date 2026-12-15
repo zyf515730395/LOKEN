@@ -10,7 +10,7 @@ import re
 from papers import paths
 from papers.scheduler import JOBS, ZONE, periods
 
-COLLECTION_TIMES = ((9, 15), (12, 0), (16, 0))
+COLLECTION_TIMES = ((13, 30), (16, 0))
 # Reserve time before cloud collection, business deadlines and local wake-ups.
 CHECKPOINT_TIMES = COLLECTION_TIMES + ((10, 0), (10, 15), (13, 15), (18, 0), (18, 15), (20, 0))
 PUBLICATION_RESERVE_SECONDS = 600

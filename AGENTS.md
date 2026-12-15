@@ -47,7 +47,7 @@ python -m papers.conference_intake retry-status
 
 | 任务 | 北京时间 | 工作入口与结果 |
 | --- | --- | --- |
-| 云端 arXiv/HF 采集 | 每天 09:15、12:00、16:00 | `.github/workflows/togos-daily.yml` 调用 `python -m papers.collector`，每个时段独立刷新。重叠去重、分片游标和 HTTP 429 退避随 `content/papers/ledger/` 保存，并提取 HF `ai_summary`、`ai_keywords`、`githubRepo`、`upvotes`、`organization`。 |
+| 云端 arXiv/HF 采集 | 每天 13:30、16:00 | `.github/workflows/togos-daily.yml` 调用 `python -m papers.collector`，每个时段独立刷新。重叠去重、分片游标和 HTTP 429 退避随 `content/papers/ledger/` 保存，并提取 HF `ai_summary`、`ai_keywords`、`githubRepo`、`upvotes`、`organization`。 |
 | 论文 `daily` | 每天 18:00 | 唯一入口 `bash ops/summary_runtime.sh daily`（默认零本地显卡模式）：先确定性同步近期日/周报贡献并自动发布已更新摘要，再调用 `unified_daily.prepare_batches` 复用 alphaXiv/HF/arXiv/OpenAlex 生成精简工作包；Agent 单次批量输出 JSON 后由 `bash ops/summary_runtime.sh daily --apply <json> [--editorial <json>]` 原子校验、构建验收、提交并推送。 |
 | 会议 `conferences` | 每周一 10:00 | 按 `papers.proceedings` → `papers.conference_dates` → `papers.conference_intake` 刷新官方录用列表、核验身份与出版日期、准备正文与标注（含 `arxiv_id` 的会议论文优先复用 alphaXiv/HF 外部证据）。 |
 | 模型 `models` | 每月 1 日和 15 日 12:00 | `python -m milestones.maintenance status` 给出应核验的系列。逐个查官方发布节点和日期，从目录与本机 Markdown 真源更新受影响页面及搜索索引。逐系列回执见 `build/reports/model-maintenance/`。 |

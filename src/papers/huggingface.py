@@ -221,6 +221,23 @@ def collect_daily(config: dict, archive: dict, ledger: dict, ledger_path, now: d
             result['collected'] += len({row['id'] for row in records})
             result['new_candidates'] += added
         except (requests.RequestException, ValueError) as error:
+            if (
+                day == today
+                and isinstance(error, requests.HTTPError)
+                and error.response is not None
+                and error.response.status_code == 400
+            ):
+                state = dict(ledger.get('huggingface_collection', {}))
+                state.update(
+                    checked_at=now.isoformat(),
+                    status='incomplete' if failed else 'complete',
+                    failed_dates=list(result['failed_dates']),
+                )
+                state.pop('error', None)
+                ledger['huggingface_collection'] = state
+                save_candidate_ledger(ledger_path, ledger)
+                day += dt.timedelta(days=1)
+                continue
             failed = True
             result['failed_dates'].append(day.isoformat())
             ledger['huggingface_collection'] = {**ledger.get('huggingface_collection', {}),
