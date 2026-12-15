@@ -21,6 +21,7 @@ from milestones.publisher import (
     load_snapshot_release_notes,
 )
 from papers import paths
+from papers.ai_daily import read_issue
 from papers.annotations.catalog import (
     load_annotation_catalog,
     load_annotation_definitions,
@@ -711,6 +712,36 @@ def _build_weekly_editorial(
     }
 
 
+def _export_ai_daily(out: Path, source: Path, today: dt.date) -> None:
+    periods = []
+    latest = None
+    for path in sorted(source.glob("????-??-??.json"), reverse=True):
+        day = dt.date.fromisoformat(path.stem)
+        if day > today:
+            continue
+        issue = read_issue(path, day)
+        name = f"ai-daily-{day}.json"
+        entry = {
+            "id": day.isoformat(),
+            "date": day.isoformat(),
+            "title": f"{day} · AI 日报",
+            "subtitle": "每日 09:00 更新 · 北京时间",
+            "data_url": f"periods/{name}",
+        }
+        payload = {**entry, **issue}
+        periods.append(entry)
+        if latest is None:
+            latest = payload
+        _write_compact_json(out / "reports/periods" / name, payload)
+    _write_compact_json(out / "data/digests/ai-daily-index.json", {
+        "kind": "ai-daily", "generated_on": today.isoformat(), "periods": periods, "latest": latest,
+    })
+    retained = {entry["data_url"] for entry in periods}
+    for path in (out / "reports/periods").glob("ai-daily-????-??-??.json"):
+        if f"periods/{path.name}" not in retained:
+            path.unlink()
+
+
 def _export_digests(
     out_dir: Path,
     *,
@@ -1240,6 +1271,7 @@ def export_web(
     )
 
     # 4) Digests
+    _export_ai_daily(out, project_root / "content/ai-daily", today)
     digest_rows, digest_topics = load_public_papers(
         cfg_path,
         today=today,

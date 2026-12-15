@@ -168,19 +168,25 @@ def _verify_web_build():
     node = shutil.which('node') or shutil.which('node.exe')
     if node is None:
         raise RuntimeError('Node.js is required for public JavaScript validation')
+    subprocess.run([node, '--input-type=module', '--check'], text=True, check=True,
+                   input=(paths.ROOT / 'web/build.mjs').read_text(encoding='utf-8'))
     for path in (VERIFY_OUT / 'assets/js').glob('*.js'):
         subprocess.run([node, '--check'], input=path.read_text(encoding='utf-8'), text=True, check=True)
 
 
 def publish(mode, *, expected_head, model=None, run_local_digests=False):
     digest_failed = False
+    today = datetime.now(ZONE).date()
+    ai_daily = mode == 'AI daily'
+    public = (f'content/ai-daily/{today}.json',) if ai_daily else PUBLIC
+    allowed = public.__contains__ if ai_daily else allowed_path
     if git('branch', '--show-current', capture=True) != 'main' or git('rev-parse', 'HEAD', capture=True) != expected_head:
         raise RuntimeError('Another task changed the branch or committed during inference; preserve both results for review')
     # No untracked or unrelated file can hitchhike in an automatic commit.
     names = git('diff', '--name-only', capture=True).splitlines()
     staged = git('diff', '--cached', '--name-only', capture=True).splitlines()
     untracked = git('ls-files', '--others', '--exclude-standard', capture=True).splitlines()
-    if any(not allowed_path(name) for name in names + staged + untracked):
+    if any(not allowed(name) for name in names + staged + untracked):
         raise RuntimeError('unexpected public changes; preserve worktree for review')
     if run_local_digests and mode == 'daily arxiv':
         from papers.digest_writer import generate_recent
@@ -192,26 +198,30 @@ def publish(mode, *, expected_head, model=None, run_local_digests=False):
     names = git('diff', '--name-only', capture=True).splitlines()
     untracked = git('ls-files', '--others', '--exclude-standard', capture=True).splitlines()
     for name in names + untracked:
-        if not allowed_path(name):
+        if not allowed(name):
             raise RuntimeError('build touched unrelated output')
         path = paths.ROOT / name
         if path.is_file() and any(value in path.read_text(encoding='utf-8') for value in
                                   ('/mnt/g/share', '/home/zyf', 'G:\\share', 'build/paper-summaries',
                                    'vllm-paper.service', 'sglang-paper.service')):
             raise RuntimeError('public output contains private runtime information')
-    git('add', '--', *PUBLIC)
+    git('add', '--', *public)
     git('diff', '--cached', '--check')
-    if not git('diff', '--cached', '--name-only', capture=True):
+    staged = git('diff', '--cached', '--name-only', capture=True).splitlines()
+    if any(not allowed(name) for name in staged):
+        raise RuntimeError('Unexpected staged changes during publication')
+    if not staged:
         print('No public changes', flush=True)
         return digest_failed
     if git('branch', '--show-current', capture=True) != 'main' or git('rev-parse', 'HEAD', capture=True) != expected_head:
         raise RuntimeError('Publication base changed during build; preserve the staged results for review')
-    git('commit', '-m', f'Publish {mode} paper results for {datetime.now(ZONE):%Y-%m-%d}')
+    message = f'Publish AI daily for {today}' if ai_daily else f'Publish {mode} paper results for {today}'
+    git('commit', '-m', message)
     from papers.candidate_ledger import atomic_write_json
     commit = git('rev-parse', 'HEAD', capture=True)
     if git('rev-parse', f'{commit}^', capture=True) != expected_head:
         raise RuntimeError('Concurrent commit detected; local results retained without pushing')
-    atomic_write_json(PENDING_PUSH, {'commit': commit, 'base': expected_head})
+    atomic_write_json(PENDING_PUSH, {'commit': commit, 'base': expected_head, 'mode': mode})
     _push_main()
     return digest_failed
 

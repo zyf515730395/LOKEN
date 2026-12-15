@@ -9,6 +9,11 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const WEB_SRC = path.join(__dirname, 'src');
+const PERIODICALS = [
+  { kind: 'ai-daily', label: 'AI 日报', description: 'AI HOT 日报要闻与当日热门事件，按日期回看。' },
+  { kind: 'daily', label: '论文日报', description: '按日期浏览各研究方向的公开论文与分析。' },
+  { kind: 'weekly', label: '论文周报', description: '按自然周浏览各研究方向的论文趋势与分析。' },
+];
 
 function parseArgs(argv) {
   let outDir = 'dist';
@@ -77,10 +82,10 @@ function renderLayout({
     return `<li><a class="nav-item${active ? ' is-active' : ''}" href="${rootPrefix}index.html#topic-${escapeHtml(t.slug)}" data-topic-nav="${escapeHtml(t.slug)}"><span class="nav-item-label">${escapeHtml(t.name)}</span><span class="nav-count">${t.count}</span></a></li>`;
   }).join('\n');
 
-  const periodicalItems = [
-    { key: 'daily', label: '论文日报', href: `${rootPrefix}reports/daily.html` },
-    { key: 'weekly', label: '论文周报', href: `${rootPrefix}reports/weekly.html` },
-  ].map(item => `<li><a class="nav-item${activeRoute === item.key ? ' is-active' : ''}" href="${item.href}"${activeRoute === item.key ? ' aria-current="page"' : ''}><span class="nav-item-label">${escapeHtml(item.label)}</span></a></li>`).join('\n');
+  const periodicalItems = PERIODICALS.map(({ kind, label }) => {
+    const active = activeRoute === kind;
+    return `<li><a class="nav-item${active ? ' is-active' : ''}" href="${rootPrefix}reports/${kind}.html"${active ? ' aria-current="page"' : ''}><span class="nav-item-label">${escapeHtml(label)}</span></a></li>`;
+  }).join('\n');
 
   const confNav = conferences.map(c => {
     const active = activeRoute === `conf:${c.id}`;
@@ -103,7 +108,7 @@ function renderLayout({
   const scriptsHtml = [
     `<script src="${rootPrefix}assets/js/shell.js?v=6" defer></script>`,
     `<script src="${rootPrefix}assets/js/cmdk.js?v=7" defer></script>`,
-    ...extraScripts.map(src => `<script src="${rootPrefix}${escapeHtml(src)}?v=6" defer></script>`),
+    ...extraScripts.map(src => `<script src="${rootPrefix}${escapeHtml(src)}?v=7" defer></script>`),
   ].join('\n  ');
 
   return `<!doctype html>
@@ -118,7 +123,7 @@ function renderLayout({
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
   ${HEAD_BOOTSTRAP_SCRIPT}
-  <link rel="stylesheet" href="${rootPrefix}assets/css/geist.css?v=6">
+  <link rel="stylesheet" href="${rootPrefix}assets/css/geist.css?v=7">
 </head>
 <body>
   <div class="aurora-backdrop" aria-hidden="true"></div>
@@ -205,7 +210,7 @@ function renderLayout({
         </div>
         <div class="topbar-right">
           <button type="button" class="cmdk-trigger" data-cmdk-open>
-            <span>搜索论文、模型、会议…</span>
+            <span>搜索<span class="cmdk-hint">论文、模型、会议…</span></span>
             <span class="kbd">⌘K</span>
           </button>
           <button type="button" class="topbar-reduce-btn" data-reduce-transparency-toggle aria-pressed="false" title="切换无障碍降低透明度实心降级模式">实心降级</button>
@@ -264,14 +269,13 @@ export function buildSite(outDir) {
 
   let pageCount = 1;
 
-  for (const kind of ['daily', 'weekly']) {
-    const label = kind === 'daily' ? '论文日报' : '论文周报';
+  for (const { kind, label, description } of PERIODICALS) {
     writeHtml(
       path.join(outDir, 'reports', `${kind}.html`),
       renderLayout({
         rootPrefix: '../',
         title: `${label} · LOKEN`,
-        description: `${label} · 按日期或自然周浏览各研究方向的公开论文与分析。`,
+        description: `${label} · ${description}`,
         activeSection: 'learning',
         activeRoute: kind,
         breadcrumbs: [{ label: 'Daily Hot', href: '../index.html' }, { label }],

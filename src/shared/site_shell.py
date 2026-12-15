@@ -235,7 +235,8 @@ def render_secondary_navigation(
     if active_section == "learning":
         groups.append(_nav_group("Daily Hot", "".join(
             _nav_link(label, route, site_root, active=active_subtopic == key)
-            for key, label, route in (("daily", "论文日报", "reports/daily.html"),
+            for key, label, route in (("ai-daily", "AI 日报", "reports/ai-daily.html"),
+                                      ("daily", "论文日报", "reports/daily.html"),
                                       ("weekly", "论文周报", "reports/weekly.html"))
         )))
         if original_navigation:

@@ -6,7 +6,12 @@
 
   const esc = window.LokenEscape || (v => String(v));
   const ROOT = window.LokenRoot || '../';
-  const kind = root.dataset.kind === 'weekly' ? 'weekly' : 'daily';
+  const kind = root.dataset.kind;
+  const edition = {
+    daily: { label: '论文日报', render: renderDailyEditorial },
+    weekly: { label: '论文周报', render: renderWeeklyEditorial },
+    'ai-daily': { label: 'AI 日报', render: renderAiDaily },
+  }[kind];
 
   const periodCache = new Map();
   let catalog = [];
@@ -61,6 +66,56 @@
       return ` <a class="hf-daily-link" href="${esc(paper.hf_url)}" title="在 Hugging Face 查看" aria-label="Hugging Face Daily Papers" target="_blank" rel="noopener noreferrer">🤗</a>`;
     }
     return ' <span class="hf-daily-link" title="Hugging Face Daily Papers">🤗</span>';
+  }
+
+  function renderAiDaily(period) {
+    const { daily, hot, daily_url: original, time } = period;
+    const [hero, ...news] = daily;
+    const sourceDate = original?.split('/').pop();
+    const toc = [];
+    const link = (url, label, css) =>
+      `<a class="${css}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} <span aria-hidden="true">↗</span></a>`;
+    const items = (rows, ranked) => rows.map((item, idx) => `
+      <article class="ed-item">
+        ${ranked ? `<span class="ai-rank mono">${String(idx + 1).padStart(2, '0')}</span>` : ''}
+        <div>
+          <h3 class="ed-item-title-row">${link(item.url, item.title, 'ed-item-title')}</h3>
+          <p class="ed-item-desc">${esc(item.summary)}</p>
+        </div>
+      </article>
+    `).join('');
+
+    let html = `<div class="ed-stream ai-edition">
+      <div class="ed-meta-bar">
+        <span>本期由 LOKEN 根据 AI HOT ${daily.length && hot.length ? '日报与热榜' : daily.length ? '日报' : '热榜'}整理</span>
+        ${original ? link(original, `AI HOT 日报原文 · ${sourceDate}`, 'ai-original') : ''}
+      </div>`;
+    if (hero) {
+      if (sourceDate !== period.date) {
+        html += `<p class="ed-item-desc">截至北京时间 ${esc(time)}，当日日报尚未发布。以下要闻来自 ${esc(sourceDate)} 的最新一期。</p>`;
+      }
+      toc.push({ id: 'ed-hero', label: '头条' });
+      html += `<section class="ed-hero" id="ed-hero">
+        <div class="ed-hero-kicker">AI HOT · 头条</div>
+        <h2 class="ed-hero-title-row">${link(hero.url, hero.title, 'ed-hero-title')}</h2>
+        <p class="ed-hero-summary">${esc(hero.summary)}</p>
+      </section>`;
+      if (news.length) {
+        toc.push({ id: 'ai-news', label: `日报要闻 · ${news.length}` });
+        html += `<section class="ed-section periodical-section" id="ai-news">
+          <h2 class="ed-section-title">日报要闻<span class="ed-section-count">${news.length} 条</span></h2>
+          ${items(news, false)}
+        </section>`;
+      }
+    } else {
+      html += '<p class="ed-item-desc">本期未能取得 AI HOT 日报，仅收录最热事件。</p>';
+    }
+    toc.push({ id: 'ai-hot', label: '最热事件' });
+    html += `<section class="ed-section periodical-section" id="ai-hot">
+      <h2 class="ed-section-title">最热事件<span class="ed-section-count">北京时间 ${esc(time)}</span></h2>
+      ${hot.length ? items(hot, true) : '<p class="ed-item-desc">本期未能取得 AI HOT 热榜。</p>'}
+    </section></div>`;
+    return { html, toc };
   }
 
   function renderDailyEditorial(period) {
@@ -390,7 +445,7 @@
     const article = document.getElementById('per-article');
     const tocEl = document.getElementById('per-toc');
 
-    const rendered = kind === 'daily' ? renderDailyEditorial(period) : renderWeeklyEditorial(period);
+    const rendered = edition.render(period);
     if (!rendered.html) {
       article.innerHTML = `<div class="ed-stream"><div class="card"><p style="margin:0;color:var(--muted);">${esc((period.metadata && period.metadata.empty_message) || '本期暂无已发布内容。')}</p></div></div>`;
       tocEl.innerHTML = '<span style="font-size:12px;color:var(--muted-2);">暂无目录</span>';
@@ -453,10 +508,10 @@
       <div class="periodical-workspace-grid">
         <div class="periodical-main-col">
           <header class="periodical-compact-head">
-            <h1 class="page-title" id="per-title">${kind === 'daily' ? '论文日报' : '论文周报'}</h1>
+            <h1 class="page-title" id="per-title">${edition.label}</h1>
             <span class="periodical-subtitle-pill" id="per-subtitle"></span>
           </header>
-          <div id="per-status" style="font-size:12px;color:var(--muted);margin-bottom:8px;"></div>
+          <div id="per-status" role="status" style="font-size:12px;color:var(--muted);margin-bottom:8px;"></div>
           <div id="per-article" class="periodical-article"></div>
         </div>
 
@@ -578,6 +633,10 @@
     try {
       const payload = await fetch(`${ROOT}data/digests/${kind}-index.json`, { credentials: 'same-origin' }).then(r => r.json());
       catalog = payload.periods || [];
+      if (!catalog.length) {
+        root.textContent = `${edition.label}暂无已发布期次。`;
+        return;
+      }
       chronological = [...catalog].sort((a, b) => a.date.localeCompare(b.date));
       if (payload.latest) periodCache.set(payload.latest.id, payload.latest);
 
