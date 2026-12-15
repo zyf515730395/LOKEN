@@ -54,6 +54,8 @@ class Briefing:
         from papers import runtime
 
         self.validate(issue, day)
+        if issue["time"] is None:
+            raise ValueError("The daily heartbeat requires an actual collection time")
         checkpoint = self.checkpoints / f"{day}.json"
         destination = self.archive / f"{day}.json"
         with runtime.lock("runtime.lock"):

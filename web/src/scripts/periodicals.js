@@ -114,7 +114,7 @@
     const toc = [];
     let html = `<div class="ed-stream ai-edition">
       <div class="ed-meta-bar">
-        <span>本期由 LOKEN 根据 AI HOT ${daily.length && hot.length ? '日报与热榜' : daily.length ? '日报' : '热榜'}整理</span>
+        <span>${time === null ? 'LOKEN 历史补编 · 当日热榜未留存' : `本期由 LOKEN 根据 AI HOT ${original && hot.length ? '日报与热榜' : original ? '日报' : '热榜'}整理`}</span>
         ${original ? sourceLink(original, `AI HOT 日报原文 · ${sourceDate}`, 'ai-original') : ''}
       </div>`;
     if (hero) {
@@ -134,9 +134,13 @@
           ${renderNewsItems(news, false)}
         </section>`;
       }
+    } else if (original) {
+      toc.push({ id: 'ai-note', label: '本期说明' });
+      html += '<section class="ed-hero" id="ai-note"><div class="ed-hero-kicker">本期说明</div><h2 class="ed-hero-title">AI HOT 当期未收录重大新闻</h2></section>';
     } else {
       html += '<p class="ed-item-desc">本期未能取得 AI HOT 日报，仅收录最热事件。</p>';
     }
+    if (time === null) return { html: html + '</div>', toc };
     toc.push({ id: 'ai-hot', label: '最热事件' });
     html += `<section class="ed-section periodical-section" id="ai-hot">
       <h2 class="ed-section-title">最热事件<span class="ed-section-count">北京时间 ${esc(time)}</span></h2>

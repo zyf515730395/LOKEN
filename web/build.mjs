@@ -108,7 +108,7 @@ function renderLayout({
   const scriptsHtml = [
     `<script src="${rootPrefix}assets/js/shell.js?v=6" defer></script>`,
     `<script src="${rootPrefix}assets/js/cmdk.js?v=8" defer></script>`,
-    ...extraScripts.map(src => `<script src="${rootPrefix}${escapeHtml(src)}?v=8" defer></script>`),
+    ...extraScripts.map(src => `<script src="${rootPrefix}${escapeHtml(src)}?v=9" defer></script>`),
   ].join('\n  ');
 
   return `<!doctype html>

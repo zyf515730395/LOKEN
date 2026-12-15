@@ -11,13 +11,17 @@ ITEM_URL = re.compile(r"https://aihot\.news/(?:items|story|api/v1/agent/stories)
 def validate_issue(issue: dict, day: date) -> dict:
     if not isinstance(issue, dict) or set(issue) != {"date", "time", "daily_url", "daily", "hot"}:
         raise ValueError("Expected date, time, daily_url, daily and hot")
-    validate_date(issue, day)
     url = issue["daily_url"]
-    if issue["daily"]:
+    if issue["time"] is None:
+        if issue["date"] != day.isoformat() or issue["hot"] != [] or url != f"https://aihot.news/daily/{day}":
+            raise ValueError("A retrospective requires the matching edition and no live ranking")
+    else:
+        validate_date(issue, day)
+    if url is not None:
         match = re.fullmatch(r"https://aihot\.news/daily/(\d{4}-\d{2}-\d{2})", str(url))
-        if not match or date.fromisoformat(match[1]) > day:
+        if not match or date.fromisoformat(match[1]) > day or (not issue["daily"] and match[1] != issue["date"]):
             raise ValueError("Invalid AI HOT daily edition link")
-    elif url is not None or not issue["hot"]:
+    elif issue["daily"] or not issue["hot"]:
         raise ValueError("Missing daily requires a null link and at least one hot event")
     for section in ("daily", "hot"):
         if not isinstance(issue[section], list):
