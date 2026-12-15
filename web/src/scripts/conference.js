@@ -172,8 +172,8 @@
                     </div>
                   </div>
                   <div class="paper-row-actions">
-                    ${actionBtn}
                     ${p.code_url ? `<a class="btn btn-sm" href="${esc(p.code_url)}" target="_blank" rel="noopener noreferrer">Code</a>` : ''}
+                    ${actionBtn}
                   </div>
                 </div>
                 ${isOpen ? `<div class="inline-summary" data-conf-inline="${esc(p.id)}">${renderConfInlineHtml(p)}</div>` : ''}
