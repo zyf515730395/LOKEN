@@ -26,7 +26,6 @@
       { type: 'nav', title: '论文归档主页', subtitle: '索引与筛选', url: `${ROOT}index.html`, badge: '导航' },
       { type: 'nav', title: '论文日报 · Daily Brief', subtitle: '每日精选头条', url: `${ROOT}reports/daily.html`, badge: '期刊' },
       { type: 'nav', title: '论文周报 · Weekly Brief', subtitle: '每周趋势与范式', url: `${ROOT}reports/weekly.html`, badge: '期刊' },
-      { type: 'nav', title: '范式演进 · Paradigms', subtitle: '路线矩阵与调研状态', url: `${ROOT}reports/paradigms.html`, badge: '范式' },
       { type: 'theme', mode: 'light', title: '切换主题：白天模式', subtitle: 'Overcast Daylight Noir', badge: '主题' },
       { type: 'theme', mode: 'dark', title: '切换主题：夜晚模式', subtitle: 'Neon Noir Dark', badge: '主题' },
       { type: 'theme', mode: 'system', title: '切换主题：跟随系统', subtitle: '自动适配操作系统外观', badge: '主题' },

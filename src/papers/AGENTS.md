@@ -20,10 +20,9 @@
 - **Topic & table ordering**: Within each monthly table and yearly Surveys tab, papers with a valid HF Daily Papers source link appear first, preserving descending publication date and ID order. Tracked-venue and HF papers enter monthly tables or Surveys; remaining verified papers enter the yearly `Others` table.
 - **Institutions**: Populate only from verified primary evidence (OpenAlex `authorships.institutions`, HF `organization`, or HTML byline metadata). Missing institutions display `-`; never guess from author names.
 
-## Paradigm tracking
+## Archived paradigm research
 
-- The public page is named 模型范式. `config/paradigm-roadmaps.yaml` holds curated chronological nodes; `config/paradigms.yaml` holds route baselines; `paradigms.py` aggregates weekly evidence; `web_export.py` compiles the data.
-- `content/papers/paradigm-observations.json` binds exact weekly trend hashes and supporting paper IDs; publish only when the underlying weekly analysis still passes validation. Follow-up choices live in browser-local storage only.
+- The standalone page and catalog export have been retired. Preserve the weekly editorial highlights, `config/paradigm-roadmaps.yaml`, `config/paradigms.yaml`, `paradigms.py` and the trend hashes and supporting IDs in `content/papers/paradigm-observations.json` for future research.
 
 ## Runtime, Git safety, and publication
 

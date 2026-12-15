@@ -80,7 +80,6 @@ function renderLayout({
   const periodicalItems = [
     { key: 'daily', label: '论文日报', href: `${rootPrefix}reports/daily.html` },
     { key: 'weekly', label: '论文周报', href: `${rootPrefix}reports/weekly.html` },
-    { key: 'paradigms', label: '范式演进', href: `${rootPrefix}reports/paradigms.html` },
   ].map(item => `<li><a class="nav-item${activeRoute === item.key ? ' is-active' : ''}" href="${item.href}"${activeRoute === item.key ? ' aria-current="page"' : ''}><span class="nav-item-label">${escapeHtml(item.label)}</span></a></li>`).join('\n');
 
   const confNav = conferences.map(c => {
@@ -103,7 +102,7 @@ function renderLayout({
 
   const scriptsHtml = [
     `<script src="${rootPrefix}assets/js/shell.js?v=6" defer></script>`,
-    `<script src="${rootPrefix}assets/js/cmdk.js?v=6" defer></script>`,
+    `<script src="${rootPrefix}assets/js/cmdk.js?v=7" defer></script>`,
     ...extraScripts.map(src => `<script src="${rootPrefix}${escapeHtml(src)}?v=6" defer></script>`),
   ].join('\n  ');
 
@@ -142,7 +141,7 @@ function renderLayout({
 
       <div class="sidebar-scroll">
         <details class="nav-group" data-nav-group="periodicals" open>
-          <summary class="nav-group-summary"><span>期刊与范式</span><span class="nav-group-chevron">›</span></summary>
+          <summary class="nav-group-summary"><span>Daily Hot</span><span class="nav-group-chevron">›</span></summary>
           <ul class="nav-list">
             ${periodicalItems}
           </ul>
@@ -238,6 +237,11 @@ export function buildSite(outDir) {
   }
   const meta = readJson(path.join(dataDir, 'site-meta.json'));
 
+  // Incremental builds can still contain the retired page and its assets.
+  for (const file of ['reports/paradigms.html', 'data/paradigms.json', 'assets/js/paradigms.js']) {
+    fs.rmSync(path.join(outDir, file), { force: true });
+  }
+
   copyDir(path.join(WEB_SRC, 'assets'), path.join(outDir, 'assets'));
   copyDir(path.join(WEB_SRC, 'styles'), path.join(outDir, 'assets', 'css'));
   copyDir(path.join(WEB_SRC, 'scripts'), path.join(outDir, 'assets', 'js'));
@@ -270,7 +274,7 @@ export function buildSite(outDir) {
         description: `${label} · 按日期或自然周浏览各研究方向的公开论文与分析。`,
         activeSection: 'learning',
         activeRoute: kind,
-        breadcrumbs: [{ label: '期刊与范式', href: '../index.html' }, { label }],
+        breadcrumbs: [{ label: 'Daily Hot', href: '../index.html' }, { label }],
         meta,
         bodyHtml: `<section id="loken-periodical-root" data-kind="${kind}" class="card"><p style="color:var(--muted);">正在加载${label}…</p></section>`,
         extraScripts: ['assets/js/periodicals.js'],
@@ -278,22 +282,6 @@ export function buildSite(outDir) {
     );
     pageCount++;
   }
-
-  writeHtml(
-    path.join(outDir, 'reports', 'paradigms.html'),
-    renderLayout({
-      rootPrefix: '../',
-      title: '范式演进 · LOKEN',
-      description: '主流基线与模型范式演进路线。',
-      activeSection: 'learning',
-      activeRoute: 'paradigms',
-      breadcrumbs: [{ label: '期刊与范式', href: '../index.html' }, { label: '范式演进' }],
-      meta,
-      bodyHtml: `<section id="loken-paradigms-root" class="card"><p style="color:var(--muted);">正在加载范式演进矩阵…</p></section>`,
-      extraScripts: ['assets/js/paradigms.js'],
-    })
-  );
-  pageCount++;
 
   for (const conf of meta.conferences || []) {
     writeHtml(

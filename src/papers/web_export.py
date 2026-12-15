@@ -59,7 +59,6 @@ from papers.digests import (
     retained_weekly_limit,
 )
 from papers.huggingface import external_rows
-from papers.paradigms import build_catalog as build_paradigm_catalog
 from papers.proceedings import load_catalog as load_proceedings_catalog, match_papers
 from papers.scope import excluded_row, filter_archive
 from papers.site import (
@@ -1240,7 +1239,7 @@ def export_web(
         as_of=today,
     )
 
-    # 4) Digests (daily + weekly) & Paradigms
+    # 4) Digests
     digest_rows, digest_topics = load_public_papers(
         cfg_path,
         today=today,
@@ -1259,27 +1258,6 @@ def export_web(
         analysis_root=analysis_root,
         today=today,
     )
-
-    paradigm_cfg = cfg_path.parent / "paradigms.yaml"
-    if paradigm_cfg.exists():
-        paradigms_payload = build_paradigm_catalog(
-            digest_rows,
-            digest_topics,
-            digest_evidence,
-            analysis_root,
-            paradigm_cfg,
-            today,
-        )
-        for pid, pmeta in paradigms_payload.get("papers", {}).items():
-            if isinstance(pmeta, dict):
-                b_info = summary_buckets.get(pid)
-                pmeta["has_summary"] = b_info is not None
-                if b_info:
-                    pmeta["summary_bucket"] = b_info[0]
-        atomic_write_text(
-            out / "data/paradigms.json",
-            json.dumps(paradigms_payload, ensure_ascii=False, separators=(",", ":"), default=_json_default) + "\n",
-        )
 
     # 5) Milestones
     milestones_meta = _export_milestones(

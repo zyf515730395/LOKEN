@@ -2,13 +2,13 @@
 
 ## Agent 接手入口
 
-- LOKEN 是静态知识站。「学习一个」发布论文索引、会议时间线与看板、日报、周报和模型范式。「身经百战」发布模型系列及技术精读。生产分支为 `main`。[GitHub 仓库](https://github.com/zyf515730395/LOKEN) · [线上站点](https://zyf515730395.github.io/LOKEN/)
+- LOKEN 是静态知识站。「学习一个」发布论文索引、会议时间线与看板，`Daily Hot` 收录论文日报和论文周报。「身经百战」发布模型系列及技术精读。生产分支为 `main`。[GitHub 仓库](https://github.com/zyf515730395/LOKEN) · [线上站点](https://zyf515730395.github.io/LOKEN/)
 - 按任务完整读取 `src/papers/AGENTS.md`、`src/milestones/AGENTS.md` 或 `content/papers/AGENTS.md`。期刊规则见 `content/papers/digests/AGENTS.md`，摘要与标注规则在 `src/papers/` 对应子目录。`ops/RUNBOOK.md` 提供主机上的启动命令、环境路径和故障恢复步骤。任务是否到期、持锁或发布，以当前 CLI、实际进程、回执和远端证据为准。
 - 业务处理、主检出写入和发布串行交给「LOKEN 每日论文更新与总结」或已有明确授权的接手者。接手前检查 `git status --short --branch`、待发布事务（`build/paper-summaries/pending-runtime-push.json`）与当前调度状态。
 
 ## 公开边界与协作约定
 
-- 本仓仅公开学习一个与身经百战：论文、会议、模型精读与范式。文章、旅行、美股的源文件、工具、页面、索引及任务已迁出，不得重新生成或导入。
+- 本仓仅公开学习一个与身经百战，涵盖论文、会议、期刊与模型精读。文章、旅行、美股的源文件、工具、页面、索引及任务已迁出，不得重新生成或导入。
 - 私有主题历史已于2026-11-17定向改写，一次性强推例外已结束，后续遵守普通推送规则。旧检出不得通过合并或推送重新引入清理前历史；需要的公开改动须迁移到新 main。主检出的本机备份、commit-map 与验收记录见忽略的 `build/reports/history-cleanup-20261117/result.md`。
 - 「LOKEN 每日论文更新与总结」仅负责 `daily`、`models`、`conferences` 与日常维护。迁出主题的任务和回执由私有侧独立维护。
 - neat-freak 的收尾报告、清理预览和清理结果默认使用中文；代码、命令、路径及 Git commit message 保留英文。
@@ -21,7 +21,7 @@
   - 日常流程**不再启动本地显卡模型服务**。`src/papers/external_sources.py` 通过公开 HTTPS 接口优先复用现成结构化产物：**alphaXiv**（`/overview/{id}.md` 与 `/abs/{id}` AI Overview）、**Hugging Face**（`/api/daily_papers` 与 `/api/papers/{id}` 的 `ai_summary`、`ai_keywords`、`githubRepo`、`githubStars`、`upvotes`、`organization`）、**arXiv**（`/abs/{id}`、`/html/{id}` 回退）和 **OpenAlex**（批量查询机构）。
   - `src/papers/unified_daily.py` 将候选审核、中文要点转述与白名单技术标签合并为「准备工作包 → 单次批量 4 合 1 生成 → 原子校验应用并发布」；`src/papers/digest_writer.py` 的 `sync_recent_digests_deterministic` 直接从已发布的中文摘要确定性派生日报/周报逐篇 `contributions`（`summary-reuse-v1`），零额外模型调用；仅在需要新生成日/周报 `editorial-v2` 或周报趋势时导出单个精简数据包单次完成。
 - `content/papers/` 保存公开内容真源：`ledger/`（`state.json` + 月分片 `shards/*.json`）保存 arXiv/HF 游标与审核决定，`archive.json`（v2 结构化 JSON）保存公开 arXiv 归档，`summaries/` 保存月分片结构化要点（`SUMMARY_STORE_VERSION = 1`），`paper-annotations.json` 保存已验证标注，`conference-papers.json` 保存官方录用清单，`conference-library.json` 保存会议扩展文献、证据与标注，`digests/` 保存日报与周报分析真源；`content/milestones/readings/*.json` 保存模型精读公开快照。审核通过的非 arXiv HF 条目经现有 overlay 汇入页面。不再建立根目录 `data/`。
-- `config/site.yaml` 管公开主题和筛选，`config/conferences.yaml` 管会议届次与官方来源，`config/milestone_models.yaml` 管模型目录，`config/paradigm*.yaml` 与 `content/papers/paradigm-observations.json` 支撑范式。模型精读使用本机 `PAPER_NOTES_ROOT` 所指的 Markdown 真源并同步到 `content/milestones/readings/`。
+- `config/site.yaml` 管公开主题和筛选，`config/conferences.yaml` 管会议届次与官方来源，`config/milestone_models.yaml` 管模型目录。范式演进独立页已下线，保留 `config/paradigm*.yaml`、`content/papers/paradigm-observations.json` 和周报内的新范式速览。模型精读使用本机 `PAPER_NOTES_ROOT` 所指的 Markdown 真源并同步到 `content/milestones/readings/`。
 - `src/papers/` 与 `src/milestones/` 保存业务逻辑、CLI 与 `papers.web_export` 静态数据编译器，`src/shared/` 保存站点语义、搜索索引与发布边界。`web/` 存放 `Monochrome Geist` 静态站点构建器与前端源码（`web/build.mjs` + `web/src/`），编译产物输出至忽略的 `dist/` 并由 GitHub Actions 部署；不再向 `main` 提交 `docs/` 生成页面。
 - `ops/` 保存忽略的本机 WSL 配置与运行说明。`build/` 保存原文缓存、外部证据缓存、工作包、冷数据备份、回执与事务断点；临时计划与本地测试放 `build/reports/` 并按测试规则清理。`.git.pre-reinit-backup/` 须保留。
 - `src/papers/retries.py`（`retry-v2` 休眠隔离）、`src/papers/curation.py`（`guided-review-v2`）与 `src/papers/conference_retry.py` 负责现役失败收敛；`src/papers/conferences.py` 负责配置驱动的会议时间线。
