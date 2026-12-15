@@ -93,6 +93,7 @@
     if (ed.hero) {
       toc.push({ id: 'ed-hero', label: '今日头条' });
       const heroKicker = String(ed.hero.kicker || '头条推荐').replace(/\s*·\s*HF Daily/gi, '');
+      const heroHasSummary = Boolean(ed.hero.has_summary || ed.hero.summary_bucket);
       html += `
         <section class="ed-hero" id="ed-hero">
           <div class="ed-hero-kicker">${esc(heroKicker)}</div>
@@ -102,7 +103,9 @@
           <p class="ed-hero-summary">${esc(ed.hero.summary || ed.hero.text || '')}</p>
           <div class="ed-hero-foot">
             <span class="mono">${esc(ed.hero.display_id || ed.hero.id)}</span>
-            <button type="button" class="ed-link-btn" data-open-paper="${esc(ed.hero.id)}">查看要点 →</button>
+            ${heroHasSummary
+              ? `<button type="button" class="ed-link-btn" data-open-paper="${esc(ed.hero.id)}">查看要点 →</button>`
+              : '<button type="button" class="ed-link-btn" disabled aria-disabled="true" title="要点暂未生成">查看要点 →</button>'}
           </div>
         </section>
       `;

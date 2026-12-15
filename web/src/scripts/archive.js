@@ -338,9 +338,7 @@
           : '';
         const actionBtn = p.has_summary
           ? `<button type="button" class="btn btn-sm btn-summary-toggle" aria-expanded="${String(isOpen)}" data-toggle-paper="${esc(p.id)}">${isOpen ? '收起 ▴' : '要点 ▾'}</button>`
-          : p.pending
-            ? '<span class="badge badge-info">待生成</span>'
-            : '<span class="badge">—</span>';
+          : `<button type="button" class="btn btn-sm btn-summary-toggle" disabled aria-disabled="true" title="${p.pending ? '要点待生成' : '要点暂未生成'}">要点 ▾</button>`;
         return `
           <article class="paper-card-wrap${isOpen ? ' is-expanded' : ''}${focused ? ' is-focused' : ''}" id="paper-${esc(p.id)}" data-row-idx="${globalIdx}" data-paper-id="${esc(p.id)}">
             <div class="paper-row">

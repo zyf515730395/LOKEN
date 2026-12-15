@@ -160,7 +160,7 @@
             const isOpen = expandedIds.has(p.id);
             const actionBtn = p.has_summary
               ? `<button type="button" class="btn btn-sm btn-summary-toggle" aria-expanded="${String(isOpen)}" data-toggle-conf-paper="${esc(p.id)}">${isOpen ? '收起 ▴' : '要点 ▾'}</button>`
-              : '<span class="badge">—</span>';
+              : '<button type="button" class="btn btn-sm btn-summary-toggle" disabled aria-disabled="true" title="要点暂未生成">要点 ▾</button>';
             return `
               <article class="paper-card-wrap${isOpen ? ' is-expanded' : ''}" data-paper-id="${esc(p.id)}">
                 <div class="paper-row">

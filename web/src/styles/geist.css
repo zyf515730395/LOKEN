@@ -1281,6 +1281,15 @@ html.sidebar-collapsed .nav-list {
   box-shadow: var(--glow-accent);
 }
 
+.btn-summary-toggle:disabled {
+  background: var(--surface-3);
+  color: var(--muted-2);
+  border-color: var(--line);
+  box-shadow: none;
+  opacity: 0.78;
+  cursor: not-allowed;
+}
+
 .badge-link {
   text-decoration: none;
   cursor: pointer;
@@ -2072,8 +2081,14 @@ html.sidebar-collapsed .nav-list {
   cursor: pointer;
 }
 
-.ed-link-btn:hover {
+.ed-link-btn:hover:not(:disabled) {
   color: var(--signal);
+}
+
+.ed-link-btn:disabled {
+  color: var(--muted-2);
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .ed-takeaways {
