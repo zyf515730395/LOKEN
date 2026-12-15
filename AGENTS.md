@@ -2,7 +2,7 @@
 
 ## Agent 接手入口
 
-- LOKEN 是静态知识站。「学习一个」发布论文索引、会议时间线与看板，`Daily Hot` 收录 AI 日报和论文周报。「身经百战」发布模型系列及技术精读。生产分支为 `main`。[GitHub 仓库](https://github.com/zyf515730395/LOKEN) · [线上站点](https://zyf515730395.github.io/LOKEN/)
+- LOKEN 是静态知识站。「学习一个」发布论文索引、会议时间线与看板，`Daily Hot` 收录 AI 日报、行业动态和论文周报。「身经百战」发布模型系列及技术精读。生产分支为 `main`。[GitHub 仓库](https://github.com/zyf515730395/LOKEN) · [线上站点](https://zyf515730395.github.io/LOKEN/)
 - 按任务完整读取 `src/papers/AGENTS.md`、`src/milestones/AGENTS.md` 或 `content/papers/AGENTS.md`。期刊规则见 `content/papers/digests/AGENTS.md`，摘要与标注规则在 `src/papers/` 对应子目录。`ops/RUNBOOK.md` 提供主机上的启动命令、环境路径和故障恢复步骤。任务是否到期、持锁或发布，以当前 CLI、实际进程、回执和远端证据为准。
 - 业务处理、主检出写入和发布串行交给「日更·LOKEN」或已有明确授权的接手者。接手前检查 `git status --short --branch`、待发布事务（`build/paper-summaries/pending-runtime-push.json`）与当前调度状态。
 
@@ -11,13 +11,14 @@
 - 本仓仅公开学习一个与身经百战，涵盖论文、会议、期刊与模型精读。文章、旅行、美股的源文件、工具、页面、索引及任务已迁出，不得重新生成或导入。
 - 私有主题历史已于2026-11-17定向改写，一次性强推例外已结束，后续遵守普通推送规则。旧检出不得通过合并或推送重新引入清理前历史；需要的公开改动须迁移到新 main。主检出的本机备份、commit-map 与验收记录见忽略的 `build/reports/history-cleanup-20261117/result.md`。
 - 「日更·LOKEN」仅负责 `daily`、`models`、`conferences` 与日常维护。迁出主题的任务和回执由私有侧独立维护。
-- 「AI HOT 日报与最热事件」单独负责 AI 日报。仅授权它在主检出用 `papers.ai_daily` 串行发布当期 AI 日报。论文协调器、前端、站点构建与云端工作流均不再请求 AI HOT。
+- 「AI HOT 日报与最热事件」用 `papers.ai_daily` 发布 AI 日报。「日报·影像&AIGC」用 `papers.industry` 发布行业动态。两者复用各自的原聊天结果，只允许写入本栏目当期文件。共用 `runtime.lock` 串行同步、构建、提交和推送。论文协调器、前端、构建与云端工作流不另行采集。
 - neat-freak 的收尾报告、清理预览和清理结果默认使用中文；代码、命令、路径及 Git commit message 保留英文。
 
 ## 目录与内容真源
 
 - 主题导航为可折叠的纵向二级导览；保留现有 logo、浅色/深色配色、时间线、表格及交互。公开主题仅学习一个与身经百战。
 - 论文归档和会议论文列表的操作区统一右对齐。可用的 Code 链接放在「要点」左侧，展开、收起或暂无要点时保持同一列宽。
+- `content/industry/YYYY-MM-DD.json` 按北京时间归档「全球影像与 AIGC 竞品日报」的公开摘要和逐条来源。按技术与产品影响排列，单独标明产品观察。保留历史供日历浏览，错误或撤回时更正相应期次，原始响应、工作信息与私人聊天不得入库。
 - `content/ai-daily/YYYY-MM-DD.json` 按北京时间保存 LOKEN 编写的公开 AI 日报，保留各期供日历回看。只收录带来源的要闻和热点摘要，不公开接口原始响应、聊天记录或操作信息。各期链接至 AI HOT 实际引用日期的原文，来源未出当期时明示日期。撤回或更正时同步修订对应期次。
 - `src/shared/periodicals.py` 负责基础期刊版式与页壳；`src/papers/digests.py` 与 `src/papers/web_export.py` 负责导出公开论文、已发布摘要及极简精编视图（`editorial-v2`）。论文日报已下线，停止生成和发布每日论文期刊，保留每日论文入库、逐篇摘要和按周分析。周报默认展示「本周总览 + 每主题 1–2 条核心走向 + 新范式速览」，全部原始趋势折叠在底部按需展开。分析真源放 `content/papers/digests/`，按 weekly 与周一日期命名；生成与渲染分离，不以标题猜贡献，不使用未公开候选。
 - **LOKEN 2.5 零本地显卡、外部证据优先架构**：
@@ -51,6 +52,7 @@ python -m papers.conference_intake retry-status
 | 任务 | 北京时间 | 工作入口与结果 |
 | --- | --- | --- |
 | AI 日报 | 每天 09:00 | 原 `ai-hot` heartbeat 先执行 `python -m papers.ai_daily status`。没有当天结果时用 aihot 技能各取一次日报和热榜，整理同一份摘要用于原聊天和页面。通过 UTF-8 标准输入交给 `python -m papers.ai_daily publish`。失败时 `resume` 复用已保存的结果。详情见 `content/ai-daily/AGENTS.md`。 |
+| 行业动态 | 每天 09:00 | 原「日报·影像&AIGC」heartbeat 先执行 `python -m papers.industry status`。无当期结果时按原范围检索近 24 小时，聊天和页面复用同一份摘要。UTF-8 JSON 交给 `python -m papers.industry publish`，续推用 `resume`。见 `content/industry/AGENTS.md`。 |
 | 云端 arXiv/HF 采集 | 每天 13:30、16:00 | `.github/workflows/togos-daily.yml` 调用 `python -m papers.collector`，每个时段独立刷新。重叠去重、分片游标和 HTTP 429 退避随 `content/papers/ledger/` 保存，并提取 HF `ai_summary`、`ai_keywords`、`githubRepo`、`upvotes`、`organization`。 |
 | 论文 `daily` | 每天 18:00 | 唯一入口 `bash ops/summary_runtime.sh daily`（默认零本地显卡模式）：先确定性同步近期周报贡献并自动发布已更新摘要，再调用 `unified_daily.prepare_batches` 复用 alphaXiv/HF/arXiv/OpenAlex 生成精简工作包；Agent 单次批量输出 JSON 后由 `bash ops/summary_runtime.sh daily --apply <json> [--editorial <json>]` 原子校验、构建验收、提交并推送。 |
 | 会议 `conferences` | 每周一 10:00 | 按 `papers.proceedings` → `papers.conference_dates` → `papers.conference_intake` 刷新官方录用列表、核验身份与出版日期、准备正文与标注（含 `arxiv_id` 的会议论文优先复用 alphaXiv/HF 外部证据）。 |

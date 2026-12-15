@@ -21,7 +21,9 @@ from milestones.publisher import (
     load_snapshot_release_notes,
 )
 from papers import paths
-from papers.ai_daily import read_issue
+from papers.ai_daily import AI_DAILY
+from papers.briefings import Briefing
+from papers.industry import INDUSTRY
 from papers.annotations.catalog import (
     load_annotation_catalog,
     load_annotation_definitions,
@@ -519,19 +521,21 @@ def _build_weekly_editorial(
     }
 
 
-def _export_ai_daily(out: Path, source: Path, today: dt.date) -> None:
+def _export_briefing(out: Path, content: Path, today: dt.date, briefing: Briefing) -> None:
+    kind = briefing.kind
+    source = content / kind
     periods = []
     latest = None
     for path in sorted(source.glob("????-??-??.json"), reverse=True):
         day = dt.date.fromisoformat(path.stem)
         if day > today:
             continue
-        issue = read_issue(path, day)
-        name = f"ai-daily-{day}.json"
+        issue = briefing.read_issue(path, day)
+        name = f"{kind}-{day}.json"
         entry = {
             "id": day.isoformat(),
             "date": day.isoformat(),
-            "title": f"{day} · AI 日报",
+            "title": f"{day} · {briefing.label}",
             "subtitle": "每日 09:00 更新 · 北京时间",
             "data_url": f"periods/{name}",
         }
@@ -540,11 +544,11 @@ def _export_ai_daily(out: Path, source: Path, today: dt.date) -> None:
         if latest is None:
             latest = payload
         _write_compact_json(out / "reports/periods" / name, payload)
-    _write_compact_json(out / "data/digests/ai-daily-index.json", {
-        "kind": "ai-daily", "generated_on": today.isoformat(), "periods": periods, "latest": latest,
+    _write_compact_json(out / "data/digests" / f"{kind}-index.json", {
+        "kind": kind, "generated_on": today.isoformat(), "periods": periods, "latest": latest,
     })
     retained = {entry["data_url"] for entry in periods}
-    for path in (out / "reports/periods").glob("ai-daily-????-??-??.json"):
+    for path in (out / "reports/periods").glob(f"{kind}-????-??-??.json"):
         if f"periods/{path.name}" not in retained:
             path.unlink()
 
@@ -1035,7 +1039,8 @@ def export_web(
     )
 
     # 4) Digests
-    _export_ai_daily(out, project_root / "content/ai-daily", today)
+    for briefing in (AI_DAILY, INDUSTRY):
+        _export_briefing(out, project_root / "content", today, briefing)
     digest_rows, digest_topics = load_public_papers(
         cfg_path,
         today=today,

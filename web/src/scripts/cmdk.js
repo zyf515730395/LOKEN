@@ -25,6 +25,7 @@
     const cmds = [
       { type: 'nav', title: '论文归档主页', subtitle: '索引与筛选', url: `${ROOT}index.html`, badge: '导航' },
       { type: 'nav', title: 'AI 日报 · AI HOT', subtitle: '每日要闻与最热事件', url: `${ROOT}reports/ai-daily.html`, badge: '期刊' },
+      { type: 'nav', title: '行业动态 · 全球影像与 AIGC 竞品日报', subtitle: '影像技术、产品发布与竞品排行', url: `${ROOT}reports/industry.html`, badge: '期刊' },
       { type: 'nav', title: '论文周报 · Weekly Brief', subtitle: '每周趋势与范式', url: `${ROOT}reports/weekly.html`, badge: '期刊' },
       { type: 'theme', mode: 'light', title: '切换主题：白天模式', subtitle: 'Overcast Daylight Noir', badge: '主题' },
       { type: 'theme', mode: 'dark', title: '切换主题：夜晚模式', subtitle: 'Neon Noir Dark', badge: '主题' },

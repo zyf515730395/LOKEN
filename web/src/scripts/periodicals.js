@@ -10,6 +10,7 @@
   const edition = {
     weekly: { label: '论文周报', render: renderWeeklyEditorial },
     'ai-daily': { label: 'AI 日报', render: renderAiDaily },
+    industry: { label: '行业动态', render: renderIndustry },
   }[kind];
 
   const periodCache = new Map();
@@ -64,27 +65,57 @@
     return ' <span class="hf-daily-link" title="Hugging Face Daily Papers">🤗</span>';
   }
 
+  function sourceLink(url, label, css) {
+    return `<a class="${css}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} <span aria-hidden="true">↗</span></a>`;
+  }
+
+  function renderNewsItems(rows, ranked) {
+    return rows.map((item, idx) => `
+      <article class="ed-item">
+        ${ranked ? `<span class="ai-rank mono">${String(idx + 1).padStart(2, '0')}</span>` : ''}
+        <div>
+          <h3 class="ed-item-title-row">
+            ${sourceLink(item.url, item.title, 'ed-item-title')}
+            ${item.source ? `<span class="ed-item-meta">${esc(item.source)}</span>` : ''}
+          </h3>
+          <p class="ed-item-desc">${esc(item.summary)}</p>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  function renderIndustry({ time, lead, events }) {
+    const toc = [];
+    let html = `<div class="ed-stream ai-edition">
+      <div class="ed-meta-bar">
+        <span>全球影像与 AIGC 竞品日报</span>
+        <span>过去 24 小时 · 截至北京时间 ${esc(time)}</span>
+      </div>`;
+    if (lead) {
+      toc.push({ id: 'ed-hero', label: '产品观察' });
+      html += `<section class="ed-hero" id="ed-hero">
+        <div class="ed-hero-kicker">产品观察</div>
+        <h2 class="ed-hero-title">${esc(lead.title)}</h2>
+        <p class="ed-hero-summary">${esc(lead.summary)}</p>
+      </section>`;
+    }
+    toc.push({ id: 'industry-events', label: '竞品动态' });
+    html += `<section class="ed-section periodical-section" id="industry-events">
+      <h2 class="ed-section-title">竞品动态<span class="ed-section-count">按技术与产品影响排序</span></h2>
+      ${events.length ? renderNewsItems(events, true) : '<p class="ed-item-desc">过去 24 小时内暂无经核实的新增动态。</p>'}
+    </section></div>`;
+    return { html, toc };
+  }
+
   function renderAiDaily(period) {
     const { daily, hot, daily_url: original, time } = period;
     const [hero, ...news] = daily;
     const sourceDate = original?.split('/').pop();
     const toc = [];
-    const link = (url, label, css) =>
-      `<a class="${css}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} <span aria-hidden="true">↗</span></a>`;
-    const items = (rows, ranked) => rows.map((item, idx) => `
-      <article class="ed-item">
-        ${ranked ? `<span class="ai-rank mono">${String(idx + 1).padStart(2, '0')}</span>` : ''}
-        <div>
-          <h3 class="ed-item-title-row">${link(item.url, item.title, 'ed-item-title')}</h3>
-          <p class="ed-item-desc">${esc(item.summary)}</p>
-        </div>
-      </article>
-    `).join('');
-
     let html = `<div class="ed-stream ai-edition">
       <div class="ed-meta-bar">
         <span>本期由 LOKEN 根据 AI HOT ${daily.length && hot.length ? '日报与热榜' : daily.length ? '日报' : '热榜'}整理</span>
-        ${original ? link(original, `AI HOT 日报原文 · ${sourceDate}`, 'ai-original') : ''}
+        ${original ? sourceLink(original, `AI HOT 日报原文 · ${sourceDate}`, 'ai-original') : ''}
       </div>`;
     if (hero) {
       if (sourceDate !== period.date) {
@@ -93,14 +124,14 @@
       toc.push({ id: 'ed-hero', label: '头条' });
       html += `<section class="ed-hero" id="ed-hero">
         <div class="ed-hero-kicker">AI HOT · 头条</div>
-        <h2 class="ed-hero-title-row">${link(hero.url, hero.title, 'ed-hero-title')}</h2>
+        <h2 class="ed-hero-title-row">${sourceLink(hero.url, hero.title, 'ed-hero-title')}</h2>
         <p class="ed-hero-summary">${esc(hero.summary)}</p>
       </section>`;
       if (news.length) {
         toc.push({ id: 'ai-news', label: `日报要闻 · ${news.length}` });
         html += `<section class="ed-section periodical-section" id="ai-news">
           <h2 class="ed-section-title">日报要闻<span class="ed-section-count">${news.length} 条</span></h2>
-          ${items(news, false)}
+          ${renderNewsItems(news, false)}
         </section>`;
       }
     } else {
@@ -109,7 +140,7 @@
     toc.push({ id: 'ai-hot', label: '最热事件' });
     html += `<section class="ed-section periodical-section" id="ai-hot">
       <h2 class="ed-section-title">最热事件<span class="ed-section-count">北京时间 ${esc(time)}</span></h2>
-      ${hot.length ? items(hot, true) : '<p class="ed-item-desc">本期未能取得 AI HOT 热榜。</p>'}
+      ${hot.length ? renderNewsItems(hot, true) : '<p class="ed-item-desc">本期未能取得 AI HOT 热榜。</p>'}
     </section></div>`;
     return { html, toc };
   }

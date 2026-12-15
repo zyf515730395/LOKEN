@@ -17,6 +17,7 @@ import urllib.request
 from zoneinfo import ZoneInfo
 
 from papers import paths
+from papers.briefings import BRIEFING_DIRS
 from papers.model_runtime import (
     ALLOWED_SERVICES, DEFAULT_MODEL_TIMEOUT_SECONDS, DEFAULT_MODEL_WORKERS,
     DEFAULT_SERVICE, MAX_MODEL_WORKERS, expected_model_for_service,
@@ -177,9 +178,9 @@ def _verify_web_build():
 def publish(mode, *, expected_head, model=None, run_local_digests=False):
     digest_failed = False
     today = datetime.now(ZONE).date()
-    ai_daily = mode == 'AI daily'
-    public = (f'content/ai-daily/{today}.json',) if ai_daily else PUBLIC
-    allowed = public.__contains__ if ai_daily else allowed_path
+    briefing_dir = BRIEFING_DIRS.get(mode)
+    public = (f'content/{briefing_dir}/{today}.json',) if briefing_dir else PUBLIC
+    allowed = public.__contains__ if briefing_dir else allowed_path
     if git('branch', '--show-current', capture=True) != 'main' or git('rev-parse', 'HEAD', capture=True) != expected_head:
         raise RuntimeError('Another task changed the branch or committed during inference; preserve both results for review')
     # No untracked or unrelated file can hitchhike in an automatic commit.
@@ -215,7 +216,7 @@ def publish(mode, *, expected_head, model=None, run_local_digests=False):
         return digest_failed
     if git('branch', '--show-current', capture=True) != 'main' or git('rev-parse', 'HEAD', capture=True) != expected_head:
         raise RuntimeError('Publication base changed during build; preserve the staged results for review')
-    message = f'Publish AI daily for {today}' if ai_daily else f'Publish {mode} paper results for {today}'
+    message = f'Publish {mode} for {today}' if briefing_dir else f'Publish {mode} paper results for {today}'
     git('commit', '-m', message)
     from papers.candidate_ledger import atomic_write_json
     commit = git('rev-parse', 'HEAD', capture=True)
