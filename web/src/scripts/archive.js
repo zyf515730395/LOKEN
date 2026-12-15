@@ -30,16 +30,22 @@
   let pendingDeepLinkId = '';
 
   function getActiveNewDate() {
+    if (latestBatchDate) return latestBatchDate;
+    if (siteMeta.latest_batch_date) return siteMeta.latest_batch_date;
     let best = '';
     for (const p of allPapers) {
-      if (state.topic !== 'all' && !(p.topics || []).includes(state.topic)) continue;
-      if (p.added_date && p.added_date > best) best = p.added_date;
+      if (p.date_precision === 3 && p.date && p.date > best) best = p.date;
     }
-    return best || latestBatchDate || siteMeta.latest_batch_date || '';
+    return best;
   }
 
   function isDailyNew(paper, newDate) {
-    return Boolean(newDate && paper && paper.added_date === newDate);
+    return Boolean(
+      newDate
+      && paper
+      && paper.date_precision === 3
+      && paper.date === newDate
+    );
   }
 
   function paperTier(paper) {
@@ -55,7 +61,7 @@
   }
 
   function compareDailyNew(a, b) {
-    return (paperTier(a) - paperTier(b)) || compareByDateDesc(a, b);
+    return (paperTier(a) - paperTier(b)) || compareBySortMode(a, b);
   }
 
   function compareBySortMode(a, b) {
@@ -202,13 +208,13 @@
 
     if (state.source === 'new') {
       list.sort(compareDailyNew);
-    } else if (state.source === 'all') {
+    } else if (state.source === 'all' && state.sort === 'date_desc') {
       list.sort((a, b) => {
         const aNew = isDailyNew(a, activeNewDate);
         const bNew = isDailyNew(b, activeNewDate);
         if (aNew !== bNew) return aNew ? -1 : 1;
         if (aNew) return compareDailyNew(a, b);
-        return compareBySortMode(a, b);
+        return compareByDateDesc(a, b);
       });
     } else {
       list.sort(compareBySortMode);
@@ -317,7 +323,7 @@
     document.querySelectorAll('[data-source-btn]').forEach(btn => {
       btn.setAttribute('aria-pressed', String(btn.dataset.sourceBtn === state.source));
       if (btn.dataset.sourceBtn === 'new') {
-        btn.title = activeNewDate ? `最新批次 ${activeNewDate} · ${newCount} 篇` : '每日新增';
+        btn.title = activeNewDate ? `最新一日 ${activeNewDate} · ${newCount} 篇` : '每日新增';
       }
     });
 
@@ -334,7 +340,7 @@
         const topicBadges = (p.topics || []).slice(0, 3).map(slug => `<span class="badge">${esc(topicNameMap.get(slug) || slug)}</span>`).join('');
         const tagBadges = (p.tags || []).slice(0, 4).map(t => `<button type="button" class="badge" data-quick-tag="${esc(t)}" title="按标签筛选">${esc(t)}</button>`).join('');
         const newBadge = isDailyNew(p, activeNewDate)
-          ? `<span class="new-badge" title="每日新增 · ${esc(p.added_date)}">NEW</span>`
+          ? `<span class="new-badge" title="最新一日 · ${esc(p.date)}">NEW</span>`
           : '';
         const actionBtn = p.has_summary
           ? `<button type="button" class="btn btn-sm btn-summary-toggle" aria-expanded="${String(isOpen)}" data-toggle-paper="${esc(p.id)}">${isOpen ? '收起 ▴' : '要点 ▾'}</button>`

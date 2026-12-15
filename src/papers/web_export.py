@@ -1193,11 +1193,19 @@ def export_web(
                 for slug in item["topics"]:
                     density_map[ym]["topics"][slug] = density_map[ym]["topics"].get(slug, 0) + 1
 
-    latest_added_date = max(
-        (item["added_date"] for item in papers_out if item.get("added_date")),
+    latest_paper_date = max(
+        (
+            item["date"]
+            for item in papers_out
+            if item.get("date_precision") == 3 and item.get("date")
+        ),
         default=today.isoformat(),
     )
-    latest_batch_count = sum(1 for item in papers_out if item.get("added_date") == latest_added_date)
+    latest_batch_count = sum(
+        1
+        for item in papers_out
+        if item.get("date_precision") == 3 and item.get("date") == latest_paper_date
+    )
 
     topics_meta = [
         {
@@ -1212,7 +1220,7 @@ def export_web(
         out / "data/papers-index.json",
         {
             "generated_on": today.isoformat(),
-            "latest_batch_date": latest_added_date,
+            "latest_batch_date": latest_paper_date,
             "topics": topics_meta,
             "monthly_density": [density_map[ym] for ym in months_axis],
             "papers": papers_out,
@@ -1316,7 +1324,7 @@ def export_web(
 
     site_meta = {
         "generated_on": today.isoformat(),
-        "latest_batch_date": latest_added_date,
+        "latest_batch_date": latest_paper_date,
         "latest_batch_count": latest_batch_count,
         "archived_count": len(archive_rows),
         "ready_summary_count": sum(1 for item in papers_out if item["has_summary"]),
