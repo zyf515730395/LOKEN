@@ -92,7 +92,36 @@
         "2612.18933",
         "2612.18943",
         "2612.18959",
-        "2612.19030"
+        "2612.19030",
+        "2612.19179",
+        "2612.19206",
+        "2612.19733",
+        "2612.19828",
+        "2612.20154",
+        "2612.20190",
+        "2612.20373",
+        "2612.20607",
+        "2612.20643",
+        "2612.20683",
+        "2612.20806",
+        "2612.20848",
+        "2612.20884",
+        "2612.20972",
+        "2612.21038",
+        "2612.21156",
+        "2612.21383",
+        "2612.21456",
+        "2612.21769",
+        "2612.21794",
+        "2612.21817",
+        "2612.21854",
+        "2612.21869",
+        "2612.21923",
+        "2612.22433",
+        "2612.22461",
+        "2612.22682",
+        "2612.22723",
+        "2612.22726"
       ],
       "contributions": {
         "2611.35112": {
@@ -886,6 +915,267 @@
           "generator_version": "problem-contribution-v2",
           "model": "summary-reuse-v1",
           "generated_at": "2026-12-15T00:27:09.735609+08:00"
+        },
+        "2612.19179": {
+          "text": "针对只增强目标提示会改变与指令无关的区域，只复制源条件又易压弱所需修改，研究复用源图的键值特征保住背景，再以短时虚拟预测的漂移修正当前编辑潜状态。",
+          "problem": "只增强目标提示会改变与指令无关的区域，只复制源条件又易压弱所需修改",
+          "contribution": "研究复用源图的键值特征保住背景，再以短时虚拟预测的漂移修正当前编辑潜状态",
+          "evidence_hash": "d85e0fcbacdf6f3366d0cb2df346bd6e691c9b5564e99d29982915246312c6e8",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.209831+08:00"
+        },
+        "2612.19206": {
+          "text": "针对脉冲扩散会在每个采样步重复多轮内部脉冲计算，Spike-Drift 将特征漂移目标用于脉冲生成器，并校准离散脉冲变化对训练梯度的影响。",
+          "problem": "脉冲扩散会在每个采样步重复多轮内部脉冲计算",
+          "contribution": "Spike-Drift 将特征漂移目标用于脉冲生成器，并校准离散脉冲变化对训练梯度的影响",
+          "evidence_hash": "8217251eef9c1a20a67a1f5b9e9c07f72e185342d9639315c82e39b8df6b9e45",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.209851+08:00"
+        },
+        "2612.19733": {
+          "text": "针对均匀跳步可能在运动变化大的区间错过重要信息，简单复用也引入积分误差，DuoCache 将是否重算网络和怎样跨越未计算区间拆开，沿各图像轨迹自适应调度。",
+          "problem": "均匀跳步可能在运动变化大的区间错过重要信息，简单复用也引入积分误差",
+          "contribution": "DuoCache 将是否重算网络和怎样跨越未计算区间拆开，沿各图像轨迹自适应调度",
+          "evidence_hash": "5397155f7d723c1a2b3ae70707be01fdb8daeac56e9e4be2e174e55bceb6fd3e",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.209860+08:00"
+        },
+        "2612.19828": {
+          "text": "针对奖励只在最后图像给出，确定性轨迹却无法直接使用随机转移的概率比，FlowPPO 在确定性 ODE 生成流程中构造偏好训练信号，使图像后训练可以复用原推理设定。",
+          "problem": "奖励只在最后图像给出，确定性轨迹却无法直接使用随机转移的概率比",
+          "contribution": "FlowPPO 在确定性 ODE 生成流程中构造偏好训练信号，使图像后训练可以复用原推理设定",
+          "evidence_hash": "ab3e626d44cc27b3dac379674aadf4ef23f373dac31ef67eae02eddf54bc4b8a",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.209868+08:00"
+        },
+        "2612.20154": {
+          "text": "针对像素奖励反复渲染词元，既昂贵又评价随机重建而不是策略的确定词码，CoTAG 以码空间奖励评价自回归生成，避免每次采样先解码成像素。",
+          "problem": "像素奖励反复渲染词元，既昂贵又评价随机重建而不是策略的确定词码",
+          "contribution": "CoTAG 以码空间奖励评价自回归生成，避免每次采样先解码成像素",
+          "evidence_hash": "ce22de436b283529debf86fd8ad3c2162d91e53a9183fe9937ccec9a81277b46",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.209875+08:00"
+        },
+        "2612.20190": {
+          "text": "针对普通同一噪声目标不直接暴露哪些中心可以跨实例复用，人工概念标签又难扩充，DCDM 用一组概念中心的 Dirichlet 混合决定样本的加噪均值和反向条件。",
+          "problem": "普通同一噪声目标不直接暴露哪些中心可以跨实例复用，人工概念标签又难扩充",
+          "contribution": "DCDM 用一组概念中心的 Dirichlet 混合决定样本的加噪均值和反向条件",
+          "evidence_hash": "1897c662089c6fd73ce0e7756347b69a5923d0ff5ec53d543ad5b6b040ae6fca",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.209881+08:00"
+        },
+        "2612.20373": {
+          "text": "针对无反演快编辑如果只追随目标方向，往往连带改变无关的场景或身份，FaithfulEdit 用以源图为中心的 Schrödinger 桥参考过程，引入持续回拉以平衡编辑强度和原有结构。",
+          "problem": "无反演快编辑如果只追随目标方向，往往连带改变无关的场景或身份",
+          "contribution": "FaithfulEdit 用以源图为中心的 Schrödinger 桥参考过程，引入持续回拉以平衡编辑强度和原有结构",
+          "evidence_hash": "d6cccf20a770fe4e3abd1e8258cfcc06bc15754a65ff31dbed7250a18377bade",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.209889+08:00"
+        },
+        "2612.20607": {
+          "text": "针对大型扩散编辑训练代价高且可控性不易验证，混杂信息也可能被一并改变，研究用联合岭回归估计影像结果和混杂因素对应的嵌入方向，并将局部变化解码回图像。",
+          "problem": "大型扩散编辑训练代价高且可控性不易验证，混杂信息也可能被一并改变",
+          "contribution": "研究用联合岭回归估计影像结果和混杂因素对应的嵌入方向，并将局部变化解码回图像",
+          "evidence_hash": "f667ab3902669233f22f8973bcc4d7a22db7608b9dbc1e3dcf3782b7fc33bd69",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.209896+08:00"
+        },
+        "2612.20643": {
+          "text": "针对激活舍入让微小更新突变，后期去噪又可能放大不准的直通梯度，TanPPO 在连续适配器空间测量策略变化，减少低精度权重和激活对扩散强化学习的破坏。",
+          "problem": "激活舍入让微小更新突变，后期去噪又可能放大不准的直通梯度",
+          "contribution": "TanPPO 在连续适配器空间测量策略变化，减少低精度权重和激活对扩散强化学习的破坏",
+          "evidence_hash": "7516a08932ad6dbbe3985790dfe2360aad046ce00274ad776a128391fdfab299",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.209902+08:00"
+        },
+        "2612.20683": {
+          "text": "针对只矢量化可见像素时，移动或删除前景会暴露下面断开的对象，HALO 让生成模型参考场景和直接遮挡关系补全对象，再把完整部件排序并转换成矢量路径。",
+          "problem": "只矢量化可见像素时，移动或删除前景会暴露下面断开的对象",
+          "contribution": "HALO 让生成模型参考场景和直接遮挡关系补全对象，再把完整部件排序并转换成矢量路径",
+          "evidence_hash": "36a6a696774946f8bcf3d3c3c3ad4db45c73c8a35b065fb7c1c6ef03e027778a",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.209910+08:00"
+        },
+        "2612.20806": {
+          "text": "针对已有视频生成权重适用于图像合成，但直接转用难分离内容与风格，Minimax H3 Restyle 将内容图、风格图及目标图放入不同时序位置，学习参考风格而保持内容结构。",
+          "problem": "已有视频生成权重适用于图像合成，但直接转用难分离内容与风格",
+          "contribution": "Minimax H3 Restyle 将内容图、风格图及目标图放入不同时序位置，学习参考风格而保持内容结构",
+          "evidence_hash": "c01bf6572d79e32368a225566f7cd25a6f7c442999283a004e05fc8440d65686",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.209917+08:00"
+        },
+        "2612.20848": {
+          "text": "针对传统 KL-VAE 对中高频错失更明显，会限制生成模型细节上限，DIFF-AE 通过扩散解码、时步感知感知损失和视觉特征对齐提高重建细节。",
+          "problem": "传统 KL-VAE 对中高频错失更明显，会限制生成模型细节上限",
+          "contribution": "DIFF-AE 通过扩散解码、时步感知感知损失和视觉特征对齐提高重建细节",
+          "evidence_hash": "35a35fb2458d26ac9e4349957081289a8662b388e14936699f8ba0289320a5a0",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.209924+08:00"
+        },
+        "2612.20884": {
+          "text": "针对多路控制会共同改变扩散潜轨迹，固定相加不能表达随时步变化的干扰，ComSched 保持每种条件的总权重，改变不同去噪阶段分配，以减弱边缘、深度或姿势分支相互干扰。",
+          "problem": "多路控制会共同改变扩散潜轨迹，固定相加不能表达随时步变化的干扰",
+          "contribution": "ComSched 保持每种条件的总权重，改变不同去噪阶段分配，以减弱边缘、深度或姿势分支相互干扰",
+          "evidence_hash": "55da4052fdb4ed2b30f3181b9f6fef9fa1b1a2be4a6ad86a96b7e101d97febc5",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.209932+08:00"
+        },
+        "2612.20972": {
+          "text": "针对复用一般生成缓存时，源与目标轨迹的差异没有被纳入刷新决策，DiCa 根据完整刷新以来的相对编辑位移，在两条流轨迹之间共享需要重算的高变化词元。",
+          "problem": "复用一般生成缓存时，源与目标轨迹的差异没有被纳入刷新决策",
+          "contribution": "DiCa 根据完整刷新以来的相对编辑位移，在两条流轨迹之间共享需要重算的高变化词元",
+          "evidence_hash": "b60c911dd2edcb1c76c43e28ff7a2959bc864c71def5ff9975745a531c1afbe2",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.209938+08:00"
+        },
+        "2612.21038": {
+          "text": "针对已有多视图素材风格较少，直接逐视图改风格容易使外观或结构不一致，StyleMV 把多视角内容约束与生成模型艺术先验结合，支持文本或图文引导。",
+          "problem": "已有多视图素材风格较少，直接逐视图改风格容易使外观或结构不一致",
+          "contribution": "StyleMV 把多视角内容约束与生成模型艺术先验结合，支持文本或图文引导",
+          "evidence_hash": "2c09629d702f0dd144ad0f1f1e67174e988b669e604ef5470638ea8f151be9da",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.209944+08:00"
+        },
+        "2612.21156": {
+          "text": "针对传统 RGB 字体难直接叠加到其他背景，透明风格训练素材也较少，TransFont 联合生成颜色与透明度，按照形状掩码生成可用于任意背景的艺术字。",
+          "problem": "传统 RGB 字体难直接叠加到其他背景，透明风格训练素材也较少",
+          "contribution": "TransFont 联合生成颜色与透明度，按照形状掩码生成可用于任意背景的艺术字",
+          "evidence_hash": "153bebe7a476aaa961eaf677196f4e8019e89a6ec3dd7b50df57de4de30df0ba",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.209951+08:00"
+        },
+        "2612.21383": {
+          "text": "针对把多个适配器全局混合会让各个文字和图像位置均受所有主体更新，TWLR 在采样时路由每个概念适配器，减少多主体混合生成里的身份和属性串扰。",
+          "problem": "把多个适配器全局混合会让各个文字和图像位置均受所有主体更新",
+          "contribution": "TWLR 在采样时路由每个概念适配器，减少多主体混合生成里的身份和属性串扰",
+          "evidence_hash": "7f5b5efe829db54fc3364acd00d7bbea8cddf53d977e67bfca28bdf592e3b7ad",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.209958+08:00"
+        },
+        "2612.21456": {
+          "text": "针对从缩小图像的空间编码中读颜色，容易把局部纹理误传给其他区域，PointLUT 从源图和参考图提取细粒度颜色统计，用条件流预测查找表以避免破坏空间结构。",
+          "problem": "从缩小图像的空间编码中读颜色，容易把局部纹理误传给其他区域",
+          "contribution": "PointLUT 从源图和参考图提取细粒度颜色统计，用条件流预测查找表以避免破坏空间结构",
+          "evidence_hash": "88f73f9bd2d2706dcd5dfe93dfacef75057b53638e9dedc409b9d61877cbe1b1",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.209965+08:00"
+        },
+        "2612.21769": {
+          "text": "针对最近邻选择缺乏可用梯度，替代损失可能与实际重建梯度方向冲突，PPVQ 根据重建需要拉近或推开量化码，不需要额外码本和承诺损失。",
+          "problem": "最近邻选择缺乏可用梯度，替代损失可能与实际重建梯度方向冲突",
+          "contribution": "PPVQ 根据重建需要拉近或推开量化码，不需要额外码本和承诺损失",
+          "evidence_hash": "dc286ecce57223c3ec93f4a91ba94b71551a40c2845360fbbaa1e59546d8a104",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.209972+08:00"
+        },
+        "2612.21794": {
+          "text": "针对用填充形状近似所有像素虽能重现外观，却容易破坏线条连贯性和区域控制，CelVec 以线条与填充区域构成共享图，使矢量结果能分别调整描边和颜色。",
+          "problem": "用填充形状近似所有像素虽能重现外观，却容易破坏线条连贯性和区域控制",
+          "contribution": "CelVec 以线条与填充区域构成共享图，使矢量结果能分别调整描边和颜色",
+          "evidence_hash": "32f7975de75410c2e5c1f56c85d5d32a721b7f164cd26fc2c9128281f2f8c93e",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.209981+08:00"
+        },
+        "2612.21817": {
+          "text": "针对局部蒙版与个性化训练叠加时，主要针对整图生成的保护方法覆盖不足，DIAMOND 为公开参考素材加入保护处理，评估其能否抑制未经授权的个性化修补学习。",
+          "problem": "局部蒙版与个性化训练叠加时，主要针对整图生成的保护方法覆盖不足",
+          "contribution": "DIAMOND 为公开参考素材加入保护处理，评估其能否抑制未经授权的个性化修补学习",
+          "evidence_hash": "ba2ea448bcdd967384629a47cff3f6d854d1355ab58310d990209e91ee63a48e",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.209990+08:00"
+        },
+        "2612.21854": {
+          "text": "针对提示歧义及多模态评审器误计数可能把错误生成标成正确，SITUATE+ 用已知计数的合成样本验证评审系统，再评估现有文生图模型的数量和空间约束。",
+          "problem": "提示歧义及多模态评审器误计数可能把错误生成标成正确",
+          "contribution": "SITUATE+ 用已知计数的合成样本验证评审系统，再评估现有文生图模型的数量和空间约束",
+          "evidence_hash": "fc5b3fc3e659a497baa9e59df1f5ea4a947c7a65df40369e6cd0398870c9c629",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.209999+08:00"
+        },
+        "2612.21869": {
+          "text": "针对跳步复用近似速度仍会改变当前状态，使下一次刷新也在错误位置预测，RACE 将扩散缓存刷新作为前后两段的锚点，纠正重用期间的状态漂移。",
+          "problem": "跳步复用近似速度仍会改变当前状态，使下一次刷新也在错误位置预测",
+          "contribution": "RACE 将扩散缓存刷新作为前后两段的锚点，纠正重用期间的状态漂移",
+          "evidence_hash": "87a7022295bab1341459fefa0f4edcdb07ac5a9a460d73b736de4a1223432a0e",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.210009+08:00"
+        },
+        "2612.21923": {
+          "text": "针对包围框既不描述精细轮廓，也无法表明物体投下的阴影，GeoShape 从类别及旋转框推断物体形状与阴影，在条件扩散中保持空间一致。",
+          "problem": "包围框既不描述精细轮廓，也无法表明物体投下的阴影",
+          "contribution": "GeoShape 从类别及旋转框推断物体形状与阴影，在条件扩散中保持空间一致",
+          "evidence_hash": "5f991b041b2b03438a9dd3e63bdb55b27ad5d97b628b0971d9124e813073ad7a",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.210018+08:00"
+        },
+        "2612.22433": {
+          "text": "针对固定步数给所有轨迹分配同样计算，图像质量高的长轨迹也未必提供更有效的学习信号，FreeRoll 依照当前提示和潜变量动态选择训练采样步数，降低流匹配图像模型的后训练开销。",
+          "problem": "固定步数给所有轨迹分配同样计算，图像质量高的长轨迹也未必提供更有效的学习信号",
+          "contribution": "FreeRoll 依照当前提示和潜变量动态选择训练采样步数，降低流匹配图像模型的后训练开销",
+          "evidence_hash": "9e05464a28c16aeafa39cf88da7603b85ba3d787cae29c914eefc76d6014415b",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.210028+08:00"
+        },
+        "2612.22461": {
+          "text": "针对艺术家名等风格指令可能误触发人物，或使模型忽视场景主体，研究定位了风格提示产生的内容串扰，并通过时步和词元路由隔离辅助条件。",
+          "problem": "艺术家名等风格指令可能误触发人物，或使模型忽视场景主体",
+          "contribution": "研究定位了风格提示产生的内容串扰，并通过时步和词元路由隔离辅助条件",
+          "evidence_hash": "01f11d242967d231716d7790db42d14a399ad91eaab3ac3d24417b2870d35f99",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.210037+08:00"
+        },
+        "2612.22682": {
+          "text": "针对逐个强度独立去噪浪费重复计算，直接插帧在内容变化时容易产生重影，SliderField 在编辑强度与去噪步组成的网格上，用高斯随机场补全未计算的速度。",
+          "problem": "逐个强度独立去噪浪费重复计算，直接插帧在内容变化时容易产生重影",
+          "contribution": "SliderField 在编辑强度与去噪步组成的网格上，用高斯随机场补全未计算的速度",
+          "evidence_hash": "b309f1d9586575a6048bf6f0d5f806a9e35d27e27c4ef7ac91c24514f0d70ec7",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.210046+08:00"
+        },
+        "2612.22723": {
+          "text": "针对模型具备生成多样场景的能力时，默认结果仍可能在不同地理条件下失衡，研究以条件干预区分文本与视觉先验对文生图默认描绘的影响。",
+          "problem": "模型具备生成多样场景的能力时，默认结果仍可能在不同地理条件下失衡",
+          "contribution": "研究以条件干预区分文本与视觉先验对文生图默认描绘的影响",
+          "evidence_hash": "38c6a2528b03e5cb09efc078c02a766ebf6778fc7c7aa9cd2dd5fc51e33734e6",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.210052+08:00"
+        },
+        "2612.22726": {
+          "text": "针对循环一致性等间接约束难以保证转换后的对象语义和相对布局，ANCHORS 在非配对图像转换中显式匹配语义区域，并用关系约束保持源图结构。",
+          "problem": "循环一致性等间接约束难以保证转换后的对象语义和相对布局",
+          "contribution": "ANCHORS 在非配对图像转换中显式匹配语义区域，并用关系约束保持源图结构",
+          "evidence_hash": "b95f0204e0e71e5c0435a4cbdf53342479036eae625cd6ba4501e2bc0d1fd856",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.210058+08:00"
         }
       },
       "trends": [
@@ -999,7 +1289,26 @@
         "2612.17710",
         "2612.18434",
         "2612.18615",
-        "2612.18661"
+        "2612.18661",
+        "2612.19919",
+        "2612.19929",
+        "2612.19990",
+        "2612.20174",
+        "2612.20310",
+        "2612.20776",
+        "2612.20866",
+        "2612.21014",
+        "2612.21337",
+        "2612.21682",
+        "2612.21694",
+        "2612.21777",
+        "2612.21790",
+        "2612.22110",
+        "2612.22347",
+        "2612.22396",
+        "2612.22465",
+        "2612.22765",
+        "2612.22924"
       ],
       "contributions": {
         "2611.35268": {
@@ -1514,6 +1823,177 @@
           "generator_version": "problem-contribution-v2",
           "model": "summary-reuse-v1",
           "generated_at": "2026-12-15T00:27:09.735773+08:00"
+        },
+        "2612.19919": {
+          "text": "针对局部外观相近不保证跨较长时间的物体运动连续，LatentCycle 不使用额外跟踪器，以预测干净潜变量中的循环对应误差引导扩散采样。",
+          "problem": "局部外观相近不保证跨较长时间的物体运动连续",
+          "contribution": "LatentCycle 不使用额外跟踪器，以预测干净潜变量中的循环对应误差引导扩散采样",
+          "evidence_hash": "b498cc037117d96eb21c96ce0bbd4cfb7dc5a18dac9ea1073a287727b5c5e284",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.210602+08:00"
+        },
+        "2612.19929": {
+          "text": "针对直接改整套关节旋转关键帧使动画快速迭代困难，Neural Motion Path 从被改写的关节位置路径推断全身运动，并按用户指定约束校正末端。",
+          "problem": "直接改整套关节旋转关键帧使动画快速迭代困难",
+          "contribution": "Neural Motion Path 从被改写的关节位置路径推断全身运动，并按用户指定约束校正末端",
+          "evidence_hash": "fe20894be7e0b470fda17860c5df96e3980b7792dfef58581def2a10cce8c510",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.210617+08:00"
+        },
+        "2612.19990": {
+          "text": "针对单一熟悉任务的成功无法说明模型能把已学视觉规则重组并迁移，VideoGym 对每帧的可检验规则进行评估，区分训练任务重放与新的规则组合。",
+          "problem": "单一熟悉任务的成功无法说明模型能把已学视觉规则重组并迁移",
+          "contribution": "VideoGym 对每帧的可检验规则进行评估，区分训练任务重放与新的规则组合",
+          "evidence_hash": "94c0d9de7129c569cdbae4d1f0668ffed7a53eb2f0c9ba20fe29eda8db1f6ca6",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.210624+08:00"
+        },
+        "2612.20174": {
+          "text": "针对单次编辑通过并不保证连用后原背景、亮度和声音仍保持稳定，MTVEdit-Bench 将连续本地编辑当作链条评价，区分 VAE 重建、生成变化和媒体转码的损失。",
+          "problem": "单次编辑通过并不保证连用后原背景、亮度和声音仍保持稳定",
+          "contribution": "MTVEdit-Bench 将连续本地编辑当作链条评价，区分 VAE 重建、生成变化和媒体转码的损失",
+          "evidence_hash": "906dc93a5304038a36b9f80495d921d68e88852dfdf42d941aa4be1a4d6937e6",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.210631+08:00"
+        },
+        "2612.20310": {
+          "text": "针对逐层手工绑定耗时，而生成的固定视频不能按输入改变动作，Waifu2D 使用生成视频作为动作参考，从而构建可以在运行时操控的二维绑定。",
+          "problem": "逐层手工绑定耗时，而生成的固定视频不能按输入改变动作",
+          "contribution": "Waifu2D 使用生成视频作为动作参考，从而构建可以在运行时操控的二维绑定",
+          "evidence_hash": "2f39e92496bafdcc2057b0499e170f37fa7d07828835126d74bd1c3e21a5ec43",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.210638+08:00"
+        },
+        "2612.20776": {
+          "text": "针对单个掩码未覆盖关联变化，文字叠加有时也没有用户指定坐标，EraseAnything 从不完整的空间或语义选择恢复整幅视频，并处理目标之外相关的阴影或倒影。",
+          "problem": "单个掩码未覆盖关联变化，文字叠加有时也没有用户指定坐标",
+          "contribution": "EraseAnything 从不完整的空间或语义选择恢复整幅视频，并处理目标之外相关的阴影或倒影",
+          "evidence_hash": "14568dc308ecda9c76ed26a836692245a1b02ee4cd701fa4763f66ff895bb679",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.210645+08:00"
+        },
+        "2612.20866": {
+          "text": "针对通用视频修复在面部易扭曲几何，独立修复也会让身份在帧间变化，RestoreAnyone 把参考照片的信息跨帧共享，通过不确定度门控抑制修复引起的身份漂移。",
+          "problem": "通用视频修复在面部易扭曲几何，独立修复也会让身份在帧间变化",
+          "contribution": "RestoreAnyone 把参考照片的信息跨帧共享，通过不确定度门控抑制修复引起的身份漂移",
+          "evidence_hash": "32d580b6c2ab1cfb338ce08aff04cc62af4440a7ad76077c648d235dae9f3f2e",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.210652+08:00"
+        },
+        "2612.21014": {
+          "text": "针对移动相机的长视频容易累积视点漂移，保持局部画质不能保证场景一致，JAG 让因果扩散同时生成外观及几何，并在后续片段重用预测的三维结构。",
+          "problem": "移动相机的长视频容易累积视点漂移，保持局部画质不能保证场景一致",
+          "contribution": "JAG 让因果扩散同时生成外观及几何，并在后续片段重用预测的三维结构",
+          "evidence_hash": "646e5fc02de7e0ae4107692b9f6bc0204dd066e287681013c2c8405025c17e92",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.210658+08:00"
+        },
+        "2612.21337": {
+          "text": "针对高层工作流能拆解需求，但细粒度角色和台词错配会让剪辑失去依据，Vidi3 先将输入视频解析成时空与语音证据，供代理理解内容并驱动编辑工具。",
+          "problem": "高层工作流能拆解需求，但细粒度角色和台词错配会让剪辑失去依据",
+          "contribution": "Vidi3 先将输入视频解析成时空与语音证据，供代理理解内容并驱动编辑工具",
+          "evidence_hash": "f767949b5fe1b71f17a2807b9f01bae6d089ea5fa13a41358fecc206148f3471",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.210664+08:00"
+        },
+        "2612.21682": {
+          "text": "针对只更换文本时，缓存中的原主体和场景会在后续帧重新出现，HotSwap 在流式生成收到新提示时更新长期参考和近期缓存，让变化生效并延续原运动。",
+          "problem": "只更换文本时，缓存中的原主体和场景会在后续帧重新出现",
+          "contribution": "HotSwap 在流式生成收到新提示时更新长期参考和近期缓存，让变化生效并延续原运动",
+          "evidence_hash": "d2e50c905b9001b89d1785bc3723f6ee73646f245c11d4bd03db9de08fd5388d",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.210671+08:00"
+        },
+        "2612.21694": {
+          "text": "针对生成式造数据会误改背景和物体，训练后难区分目标变化与非目标扰动，UE-Edit 在 Unreal 场景中只改目标属性，批量生成严格配对的前后视频。",
+          "problem": "生成式造数据会误改背景和物体，训练后难区分目标变化与非目标扰动",
+          "contribution": "UE-Edit 在 Unreal 场景中只改目标属性，批量生成严格配对的前后视频",
+          "evidence_hash": "e4b7c0db9ce7f2417c9282b37b8569dfa0ca22f4b14c6925d2fc387914f01468",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.210678+08:00"
+        },
+        "2612.21777": {
+          "text": "针对为保持全局一致使用沉没帧后，多个头可能同时过度关注历史画面，RePhase RoPE 在自回归视频中协调注意力头相位，降低连续生成突然回到历史锚帧的风险。",
+          "problem": "为保持全局一致使用沉没帧后，多个头可能同时过度关注历史画面",
+          "contribution": "RePhase RoPE 在自回归视频中协调注意力头相位，降低连续生成突然回到历史锚帧的风险",
+          "evidence_hash": "68b34b8f38da9359199c78c821863ce9b369c5f48f5fe1634780b1c3b3f48144",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.210685+08:00"
+        },
+        "2612.21790": {
+          "text": "针对固定窗口的生成会增加等待，窗口衔接处还可能出现动作跳变，SpeechForcing 在机器人关节空间流式生成伴随语音的连贯动作，复用已经生成的历史。",
+          "problem": "固定窗口的生成会增加等待，窗口衔接处还可能出现动作跳变",
+          "contribution": "SpeechForcing 在机器人关节空间流式生成伴随语音的连贯动作，复用已经生成的历史",
+          "evidence_hash": "c1e80fd09e24e8baaa3f0b50db6983a45e547b7385ddfea733fe668c3f157ce4",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.210691+08:00"
+        },
+        "2612.22110": {
+          "text": "针对长视频注意力成本高，稀疏方法常依赖特定后端实现，SEE-Attn 为 MiniMax-H3 的时空注意力头分配不同窗口，让稀疏计算使用常见矩阵算子。",
+          "problem": "长视频注意力成本高，稀疏方法常依赖特定后端实现",
+          "contribution": "SEE-Attn 为 MiniMax-H3 的时空注意力头分配不同窗口，让稀疏计算使用常见矩阵算子",
+          "evidence_hash": "82d03885f26d4aacdcc5bf25a08610d584b06260f10d1cb74163c4a1582dbcb0",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.210698+08:00"
+        },
+        "2612.22347": {
+          "text": "针对传统压缩码流和神经潜变量通常缺少可读结构，局部编辑时难以明确影响范围，Code-as-VAE 将真实视频编码为由固定解释器渲染的程序，使对应内容可局部修改。",
+          "problem": "传统压缩码流和神经潜变量通常缺少可读结构，局部编辑时难以明确影响范围",
+          "contribution": "Code-as-VAE 将真实视频编码为由固定解释器渲染的程序，使对应内容可局部修改",
+          "evidence_hash": "a754434d8ccb3c2aeae0d7d2095644d29fc090f5245febc6bdd2167cd62c11b3",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.210706+08:00"
+        },
+        "2612.22396": {
+          "text": "针对视觉观感良好并不足以维持运动因果，连续干预还需要可更新的状态，HiDream 分别用同步音视频扩散与可执行实体状态研究物理事件和反事实响应。",
+          "problem": "视觉观感良好并不足以维持运动因果，连续干预还需要可更新的状态",
+          "contribution": "HiDream 分别用同步音视频扩散与可执行实体状态研究物理事件和反事实响应",
+          "evidence_hash": "aa869caa962ccc3b46d1a49ebca29b29b52991a42eed31aefeb9a354ec916b04",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.210713+08:00"
+        },
+        "2612.22465": {
+          "text": "针对启动各步工作量不一，静态切分会留下空档，粗粒度切分也容易使 VAE 成为瓶颈，StreamPart 细分扩散和 VAE 工作，并在启动阶段改变流水线分割，降低首播停顿。",
+          "problem": "启动各步工作量不一，静态切分会留下空档，粗粒度切分也容易使 VAE 成为瓶颈",
+          "contribution": "StreamPart 细分扩散和 VAE 工作，并在启动阶段改变流水线分割，降低首播停顿",
+          "evidence_hash": "a3343303e624a8c2542ea9dfa24150b4cd8fd73916725d2596c76c21eb792f73",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.210722+08:00"
+        },
+        "2612.22765": {
+          "text": "针对直接合成的扁平视频难以复用和精调特效元素，VFXGen 从文本和参考图生成可执行的分层特效工程，保留可修改参数与时间线。",
+          "problem": "直接合成的扁平视频难以复用和精调特效元素",
+          "contribution": "VFXGen 从文本和参考图生成可执行的分层特效工程，保留可修改参数与时间线",
+          "evidence_hash": "13858ce14b4ea6f8790f627e08b83e806ce7d902cca2e91793c2df5a3358e83a",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.210728+08:00"
+        },
+        "2612.22924": {
+          "text": "针对全景扩展方法通常要求已有全景，而透视新视图生成切换相机方向时覆盖不足，Surround 从无序透视图像合成可控的 360° 视频，通过持续存在的渲染点云维持跨方向几何。",
+          "problem": "全景扩展方法通常要求已有全景，而透视新视图生成切换相机方向时覆盖不足",
+          "contribution": "Surround 从无序透视图像合成可控的 360° 视频，通过持续存在的渲染点云维持跨方向几何",
+          "evidence_hash": "f111ca3b5db507959a24437144a1f8d800d0d6d721c4393d4b51413690297651",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.210736+08:00"
         }
       },
       "trends": [
@@ -1673,7 +2153,61 @@
         "2612.18458",
         "2612.18683",
         "2612.18685",
-        "2612.18731"
+        "2612.18731",
+        "2612.19271",
+        "2612.19402",
+        "2612.19554",
+        "2612.19636",
+        "2612.19703",
+        "2612.19920",
+        "2612.20007",
+        "2612.20198",
+        "2612.20237",
+        "2612.20292",
+        "2612.20355",
+        "2612.20533",
+        "2612.20635",
+        "2612.20641",
+        "2612.20801",
+        "2612.20825",
+        "2612.20864",
+        "2612.20963",
+        "2612.20969",
+        "2612.21056",
+        "2612.21135",
+        "2612.21138",
+        "2612.21146",
+        "2612.21270",
+        "2612.21286",
+        "2612.21400",
+        "2612.21414",
+        "2612.21437",
+        "2612.21482",
+        "2612.21616",
+        "2612.21626",
+        "2612.21627",
+        "2612.21639",
+        "2612.21736",
+        "2612.21798",
+        "2612.21800",
+        "2612.21889",
+        "2612.21930",
+        "2612.21955",
+        "2612.21962",
+        "2612.21996",
+        "2612.22081",
+        "2612.22103",
+        "2612.22206",
+        "2612.22227",
+        "2612.22282",
+        "2612.22300",
+        "2612.22321",
+        "2612.22349",
+        "2612.22443",
+        "2612.22483",
+        "2612.22525",
+        "2612.22592",
+        "2612.22925"
       ],
       "contributions": {
         "2611.35119": {
@@ -2602,6 +3136,492 @@
           "generator_version": "problem-contribution-v2",
           "model": "summary-reuse-v1",
           "generated_at": "2026-12-15T00:27:09.735996+08:00"
+        },
+        "2612.19271": {
+          "text": "针对单目流式动捕受遮挡和相机移动影响，局部人体姿态难维持世界坐标的准确性，TokCap 用离散姿态词元承接前窗轨迹，再以度量里程计和脚接触恢复全局连续的人体运动。",
+          "problem": "单目流式动捕受遮挡和相机移动影响，局部人体姿态难维持世界坐标的准确性",
+          "contribution": "TokCap 用离散姿态词元承接前窗轨迹，再以度量里程计和脚接触恢复全局连续的人体运动",
+          "evidence_hash": "39feed2df58c0a17f815e11404e0c5e991f6aed7b79c00117f034ba1d5f59c03",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211354+08:00"
+        },
+        "2612.19402": {
+          "text": "针对单次几何前向存在尺度漂移，直接处理每帧计算也不受控，VIREO 从关键帧预测稠密点图，以欧氏距离和惯性约束维护统一坐标并回馈跟踪。",
+          "problem": "单次几何前向存在尺度漂移，直接处理每帧计算也不受控",
+          "contribution": "VIREO 从关键帧预测稠密点图，以欧氏距离和惯性约束维护统一坐标并回馈跟踪",
+          "evidence_hash": "e8c622258bffa3f190bd98327fbcb62163e12d38e10f6977562b491cd18ebee4",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211372+08:00"
+        },
+        "2612.19554": {
+          "text": "针对逐个配准和修订人体模型成本较高，难扩充不同身体尺寸的实验样本，DukeGen-BMI 用全身 CT 数据训练条件扩散，以目标体型控制三维虚拟患者的采样。",
+          "problem": "逐个配准和修订人体模型成本较高，难扩充不同身体尺寸的实验样本",
+          "contribution": "DukeGen-BMI 用全身 CT 数据训练条件扩散，以目标体型控制三维虚拟患者的采样",
+          "evidence_hash": "b2475b8cd1dcef51d1ed39a31dc22187ae14fa3a51f2476ce54b07311489c43f",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211384+08:00"
+        },
+        "2612.19636": {
+          "text": "针对生成视频可以改善模拟外观，难保证视角变化后仍是同一解剖位置，LapDiGS 用视频扩散初始化视觉外观，通过可重光高斯场维持交互渲染时的解剖结构。",
+          "problem": "生成视频可以改善模拟外观，难保证视角变化后仍是同一解剖位置",
+          "contribution": "LapDiGS 用视频扩散初始化视觉外观，通过可重光高斯场维持交互渲染时的解剖结构",
+          "evidence_hash": "2f1f18d526fb2174d07aa8574bac99d4d6f22c8bc4a0c4f25373b5cac3804e85",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211394+08:00"
+        },
+        "2612.19703": {
+          "text": "针对真实微镜排列使条纹相位偏离理想模型，影响相机投影器的亚像素匹配，研究建立微镜结构误差向相位和表面形状的传递模型，并联合调整条纹与匹配。",
+          "problem": "真实微镜排列使条纹相位偏离理想模型，影响相机投影器的亚像素匹配",
+          "contribution": "研究建立微镜结构误差向相位和表面形状的传递模型，并联合调整条纹与匹配",
+          "evidence_hash": "af0bdd86e750e954cd690912b40cdb8e54633b5df10c1203efb2a0a004e56920",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211404+08:00"
+        },
+        "2612.19920": {
+          "text": "针对点位置信息不足时需多点估计，而单目深度又存在模型不固定的尺度和基准偏移，研究联合估计相机相对位姿与单目先验中的尺度和偏移，减少结构恢复中的RANSAC 最小采样数。",
+          "problem": "点位置信息不足时需多点估计，而单目深度又存在模型不固定的尺度和基准偏移",
+          "contribution": "研究联合估计相机相对位姿与单目先验中的尺度和偏移，减少结构恢复中的RANSAC 最小采样数",
+          "evidence_hash": "795800059f4f7e6cbbf6d6da7758986378680b9769f6183ae81b97f0c4762f67",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211414+08:00"
+        },
+        "2612.20007": {
+          "text": "针对相机超出原轨迹时，源视图的遮挡关系失效，伪监督容易放大几何错位，ROS-EVS 先改善稀疏高斯场几何，再用保边界和可见性筛选构造新位姿监督。",
+          "problem": "相机超出原轨迹时，源视图的遮挡关系失效，伪监督容易放大几何错位",
+          "contribution": "ROS-EVS 先改善稀疏高斯场几何，再用保边界和可见性筛选构造新位姿监督",
+          "evidence_hash": "1faf3d879cda0f52efce47ad084300c43efcbad4210ccb1ca99424dfbbf3dab6",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211425+08:00"
+        },
+        "2612.20198": {
+          "text": "针对机器人重新装配会使原先借助运动学得到的触觉几何标签失效，AlignTac 把少量标定接触扩展成不同安装条件下的姿态和接触表面监督。",
+          "problem": "机器人重新装配会使原先借助运动学得到的触觉几何标签失效",
+          "contribution": "AlignTac 把少量标定接触扩展成不同安装条件下的姿态和接触表面监督",
+          "evidence_hash": "63cf94409de231007cc987d517b6000c8dbc108ad9419a6736de5c4d1b83e4cd",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211435+08:00"
+        },
+        "2612.20237": {
+          "text": "针对通用连续网格与材质输出无法直接放入具有离散方块状态的场景，Dirtflow 读入邻接方块及选区文本，在选区内生成符合游戏表示的三维建筑块。",
+          "problem": "通用连续网格与材质输出无法直接放入具有离散方块状态的场景",
+          "contribution": "Dirtflow 读入邻接方块及选区文本，在选区内生成符合游戏表示的三维建筑块",
+          "evidence_hash": "e6ba6e9c944e21030e094562f27ac9b871549b4f37b18b302fb08173212e24b3",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211444+08:00"
+        },
+        "2612.20292": {
+          "text": "针对纯 RGB 的生成补全可能违反真实遮挡几何，稀疏间接测量也不足以恢复纹理，PlatoGRT 将间接 LiDAR 观测与视频生成先验联用，以重建单相机看不到的表面。",
+          "problem": "纯 RGB 的生成补全可能违反真实遮挡几何，稀疏间接测量也不足以恢复纹理",
+          "contribution": "PlatoGRT 将间接 LiDAR 观测与视频生成先验联用，以重建单相机看不到的表面",
+          "evidence_hash": "2b1f1e8d7f3553619af44b41be6f8eff9407a31edcaa9b11c7b5ff5e8f6ef396",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211456+08:00"
+        },
+        "2612.20355": {
+          "text": "针对只拟合人体表面不能恢复个体内部骨骼，固定骨架还容易造成表面滑动，SKEL-X 在成对 CT 注册网格上学习人体的外部形状与细粒度关节骨骼，使内外几何可分别编辑。",
+          "problem": "只拟合人体表面不能恢复个体内部骨骼，固定骨架还容易造成表面滑动",
+          "contribution": "SKEL-X 在成对 CT 注册网格上学习人体的外部形状与细粒度关节骨骼，使内外几何可分别编辑",
+          "evidence_hash": "4317edd934c5605c74dd316ef49fcfcb0a056e38568ad7051de85fa88e4eed22",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211465+08:00"
+        },
+        "2612.20533": {
+          "text": "针对图像渲染良好不保证网格闭合，未封边或非流形会妨碍打印和仿真，VoxWeave 将多视图训练得到的场转换为共享边界控制点的参数曲面，然后在固定拓扑下优化。",
+          "problem": "图像渲染良好不保证网格闭合，未封边或非流形会妨碍打印和仿真",
+          "contribution": "VoxWeave 将多视图训练得到的场转换为共享边界控制点的参数曲面，然后在固定拓扑下优化",
+          "evidence_hash": "961b73006916922af92bf901b6501c928a8785fe107f32b0e9b2977fbb557b71",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211476+08:00"
+        },
+        "2612.20635": {
+          "text": "针对资产几何与关节正确仍不能保证按钮、联锁和装配状态的行为正确，ArtiLogic 将手册和产品图一起转成三维装配、状态规则和可验证操作。",
+          "problem": "资产几何与关节正确仍不能保证按钮、联锁和装配状态的行为正确",
+          "contribution": "ArtiLogic 将手册和产品图一起转成三维装配、状态规则和可验证操作",
+          "evidence_hash": "e594aa7a54c0bb3fd38c997c5ce261a719c1435adffaebaa336b8432f39505df",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211485+08:00"
+        },
+        "2612.20641": {
+          "text": "针对转播视角中的二维检测不含准确的度量深度和球的高速三维变化，Birdseye 用多机位几何教师生成监督，让小模型从单视角恢复人体、球拍和球轨迹。",
+          "problem": "转播视角中的二维检测不含准确的度量深度和球的高速三维变化",
+          "contribution": "Birdseye 用多机位几何教师生成监督，让小模型从单视角恢复人体、球拍和球轨迹",
+          "evidence_hash": "f80ef496205e97bb8d43de36c4aa6e8b910ca666df22bd933659e5f49047094b",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211494+08:00"
+        },
+        "2612.20801": {
+          "text": "针对模型看到异常画面并不一定能定位导致错误的结构或运动代码，SeeFixBench 固定观察工具和首轮渲染，只比较不同缺陷反馈对修复可执行三维资产的作用。",
+          "problem": "模型看到异常画面并不一定能定位导致错误的结构或运动代码",
+          "contribution": "SeeFixBench 固定观察工具和首轮渲染，只比较不同缺陷反馈对修复可执行三维资产的作用",
+          "evidence_hash": "445442f1975aeee5d32ffeb2dd40a409341aad2b690cfa15ae5d9709c7cf20fa",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211503+08:00"
+        },
+        "2612.20825": {
+          "text": "针对逐次通过物理求解器反传要耗费数小时，不适合探索大范围立体形状，研究以学习到的快速声学近似替换每轮昂贵仿真，同时优化板材形状和可见图案。",
+          "problem": "逐次通过物理求解器反传要耗费数小时，不适合探索大范围立体形状",
+          "contribution": "研究以学习到的快速声学近似替换每轮昂贵仿真，同时优化板材形状和可见图案",
+          "evidence_hash": "b117db6ec1197d40496fdd744e6e082729b6146c1449238cb13990816a468df7",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211514+08:00"
+        },
+        "2612.20864": {
+          "text": "针对只比较某个重建子模块无法反映整体几何失配和运行代价，EgoHOIR 在无物体几何标注输入时统一评估手、物、相对姿态和接触的恢复。",
+          "problem": "只比较某个重建子模块无法反映整体几何失配和运行代价",
+          "contribution": "EgoHOIR 在无物体几何标注输入时统一评估手、物、相对姿态和接触的恢复",
+          "evidence_hash": "28a7c200793adfe61884ec4518e0c5e3d8a1b46b42faf55c8c745be2545a7b96",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211524+08:00"
+        },
+        "2612.20963": {
+          "text": "针对小模型面对冗长不统一的几何代码时，常写不出可执行和尺度合理的程序，Dust 用紧凑建模语言、统一资产语料和多项可执行反馈学习生成三维模型。",
+          "problem": "小模型面对冗长不统一的几何代码时，常写不出可执行和尺度合理的程序",
+          "contribution": "Dust 用紧凑建模语言、统一资产语料和多项可执行反馈学习生成三维模型",
+          "evidence_hash": "6f1b152b9a02e492a637967ec447f8bfcfe1e4ba330f724f735f65de458e5696",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211534+08:00"
+        },
+        "2612.20969": {
+          "text": "针对高速转头和肢体动作在传统相机帧之间会发生混叠，EHR 用事件追踪补足 RGB 帧之间的细节，并以网格形状改善人头与身体恢复。",
+          "problem": "高速转头和肢体动作在传统相机帧之间会发生混叠",
+          "contribution": "EHR 用事件追踪补足 RGB 帧之间的细节，并以网格形状改善人头与身体恢复",
+          "evidence_hash": "02aa3bda02527de4ac3dfa31acbdd87b919f36edd9978b295cc33c50d264c1bc",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211545+08:00"
+        },
+        "2612.21056": {
+          "text": "针对先固定外壳再填充室内，会留下靠移动家具无法改掉的通行冲突，CoReGen 将多楼层几何与用途一起规划，并使用仿真定位对象、房间和建筑级冲突。",
+          "problem": "先固定外壳再填充室内，会留下靠移动家具无法改掉的通行冲突",
+          "contribution": "CoReGen 将多楼层几何与用途一起规划，并使用仿真定位对象、房间和建筑级冲突",
+          "evidence_hash": "d2f7fd982c3f639920d0946b77f809064d67c46bc3dbf58a1ef8fb41349840d0",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211555+08:00"
+        },
+        "2612.21135": {
+          "text": "针对单目无法稳定消除手和物体之间的尺度歧义，普通双目深度也不能直接给出手部姿态，StereoHOI 用双目约束估计手的度量位置，再把手物联合对齐到共享三维坐标。",
+          "problem": "单目无法稳定消除手和物体之间的尺度歧义，普通双目深度也不能直接给出手部姿态",
+          "contribution": "StereoHOI 用双目约束估计手的度量位置，再把手物联合对齐到共享三维坐标",
+          "evidence_hash": "76ecced483d34dfbd19a6ee2c887085c1aa58ca6a5ca78dc32784216c71f6315",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211564+08:00"
+        },
+        "2612.21138": {
+          "text": "针对把两人的轨迹直接拼接会掩盖各自的时间作用，并增加实时生成的开销，DMF 先由自身运动历史生成当前的基础动作，再用伙伴动作驱动残差反应。",
+          "problem": "把两人的轨迹直接拼接会掩盖各自的时间作用，并增加实时生成的开销",
+          "contribution": "DMF 先由自身运动历史生成当前的基础动作，再用伙伴动作驱动残差反应",
+          "evidence_hash": "b15ccc8589f44a66bfd6e3a954393516dffa221e1cfeeecd8c449bac4f4f4da7",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211573+08:00"
+        },
+        "2612.21146": {
+          "text": "针对屋顶高度与屋面细节处在不同量级，已有数据又难检验跨城市泛化，OrthoCities 将多城市正射影像和屋顶实体对齐，OrthoDiT 用高度一致的点扩散重建屋顶坡面。",
+          "problem": "屋顶高度与屋面细节处在不同量级，已有数据又难检验跨城市泛化",
+          "contribution": "OrthoCities 将多城市正射影像和屋顶实体对齐，OrthoDiT 用高度一致的点扩散重建屋顶坡面",
+          "evidence_hash": "72965f4144d45bf05b251964f028cd7604425f7ae85bffc6dbf2b1974e02ee2f",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211584+08:00"
+        },
+        "2612.21270": {
+          "text": "针对按输入视角数生成固定数量的高斯时，表示容量随视角增加而非随场景细节分配，SensitiveSplat 预测可控数量的场景高斯，并用敏感度排序及自蒸馏减少密集输入带来的冗余。",
+          "problem": "按输入视角数生成固定数量的高斯时，表示容量随视角增加而非随场景细节分配",
+          "contribution": "SensitiveSplat 预测可控数量的场景高斯，并用敏感度排序及自蒸馏减少密集输入带来的冗余",
+          "evidence_hash": "f42d195d3511f3129d20da15409525b5e858d1358e9fa09589e0b345dfbf8e4e",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211594+08:00"
+        },
+        "2612.21286": {
+          "text": "针对独立训练场景块会丢失跨块透明合成，而一次性加载所有可见高斯可能超出显存，CC-GS 缓存排序合成上下文并逐块反传，在有限显存内维持全图监督。",
+          "problem": "独立训练场景块会丢失跨块透明合成，而一次性加载所有可见高斯可能超出显存",
+          "contribution": "CC-GS 缓存排序合成上下文并逐块反传，在有限显存内维持全图监督",
+          "evidence_hash": "12948b3110ef231f358954bbf8992648355d3d961319dedbbd167f24253df93f",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211603+08:00"
+        },
+        "2612.21400": {
+          "text": "针对复制高斯后新旧原语会被相同像素梯度拉向相似内容，限制细节恢复，研究为新生高斯选择更有效的初始覆盖位置，并按其真实优化历史调整位置步长。",
+          "problem": "复制高斯后新旧原语会被相同像素梯度拉向相似内容，限制细节恢复",
+          "contribution": "研究为新生高斯选择更有效的初始覆盖位置，并按其真实优化历史调整位置步长",
+          "evidence_hash": "c914deda7c724ff5cba61b60245d354271214e68b67ff08874451fe20bb81db3",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211612+08:00"
+        },
+        "2612.21414": {
+          "text": "针对许多手物方法默认只处理一个被操作物体，无法在场景中主动选择其他目标，Q-HOP 从一张自我视角图定位两只手与被指定物体，并区分持有和未持有状态。",
+          "problem": "许多手物方法默认只处理一个被操作物体，无法在场景中主动选择其他目标",
+          "contribution": "Q-HOP 从一张自我视角图定位两只手与被指定物体，并区分持有和未持有状态",
+          "evidence_hash": "c741eb39105e0c641774b5fc3ae2efdde071b82f77e062f4c82a78aad78014f8",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211621+08:00"
+        },
+        "2612.21437": {
+          "text": "针对全局二阶求解太昂贵，独立优化属性又容易忽略运动与可见性的耦合，Fast4DGS 利用二阶结构和邻近时空视图的残差监督，提高动态高斯场的收敛速度。",
+          "problem": "全局二阶求解太昂贵，独立优化属性又容易忽略运动与可见性的耦合",
+          "contribution": "Fast4DGS 利用二阶结构和邻近时空视图的残差监督，提高动态高斯场的收敛速度",
+          "evidence_hash": "9d27481ef2446a50c7a0884ae91c00e9b66969189255674c56b4f29f9692670c",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211630+08:00"
+        },
+        "2612.21482": {
+          "text": "针对常规数字人制作依赖受控灯光、多步手工着色和对齐，AutoHuman 将照明移除、几何恢复和材质估计接入同一 MetaHuman 生成流程。",
+          "problem": "常规数字人制作依赖受控灯光、多步手工着色和对齐",
+          "contribution": "AutoHuman 将照明移除、几何恢复和材质估计接入同一 MetaHuman 生成流程",
+          "evidence_hash": "7461d7fd01783214ea6d60a208a5483690bc605a666b61fbaf46e0ee06c30994",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211640+08:00"
+        },
+        "2612.21616": {
+          "text": "针对逐切片校准正确时，体均值和相邻层差值的区间仍可能失准，研究用可解析的高斯逆问题检验跨切片协方差对体数据衍生量的影响。",
+          "problem": "逐切片校准正确时，体均值和相邻层差值的区间仍可能失准",
+          "contribution": "研究用可解析的高斯逆问题检验跨切片协方差对体数据衍生量的影响",
+          "evidence_hash": "4599a1e0c9e3115f5c27c145b31d609efaf91d0a35edc65f736066dae44ee8de",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211649+08:00"
+        },
+        "2612.21626": {
+          "text": "针对按体积平均分配表征会忽略小目标的几何细节，融合历史还会带来冗余，RCGOcc 在不同体素尺度分配高斯原语，并将过去观测对齐合并到当前语义占据。",
+          "problem": "按体积平均分配表征会忽略小目标的几何细节，融合历史还会带来冗余",
+          "contribution": "RCGOcc 在不同体素尺度分配高斯原语，并将过去观测对齐合并到当前语义占据",
+          "evidence_hash": "67ef63d540cc036880007684215f3e5582f8e52c1df95bc3bc5dc47681bdc986",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211659+08:00"
+        },
+        "2612.21627": {
+          "text": "针对单看渲染帧或独立高斯参数时，原语之间不合理的局部结构难以显式度量，GSIP-QA 把渲染外观、高斯参数与局部关系几何结合，用于无参考高斯场景质检。",
+          "problem": "单看渲染帧或独立高斯参数时，原语之间不合理的局部结构难以显式度量",
+          "contribution": "GSIP-QA 把渲染外观、高斯参数与局部关系几何结合，用于无参考高斯场景质检",
+          "evidence_hash": "895aab62bbba1f5aae5e6b827f8a2f0b7904ee2ab1b6d27efa27ec4791578a14",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211668+08:00"
+        },
+        "2612.21639": {
+          "text": "针对室内空间有几何、功能和物体组合约束，单独生成每件资产难以得到合理场景，综述用统一分析框架梳理室内场景生成，并比较方法维持物体关系与布局的能力。",
+          "problem": "室内空间有几何、功能和物体组合约束，单独生成每件资产难以得到合理场景",
+          "contribution": "综述用统一分析框架梳理室内场景生成，并比较方法维持物体关系与布局的能力",
+          "evidence_hash": "4b04e3221fbadf61e1896b99522e3f2a5c0e489ebd63c773a5d3fe364c65434f",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211677+08:00"
+        },
+        "2612.21736": {
+          "text": "针对局部过暗时参考图很有价值，但伪遮挡或瞬变对象容易污染共享高斯，RefSift-GS 为辅助正常曝光图建立跨视角可信场，以减少错位和参考专有内容进入场景。",
+          "problem": "局部过暗时参考图很有价值，但伪遮挡或瞬变对象容易污染共享高斯",
+          "contribution": "RefSift-GS 为辅助正常曝光图建立跨视角可信场，以减少错位和参考专有内容进入场景",
+          "evidence_hash": "08757c14ed595c9aa1cc123e804a6a5ea20e87a47b4de68bed34128821667d26",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211687+08:00"
+        },
+        "2612.21798": {
+          "text": "针对无障碍空间学习材料需说明地标和转向，手工采集整理较费时，框架从走拍视频恢复可导航的室内三维空间，再依据几何合成全景及语音路线说明。",
+          "problem": "无障碍空间学习材料需说明地标和转向，手工采集整理较费时",
+          "contribution": "框架从走拍视频恢复可导航的室内三维空间，再依据几何合成全景及语音路线说明",
+          "evidence_hash": "8c616db4d11d0b803e1d2b9c11e249e3ed42eb9f9159a64c973153e4e78dff4c",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211696+08:00"
+        },
+        "2612.21800": {
+          "text": "针对单组双目视野有限，肢体运动移出成像平面会丢失表面对应，Panoptes 融合多组双目表面，捕获手臂等肢段不同方向的三维形变。",
+          "problem": "单组双目视野有限，肢体运动移出成像平面会丢失表面对应",
+          "contribution": "Panoptes 融合多组双目表面，捕获手臂等肢段不同方向的三维形变",
+          "evidence_hash": "0a2d28e8eff82530f1b2c2559088bec513cc63753f57cc48700a0c32625da9b9",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211705+08:00"
+        },
+        "2612.21889": {
+          "text": "针对高分辨率皮层数据很少有足够的纵向复测，中间折叠难以直接测量，CORVOLUTION 从两个时间锚点出发，用受物理约束的神经常微分方程恢复中间皮层形状。",
+          "problem": "高分辨率皮层数据很少有足够的纵向复测，中间折叠难以直接测量",
+          "contribution": "CORVOLUTION 从两个时间锚点出发，用受物理约束的神经常微分方程恢复中间皮层形状",
+          "evidence_hash": "b4c5557e344e8b8536afe041e6d9d699c5035374839831ce244edc7b1d1821bb",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211714+08:00"
+        },
+        "2612.21930": {
+          "text": "针对现实和模拟中的相机、机械臂与物体几何不一致会降低示教可用性，InSpatio-R2S2R 把工作站标定和从照片生成物体资产接入机器人仿真训练。",
+          "problem": "现实和模拟中的相机、机械臂与物体几何不一致会降低示教可用性",
+          "contribution": "InSpatio-R2S2R 把工作站标定和从照片生成物体资产接入机器人仿真训练",
+          "evidence_hash": "23c869ff18ec0e5960b862a5595ce506b04010313500fe4dfd89727129714c9c",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211724+08:00"
+        },
+        "2612.21955": {
+          "text": "针对定位图像区域常会误选额外砖块，导致更换或移动操作改变无关结构，SemBrick 解析自然语言部件请求，输出可在原装配中复用的砖块标识以支持编辑。",
+          "problem": "定位图像区域常会误选额外砖块，导致更换或移动操作改变无关结构",
+          "contribution": "SemBrick 解析自然语言部件请求，输出可在原装配中复用的砖块标识以支持编辑",
+          "evidence_hash": "994637d19cdde5e979403c3e852c5aade0d0c58b05dd2bf2bbabab0684027bec",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211733+08:00"
+        },
+        "2612.21962": {
+          "text": "针对多步生成的额外开销能否改善从外部相机转到人眼的渲染取决于被遮挡的信息，研究划分透视映射的确定性与遮挡问题，分别比较直接回归和生成式细化。",
+          "problem": "多步生成的额外开销能否改善从外部相机转到人眼的渲染取决于被遮挡的信息",
+          "contribution": "研究划分透视映射的确定性与遮挡问题，分别比较直接回归和生成式细化",
+          "evidence_hash": "a123bc14b00b3cb5f62d68c0cafa0de209d3c84eaa7c1d3386673568611eb92e",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211741+08:00"
+        },
+        "2612.21996": {
+          "text": "针对惯性信号常用于估计时间量，直接从间接运动观测推断几何存在较大歧义，InHeart 用 CT 学到的分层隐式图谱约束形状，再从两位置手机波形预测三维解剖。",
+          "problem": "惯性信号常用于估计时间量，直接从间接运动观测推断几何存在较大歧义",
+          "contribution": "InHeart 用 CT 学到的分层隐式图谱约束形状，再从两位置手机波形预测三维解剖",
+          "evidence_hash": "ab6d6d5ada7c34050bac348f65c5bbcae2e0c641a6d0deec0c847756bc3e061b",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211751+08:00"
+        },
+        "2612.22081": {
+          "text": "针对体潜编码常压缩切片方向，可能丢失影像细节，合成数据也需要与报告描述一致，MRFlow 按切片自回归地进行流匹配，在报告约束下合成三维 MR 序列。",
+          "problem": "体潜编码常压缩切片方向，可能丢失影像细节，合成数据也需要与报告描述一致",
+          "contribution": "MRFlow 按切片自回归地进行流匹配，在报告约束下合成三维 MR 序列",
+          "evidence_hash": "084f8118b44b2da0f4fca4cd8cfb0883a8bfbc8ab5c936449a504a7341d6f1f5",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211760+08:00"
+        },
+        "2612.22103": {
+          "text": "针对静态几何模型不适合动态场景，而稠密扩展推理成本较高，VGGM-Nexus 查询指定时刻的三维点块，让同一模型在稀疏追踪与稠密动态重建间复用。",
+          "problem": "静态几何模型不适合动态场景，而稠密扩展推理成本较高",
+          "contribution": "VGGM-Nexus 查询指定时刻的三维点块，让同一模型在稀疏追踪与稠密动态重建间复用",
+          "evidence_hash": "2762f5be72535e02a164a07d6538405a49b07f72cf8b154ba8ae43d6df15b57b",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211771+08:00"
+        },
+        "2612.22206": {
+          "text": "针对厚切片间隔大，未观测平面的形状无法直接用二维信号决定，条件流匹配从稀疏心脏切片直接采样各向异性三维高斯，减少逐患者拟合耗时。",
+          "problem": "厚切片间隔大，未观测平面的形状无法直接用二维信号决定",
+          "contribution": "条件流匹配从稀疏心脏切片直接采样各向异性三维高斯，减少逐患者拟合耗时",
+          "evidence_hash": "5b6b46380666be2d421d7adce89a4c5e9bd7777c5efd50f22ebe6679ca3997bf",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211779+08:00"
+        },
+        "2612.22227": {
+          "text": "针对单次前向虽有强几何先验，却缺少检查及修正跨视图误差的路径，GeoPilot 把当前点图对齐结果反馈给冻结几何 Transformer，引导下一步相机位姿修正。",
+          "problem": "单次前向虽有强几何先验，却缺少检查及修正跨视图误差的路径",
+          "contribution": "GeoPilot 把当前点图对齐结果反馈给冻结几何 Transformer，引导下一步相机位姿修正",
+          "evidence_hash": "c684baae48895d08d118d858bfadae9129dc472f5cc97f3bc8292ced120cf3f1",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211788+08:00"
+        },
+        "2612.22282": {
+          "text": "针对单图生成物体通常在自身坐标框架中，布局位置需要额外估计，CamTrace 利用体素生成器内部自然形成的二维三维对应，将生成物体放回输入视图坐标。",
+          "problem": "单图生成物体通常在自身坐标框架中，布局位置需要额外估计",
+          "contribution": "CamTrace 利用体素生成器内部自然形成的二维三维对应，将生成物体放回输入视图坐标",
+          "evidence_hash": "fd951783c4613372179e944f126b321b02b7f94ef85abfcfe1337ef1b4557bf5",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211798+08:00"
+        },
+        "2612.22300": {
+          "text": "针对不同成像通道呈现不同外观，未知或不准的相机姿态妨碍共享场景，PoseSpecGS 用同一高斯场的光谱特征生成各传感器视图，并联合校正辅助相机位姿。",
+          "problem": "不同成像通道呈现不同外观，未知或不准的相机姿态妨碍共享场景",
+          "contribution": "PoseSpecGS 用同一高斯场的光谱特征生成各传感器视图，并联合校正辅助相机位姿",
+          "evidence_hash": "856560badb9b24879bb398cfc57d5a78953935d81856ca9c7feded90e7b009d1",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211807+08:00"
+        },
+        "2612.22321": {
+          "text": "针对逐高斯查询变形场导致计算开销随细节密度增加，DAMN-GS 将外观高斯附着于可变形的矩形面片，让同一面片共享运动查询。",
+          "problem": "逐高斯查询变形场导致计算开销随细节密度增加",
+          "contribution": "DAMN-GS 将外观高斯附着于可变形的矩形面片，让同一面片共享运动查询",
+          "evidence_hash": "6fc57d0d74b9a3dd5ff6994cffc084d815e1ac0d072ae846e064242e6b416c1a",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211815+08:00"
+        },
+        "2612.22349": {
+          "text": "针对头戴视频中的遮挡使手物状态漂移，直接逐段做物理优化也成本较高，SuperDexGen 用遮挡感知的手物轨迹补全及接触约束，生成可交给机器人模仿的演示。",
+          "problem": "头戴视频中的遮挡使手物状态漂移，直接逐段做物理优化也成本较高",
+          "contribution": "SuperDexGen 用遮挡感知的手物轨迹补全及接触约束，生成可交给机器人模仿的演示",
+          "evidence_hash": "da131b9ea201e8b5929e9d7f354096bf06629b197c91941519517307d7ffa45c",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211824+08:00"
+        },
+        "2612.22443": {
+          "text": "针对动态重建通常只恢复逐帧可见表面，遮挡部分缺少补全且跨帧尺寸易漂移，COG4D 为视频中的各物体补全统一几何，联合估计其共享尺度和连续姿态。",
+          "problem": "动态重建通常只恢复逐帧可见表面，遮挡部分缺少补全且跨帧尺寸易漂移",
+          "contribution": "COG4D 为视频中的各物体补全统一几何，联合估计其共享尺度和连续姿态",
+          "evidence_hash": "dcf45dd53dc03197fc9c8370619418c4962d0028e2c7fab783f280db8b172580",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211832+08:00"
+        },
+        "2612.22483": {
+          "text": "针对平面图像不便表达插入和对齐所需的毫米级相对位置，Uni-StereoX 从腕部 RGB 视频构建共享度量点云，用于感知、规划和接触操作。",
+          "problem": "平面图像不便表达插入和对齐所需的毫米级相对位置",
+          "contribution": "Uni-StereoX 从腕部 RGB 视频构建共享度量点云，用于感知、规划和接触操作",
+          "evidence_hash": "90f248c47b302968de9caef956fd89e3d93d9beca489219e85fce6ad25f93fa7",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211841+08:00"
+        },
+        "2612.22525": {
+          "text": "针对头戴相机常看不到手指与接触点，逐帧相机坐标结果也难以形成全局连续轨迹，EgoWrist 联合头戴及双腕视频，把手部运动重建到世界坐标并预测稠密接触。",
+          "problem": "头戴相机常看不到手指与接触点，逐帧相机坐标结果也难以形成全局连续轨迹",
+          "contribution": "EgoWrist 联合头戴及双腕视频，把手部运动重建到世界坐标并预测稠密接触",
+          "evidence_hash": "c885e1a7592982772b9287f43722df53f72773c2742ec35a8143d3e55eb042e8",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211851+08:00"
+        },
+        "2612.22592": {
+          "text": "针对体渲染容易得到模糊的表面法线，难以分离几何和方向性高光，ShinySDF 在 SDF 表面建立随切线方向变化的高光模型，使几何和各向异性外观共同可解释。",
+          "problem": "体渲染容易得到模糊的表面法线，难以分离几何和方向性高光",
+          "contribution": "ShinySDF 在 SDF 表面建立随切线方向变化的高光模型，使几何和各向异性外观共同可解释",
+          "evidence_hash": "cf0aef02714612e8a1e41a5e73fa38ec3c6657818b921dfb50ff7dfda3084ae5",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211860+08:00"
+        },
+        "2612.22925": {
+          "text": "针对稀疏无位姿图像的几何关联较弱，常用单图自蒸馏特征扩展到大模型时的收益有限，GenMap 把视频扩散 Transformer 用作多视图几何先验，一次前向预测点图、相机参数和尺度。",
+          "problem": "稀疏无位姿图像的几何关联较弱，常用单图自蒸馏特征扩展到大模型时的收益有限",
+          "contribution": "GenMap 把视频扩散 Transformer 用作多视图几何先验，一次前向预测点图、相机参数和尺度",
+          "evidence_hash": "c5d39df84386fa90af4ea36756faef0a3dcabace4b7320596bee0c37e44c19a7",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.211872+08:00"
         }
       },
       "trends": [
@@ -2763,7 +3783,72 @@
         "2612.18840",
         "2612.18975",
         "2612.18985",
-        "2612.19032"
+        "2612.19032",
+        "2612.19224",
+        "2612.19314",
+        "2612.19374",
+        "2612.19380",
+        "2612.19422",
+        "2612.19458",
+        "2612.19475",
+        "2612.19482",
+        "2612.19535",
+        "2612.19549",
+        "2612.19717",
+        "2612.19749",
+        "2612.20098",
+        "2612.20149",
+        "2612.20225",
+        "2612.20272",
+        "2612.20274",
+        "2612.20290",
+        "2612.20349",
+        "2612.20403",
+        "2612.20678",
+        "2612.20684",
+        "2612.20739",
+        "2612.20826",
+        "2612.20875",
+        "2612.20925",
+        "2612.20948",
+        "2612.21000",
+        "2612.21024",
+        "2612.21190",
+        "2612.21260",
+        "2612.21326",
+        "2612.21354",
+        "2612.21440",
+        "2612.21448",
+        "2612.21472",
+        "2612.21536",
+        "2612.21543",
+        "2612.21654",
+        "2612.21715",
+        "2612.21728",
+        "2612.21796",
+        "2612.21956",
+        "2612.22006",
+        "2612.22137",
+        "2612.22219",
+        "2612.22278",
+        "2612.22298",
+        "2612.22322",
+        "2612.22331",
+        "2612.22378",
+        "2612.22451",
+        "2612.22529",
+        "2612.22564",
+        "2612.22613",
+        "2612.22650",
+        "2612.22658",
+        "2612.22746",
+        "2612.22772",
+        "2612.22806",
+        "2612.22905",
+        "2612.22942",
+        "2612.22951",
+        "2612.22953",
+        "2612.22962"
       ],
       "contributions": {
         "2611.35081": {
@@ -3710,6 +4795,591 @@
           "generator_version": "problem-contribution-v2",
           "model": "summary-reuse-v1",
           "generated_at": "2026-12-15T00:27:09.736216+08:00"
+        },
+        "2612.19224": {
+          "text": "针对前向候选容易全部指向阻断区域，而潜目标距离无法告诉规划器何处可达，FoBA 把从目标条件生成的路径后缀与当前位置的候选拼接，利用可达性排序找到绕路方案。",
+          "problem": "前向候选容易全部指向阻断区域，而潜目标距离无法告诉规划器何处可达",
+          "contribution": "FoBA 把从目标条件生成的路径后缀与当前位置的候选拼接，利用可达性排序找到绕路方案",
+          "evidence_hash": "0b639f54d721b2908c8341e3675a2aa3c18cfa1985556ec5bb6fb49124f67761",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.212664+08:00"
+        },
+        "2612.19314": {
+          "text": "针对任务内分类器随场景变化时容易失效，奖励信号是想象训练的一项瓶颈，Robotic Reward-R1 从想象轨迹判断当前任务进度，减少给每个仿真任务另行训练成功判别器的需求。",
+          "problem": "任务内分类器随场景变化时容易失效，奖励信号是想象训练的一项瓶颈",
+          "contribution": "Robotic Reward-R1 从想象轨迹判断当前任务进度，减少给每个仿真任务另行训练成功判别器的需求",
+          "evidence_hash": "a708ba42bcf5e57eb7621c284991b216644dd1b97237ed0fb649074a1b8b90c6",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.212677+08:00"
+        },
+        "2612.19374": {
+          "text": "针对近几步预测准确不代表潜空间中更接近目标的方向更容易到达，研究从环境中学得可达代价并重塑潜变量距离，可以使短期预测良好的表示更适合远期搜索。",
+          "problem": "近几步预测准确不代表潜空间中更接近目标的方向更容易到达",
+          "contribution": "研究从环境中学得可达代价并重塑潜变量距离，可以使短期预测良好的表示更适合远期搜索",
+          "evidence_hash": "9ee8e56138d7ef77d899b0223af93eddc819150d39e354965b929361add964c8",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.212686+08:00"
+        },
+        "2612.19380": {
+          "text": "针对逐例从高成本影像重新校准不利于大样本研究，几何和心电也很难用独立模型一致描述，PurCA 以内嵌机理的变分自编码器联合学习心脏几何及电生理状态。",
+          "problem": "逐例从高成本影像重新校准不利于大样本研究，几何和心电也很难用独立模型一致描述",
+          "contribution": "PurCA 以内嵌机理的变分自编码器联合学习心脏几何及电生理状态",
+          "evidence_hash": "e0f8d84a730cde94dfe52003e04c92f814e5c8103a831535049fd85c39eb05b3",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.212694+08:00"
+        },
+        "2612.19422": {
+          "text": "针对识别错误可能把航向提示分配给错误目标，单一指令解码会放大不确定性，模型在历史运动与语音转录约束下保留多个相容指令解释，并进行条件流匹配预测。",
+          "problem": "识别错误可能把航向提示分配给错误目标，单一指令解码会放大不确定性",
+          "contribution": "模型在历史运动与语音转录约束下保留多个相容指令解释，并进行条件流匹配预测",
+          "evidence_hash": "41a65c3b5d77864066711503c3c8a9308b11c3471fed627cbcde18cb7b122ba3",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.212702+08:00"
+        },
+        "2612.19458": {
+          "text": "针对表面之外的软组织同样会运动，而测量延迟让当前决策用到已过时的几何，模型从过去 OCT 体估计下一时刻位移，用预报的体形状弥补测量延迟。",
+          "problem": "表面之外的软组织同样会运动，而测量延迟让当前决策用到已过时的几何",
+          "contribution": "模型从过去 OCT 体估计下一时刻位移，用预报的体形状弥补测量延迟",
+          "evidence_hash": "9d1c5cd39593752a8a689ca84551169a6f1a62a339c9405b622dcb22a5c0aff2",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.212712+08:00"
+        },
+        "2612.19475": {
+          "text": "针对从未来视频直接判定三维装配是否偏离目标较难，也难指定应修改哪个局部轨迹，Bri4Dge 同时预测未来视频与度量点轨迹，使代理能在执行前修正局部空间计划。",
+          "problem": "从未来视频直接判定三维装配是否偏离目标较难，也难指定应修改哪个局部轨迹",
+          "contribution": "Bri4Dge 同时预测未来视频与度量点轨迹，使代理能在执行前修正局部空间计划",
+          "evidence_hash": "a8701238b121421c7afbcc2564153c022969e1ead75cdecb8fb35201d9ccc7f9",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.212722+08:00"
+        },
+        "2612.19482": {
+          "text": "针对每增加一次采集都有成本，部分对比图像能否可靠支持各目标需要分别评估，MR-World 维护部分对比扫描的证据表示，并预测增加某种对比后任务证据的变化。",
+          "problem": "每增加一次采集都有成本，部分对比图像能否可靠支持各目标需要分别评估",
+          "contribution": "MR-World 维护部分对比扫描的证据表示，并预测增加某种对比后任务证据的变化",
+          "evidence_hash": "8a6671e46c783b5c20dd8b6bf98e4f32cc7b07138e480d7e17abdc677f377537",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.212731+08:00"
+        },
+        "2612.19535": {
+          "text": "针对把物体和当前配置一同拟合会使模型遇到新的边界条件时失去泛化，研究学习材料内在的连续局部动态，将接触、负载及边界姿态交给同一力学框架。",
+          "problem": "把物体和当前配置一同拟合会使模型遇到新的边界条件时失去泛化",
+          "contribution": "研究学习材料内在的连续局部动态，将接触、负载及边界姿态交给同一力学框架",
+          "evidence_hash": "f4559b61b8ddd56136e204f1d10109d68c68dee9b3be8d939f0331ab7d0abfa6",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.212740+08:00"
+        },
+        "2612.19549": {
+          "text": "针对只拟合单帧响应会留下可在滚动预测中逐渐增长的误差，研究对比物理约束及端点监督如何抑制学习型四旋翼动态模型的长时间漂移。",
+          "problem": "只拟合单帧响应会留下可在滚动预测中逐渐增长的误差",
+          "contribution": "研究对比物理约束及端点监督如何抑制学习型四旋翼动态模型的长时间漂移",
+          "evidence_hash": "69c03c77acc94ff5ea1f7a6c665409eaea76445a29394bc22bcb78d95e1071ef",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.212748+08:00"
+        },
+        "2612.19717": {
+          "text": "针对逐条生成完整轨迹重复计算，真正影响接触和摩擦的时间点又很稀疏，KeyTree 为交互预测的多条轨迹共享可复用前缀，在预期物理结果不同的位置才展开。",
+          "problem": "逐条生成完整轨迹重复计算，真正影响接触和摩擦的时间点又很稀疏",
+          "contribution": "KeyTree 为交互预测的多条轨迹共享可复用前缀，在预期物理结果不同的位置才展开",
+          "evidence_hash": "3d5123557eab614247236153c34254bddf2f2ffa647aab779168596ed3e94787",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.212757+08:00"
+        },
+        "2612.19749": {
+          "text": "针对只在块边界重规划会让外部推力及累计动作偏差在中间步骤得不到修正，LRTI 用每一步新图像做一次局部计划更新，让冻结的块预测世界模型保持高频反馈。",
+          "problem": "只在块边界重规划会让外部推力及累计动作偏差在中间步骤得不到修正",
+          "contribution": "LRTI 用每一步新图像做一次局部计划更新，让冻结的块预测世界模型保持高频反馈",
+          "evidence_hash": "7f359c10b494210b4ff3b5957c76dff2618b092d30b05855984d763403dc818a",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.212767+08:00"
+        },
+        "2612.20098": {
+          "text": "针对遥感任务尺度差异很大，单一感知或生成模型不能复用跨任务时空规律，RingMo-World 在共享时空表征上接入不同遥感任务头，用多平台序列学习环境随时间演变。",
+          "problem": "遥感任务尺度差异很大，单一感知或生成模型不能复用跨任务时空规律",
+          "contribution": "RingMo-World 在共享时空表征上接入不同遥感任务头，用多平台序列学习环境随时间演变",
+          "evidence_hash": "6fa4a188092994610fd6c12169a6618ade7b2d9963e58ec0a3ce8a870be2c0e1",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.212776+08:00"
+        },
+        "2612.20149": {
+          "text": "针对完整多步预测代价高且误差积累，短程搜索又缺乏方向，TP-WM 从当前画面与最终目标生成中间目标和未来关键帧，用来指导局部规划。",
+          "problem": "完整多步预测代价高且误差积累，短程搜索又缺乏方向",
+          "contribution": "TP-WM 从当前画面与最终目标生成中间目标和未来关键帧，用来指导局部规划",
+          "evidence_hash": "4b6b9157708f04cc3067e624d30cf7b6a05afc2969a3d45d6287793be56b20d8",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.212785+08:00"
+        },
+        "2612.20225": {
+          "text": "针对全面更新或低秩加法可能提高目标适应，却损害在原数据上的运动预测，Deletion Tuning 通过去除影响目标输入的模型成分适配新视角及照明，同时检查原动态先验。",
+          "problem": "全面更新或低秩加法可能提高目标适应，却损害在原数据上的运动预测",
+          "contribution": "Deletion Tuning 通过去除影响目标输入的模型成分适配新视角及照明，同时检查原动态先验",
+          "evidence_hash": "205e3739aab5008149b48c9014440c56599cb43f9c25783da75acca6941088ef",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.212795+08:00"
+        },
+        "2612.20272": {
+          "text": "针对逐步预测会累积误差，受限的离线轨迹也使长程组合目标少有直接示例，Te-LAWM 用压缩的多步动作描述预测远些的未来状态，高层提供子目标，低层执行。",
+          "problem": "逐步预测会累积误差，受限的离线轨迹也使长程组合目标少有直接示例",
+          "contribution": "Te-LAWM 用压缩的多步动作描述预测远些的未来状态，高层提供子目标，低层执行",
+          "evidence_hash": "2bc70e1227efea070a793dcfad63bec517c018626ef45d14222415aec1b871fa",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.212804+08:00"
+        },
+        "2612.20274": {
+          "text": "针对观测到的动态可以被多个物理过程解释，换动作时容易失去预测能力，LatteSim 以可从图像校准的物理表征，从少量视觉观测预测新的奶泡倾倒动作及其外观。",
+          "problem": "观测到的动态可以被多个物理过程解释，换动作时容易失去预测能力",
+          "contribution": "LatteSim 以可从图像校准的物理表征，从少量视觉观测预测新的奶泡倾倒动作及其外观",
+          "evidence_hash": "30dc3a282c5b9d7e6c960ccdb45f68f2d79c728f585b65c893b9bceee1183c11",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.212812+08:00"
+        },
+        "2612.20290": {
+          "text": "针对粗粒化动力学包含耗散与随机项，通用梯度训练开销高且可能破坏结构，研究将耗散和涨落关系纳入图网络，通过固定随机隐藏特征拟合粗粒化相互作用。",
+          "problem": "粗粒化动力学包含耗散与随机项，通用梯度训练开销高且可能破坏结构",
+          "contribution": "研究将耗散和涨落关系纳入图网络，通过固定随机隐藏特征拟合粗粒化相互作用",
+          "evidence_hash": "5802eb8d828ed0950f4afd3bb959c5700bcca8be55fa6179dfb02358a07c5926",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.212820+08:00"
+        },
+        "2612.20349": {
+          "text": "针对分别生成 RGB 与 LiDAR 时，同一物体可能在不同模态中出现在不同位置，UniDriveDreamer2 通过显式空间对应连接独立的视频扩散器和点云扩散器，让两种未来观测一致。",
+          "problem": "分别生成 RGB 与 LiDAR 时，同一物体可能在不同模态中出现在不同位置",
+          "contribution": "UniDriveDreamer2 通过显式空间对应连接独立的视频扩散器和点云扩散器，让两种未来观测一致",
+          "evidence_hash": "43a124f57dce741293d4eb6059f17635f6f6cb0268ea39bceac0a10e87cb1f74",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.212831+08:00"
+        },
+        "2612.20403": {
+          "text": "针对常规两阶段方案先给唯一补全结果，遮挡造成的历史不确定性无法传到未来，MemoFlow 在同一流中保留多个历史补全假设及与之对应的未来分布。",
+          "problem": "常规两阶段方案先给唯一补全结果，遮挡造成的历史不确定性无法传到未来",
+          "contribution": "MemoFlow 在同一流中保留多个历史补全假设及与之对应的未来分布",
+          "evidence_hash": "ff143a399e9bc0bf7b605203dcf2e4c8fa3372e936b6aff92983b649de4e122a",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.212841+08:00"
+        },
+        "2612.20678": {
+          "text": "针对模型能按照要求选出口时，仍可能只依赖动作提示，评分器也可能误把静止视频当移动，研究用成对场景区分输入通道是否必要、决策是否反映交互，以及结果观察是否可靠。",
+          "problem": "模型能按照要求选出口时，仍可能只依赖动作提示，评分器也可能误把静止视频当移动",
+          "contribution": "研究用成对场景区分输入通道是否必要、决策是否反映交互，以及结果观察是否可靠",
+          "evidence_hash": "49c5e0730f958d3e95c4bfb1ee476d8ba74de1b08a61afee84efc62b82395502",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.212851+08:00"
+        },
+        "2612.20684": {
+          "text": "针对实际卫星观测稀疏且传感器覆盖不同，单任务模型难共享稳定场景信息，TerraWorld 从多源参考提取地理证据，再根据指定时间、传感器和分辨率生成目标影像。",
+          "problem": "实际卫星观测稀疏且传感器覆盖不同，单任务模型难共享稳定场景信息",
+          "contribution": "TerraWorld 从多源参考提取地理证据，再根据指定时间、传感器和分辨率生成目标影像",
+          "evidence_hash": "3f88a7abc85166b0742732abc31b3765366a1c46e7d27a2d58c0b7166c3060eb",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.212860+08:00"
+        },
+        "2612.20739": {
+          "text": "针对视频世界模型常以最后画面为锚，导致不可见期间的物体状态停滞，EvolveWM 将带规则的实体状态演化与视频视觉实现分离，让场景返回视野后保持一致。",
+          "problem": "视频世界模型常以最后画面为锚，导致不可见期间的物体状态停滞",
+          "contribution": "EvolveWM 将带规则的实体状态演化与视频视觉实现分离，让场景返回视野后保持一致",
+          "evidence_hash": "990f273c07970735dc78a3756a29157f2fba22429a3df781b9a85992750156bc",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.212869+08:00"
+        },
+        "2612.20826": {
+          "text": "针对把异质旧帧拼进当前去噪窗口，既压缩目标细节又不便跟踪已完成步骤，DuplexWAM 将清晰目标锚、压缩关键帧和语义历史交给单独专家，使动作规划能够反复查阅长期任务状态。",
+          "problem": "把异质旧帧拼进当前去噪窗口，既压缩目标细节又不便跟踪已完成步骤",
+          "contribution": "DuplexWAM 将清晰目标锚、压缩关键帧和语义历史交给单独专家，使动作规划能够反复查阅长期任务状态",
+          "evidence_hash": "202fdf748eaae5b496fa2dd2c353bc2624de976300c6baff971f96fea62f9b7c",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.212878+08:00"
+        },
+        "2612.20875": {
+          "text": "针对统一特征既要有精细边界又要能高效滚动，多对象和遮挡时容易失去两者之一，StreamST-WM 用多尺度局部分词保留被遮挡物体，再以精简对象词元做单步世界预测。",
+          "problem": "统一特征既要有精细边界又要能高效滚动，多对象和遮挡时容易失去两者之一",
+          "contribution": "StreamST-WM 用多尺度局部分词保留被遮挡物体，再以精简对象词元做单步世界预测",
+          "evidence_hash": "c82fc7e78daf4661d5c1d8778e53dc52840f179f4d5a40219b8c1a21dc505c3e",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.212887+08:00"
+        },
+        "2612.20925": {
+          "text": "针对单首帧没有输入速度历史，难以测出预测是否真正读取几何变化，GeoReact 给定一段已经发生的物体运动，检查新几何条件下续帧是否改变为合理轨迹。",
+          "problem": "单首帧没有输入速度历史，难以测出预测是否真正读取几何变化",
+          "contribution": "GeoReact 给定一段已经发生的物体运动，检查新几何条件下续帧是否改变为合理轨迹",
+          "evidence_hash": "f721bfcc3eac2f415e3f0effef108e99c0dee8d51dab85868da8b522975f69cf",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.212896+08:00"
+        },
+        "2612.20948": {
+          "text": "针对单个旧适配器把多种能力绑在原任务上，无法按需要选择，R²-WAM 在新任务中分别选择可复用的视频和动作残差，再学习低成本补充能力。",
+          "problem": "单个旧适配器把多种能力绑在原任务上，无法按需要选择",
+          "contribution": "R²-WAM 在新任务中分别选择可复用的视频和动作残差，再学习低成本补充能力",
+          "evidence_hash": "869eb987110c031853f6dc61bbd33fb2b1e077137dd3a2b7afdf0771796cac7e",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.212905+08:00"
+        },
+        "2612.21000": {
+          "text": "针对隐式从原始人类视频推断接触信息需要大量成对示教且难跨位置，I-WAM 从一条人类演示提取显式交互信息，再将它作为未来预测和机器人动作的条件。",
+          "problem": "隐式从原始人类视频推断接触信息需要大量成对示教且难跨位置",
+          "contribution": "I-WAM 从一条人类演示提取显式交互信息，再将它作为未来预测和机器人动作的条件",
+          "evidence_hash": "b3f4eb2ea06bdb0097bf594e6ce87af9f7cbbfa0af3bf1d85b36ebaab925f8cb",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.212913+08:00"
+        },
+        "2612.21024": {
+          "text": "针对单模型同时处理语义和像素时，长时演变容易在片段边界偏离计划，ReGen 将结构化动作和状态交给视觉语言规划器，视频扩散只实现并回传可检查的观察。",
+          "problem": "单模型同时处理语义和像素时，长时演变容易在片段边界偏离计划",
+          "contribution": "ReGen 将结构化动作和状态交给视觉语言规划器，视频扩散只实现并回传可检查的观察",
+          "evidence_hash": "95188c19e4c3cf2061a3a4c267c5fc0a3fd11531311d887c71474354dabe219e",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.212945+08:00"
+        },
+        "2612.21190": {
+          "text": "针对动作类别或图像平面位移不足以表述未来三维运动，传统回归还易低估快速移动，SurgForecast 从单目序列预测三维点图中器械如何移动，并加强对动态区段的监督。",
+          "problem": "动作类别或图像平面位移不足以表述未来三维运动，传统回归还易低估快速移动",
+          "contribution": "SurgForecast 从单目序列预测三维点图中器械如何移动，并加强对动态区段的监督",
+          "evidence_hash": "fa15bc39e95d8f5c061a124b5b96a763ed66d304c70ca7cfd603a89438ac9a91",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.212962+08:00"
+        },
+        "2612.21260": {
+          "text": "针对直接朝向目标的优化会把先离开目标的可行路径排在原地停留之后，Preplay 以可执行转移建立图搜索，避免潜空间到目标距离过早否定必要的绕行。",
+          "problem": "直接朝向目标的优化会把先离开目标的可行路径排在原地停留之后",
+          "contribution": "Preplay 以可执行转移建立图搜索，避免潜空间到目标距离过早否定必要的绕行",
+          "evidence_hash": "cfea4a4e63fbdca0f6f987b075e2cb5ec98f0b0a2e2f226355266fcde58f017a",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.212973+08:00"
+        },
+        "2612.21326": {
+          "text": "针对过去图像只覆盖局部视野，直接堆叠帧难以将共同几何从视角变化中归纳出来，研究在扩散世界模型中加入共享环境记忆，与保留细节的上下文帧互补。",
+          "problem": "过去图像只覆盖局部视野，直接堆叠帧难以将共同几何从视角变化中归纳出来",
+          "contribution": "研究在扩散世界模型中加入共享环境记忆，与保留细节的上下文帧互补",
+          "evidence_hash": "605660e0d08a3e97919e649f8455414a9fb3b54206158a908336221be16828ff",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.212981+08:00"
+        },
+        "2612.21354": {
+          "text": "针对单一黑箱拟合可能在低误差下仍学到不可靠的接触响应，NRD 用独立模型预测自由运动、接触对象与接触速度残差，改善对接触与运动的预测。",
+          "problem": "单一黑箱拟合可能在低误差下仍学到不可靠的接触响应",
+          "contribution": "NRD 用独立模型预测自由运动、接触对象与接触速度残差，改善对接触与运动的预测",
+          "evidence_hash": "768a07cbed07c4261e52c8a35442470fa3aa6e66d1b48283f4a395ed0e2d91e0",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.212990+08:00"
+        },
+        "2612.21440": {
+          "text": "针对机器人的接口或实体改变时，已有策略直接迁移容易失效，而目标交互又昂贵，WorldEdit 把代理提出的策略权重编辑放进目标动态模型检查，用想象梯度继续细化。",
+          "problem": "机器人的接口或实体改变时，已有策略直接迁移容易失效，而目标交互又昂贵",
+          "contribution": "WorldEdit 把代理提出的策略权重编辑放进目标动态模型检查，用想象梯度继续细化",
+          "evidence_hash": "4e700b5648b27d618003ef54cd9a4f7a5164a85aef93a006d1f8adb3dc70543d",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.213000+08:00"
+        },
+        "2612.21448": {
+          "text": "针对通用策略从静态外观难以推断门、抽屉等部件允许怎样移动，ArtVLA 将部件铰接轴和预计运动转换为动态几何流，为操作策略提供可解释的未来约束。",
+          "problem": "通用策略从静态外观难以推断门、抽屉等部件允许怎样移动",
+          "contribution": "ArtVLA 将部件铰接轴和预计运动转换为动态几何流，为操作策略提供可解释的未来约束",
+          "evidence_hash": "2816374e45870881b7f5093effe2f2669d5fea56bb2f5c422c2e775a48c377b6",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.213009+08:00"
+        },
+        "2612.21472": {
+          "text": "针对燃气设定和内部质量之间存在多区耦合与热滞后，内部状态不易直接测量，所提出的轻量时空世界模型与分组随机规划相结合，用于多温区滚筒窑的烧制质量控制。",
+          "problem": "燃气设定和内部质量之间存在多区耦合与热滞后，内部状态不易直接测量",
+          "contribution": "所提出的轻量时空世界模型与分组随机规划相结合，用于多温区滚筒窑的烧制质量控制",
+          "evidence_hash": "2b9be58e78976a672257ddda41fa1027a7881748c1aceda215b438c4d0865025",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.213018+08:00"
+        },
+        "2612.21536": {
+          "text": "针对静态问答难以观察某个动作如何影响场景中的其他角色，ENCOUNTER 将可组合场景与可响应角色联动，用于衡量和训练情境社交代理。",
+          "problem": "静态问答难以观察某个动作如何影响场景中的其他角色",
+          "contribution": "ENCOUNTER 将可组合场景与可响应角色联动，用于衡量和训练情境社交代理",
+          "evidence_hash": "dcf6baab7de507d0d9246a6da8bf09468ac35eaaf19b32aafe64be02da9db679",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.213026+08:00"
+        },
+        "2612.21543": {
+          "text": "针对火线改变后，增加旧影像未必增加有效先验，且环境变量会影响扩展方向，PyroSTEF 联合卫星时序和环境上下文，学习哪些观测最有助于推断火场边界演变。",
+          "problem": "火线改变后，增加旧影像未必增加有效先验，且环境变量会影响扩展方向",
+          "contribution": "PyroSTEF 联合卫星时序和环境上下文，学习哪些观测最有助于推断火场边界演变",
+          "evidence_hash": "0a8f133ebc8542015be882476d75a5fdd6f3d511e9773f8df7854ca416b65ec5",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.213035+08:00"
+        },
+        "2612.21654": {
+          "text": "针对相同训练分布下表现相近的模型，在视觉变化后可能出现明显性能差距，WAMU 在训练设置相同的九个变体中比较视频动作耦合方式，并提出单次前向即可测量的注意力分散指标。",
+          "problem": "相同训练分布下表现相近的模型，在视觉变化后可能出现明显性能差距",
+          "contribution": "WAMU 在训练设置相同的九个变体中比较视频动作耦合方式，并提出单次前向即可测量的注意力分散指标",
+          "evidence_hash": "3cb19834f41c5ceee377686993dae675ec7500594f490d44d56ea093a5c48025",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.213106+08:00"
+        },
+        "2612.21715": {
+          "text": "针对柔性弯曲分布不均且有滞回，用当前拉索位置无法唯一估计全身形状，SHARK 从拉索运动历史预测连续机械体的形变，保留加载方向切换时的连续响应。",
+          "problem": "柔性弯曲分布不均且有滞回，用当前拉索位置无法唯一估计全身形状",
+          "contribution": "SHARK 从拉索运动历史预测连续机械体的形变，保留加载方向切换时的连续响应",
+          "evidence_hash": "e9ca4cd8ff2fedecd584537eafa8dad62a414825f8a628be2638ef23f1666574",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.213122+08:00"
+        },
+        "2612.21728": {
+          "text": "针对像素未来看似一致时，细小几何误差仍可能使抓取和放置失败，AuxGeoWAM 把高质量三维几何作为额外去噪目标，让未来预测关注夹爪与物体的相对位置。",
+          "problem": "像素未来看似一致时，细小几何误差仍可能使抓取和放置失败",
+          "contribution": "AuxGeoWAM 把高质量三维几何作为额外去噪目标，让未来预测关注夹爪与物体的相对位置",
+          "evidence_hash": "fb9f4d3467b18092d151799d5c81d26a4a65dc180a3b9751b98649911770fd03",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.213133+08:00"
+        },
+        "2612.21796": {
+          "text": "针对高雷诺数流动的近壁细节计算昂贵，常用对数律在分离区存在误差，研究将 GAN 学到的近壁涡黏性接入大涡模拟，并比较不同压力梯度下的流动精度。",
+          "problem": "高雷诺数流动的近壁细节计算昂贵，常用对数律在分离区存在误差",
+          "contribution": "研究将 GAN 学到的近壁涡黏性接入大涡模拟，并比较不同压力梯度下的流动精度",
+          "evidence_hash": "56d78b7d474ec0fe8f077e5ada347a83b1c9980eee76f03a5ccc824aa2741337",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.213143+08:00"
+        },
+        "2612.21956": {
+          "text": "针对较短上下文节约序列计算，但隐藏动态可能需要更早信息才能辨认，研究以全历史预测为参照，刻画短上下文如何影响非线性动态预测与闭环控制。",
+          "problem": "较短上下文节约序列计算，但隐藏动态可能需要更早信息才能辨认",
+          "contribution": "研究以全历史预测为参照，刻画短上下文如何影响非线性动态预测与闭环控制",
+          "evidence_hash": "a58860893b18212f161151331d3d0259fd448caa7f0943e36d1518f77f513705",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.213150+08:00"
+        },
+        "2612.22006": {
+          "text": "针对角色看到的信息集合不同，长期互动后重读整段记录易混入无关视角，研究在线更新各参与者所知的事件，减少语言模型长程社交互动中的视角混淆。",
+          "problem": "角色看到的信息集合不同，长期互动后重读整段记录易混入无关视角",
+          "contribution": "研究在线更新各参与者所知的事件，减少语言模型长程社交互动中的视角混淆",
+          "evidence_hash": "ed0722c5bbc908b65d96506dbe847be3bbc9abbeeb80fa30451cd7041051bf19",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.213156+08:00"
+        },
+        "2612.22137": {
+          "text": "针对视频式世界动作模型为重建外观消耗大量参数，规划主要需要几何和语义变化，GaLaDrive 将多相机融合场景压缩为语义高斯潜变量，使未来三维状态能直接条件化动作。",
+          "problem": "视频式世界动作模型为重建外观消耗大量参数，规划主要需要几何和语义变化",
+          "contribution": "GaLaDrive 将多相机融合场景压缩为语义高斯潜变量，使未来三维状态能直接条件化动作",
+          "evidence_hash": "6bd2fd00e71cd9a4a897de3f91d5d91ad8c6337828aecb47125ff876a49aa89e",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.213163+08:00"
+        },
+        "2612.22219": {
+          "text": "针对逐人风险预测准确无法直接说明模拟样本可用于估计群体治疗效应，研究用患者动态模型模拟月度化验值与疾病进展，并在既有研究数据上评估虚拟对照。",
+          "problem": "逐人风险预测准确无法直接说明模拟样本可用于估计群体治疗效应",
+          "contribution": "研究用患者动态模型模拟月度化验值与疾病进展，并在既有研究数据上评估虚拟对照",
+          "evidence_hash": "6398dc555f35560edde9c8552dd5fff65a470169c5e810b30f4a0732e46784ac",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.213172+08:00"
+        },
+        "2612.22278": {
+          "text": "针对新偏好导致反复训练，过强奖励引导还会让计划落到离线数据范围外，PMD 在采样时同时注入历史轨迹记忆和偏好奖励，复用已训练的状态动作生成器。",
+          "problem": "新偏好导致反复训练，过强奖励引导还会让计划落到离线数据范围外",
+          "contribution": "PMD 在采样时同时注入历史轨迹记忆和偏好奖励，复用已训练的状态动作生成器",
+          "evidence_hash": "1c35c8f486c53eb1048b404180d2aca60e5abc87a29577074add926f153b2518",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.213181+08:00"
+        },
+        "2612.22298": {
+          "text": "针对分阶段规划器和跟踪器容易因执行分布差异而失配，DynaFlow+ 把动态方程嵌进流匹配，使控制策略从单阶段状态示教中获得跟踪与生成能力。",
+          "problem": "分阶段规划器和跟踪器容易因执行分布差异而失配",
+          "contribution": "DynaFlow+ 把动态方程嵌进流匹配，使控制策略从单阶段状态示教中获得跟踪与生成能力",
+          "evidence_hash": "81104674f403cc3767e1e270193011305abf018cf1b5a145e312cc85a41c69eb",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.213190+08:00"
+        },
+        "2612.22322": {
+          "text": "针对单条训练轨迹的起终点偏向模仿，跨轨迹目标更能区分组合规划能力，Planning from Imitation 以模仿策略提供起点，用慢特征距离搜索并用自有轨迹优化 JEPA 预测器。",
+          "problem": "单条训练轨迹的起终点偏向模仿，跨轨迹目标更能区分组合规划能力",
+          "contribution": "Planning from Imitation 以模仿策略提供起点，用慢特征距离搜索并用自有轨迹优化 JEPA 预测器",
+          "evidence_hash": "2932eab736dfa1886f5a9e9147db4e56fd51a17063c0aba35af96d4505e68a92",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.213201+08:00"
+        },
+        "2612.22331": {
+          "text": "针对训练推理分别接收干净编码和历史预测，后者误差在长滚动中累积，Drift-JEPA 让世界模型在训练时体验自身预测漂移，使长序列规划更稳定。",
+          "problem": "训练推理分别接收干净编码和历史预测，后者误差在长滚动中累积",
+          "contribution": "Drift-JEPA 让世界模型在训练时体验自身预测漂移，使长序列规划更稳定",
+          "evidence_hash": "6edd7caa0e7cdee6abefecc042a52a6e3667b99217592f2cb883ee73a6d4354b",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.213209+08:00"
+        },
+        "2612.22378": {
+          "text": "针对摩擦或载荷变化会以不同方式影响各条候选轨迹，离线模型可能选错动作，MRAS-WM 用已执行动作段拟合在线残差，再按接触几何修正所有候选的预测排名。",
+          "problem": "摩擦或载荷变化会以不同方式影响各条候选轨迹，离线模型可能选错动作",
+          "contribution": "MRAS-WM 用已执行动作段拟合在线残差，再按接触几何修正所有候选的预测排名",
+          "evidence_hash": "47092b401da002507a87298fb7430c930de7fd7ed34bd827540988c697df546a",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.213218+08:00"
+        },
+        "2612.22451": {
+          "text": "针对冻结压力场可以省算力，但随着相饱和度变化会积累预测误差，HDF 学习饱和度和产水量的联合残差，让降低压力求解频率后的数值模拟仍保持守恒。",
+          "problem": "冻结压力场可以省算力，但随着相饱和度变化会积累预测误差",
+          "contribution": "HDF 学习饱和度和产水量的联合残差，让降低压力求解频率后的数值模拟仍保持守恒",
+          "evidence_hash": "670a887bb6e60d9391c1ea985f0877bd5327624146c5160e63f48fe783f7dbbf",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.213227+08:00"
+        },
+        "2612.22529": {
+          "text": "针对潜变量可以旋转或变尺度而保持预测，但实际物理向量场会因此不可辨识，I-HWM 用可观测位置和速度锚定潜相空间，通过端口哈密顿转移学习可辨识的动力学。",
+          "problem": "潜变量可以旋转或变尺度而保持预测，但实际物理向量场会因此不可辨识",
+          "contribution": "I-HWM 用可观测位置和速度锚定潜相空间，通过端口哈密顿转移学习可辨识的动力学",
+          "evidence_hash": "162318575928a55f608907b3fd755a244218716f2b5a2a94bf021be4ac95fb40",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.213236+08:00"
+        },
+        "2612.22564": {
+          "text": "针对开头画面匹配无法保证后续接触和变化仍符合原来的可执行场景，4DCodeArena 让编码代理根据图像或视频前缀构造三维场景，并以程序状态演化达到新目标。",
+          "problem": "开头画面匹配无法保证后续接触和变化仍符合原来的可执行场景",
+          "contribution": "4DCodeArena 让编码代理根据图像或视频前缀构造三维场景，并以程序状态演化达到新目标",
+          "evidence_hash": "763776b1985df187fea9105c7d852afb88fc40a9aaef02528c0d5ec45b7d5220",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.213244+08:00"
+        },
+        "2612.22613": {
+          "text": "针对若想象只用于一次动作生成，已有预测信息难以帮助模型改善后续策略，DriveRSI 在同一个世界动作模型中提出候选、生成未来并评分，以失败场景驱动下一轮训练。",
+          "problem": "若想象只用于一次动作生成，已有预测信息难以帮助模型改善后续策略",
+          "contribution": "DriveRSI 在同一个世界动作模型中提出候选、生成未来并评分，以失败场景驱动下一轮训练",
+          "evidence_hash": "b88a165fe0da29b76b9edea38433d1ee41dd1e0266ed4d7f1e15330eeb0ebeb8",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.213253+08:00"
+        },
+        "2612.22650": {
+          "text": "针对视频预测与快速控制所需采样密度不同，多相机缺失也会干扰模型，WindowWorld0 让共享 Transformer 同步去噪未来视频潜变量与动作块，以不同时间分辨率处理感知和控制。",
+          "problem": "视频预测与快速控制所需采样密度不同，多相机缺失也会干扰模型",
+          "contribution": "WindowWorld0 让共享 Transformer 同步去噪未来视频潜变量与动作块，以不同时间分辨率处理感知和控制",
+          "evidence_hash": "6c28511d135dda9db44ba5768c8468c578f2ffdde52b135fe56c522f4215a933",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.213264+08:00"
+        },
+        "2612.22658": {
+          "text": "针对逐像素生成容易花算力重建背景，还会将动态表征绑在特定机器人外观上，ScaleMore 用物体级时空轨迹替代像素预测，并在后训练中让预测运动指导操作。",
+          "problem": "逐像素生成容易花算力重建背景，还会将动态表征绑在特定机器人外观上",
+          "contribution": "ScaleMore 用物体级时空轨迹替代像素预测，并在后训练中让预测运动指导操作",
+          "evidence_hash": "8af6acfde17045a45771e5bf6b25d87e86668b48f168d70b5817037e902babd5",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.213273+08:00"
+        },
+        "2612.22746": {
+          "text": "针对不同工作同时改变架构和表征，难以区分哪个因素影响驾驶决策，ReWAM 系统比较九种未来世界表征与动作规划的关系，并测试省去推理时视觉生成的方案。",
+          "problem": "不同工作同时改变架构和表征，难以区分哪个因素影响驾驶决策",
+          "contribution": "ReWAM 系统比较九种未来世界表征与动作规划的关系，并测试省去推理时视觉生成的方案",
+          "evidence_hash": "c362a230136be4f4c94bb066db826b8deb108b3846a1414294d9ceb013a1728d",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.213282+08:00"
+        },
+        "2612.22772": {
+          "text": "针对运动生成和独立跟踪分开训练时，跟踪容易损失文本语义并带来额外训练成本，DIRECT 联合训练运动去噪和闭环动作输出，将文本驱动的人形运动合成与可执行控制统一。",
+          "problem": "运动生成和独立跟踪分开训练时，跟踪容易损失文本语义并带来额外训练成本",
+          "contribution": "DIRECT 联合训练运动去噪和闭环动作输出，将文本驱动的人形运动合成与可执行控制统一",
+          "evidence_hash": "76b9180ee253e8086c3e5939394a3fc25a4797eefd677277e19e6a7bba921773",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.213291+08:00"
+        },
+        "2612.22806": {
+          "text": "针对通常需要专家逐题识别方程并编写数值代码，且观测常稀疏或缺少物理量，OLM 将文本、测量和示例映射到共享 PDE 算子空间，由预测器选定先验并用求解器校正。",
+          "problem": "通常需要专家逐题识别方程并编写数值代码，且观测常稀疏或缺少物理量",
+          "contribution": "OLM 将文本、测量和示例映射到共享 PDE 算子空间，由预测器选定先验并用求解器校正",
+          "evidence_hash": "1f70a9473a231d6f2ed868694fdcc271e5de735616242202c34515542aa787f8",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.213301+08:00"
+        },
+        "2612.22905": {
+          "text": "针对单条示教适配时，操作往往因选错目标或切换错阶段而失败，Spotlight-WAM 把当前交互目标表示成带符号距离图，和机器人动作一起预测目标后续状态。",
+          "problem": "单条示教适配时，操作往往因选错目标或切换错阶段而失败",
+          "contribution": "Spotlight-WAM 把当前交互目标表示成带符号距离图，和机器人动作一起预测目标后续状态",
+          "evidence_hash": "2dbf257342ef7ef643a8859df875b2f8dfde8fde6c2829484d8efd34ec3cd502",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.213309+08:00"
+        },
+        "2612.22942": {
+          "text": "针对直接从单帧视觉生成动作时，目标附近的运动及遮挡后的物体状态难以表达，TAM 将预训练的三维跟踪器转为操作策略，让动作头从预测的稠密点运动中读取任务相关线索。",
+          "problem": "直接从单帧视觉生成动作时，目标附近的运动及遮挡后的物体状态难以表达",
+          "contribution": "TAM 将预训练的三维跟踪器转为操作策略，让动作头从预测的稠密点运动中读取任务相关线索",
+          "evidence_hash": "abbc7e076b8930ab644a70f9bb1ab0b6750d326142a1769fbb16283a5631489e",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.213318+08:00"
+        },
+        "2612.22951": {
+          "text": "针对预生成视频难以记住看不见的事件，在线显式建模又难以生成逼真的细节，JiT-World 把对象布局和行为交给编码代理，把连续外观交给视频模型，按需扩展可探索场景。",
+          "problem": "预生成视频难以记住看不见的事件，在线显式建模又难以生成逼真的细节",
+          "contribution": "JiT-World 把对象布局和行为交给编码代理，把连续外观交给视频模型，按需扩展可探索场景",
+          "evidence_hash": "f4757b4d16eb44c66a2c61ea343eba54a549ed56a30991d59ed776571e1aa33b",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.213327+08:00"
+        },
+        "2612.22953": {
+          "text": "针对部署后的代理通常无法追溯到训练它的特定模拟环境，DreamPrint 让策略在想象训练中吸收可查询的水印，用于识别其世界模型来源。",
+          "problem": "部署后的代理通常无法追溯到训练它的特定模拟环境",
+          "contribution": "DreamPrint 让策略在想象训练中吸收可查询的水印，用于识别其世界模型来源",
+          "evidence_hash": "7cceebe97c52771fff3a15536b5f8659f1a373a8fd637cec06e4ebe2f9c1c4a3",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.213336+08:00"
+        },
+        "2612.22962": {
+          "text": "针对敏捷动作跟踪和物理安全常有冲突，控制器需要明确可牺牲多少跟踪精度，SuperSafe 用带预算的可微世界模型训练人形运动跟踪，同时学习候选安全不变集。",
+          "problem": "敏捷动作跟踪和物理安全常有冲突，控制器需要明确可牺牲多少跟踪精度",
+          "contribution": "SuperSafe 用带预算的可微世界模型训练人形运动跟踪，同时学习候选安全不变集",
+          "evidence_hash": "ee95ad6a93a523f47fce53dd6cbd98bdc22342a6f1ec0ac591fd7c0dfbe67d51",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.213345+08:00"
         }
       },
       "trends": [
@@ -3767,7 +5437,8 @@
     },
     "relighting": {
       "paper_ids": [
-        "2611.37510"
+        "2611.37510",
+        "2612.19850"
       ],
       "contributions": {
         "2611.37510": {
@@ -3778,6 +5449,15 @@
           "generator_version": "problem-contribution-v2",
           "model": "summary-reuse-v1",
           "generated_at": "2026-12-15T01:49:47.379989+08:00"
+        },
+        "2612.19850": {
+          "text": "针对高光边缘与亮组织难分，过度自信的掩码会抹去本应保留的内容，SHINE 先判断镜面高光及其边缘不确定度，再让修补网络按置信强度作局部反射消除。",
+          "problem": "高光边缘与亮组织难分，过度自信的掩码会抹去本应保留的内容",
+          "contribution": "SHINE 先判断镜面高光及其边缘不确定度，再让修补网络按置信强度作局部反射消除",
+          "evidence_hash": "0d82dd72ae502d82df9340660312f0c7de9518747c86587ef3b01d32e2bbb24d",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.213858+08:00"
         }
       },
       "trends": [
@@ -3800,7 +5480,9 @@
       "paper_ids": [
         "2611.36875",
         "2612.17971",
-        "2612.18129"
+        "2612.18129",
+        "2612.19553",
+        "2612.19565"
       ],
       "contributions": {
         "2611.36875": {
@@ -3829,6 +5511,24 @@
           "generator_version": "problem-contribution-v2",
           "model": "summary-reuse-v1",
           "generated_at": "2026-12-15T00:27:09.736405+08:00"
+        },
+        "2612.19553": {
+          "text": "针对直接注入高维预训练特征引入无关语义并增加推理资源，PSIB 在训练使用正常图像语义，部署中由低光图预测小型潜先验来辅助各类增强模型。",
+          "problem": "直接注入高维预训练特征引入无关语义并增加推理资源",
+          "contribution": "PSIB 在训练使用正常图像语义，部署中由低光图预测小型潜先验来辅助各类增强模型",
+          "evidence_hash": "c5096c0f76cc1816e146a3ab3074a84d58c2a384af6cb9afe76bb0fd83d933ac",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.213942+08:00"
+        },
+        "2612.19565": {
+          "text": "针对同一个扩散修复模型常在训练时固定偏重高频外观或原图像素，FADIR 分解采样的估计误差和噪声误差，用预测支持和可调噪声平衡像素保真与感知质量。",
+          "problem": "同一个扩散修复模型常在训练时固定偏重高频外观或原图像素",
+          "contribution": "FADIR 分解采样的估计误差和噪声误差，用预测支持和可调噪声平衡像素保真与感知质量",
+          "evidence_hash": "14743a2cf7d464077b422f2bc790d24427e7a3d0dca43f42318cdff83e91b451",
+          "generator_version": "problem-contribution-v2",
+          "model": "summary-reuse-v1",
+          "generated_at": "2026-12-15T18:45:13.213949+08:00"
         }
       },
       "trends": [
