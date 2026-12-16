@@ -31,8 +31,71 @@ def validate_issue(issue: dict, day: date) -> dict:
                 raise ValueError(f"Expected title, summary and url in {section}")
             for key in ("title", "summary"):
                 validate_text(item[key], f"{section}.{key}")
-            if not (section == "daily" and item["url"] == url) and not ITEM_URL.fullmatch(str(item["url"])):
+            if not (section == "daily" and url and item["url"] == url) and not ITEM_URL.fullmatch(str(item["url"])):
                 raise ValueError(f"Missing or invalid AI HOT source in {section}")
+    return issue
+
+
+def daily_sources(report: dict) -> list[str]:
+    """Use one AI HOT report to recover the ordered, non-flash reading list."""
+    try:
+        edition = report["links"]["aihot"]
+        if edition != f"https://aihot.news/daily/{report['date']}":
+            raise ValueError("AI HOT source date and edition link differ")
+        headline = report["lead"]["title"]
+        validate_text(headline, "lead.title")
+        sections = report["sections"]
+        highlights = report["highlights"]
+        flashes = report["flashes"]
+        if not all(isinstance(items, list) for items in (sections, highlights, flashes)):
+            raise ValueError("Expected complete AI HOT sections, highlights and flashes")
+        articles = []
+        excluded = list(flashes)
+        for section in sections:
+            if not isinstance(section["items"], list):
+                raise ValueError("Invalid AI HOT section")
+            target = excluded if section["label"].strip() == "快讯" else articles
+            target.extend(section["items"])
+
+        # Some highlights only appear in 今日看点. An item URL takes precedence
+        # over the title so separate reports on the same subject stay distinct.
+        def key(item: dict) -> str:
+            return item["links"]["aihot"] or item["title"]
+
+        skip = {key(item) for item in excluded}
+        ordered = {}
+        lead = None
+        for item in articles + highlights:
+            source = key(item)
+            if source in skip:
+                continue
+            if item["title"] == headline:
+                lead = source
+            ordered.setdefault(source, item["links"]["aihot"] or edition)
+        if lead is not None:
+            return [ordered.pop(lead), *ordered.values()]
+        if not ordered and "无大事" in headline:
+            return []
+        # A standalone lead can lack an item URL. Cite the edition in that case.
+        return [edition, *ordered.values()]
+    except (AttributeError, KeyError, TypeError) as error:
+        raise ValueError("Incomplete AI HOT report. Check the original response.") from error
+
+
+def prepare_issue(payload: dict, day: date) -> dict:
+    """Check coverage before the public part alone enters the publication path."""
+    if not isinstance(payload, dict) or set(payload) != {"issue", "report"}:
+        raise ValueError("Provide issue and the report from the same daily request")
+    issue = validate_issue(payload["issue"], day)
+    report = payload["report"]
+    if report is None and issue["daily_url"] is None:
+        return issue
+    expected = daily_sources(report)
+    if report["links"]["aihot"] != issue["daily_url"]:
+        raise ValueError("The issue must cite the supplied AI HOT edition")
+    actual = [item["url"] for item in issue["daily"]]
+    if actual != expected:
+        raise ValueError(f"Check the headline and all non-flash items in order. Expected {expected}")
     return issue
 
 
@@ -40,4 +103,4 @@ AI_DAILY = Briefing("AI daily", "AI 日报", validate_issue)
 
 
 if __name__ == "__main__":
-    AI_DAILY.main()
+    AI_DAILY.main(prepare=prepare_issue)

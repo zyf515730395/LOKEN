@@ -90,7 +90,7 @@ class Briefing:
                     raise
             checkpoint.unlink()
 
-    def main(self) -> None:
+    def main(self, *, prepare: Callable[[dict, date], dict] | None = None) -> None:
         parser = argparse.ArgumentParser(description=f"Publish {self.label} from the existing heartbeat")
         parser.add_argument("action", choices=("status", "publish", "resume"))
         args = parser.parse_args()
@@ -106,6 +106,8 @@ class Briefing:
             return
         if args.action == "publish":
             issue = json.loads(sys.stdin.buffer.read().decode("utf-8-sig"))
+            if prepare is not None:
+                issue = prepare(issue, day)
         else:
             issue = self.read_issue(saved, day)
         self.publish_issue(day, issue)

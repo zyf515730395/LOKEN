@@ -27,7 +27,7 @@
 
 ## Runtime, Git safety, and publication
 
-- `ai_daily.py` and `industry.py` validate the public snapshots in `content/ai-daily/` and `content/industry/`. Their original heartbeats each collect once and share `briefings.py` for checkpoints and serial publication under the runtime lock. The paper job excludes both directories. The static export reads validated local snapshots only.
+- `ai_daily.py` and `industry.py` validate the public snapshots in `content/ai-daily/` and `content/industry/`. Their original heartbeats each collect once and share `briefings.py` for checkpoints and serial publication under the runtime lock. For a new AI issue, `ai_daily.py` checks the full non-flash source list against the same in-memory AI HOT report before checkpointing. Only the public issue is saved. The paper job excludes both directories. The static export reads validated local snapshots only.
 - `runtime.py` (`bash ops/summary_runtime.sh daily`) uses `daily-request.lock` and `runtime.lock`, validates clean `main`, recovers `pending-runtime-push.json` only if `HEAD` matches, builds to `build/web-verify/` (`shared.publication_scope` + `node --check`), stages only `PUBLIC` (`content/papers/` truth stores), commits, and pushes with bounded timeouts and strict SSH host-key verification. Never delete live lock files or force-push.
 - `routine_priority.check` verifies recent routine receipts, independent `build/reports/collection-receipt.json` cloud evidence, pause gates, and pending publication transactions.
 
