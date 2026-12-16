@@ -14,6 +14,7 @@
   }[kind];
 
   const periodCache = new Map();
+  const requestOptions = { credentials: 'same-origin', cache: kind === 'industry' ? 'no-cache' : 'default' };
   let catalog = [];
   let chronological = [];
   let currentPeriod = null;
@@ -84,26 +85,23 @@
     `).join('');
   }
 
-  function renderIndustry({ time, lead, events }) {
-    const toc = [];
-    let html = `<div class="ed-stream ai-edition">
+  function renderIndustry({ time, imaging, aigc }) {
+    const sections = [
+      { id: 'industry-imaging', title: '影像行业', items: imaging },
+      { id: 'industry-aigc', title: 'AIGC 技术', items: aigc },
+    ];
+    const toc = sections.map(({ id, title, items }) => ({ id, label: `${title} · ${items.length}` }));
+    const html = `<div class="ed-stream ai-edition">
       <div class="ed-meta-bar">
         <span>全球影像与 AIGC 竞品日报</span>
         <span>过去 24 小时 · 截至北京时间 ${esc(time)}</span>
-      </div>`;
-    if (lead) {
-      toc.push({ id: 'ed-hero', label: '产品观察' });
-      html += `<section class="ed-hero" id="ed-hero">
-        <div class="ed-hero-kicker">产品观察</div>
-        <h2 class="ed-hero-title">${esc(lead.title)}</h2>
-        <p class="ed-hero-summary">${esc(lead.summary)}</p>
-      </section>`;
-    }
-    toc.push({ id: 'industry-events', label: '竞品动态' });
-    html += `<section class="ed-section periodical-section" id="industry-events">
-      <h2 class="ed-section-title">竞品动态<span class="ed-section-count">按技术与产品影响排序</span></h2>
-      ${events.length ? renderNewsItems(events, true) : '<p class="ed-item-desc">过去 24 小时内暂无经核实的新增动态。</p>'}
-    </section></div>`;
+      </div>
+      ${sections.map(({ id, title, items }) => `
+        <section class="ed-section periodical-section" id="${id}">
+          <h2 class="ed-section-title">${title}<span class="ed-section-count">${items.length} 条</span></h2>
+          ${items.length ? renderNewsItems(items, true) : '<p class="ed-item-desc">过去 24 小时内暂无经核实的新增资讯。</p>'}
+        </section>`).join('')}
+    </div>`;
     return { html, toc };
   }
 
@@ -362,7 +360,7 @@
       if (!data) {
         const meta = catalog.find(p => p.id === id);
         if (!meta) return;
-        const res = await fetch(`${ROOT}reports/${meta.data_url}`, { credentials: 'same-origin' });
+        const res = await fetch(`${ROOT}reports/${meta.data_url}`, requestOptions);
         if (!res.ok) throw new Error('load failed');
         data = await res.json();
         periodCache.set(id, data);
@@ -484,7 +482,7 @@
 
   async function init() {
     try {
-      const payload = await fetch(`${ROOT}data/digests/${kind}-index.json`, { credentials: 'same-origin' }).then(r => r.json());
+      const payload = await fetch(`${ROOT}data/digests/${kind}-index.json`, requestOptions).then(r => r.json());
       catalog = payload.periods || [];
       if (!catalog.length) {
         root.textContent = `${edition.label}暂无已发布期次。`;
