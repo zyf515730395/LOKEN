@@ -3,7 +3,6 @@
 
   const THEME_KEY = 'arxiv-theme';
   const SIDEBAR_KEY = 'togos-secondary-sidebar-collapsed';
-  const REDUCE_TRANSPARENCY_KEY = 'loken-reduce-transparency';
   const NAV_GROUP_PREFIX = 'loken-nav-group:';
   const ROOT = document.documentElement.dataset.siteRoot || './';
 
@@ -15,7 +14,6 @@
 
   // ---------- 3-State Theme (light | dark | system) ----------
   const media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-  const themeLabels = { light: '白天', dark: '夜晚', system: '跟随' };
 
   function readThemeMode() {
     try {
@@ -35,11 +33,6 @@
     }
     document.querySelectorAll('[data-theme-choice]').forEach(btn => {
       btn.setAttribute('aria-pressed', String(btn.dataset.themeChoice === valid));
-    });
-    document.querySelectorAll('[data-theme-cycle]').forEach(btn => {
-      const label = btn.querySelector('[data-theme-cycle-label]');
-      if (label) label.textContent = themeLabels[valid] || '跟随';
-      btn.setAttribute('aria-label', `切换主题，当前：${themeLabels[valid] || '跟随'}`);
     });
   }
 
@@ -63,56 +56,10 @@
     else if (media.addListener) media.addListener(onSystemChange);
   }
 
-  // ---------- Reduce Transparency Accessibility Mode ----------
-  const reduceMedia = window.matchMedia ? window.matchMedia('(prefers-reduced-transparency: reduce)') : null;
-
-  function readReduceTransparency() {
-    try {
-      const saved = localStorage.getItem(REDUCE_TRANSPARENCY_KEY);
-      if (saved === '1') return true;
-      if (saved === '0') return false;
-    } catch (_) {}
-    return Boolean(reduceMedia && reduceMedia.matches);
-  }
-
-  function applyReduceTransparency(enabled, persist = true) {
-    const active = Boolean(enabled);
-    document.documentElement.dataset.reduceTransparency = String(active);
-    if (persist) {
-      try { localStorage.setItem(REDUCE_TRANSPARENCY_KEY, active ? '1' : '0'); } catch (_) {}
-    }
-    document.querySelectorAll('[data-reduce-transparency-toggle]').forEach(btn => {
-      btn.setAttribute('aria-pressed', String(active));
-      btn.textContent = active ? '玻璃恢复' : '实心降级';
-    });
-  }
-
-  applyReduceTransparency(readReduceTransparency(), false);
-  if (reduceMedia) {
-    const onReduceChange = () => {
-      try {
-        const saved = localStorage.getItem(REDUCE_TRANSPARENCY_KEY);
-        if (saved === '1' || saved === '0') return;
-      } catch (_) {}
-      applyReduceTransparency(reduceMedia.matches, false);
-    };
-    if (reduceMedia.addEventListener) reduceMedia.addEventListener('change', onReduceChange);
-    else if (reduceMedia.addListener) reduceMedia.addListener(onReduceChange);
-  }
-
   document.addEventListener('click', ev => {
     const choice = ev.target.closest('[data-theme-choice]');
     if (choice) {
       applyTheme(choice.dataset.themeChoice, true);
-      return;
-    }
-    if (ev.target.closest('[data-reduce-transparency-toggle]')) {
-      const current = document.documentElement.dataset.reduceTransparency === 'true';
-      applyReduceTransparency(!current, true);
-      return;
-    }
-    if (ev.target.closest('[data-theme-cycle]')) {
-      window.LokenTheme.cycle();
     }
   });
 
