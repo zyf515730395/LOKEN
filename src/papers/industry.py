@@ -4,6 +4,8 @@ from urllib.parse import urlsplit
 
 from papers.briefings import Briefing, validate_date, validate_text
 
+MAX_EVENTS_PER_SECTION = 10
+
 
 def validate_issue(issue: dict, day: date) -> dict:
     if not isinstance(issue, dict) or set(issue) != {"date", "time", "imaging", "aigc"}:
@@ -14,6 +16,8 @@ def validate_issue(issue: dict, day: date) -> dict:
         events = issue[section]
         if not isinstance(events, list):
             raise ValueError(f"Expected an ordered list in {section}")
+        if len(events) > MAX_EVENTS_PER_SECTION:
+            raise ValueError(f"Expected at most {MAX_EVENTS_PER_SECTION} events in {section}")
         for item in events:
             validate_event(item, section)
             title = item["title"].strip().casefold()

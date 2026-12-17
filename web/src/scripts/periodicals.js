@@ -87,8 +87,8 @@
 
   function renderIndustry({ time, imaging, aigc }) {
     const sections = [
-      { id: 'industry-imaging', title: '影像行业', items: imaging },
-      { id: 'industry-aigc', title: 'AIGC 技术', items: aigc },
+      { id: 'industry-imaging', title: '影像', items: imaging },
+      { id: 'industry-aigc', title: 'AIGC', items: aigc },
     ];
     const toc = sections.map(({ id, title, items }) => ({ id, label: `${title} · ${items.length}` }));
     const html = `<div class="ed-stream ai-edition">
