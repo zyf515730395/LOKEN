@@ -116,10 +116,16 @@ def build_archive(
             "code_url": record.get("code_url"),
         }
         if publication_ledger is not None:
-            published = publication_date(publication_ledger.get(paper_id, {}))
+            ledger_entry = publication_ledger.get(paper_id, {})
+            published = publication_date(ledger_entry)
             if published is None:
                 continue
             row["date"] = published
+            if ledger_entry.get("status") == "accepted" and not row["code_url"]:
+                # A later collection can enrich a paper that is already public.
+                hf_daily = ledger_entry.get("hf_daily")
+                hf_repo = hf_daily.get("github_repo") if isinstance(hf_daily, dict) else None
+                row["code_url"] = ledger_entry.get("code_url") or hf_repo
         if row["date"].year in excluded_years:
             continue
         paper_rows[paper_id] = row
