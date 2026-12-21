@@ -718,6 +718,17 @@ def acquire_unified_evidence(
             except (OSError, PaperSummaryError, ValueError):
                 pass
 
+        if not evidence_text:
+            try:
+                paper, _ = acquire_conference_abstract(
+                    conf_record, source_cache, allow_description=True, cache_only=True
+                )
+                abstract = _flat(paper.document.abstract)[:MAX_ABSTRACT_CHARS]
+                evidence_text = abstract[:MAX_EVIDENCE_CHARS]
+                evidence_source = "conference_cached_abstract"
+            except PaperSummaryError:
+                pass
+
         if not evidence_text and fetch_remote:
             try:
                 paper, _ = acquire_conference_paper(conf_record, source_cache, refresh=False)

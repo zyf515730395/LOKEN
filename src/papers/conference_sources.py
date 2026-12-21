@@ -577,14 +577,34 @@ def acquire_conference_paper(record: dict, cache_root: Path, *, refresh: bool = 
     raise failure
 
 
-def acquire_conference_abstract(record: dict, cache_root: Path, *, refresh: bool = False, allow_description: bool = False) -> tuple[AcquiredPaper, dict]:
-    """Independent official abstract evidence; never sufficient for body summaries."""
+def acquire_conference_abstract(record: dict, cache_root: Path, *, refresh: bool = False,
+                                allow_description: bool = False, cache_only: bool = False) -> tuple[AcquiredPaper, dict]:
+    """Return identity-checked official abstract evidence, with a cache-only mode."""
     directory = Path(cache_root).resolve()
     directory.mkdir(parents=True, exist_ok=True)
     urls = [str(record['url']), *(item.get('url', '') for item in [*record.get('conferences', []), *record.get('provenance', [])] if isinstance(item, dict) and item.get('url'))]
     arxiv = str(record.get('arxiv_id', ''))
     if re.fullmatch(r'\d{4}\.\d{4,5}(?:v[1-9]\d*)?', arxiv):
         urls.insert(0, 'https://arxiv.org/abs/' + arxiv)
+    if not refresh:
+        path = directory / 'abstract-source.html'
+        try:
+            info = json.loads((directory / 'abstract-verified.json').read_text(encoding='utf-8'))
+            raw = path.read_bytes() if 0 < path.stat().st_size <= MAX_BYTES else b''
+            basis = info.get('basis')
+            if (raw and info.get('id') == record['id']
+                    and normalize_title(info.get('title', '')) == normalize_title(record['title'])
+                    and info.get('source_sha256') == hashlib.sha256(raw).hexdigest()
+                    and (basis == 'official_abstract' or allow_description and basis == 'official_description')):
+                url = _safe_url(info['url'])
+                details = _page_details(raw, url, record['title'])
+                abstract = details['abstract'] if basis == 'official_abstract' else details['description']
+                abstract = re.sub(r'^abstract\s*[:.\-—]?\s*', '', abstract.strip(), flags=re.I)
+                if 40 <= len(abstract) <= 16000:
+                    return AcquiredPaper(record['id'], 'html', path, info['source_sha256'],
+                        PaperDocument(record['title'], abstract, ())), details['metadata']
+        except (OSError, ValueError, TypeError, KeyError, PaperSummaryError):
+            pass
     error = PaperSummaryError('abstract_unavailable', 'verified official abstract is unavailable')
     for url in list(dict.fromkeys(urls))[:10]:
         try:
@@ -604,7 +624,8 @@ def acquire_conference_abstract(record: dict, cache_root: Path, *, refresh: bool
             if not refresh and (schedule_host or papercept) and existing.exists() and existing.stat().st_size <= MAX_BYTES:
                 _safe_url(url)
                 raw, content_type, final = existing.read_bytes(), 'text/html', url
-                _page_details(raw, final, record['title'])
+            elif cache_only:
+                continue
             else:
                 raw, content_type, final = _download(url, directory, refresh=refresh)
             if content_type not in {'text/html', 'application/xhtml+xml'}:
