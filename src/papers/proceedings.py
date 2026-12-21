@@ -134,6 +134,21 @@ def parse_papers(text: str, url: str) -> list[dict]:
                 else:
                     name = ' '.join(str(node).strip() for node in title.contents if isinstance(node,str))
                     add(name, urljoin(url, '/presentation/') + '?id=' + row['ssid'] + '&sess=' + row.get('psid',''))
+    elif re.fullmatch(r'\d{4}\.ieee-iros\.org', host) and urlparse(url).path.rstrip('/') == '/program/paper_index':
+        seen_papers = set()
+        for row in soup.select('#idx-tab-panel-papers .pi-nojs-list li.pi-nojs-item'):
+            paper_number = re.fullmatch(r'pi-nojs-(\d+)', row.get('id', ''))
+            link = row.select_one('.pi-nojs-title a[href]')
+            if not paper_number or not link or not link.get_text(' ', strip=True):
+                raise ValueError('Invalid IROS paper index row')
+            target = urlparse(urljoin(url, link['href']))
+            if (target.scheme != 'https' or target.netloc != host
+                    or target.path.rstrip('/') != '/program/contributed_talks'
+                    or not re.fullmatch(rf'[0-9a-f]{{6}}:{paper_number[1]}', target.fragment)
+                    or paper_number[1] in seen_papers):
+                raise ValueError('Invalid or duplicate IROS paper identity')
+            seen_papers.add(paper_number[1])
+            add(link.get_text(' ', strip=True), link['href'])
     elif host == 'ras.papercept.net':
         for title in soup.select('.pTtl'):
             link = title.select_one('a[onclick]')
