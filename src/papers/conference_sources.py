@@ -113,7 +113,8 @@ def _page_details(raw: bytes, url: str, title: str) -> dict:
                        for paper in papers if str(paper['pn']) == iros[2]]
         except (AttributeError, ValueError, TypeError, KeyError):
             raise PaperSummaryError('source_metadata_invalid', 'IROS contributed talk data is invalid') from None
-        if len(matches) != 1 or normalize_title(matches[0][2]['title']) != normalize_title(title):
+        if (len(matches) != 1 or not isinstance(matches[0][2].get('title'), str)
+                or normalize_title(matches[0][2]['title']) != normalize_title(title)):
             raise PaperSummaryError('paper_identity_mismatch', 'IROS paper number and title must match exactly')
         view_key, theme, paper = matches[0]
         # The official session anchor is the low 24 bits of FNV-1a over UTF-16 code units.
@@ -630,7 +631,7 @@ def acquire_conference_abstract(record: dict, cache_root: Path, *, refresh: bool
                 if 40 <= len(abstract) <= 16000:
                     return AcquiredPaper(record['id'], 'html', path, info['source_sha256'],
                         PaperDocument(record['title'], abstract, ())), details['metadata']
-        except (OSError, ValueError, TypeError, KeyError, PaperSummaryError):
+        except (OSError, ValueError, TypeError, KeyError, AttributeError, PaperSummaryError):
             pass
     error = PaperSummaryError('abstract_unavailable', 'verified official abstract is unavailable')
     for url in list(dict.fromkeys(urls))[:10]:
@@ -647,7 +648,8 @@ def acquire_conference_abstract(record: dict, cache_root: Path, *, refresh: bool
                 if not refresh and existing.exists() and existing.stat().st_size <= MAX_BYTES:
                     info = json.loads(existing.with_suffix('.json').read_text(encoding='utf-8')) if existing.with_suffix('.json').exists() else {}
                     raw = existing.read_bytes()
-                    if info.get('url') != original or info.get('sha256') != hashlib.sha256(raw).hexdigest():
+                    if (not isinstance(info, dict) or info.get('url') != original
+                            or info.get('sha256') != hashlib.sha256(raw).hexdigest()):
                         raise PaperSummaryError('source_metadata_invalid', 'Official program cache provenance mismatch')
             if not refresh and (schedule_host or program_cache) and existing.exists() and existing.stat().st_size <= MAX_BYTES:
                 _safe_url(url)
@@ -673,4 +675,7 @@ def acquire_conference_abstract(record: dict, cache_root: Path, *, refresh: bool
                 PaperDocument(record['title'], abstract, ())), details['metadata']
         except PaperSummaryError as caught:
             error = caught
+        except (OSError, ValueError, TypeError, KeyError, AttributeError) as caught:
+            error = PaperSummaryError('source_metadata_invalid', 'Official abstract cache could not be verified',
+                                      details={'url': url, 'exception_type': type(caught).__name__})
     raise error
