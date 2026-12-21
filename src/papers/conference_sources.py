@@ -48,6 +48,7 @@ class SourceInfrastructureError(RuntimeError):
 # Verified from ECCV 2026's official per-paper pages. This CDN is deliberately
 # absent from HOSTS: only an exact PDF link from the matching edition is usable.
 _EVENTHOSTS_PDF = re.compile(r'https://media\.eventhosts\.cc/Conferences/ECCV2026/pdfs/[0-9]+\.pdf')
+_IROS_2026_TALK = re.compile(r'https://2026\.ieee-iros\.org/program/contributed_talks/#([0-9a-f]{6}):(\d+)')
 
 
 def _official_cdn_link(url: str, page_url: str) -> bool:
@@ -58,7 +59,7 @@ def _official_cdn_link(url: str, page_url: str) -> bool:
 def _safe_url(url: str, *, verified_cdn_urls: frozenset[str] = frozenset()) -> str:
     try:
         parsed = urlsplit(url)
-        permitted_host = (parsed.hostname in HOSTS or
+        permitted_host = (parsed.hostname in HOSTS or _IROS_2026_TALK.fullmatch(url) is not None or
                           url in verified_cdn_urls and _EVENTHOSTS_PDF.fullmatch(url) is not None)
         valid = (parsed.scheme == 'https' and permitted_host
                  and parsed.username is None and parsed.password is None
@@ -100,6 +101,32 @@ def _page_details(raw: bytes, url: str, title: str) -> dict:
         from bs4 import Tag
         abstract = ' '.join(node.get_text(' ', strip=True) if isinstance(node, Tag) else str(node).strip()
                             for node in labels[0].next_siblings).strip()
+        return {'metadata': {}, 'links': [], 'abstract': abstract, 'description': '', 'verified_cdn_urls': []}
+    iros = _IROS_2026_TALK.fullmatch(url)
+    if iros:
+        try:
+            script = soup.select_one('script#schedule-data[type="application/json"]')
+            views = json.loads(script.string)['views']
+            matches = [(view_key, theme, paper)
+                       for view_key, view in views.items()
+                       for theme, papers in view['themes'].items()
+                       for paper in papers if str(paper['pn']) == iros[2]]
+        except (AttributeError, ValueError, TypeError, KeyError):
+            raise PaperSummaryError('source_metadata_invalid', 'IROS contributed talk data is invalid') from None
+        if len(matches) != 1 or normalize_title(matches[0][2]['title']) != normalize_title(title):
+            raise PaperSummaryError('paper_identity_mismatch', 'IROS paper number and title must match exactly')
+        view_key, theme, paper = matches[0]
+        # The official session anchor is the low 24 bits of FNV-1a over UTF-16 code units.
+        qualified = (view_key + '::' + theme).encode('utf-16-le')
+        session_id = 0x811c9dc5
+        for offset in range(0, len(qualified), 2):
+            unit = int.from_bytes(qualified[offset:offset + 2], 'little')
+            session_id = ((session_id ^ unit) * 0x01000193) & 0xffffffff
+        if f'{session_id & 0xffffff:06x}' != iros[1]:
+            raise PaperSummaryError('paper_identity_mismatch', 'IROS paper belongs to a different session')
+        abstract = paper.get('abstract', '')
+        if not isinstance(abstract, str):
+            raise PaperSummaryError('abstract_unavailable', 'IROS official abstract is unavailable')
         return {'metadata': {}, 'links': [], 'abstract': abstract, 'description': '', 'verified_cdn_urls': []}
     meta = {str(tag.get('name', tag.get('property', ''))).casefold(): str(tag.get('content', ''))
             for tag in soup.select('meta[content]')}
@@ -612,16 +639,17 @@ def acquire_conference_abstract(record: dict, cache_root: Path, *, refresh: bool
             # pages. Recheck exact identity before reusing its bounded raw bytes.
             existing = HOST_COOLDOWNS.parent.parent / 'dates/responses' / (hashlib.sha256(url.encode()).hexdigest() + '.raw')
             schedule_host = urlsplit(url).hostname in {'s2026.conference-schedule.org', 's2025.conference-schedule.org', 'sa2025.conference-schedule.org'}
-            papercept = urlsplit(url).hostname == 'ras.papercept.net'
-            if papercept:
+            program_cache = (urlsplit(url).hostname == 'ras.papercept.net'
+                             or _IROS_2026_TALK.fullmatch(url) is not None)
+            if program_cache:
                 original = urldefrag(url)[0]
                 existing = HOST_COOLDOWNS.parent.parent / (hashlib.sha256(original.encode()).hexdigest() + '.html')
                 if not refresh and existing.exists() and existing.stat().st_size <= MAX_BYTES:
                     info = json.loads(existing.with_suffix('.json').read_text(encoding='utf-8')) if existing.with_suffix('.json').exists() else {}
                     raw = existing.read_bytes()
                     if info.get('url') != original or info.get('sha256') != hashlib.sha256(raw).hexdigest():
-                        raise PaperSummaryError('source_metadata_invalid', 'Papercept program cache provenance mismatch')
-            if not refresh and (schedule_host or papercept) and existing.exists() and existing.stat().st_size <= MAX_BYTES:
+                        raise PaperSummaryError('source_metadata_invalid', 'Official program cache provenance mismatch')
+            if not refresh and (schedule_host or program_cache) and existing.exists() and existing.stat().st_size <= MAX_BYTES:
                 _safe_url(url)
                 raw, content_type, final = existing.read_bytes(), 'text/html', url
             elif cache_only:
