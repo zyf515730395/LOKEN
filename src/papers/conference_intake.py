@@ -292,7 +292,10 @@ def screen(*, apply: bool = False) -> dict:
                 review = reviews.get(review_key(paper))
                 decision['topics'] = review['topics'] if review else []
                 decision['status'] = 'accepted' if decision['topics'] else 'uncertain'
-                decision['basis'] = 'local_model_title_only' if review else 'awaiting_title_review'
+                decision['basis'] = 'awaiting_title_review'
+                if review:
+                    decision['basis'] = ('agent_title_only' if review.get('basis') == 'agent_title_only'
+                                         else 'local_model_title_only')
             counts[decision['status']] += 1
             decisions.append({'id': key, 'title': paper['title'], 'edition': paper['edition'], **decision})
             if decision['status'] != 'accepted':
