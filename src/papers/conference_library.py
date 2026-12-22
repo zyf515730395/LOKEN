@@ -1,6 +1,7 @@
 """Public conference overlay without synthetic arXiv identities."""
 from __future__ import annotations
 
+from collections.abc import Iterable
 from datetime import date
 from functools import lru_cache
 import html
@@ -63,8 +64,22 @@ def load_library(path: Path = LIBRARY) -> dict:
 
 
 def validate_library(value: dict) -> dict:
+    from papers.conference_date_sources import safe_metadata_url
+
     if value.get('version') != 1 or not isinstance(value.get('papers'), dict):
         raise ValueError('Invalid conference library')
+    publications = value.get('publications_by_arxiv', {})
+    if not isinstance(publications, dict):
+        raise ValueError('Invalid conference publication map')
+    for key, evidence in publications.items():
+        source = evidence.get('date_source') if isinstance(evidence, dict) else None
+        if (not re.fullmatch(r'\d{4}\.\d{4,5}', key)
+                or not isinstance(source, dict)
+                or not isinstance(evidence.get('title'), str) or not normalize_title(evidence['title'])
+                or not publication_date(evidence)
+                or source.get('basis') not in {'publisher_publication', 'openreview_first_public'}
+                or not isinstance(source.get('url'), str) or not safe_metadata_url(source['url'])):
+            raise ValueError(f'Invalid conference publication evidence for {key}')
     for key, record in value['papers'].items():
         review = record.get('topic_review', {}).get('decisions', {})
         excluded = bool(review) and all(accept is False for accept in review.values())
@@ -76,6 +91,24 @@ def validate_library(value: dict) -> dict:
         if record.get('annotation'):
             conference_annotation(record)
     return value
+
+
+def apply_publication_dates(rows: Iterable[dict], publications: dict) -> None:
+    """Compare verified dates before grouping. Keep the actual arXiv ID and upload date."""
+    for row in rows:
+        arxiv_id = row.get('arxiv_id') or row['id']
+        evidence = publications.get(arxiv_id)
+        if not evidence or normalize_title(row['title']) != normalize_title(evidence['title']):
+            continue
+        if row.get('conference_library') and row.get('date_source', {}).get('basis') != 'arxiv_first_submission':
+            continue
+        submitted = row['date']
+        published = date.fromisoformat(evidence['published'])
+        source = evidence['date_source']
+        row['arxiv_submitted'] = submitted.isoformat()
+        row['publication'] = {'date': evidence['published'], 'basis': source['basis'], 'url': source['url']}
+        if published < submitted:
+            row.update(date=published, published_at=evidence['published'], date_source=source)
 
 
 def display_id(record: dict) -> str:
@@ -129,7 +162,7 @@ def library_rows(library: dict, archive: dict, ledger: dict, *, require_verified
         parts = [int(part) for part in record['published'].split('-')]
         annotation = conference_annotation(record)
         rows.append({
-            'id': record['id'], 'display_id': display_id(record), 'title': record['title'],
+            'id': record['id'], 'arxiv_id': record.get('arxiv_id'), 'display_id': display_id(record), 'title': record['title'],
             'date': date(parts[0], parts[1] if len(parts) > 1 else 1, parts[2] if len(parts) > 2 else 1),
             'date_precision': len(parts), 'published_at': record['published'], 'conference_library': True,
             'date_source': record.get('date_source', {}),

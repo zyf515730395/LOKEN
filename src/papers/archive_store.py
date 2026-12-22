@@ -145,11 +145,15 @@ def build_v2_archive_payload(papers: Mapping[str, Mapping[str, Any]]) -> dict[st
     }
 
 
-def export_legacy_topic_map(raw_archive: Mapping[str, Any]) -> dict[str, dict[str, str]]:
+def export_legacy_topic_map(
+    raw_archive: Mapping[str, Any], *, publication_dates: Mapping[str, dt.date] | None = None,
+) -> dict[str, dict[str, str]]:
     """Export legacy topic -> id -> pipe_str view for togos-papers.json backward compatibility."""
     papers = normalize_archive_dict(raw_archive)
     by_topic: dict[str, dict[str, str]] = {}
     for paper_id, record in papers.items():
+        if publication_dates and paper_id in publication_dates:
+            record["date"] = publication_dates[paper_id]
         pipe_row = format_legacy_pipe_entry(record)
         for topic in record.get("topics", ()):
             by_topic.setdefault(topic, {})[paper_id] = pipe_row

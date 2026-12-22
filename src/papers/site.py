@@ -86,6 +86,7 @@ def build_archive(
     extra_rows: list[dict] | None = None,
     *,
     publication_ledger: dict | None = None,
+    conference_publications: dict | None = None,
     excluded_years: set[int] | None = None,
 ) -> tuple[list[dict], OrderedDict]:
     categories = []
@@ -150,7 +151,12 @@ def build_archive(
 
     for row in extra_rows or ():
         if row['date'].year not in excluded_years and row.get('date_precision', 3) >= 2:
-            paper_rows.setdefault(row['id'], row)
+            paper_rows.setdefault(row['id'], row.copy())
+
+    if conference_publications:
+        from papers.conference_library import apply_publication_dates
+        apply_publication_dates(paper_rows.values(), conference_publications)
+        paper_rows = {key: row for key, row in paper_rows.items() if row['date'].year not in excluded_years}
 
     for label in labels:
         topic = label.name
@@ -825,7 +831,8 @@ def generate_site(
     extra_rows = [row for row in extra_rows if not excluded_row(site_config, row)]
     excluded_years = set(site_config.get('publication', {}).get('excluded_years', []))
     all_categories, _ = build_archive(data, labels, annotations, candidate_statuses, extra_rows,
-                                      publication_ledger=ledger['papers'], excluded_years=excluded_years)
+                                      publication_ledger=ledger['papers'], excluded_years=excluded_years,
+                                      conference_publications=library.get('publications_by_arxiv'))
     from papers.proceedings import load_catalog, match_papers
     all_rows = [row for category in all_categories for row in _iter_category_rows(category)]
     if library['papers']:

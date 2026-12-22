@@ -105,6 +105,22 @@ def _date_precision(row: dict[str, Any]) -> int:
     return int(row.get("date_precision", 3))
 
 
+def _conference_dates(row: dict[str, Any]) -> dict[str, Any]:
+    """Expose the reason for a later date in both the archive and the venue list."""
+    if row.get("publication"):
+        return {"publication": row["publication"], "arxiv_submitted": row["arxiv_submitted"]}
+    for item in row.get("conferences", ()):
+        year = re.search(r"\b(\d{4})$", item["edition"])
+        if not year or row["date"].year <= int(year[1]):
+            continue
+        source = row.get("date_source") or {}
+        if source.get("basis") in {"publisher_publication", "openreview_first_public"}:
+            return {"publication": {"date": row["published_at"], "basis": source["basis"], "url": source["url"]}}
+        if row.get("paper_url", "").startswith("https://arxiv.org/abs/"):
+            return {"arxiv_submitted": row["date"].isoformat()}
+    return {}
+
+
 def _serialize_compact_paper(
     row: dict[str, Any],
     *,
@@ -175,6 +191,7 @@ def _serialize_compact_paper(
         record["hf_url"] = str(hf_url)
     if venue:
         record["venue"] = venue
+        record.update(_conference_dates(row))
     if len(venues) > 1:
         record["venues"] = venues
     if row.get("tags"):
@@ -269,6 +286,7 @@ def _export_conferences(
                     "title": str(r["title"]),
                     "url": str(r.get("paper_url") or ""),
                     "date": r["date"].isoformat(),
+                    **_conference_dates(r),
                     "hf": bool(hf_url or r.get("hf_daily")),
                     "topics": t_slugs,
                     "tags": list(r.get("tags", ())),
@@ -860,6 +878,7 @@ def export_web(
         candidate_statuses,
         extra_rows,
         publication_ledger=ledger["papers"],
+        conference_publications=library.get("publications_by_arxiv"),
         excluded_years=excluded_years,
     )
     all_rows = [row for category in all_categories for row in _iter_category_rows(category)]
@@ -972,7 +991,7 @@ def export_web(
         if added_date is None and row.get("conference_library"):
             added_date = _first_collected(library.get("papers", {}).get(pid, {}).get("first_seen_at"))
         if added_date is None and _date_precision(row) == 3:
-            added_date = row["date"]
+            added_date = dt.date.fromisoformat(row["arxiv_submitted"]) if row.get("arxiv_submitted") else row["date"]
         item = _serialize_compact_paper(
             row,
             label_slugs=label_slugs,
@@ -1087,7 +1106,10 @@ def export_web(
         serialize_search_index(search_docs, generated_on=today),
     )
 
-    legacy_map = export_legacy_topic_map(filtered_data)
+    legacy_map = export_legacy_topic_map(
+        filtered_data,
+        publication_dates={pid: row["date"] for pid, row in all_rows_by_id.items() if row.get("publication")},
+    )
     togos_archive = {
         topic: {
             key: row
