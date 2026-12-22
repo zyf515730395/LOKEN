@@ -167,6 +167,7 @@
                   <div class="paper-row-id"><span>${esc(p.display_id || p.id)}</span></div>
                   <div class="paper-row-main">
                     <h4 class="paper-row-title">${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>` : esc(p.title)}${hfEmojiMarkup(p)}</h4>
+                    ${window.LokenPaperDates(p)}
                     <div class="paper-row-meta">
                       ${(p.tags || []).slice(0, 4).map(t => `<span class="badge">${esc(t)}</span>`).join('')}
                     </div>

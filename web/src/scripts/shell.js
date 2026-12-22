@@ -12,6 +12,24 @@
   window.LokenEscape = esc;
   window.LokenRoot = ROOT;
 
+  // The date used for sorting comes first. A later upload keeps its real arXiv ID.
+  window.LokenPaperDates = paper => {
+    const dates = [];
+    if (paper.publication) {
+      const { date, basis, url } = paper.publication;
+      dates.push({ date, url, label: basis === 'openreview_first_public' ? 'OpenReview 公开' : '论文集出版' });
+    }
+    if (paper.arxiv_submitted) {
+      dates.push({ date: paper.arxiv_submitted, url: paper.url, label: 'arXiv 首次提交' });
+    }
+    if (!dates.length) return '';
+    dates.sort((a, b) => a.date.localeCompare(b.date));
+    const links = dates.map(({ date, url, label }) =>
+      `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label} <time datetime="${esc(date)}">${esc(date)}</time></a>`
+    );
+    return `<div class="paper-dates">${links.join('')}</div>`;
+  };
+
   // ---------- 3-State Theme (light | dark | system) ----------
   const media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
@@ -294,7 +312,8 @@
       ui.prevBtn.disabled = !activeNavHandlers.prev;
       ui.nextBtn.disabled = !activeNavHandlers.next;
 
-      ui.meta.textContent = `${paper.display_id || paper.id}${paper.date ? ' · ' + paper.date : ''}`;
+      const dates = window.LokenPaperDates(paper);
+      ui.meta.textContent = `${paper.display_id || paper.id}${paper.date && !dates ? ' · ' + paper.date : ''}`;
       ui.backdrop.hidden = false;
       ui.panel.hidden = false;
       document.body.style.overflow = 'hidden';
@@ -321,6 +340,7 @@
           ${(paper.institutions || []).map(i => `<span class="badge">${esc(i)}</span>`).join('')}
         </div>
         <h2 class="drawer-title">${titleHtml}</h2>
+        ${dates}
         ${codeLinks}
       `;
       ui.body.innerHTML = `${headerHtml}<p style="color:var(--muted);">正在加载结构化要点…</p>`;

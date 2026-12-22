@@ -337,6 +337,7 @@
         const globalIdx = start + i;
         const focused = globalIdx === state.focusedIdx;
         const isOpen = state.expandedIds.has(p.id);
+        const dates = window.LokenPaperDates(p);
         const topicBadges = (p.topics || []).slice(0, 3).map(slug => `<span class="badge">${esc(topicNameMap.get(slug) || slug)}</span>`).join('');
         const tagBadges = (p.tags || []).slice(0, 4).map(t => `<button type="button" class="badge" data-quick-tag="${esc(t)}" title="按标签筛选">${esc(t)}</button>`).join('');
         const newBadge = isDailyNew(p, activeNewDate)
@@ -350,13 +351,14 @@
             <div class="paper-row">
               <div class="paper-row-id">
                 <span>${esc(p.display_id || p.id)}</span>
-                <span class="paper-row-date">${esc(p.date)}</span>
+                ${dates ? '' : `<span class="paper-row-date">${esc(p.date)}</span>`}
                 <div>${sourceLabel(p)}</div>
               </div>
               <div class="paper-row-main">
                 <h3 class="paper-row-title">
                   ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>` : esc(p.title)}${hfEmojiMarkup(p)}${newBadge}
                 </h3>
+                ${dates}
                 <div class="paper-row-meta">
                   ${p.paper_type === 'survey' ? '<span class="badge badge-ok">Survey</span>' : ''}
                   ${p.venue ? `<span class="badge badge-purple">${esc(p.venue)}</span>` : ''}
