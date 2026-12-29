@@ -87,13 +87,13 @@
 
   function renderIndustry({ time, imaging, aigc }) {
     const sections = [
-      { id: 'industry-imaging', title: '影像', items: imaging },
       { id: 'industry-aigc', title: 'AIGC', items: aigc },
+      { id: 'industry-imaging', title: '影像', items: imaging },
     ];
     const toc = sections.map(({ id, title, items }) => ({ id, label: `${title} · ${items.length}` }));
     const html = `<div class="ed-stream ai-edition">
       <div class="ed-meta-bar">
-        <span>全球影像与 AIGC 竞品日报</span>
+        <span>全球 AIGC 与影像竞品日报</span>
         <span>过去 24 小时 · 截至北京时间 ${esc(time)}</span>
       </div>
       ${sections.map(({ id, title, items }) => `
