@@ -18,12 +18,12 @@ def _node_arg(node: str, target: Path) -> str:
     return str(target)
 
 
-def build(out_dir=None):
+def build(out_dir=None, **export_options):
     import shutil
     import subprocess
     from papers.web_export import export_web
     target = Path(out_dir) if out_dir and os.path.isabs(str(out_dir)) else paths.ROOT / (out_dir or 'dist')
-    export_result = export_web(target)
+    export_result = export_web(target, **export_options)
     node = shutil.which('node') or shutil.which('node.exe')
     if node is None:
         raise RuntimeError('Node.js is required to build static web pages')

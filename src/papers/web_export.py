@@ -13,13 +13,7 @@ from zoneinfo import ZoneInfo
 import yaml
 
 from milestones.catalog import iter_families, load_milestone_catalog
-from milestones.publisher import (
-    DEEP_READING_FIELDS,
-    DEFAULT_READINGS_DIR,
-    STATUS_LABELS,
-    build_milestone_search_documents,
-    load_snapshot_release_notes,
-)
+from milestones.publisher import DEFAULT_READINGS_DIR, build_milestone_search_documents
 from papers import paths
 from papers.ai_daily import AI_DAILY
 from papers.briefings import Briefing
@@ -728,72 +722,24 @@ def _export_milestones(
     milestone_catalog: dict[str, Any],
     readings_dir: Path = DEFAULT_READINGS_DIR,
 ) -> list[dict[str, Any]]:
-    index_items: list[dict[str, Any]] = []
+    from milestones.research import compile_family
+    from milestones.trending import history
+
+    index_items, catalog_items = [], []
+    target = out_dir / "data/milestones"
     for topic, family in iter_families(milestone_catalog):
-        if family.get("page_status") != "ready":
+        if family["page_status"] != "ready":
             continue
-        notes = load_snapshot_release_notes(family, readings_dir=readings_dir)
-        releases_out: list[dict[str, Any]] = []
-        ready_count = 0
-        for rel in family.get("releases", []):
-            slug = rel["slug"]
-            note = notes.get(slug)
-            ready = bool(note and note.get("ready"))
-            if ready:
-                ready_count += 1
-            raw_fields = (note or {}).get("fields_html") or {}
-            fields_html = {
-                heading: (
-                    raw_fields[heading]
-                    if isinstance(raw_fields.get(heading), str) and raw_fields[heading].strip()
-                    else "<p>/</p>"
-                )
-                for heading, _ in DEEP_READING_FIELDS
-            }
-            releases_out.append({
-                "slug": slug,
-                "name": rel["name"],
-                "release_date": rel["release_date"],
-                "status": rel.get("status", "released"),
-                "status_label": STATUS_LABELS.get(rel.get("status", "released"), rel.get("status", "released")),
-                "comparison_group": rel.get("comparison_group", ""),
-                "summary": rel.get("summary") or "/",
-                "sources": rel.get("sources", []),
-                "links": rel.get("links", []),
-                "deep_reading_ready": ready,
-                "fields_html": fields_html,
-                "article_html": (note or {}).get("article_html", "") if ready else "",
-            })
-
-        detail = {
-            "slug": family["slug"],
-            "name": family["name"],
-            "organization": family.get("organization", ""),
-            "topic": topic["name"],
-            "summary": family.get("summary", ""),
-            "comparison_groups": family.get("comparison_groups", []),
-            "field_headers": [label for _, label in DEEP_READING_FIELDS],
-            "ready_notes_count": ready_count,
-            "releases": releases_out,
-        }
-        _write_compact_json(out_dir / "data/milestones" / f"{family['slug']}.json", detail)
-        release_dates = [r["release_date"] for r in releases_out]
-        index_items.append({
-            "slug": family["slug"],
-            "name": family["name"],
-            "organization": family.get("organization", ""),
-            "topic": topic["name"],
-            "summary": family.get("summary", ""),
-            "release_count": len(releases_out),
-            "ready_notes_count": ready_count,
-            "latest_release_date": max(release_dates) if release_dates else None,
-            "latest_release_name": releases_out[-1]["name"] if releases_out else "",
-        })
-
-    _write_compact_json(
-        out_dir / "data/milestones-index.json",
-        {"families": index_items},
-    )
+        detail, meta, entry = compile_family(topic, family, readings_dir.parent)
+        _write_compact_json(target / f"{family['slug']}.json", detail)
+        index_items.append(meta)
+        catalog_items.append(entry)
+    periods = []
+    for item in history(readings_dir.parent):
+        periods.append(item["date"])
+        _write_compact_json(target / f"trending-{item['date']}.json", item)
+    _write_compact_json(out_dir / "data/milestones-index.json",
+                        {"families": catalog_items, "dates": periods})
     return index_items
 
 

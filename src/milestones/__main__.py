@@ -1,4 +1,4 @@
-"""Command-line entrypoint for milestone reading and publication."""
+"""Local model notes and shared site publication."""
 
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ def _add_note_arguments(parser: argparse.ArgumentParser) -> None:
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m milestones",
-        description="Generate, selectively refresh, and publish milestone readings.",
+        description="Maintain local reading notes and build the public model comparison site.",
     )
     parser.add_argument("--verbose", action="store_true")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -58,11 +58,12 @@ def _parser() -> argparse.ArgumentParser:
     refresh.add_argument("--release", action="append", dest="releases")
 
     publish = commands.add_parser(
-        "publish", help="render milestone pages without generating the rest of the site"
+        "publish", help="sync reviewed legacy snapshots and rebuild the shared web bundle"
     )
     _add_note_arguments(publish)
     publish.add_argument(
-        "--output-root", type=Path, default=Path("dist/milestone-models")
+        "--output-root", type=Path, default=Path("dist/milestone-models"),
+        help="shared site directory or its milestone-models subdirectory"
     )
     return parser
 

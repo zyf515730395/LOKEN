@@ -92,9 +92,9 @@ function renderLayout({
     return `<li><a class="nav-item${active ? ' is-active' : ''}" href="${rootPrefix}${escapeHtml(c.route)}"${active ? ' aria-current="page"' : ''}><span class="nav-item-label">${escapeHtml(c.name)}</span><span class="nav-count">${(c.editions || []).length}</span></a></li>`;
   }).join('\n');
 
-  const modelNav = milestones.map(m => {
-    const active = activeRoute === `model:${m.slug}` || activeRoute === `model-notes:${m.slug}`;
-    return `<li><a class="nav-item${active ? ' is-active' : ''}" href="${rootPrefix}milestone-models/${escapeHtml(m.slug)}.html"${active ? ' aria-current="page"' : ''}><span class="nav-item-label">${escapeHtml(m.name)}</span><span class="nav-count">${m.release_count}</span></a></li>`;
+  const modelNav = [{ name: 'Dashboard', slug: 'index' }, ...milestones].map(m => {
+    const active = activeRoute === `model:${m.slug}`;
+    return `<li><a class="nav-item${active ? ' is-active' : ''}" href="${rootPrefix}milestone-models/${escapeHtml(m.slug)}.html"${active ? ' aria-current="page"' : ''}><span class="nav-item-label">${escapeHtml(m.name)}</span>${m.release_count ? `<span class="nav-count">${m.release_count}</span>` : ''}</a></li>`;
   }).join('\n');
 
   const breadcrumbHtml = breadcrumbs.map((crumb, idx) => {
@@ -107,8 +107,8 @@ function renderLayout({
 
   const scriptsHtml = [
     `<script src="${rootPrefix}assets/js/shell.js?v=8" defer></script>`,
-    `<script src="${rootPrefix}assets/js/cmdk.js?v=9" defer></script>`,
-    ...extraScripts.map(src => `<script src="${rootPrefix}${escapeHtml(src)}?v=13" defer></script>`),
+    `<script src="${rootPrefix}assets/js/cmdk.js?v=10" defer></script>`,
+    ...extraScripts.map(src => `<script src="${rootPrefix}${escapeHtml(src)}?v=14" defer></script>`),
   ].join('\n  ');
 
   return `<!doctype html>
@@ -123,7 +123,7 @@ function renderLayout({
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
   ${HEAD_BOOTSTRAP_SCRIPT}
-  <link rel="stylesheet" href="${rootPrefix}assets/css/geist.css?v=10">
+  <link rel="stylesheet" href="${rootPrefix}assets/css/geist.css?v=11">
 </head>
 <body>
   <div class="aurora-backdrop" aria-hidden="true"></div>
@@ -304,40 +304,36 @@ export function buildSite(outDir) {
     pageCount++;
   }
 
-  for (const ms of meta.milestones || []) {
+  const models = [{ slug: 'index', name: 'Dashboard' }, ...meta.milestones];
+  const live = new Set(models.map(m => m.slug));
+  // Only prune known generated model routes, including abandoned notes pages.
+  for (const [folder, extension] of [['milestone-models', '.html'], ['data/milestones', '.json']]) {
+    const dir = path.join(outDir, folder);
+    if (!fs.existsSync(dir)) continue;
+    for (const file of fs.readdirSync(dir)) {
+      const id = path.basename(file, extension);
+      if (/^[a-z0-9-]+$/.test(id) && file.endsWith(extension) && !live.has(id) && !id.startsWith('trending-')) {
+        fs.rmSync(path.join(dir, file), { force: true });
+      }
+    }
+  }
+  for (const ms of models) {
+    const board = ms.slug === 'index';
     writeHtml(
       path.join(outDir, 'milestone-models', `${ms.slug}.html`),
       renderLayout({
         rootPrefix: '../',
-        title: `${ms.name} · 经典模型 · LOKEN`,
-        description: `${ms.name} 系列模型发布时间线、架构对比矩阵与技术精读。`,
+        title: `${ms.name} · Models · LOKEN`,
+        description: board ? 'Image、Video 与 3D 生成趋势及模型发布时间线。' : `${ms.name} 版本关系、技术对比与原理。`,
         activeSection: 'milestones',
         activeRoute: `model:${ms.slug}`,
-        breadcrumbs: [{ label: '经典模型', href: `${ms.slug}.html` }, { label: ms.name }],
+        breadcrumbs: [{ label: 'Models', href: 'index.html' }, { label: ms.name }],
         meta,
-        bodyHtml: `<section id="loken-milestone-root" data-slug="${escapeHtml(ms.slug)}" data-mode="overview" class="card"><p style="color:var(--muted);">正在加载 ${escapeHtml(ms.name)} 系列演进…</p></section>`,
+        bodyHtml: `<section id="loken-milestone-root" class="models" data-slug="${escapeHtml(ms.slug)}"><p role="status">正在加载 ${escapeHtml(ms.name)}…</p></section>`,
         extraScripts: ['assets/js/milestones.js'],
       })
     );
-    writeHtml(
-      path.join(outDir, 'milestone-models', `${ms.slug}-notes.html`),
-      renderLayout({
-        rootPrefix: '../',
-        title: `${ms.name} · 文章精读 · LOKEN`,
-        description: `${ms.name} 各版本深度技术精读文章。`,
-        activeSection: 'milestones',
-        activeRoute: `model-notes:${ms.slug}`,
-        breadcrumbs: [
-          { label: '经典模型', href: `${ms.slug}.html` },
-          { label: ms.name, href: `${ms.slug}.html` },
-          { label: '文章精读' },
-        ],
-        meta,
-        bodyHtml: `<section id="loken-milestone-root" data-slug="${escapeHtml(ms.slug)}" data-mode="notes" class="card"><p style="color:var(--muted);">正在加载 ${escapeHtml(ms.name)} 精读文章…</p></section>`,
-        extraScripts: ['assets/js/milestones.js'],
-      })
-    );
-    pageCount += 2;
+    pageCount++;
   }
 
   return { outDir, pages: pageCount };
