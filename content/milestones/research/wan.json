@@ -1,0 +1,510 @@
+{
+  "family": "wan",
+  "reviewed": "2026-12-29",
+  "intro": "从单一视频主干到按噪声切换的专家网络，Wan 同时探索了增大容量和压缩时空序列两条路线。",
+  "defaults": [
+    "wan-2-1:1",
+    "wan-2-2:0"
+  ],
+  "pipeline": [
+    [
+      "Wan2.2",
+      "A14B"
+    ],
+    [
+      "Causal VAE",
+      "时空压缩"
+    ],
+    [
+      "High noise",
+      "全局运动"
+    ],
+    [
+      "Low noise",
+      "细节恢复"
+    ],
+    [
+      "VAE decode",
+      "视频帧"
+    ]
+  ],
+  "formula": "x_t=(1-t)\\epsilon+tx,\\quad u_t=x-\\epsilon,\\quad L=\\mathbb E\\|v_\\theta(x_t,t,c)-u_t\\|_2^2",
+  "derivation": "2.1 的插值以噪声为起点。求导得到每对样本的目标速度。固定中间状态后，平方误差的最优预测等于条件平均速度；沿该速度场积分即可从噪声生成视频。2.2 在推理时按调度器的噪声时间步路由，这个索引与上述数据占比的方向相反。[1][7]",
+  "sections": {
+    "data": "2.1 对公开和有授权的图像、视频去重，筛除质量或运动不足的片段，再做密集描述。2.2 团队披露图像和视频规模分别增加 65.6% 与 83.2%。同时改变了数据和模型，不能把端到端提升全归于专家分工。[1][2]",
+    "architecture": "2.1 因果 VAE 把时间、高、宽压缩为 4×8×8 的单元，输出 16 通道，首帧仅做空间压缩。DiT 再按 1×2×2 分块，通过跨注意力接入 umT5。2.2 A14B 将高噪布局和低噪细化分配给两个专家，每次只运行一个。TI2V-5B 走稠密路径，VAE 空间压缩提高到 16×16。[1][2] 动画分支提供另一组对照。Animate 用骨骼和面部特征显式控制动作，Animate 2 直接从视频提取运动信号，减少中间估计错误，但失去一部分可手动修改骨架的空间。后一点是基于控制接口的分析。[13][21]",
+    "math": "A14B 的门控按整步选择网络，不是对序列里的每个 token 独立分派。对同一噪声层级，空间结构和细部纹理共享一套参数，参数容量和每步计算量因此可以分开扩展。[2][7]",
+    "training": "14B 先从 256 像素图像学习构图，再将 5 秒片段从 192p 逐步提升到 480p、720p。2.1 图 16 的 AdaLN 共享消融仅在 1.5B 文生图、20 万步、批量 1536 下进行。35 层全共享的训练损失更低，不能把这个结论推广成视频人评优势。[1]",
+    "inference": "执行代码比较当前时间步和归一化阈值，T2V 为 0.875，I2V 为 0.900。两者是噪声调度坐标，并非高噪专家占用的步数比例。两个模型均默认 40 步，文生的低噪、高噪引导为 3、4，图生均为 3.5。TI2V-5B 则使用 50 步、引导 5，不经过专家切换。[3][4][7][11] Wan-Dancer 把时长和运动细节分开求解。局部分段可并行，跨段的节奏与姿态受同一批全局关键帧约束。只评逐帧画质会漏掉节拍错位。[26]",
+    "experiments": "PVBench 以 600 组提示、固定种子和约 10 秒 720p 视频测试。2.1 T2V 14B 到 2.2 T2V A14B，条件语义保真从 64.8 升至 73.1，力学守恒反由 24.8 降至 20.5。制作产品演示与模拟物理现象需要分开选型。[5]",
+    "limitations": "27B 总容量依然影响显存，14B 活跃参数无法直接换算为双专家模型的驻留成本。2.5 之后有声生成与多镜头主要见于服务说明，无法仅凭 API 功能推出是否沿用 MoE 或采用哪一种音频 VAE。[2]"
+  },
+  "references": [
+    {
+      "title": "Wan2.1 · §3、§4.1–4.2、图 16",
+      "url": "https://arxiv.org/html/2503.20314v1"
+    },
+    {
+      "title": "Wan2.2 · 模型表及 MoE 对照",
+      "url": "https://github.com/Wan-Video/Wan2.2"
+    },
+    {
+      "title": "文生视频 · 切换阈值配置",
+      "url": "https://github.com/Wan-Video/Wan2.2/blob/main/wan/configs/wan_t2v_A14B.py"
+    },
+    {
+      "title": "图生视频 · 切换阈值配置",
+      "url": "https://github.com/Wan-Video/Wan2.2/blob/main/wan/configs/wan_i2v_A14B.py"
+    },
+    {
+      "title": "独立评测 · PVBench §4、表 2、附录 F",
+      "url": "https://arxiv.org/html/2610.26711v1"
+    },
+    {
+      "title": "VACE · 统一可控视频条件",
+      "url": "https://arxiv.org/abs/2503.07598"
+    },
+    {
+      "title": "推理实现 · 模型选择和时间步",
+      "url": "https://github.com/Wan-Video/Wan2.2/blob/main/wan/text2video.py"
+    },
+    {
+      "title": "Wan2.1 · 公开权重与使用建议",
+      "url": "https://github.com/Wan-Video/Wan2.1"
+    },
+    {
+      "title": "Wan2.1 · 尺寸和条件配置",
+      "url": "https://github.com/Wan-Video/Wan2.1/tree/main/wan/configs"
+    },
+    {
+      "title": "VACE · 版本与推荐输入",
+      "url": "https://github.com/ali-vilab/VACE"
+    },
+    {
+      "title": "TI2V-5B · 稠密主干和采样",
+      "url": "https://github.com/Wan-Video/Wan2.2/blob/main/wan/configs/wan_ti2v_5B.py"
+    },
+    {
+      "title": "S2V · 音频条件和采样",
+      "url": "https://github.com/Wan-Video/Wan2.2/blob/main/wan/configs/wan_s2v_14B.py"
+    },
+    {
+      "title": "Wan-Animate · 训练 §3.5 与控制结构",
+      "url": "https://arxiv.org/html/2509.14055v1"
+    },
+    {
+      "title": "Animate · 默认推理配置",
+      "url": "https://github.com/Wan-Video/Wan2.2/blob/main/wan/configs/wan_animate_14B.py"
+    },
+    {
+      "title": "阿里云 · 各服务版本上线记录",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models"
+    },
+    {
+      "title": "文生视频 · 各区域版本的帧率和时长",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/text-to-video-guide"
+    },
+    {
+      "title": "图生视频 · 首帧条件",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/image-to-video-guide"
+    },
+    {
+      "title": "2.7 R2V · 参考素材",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/wan2-7-r2v"
+    },
+    {
+      "title": "2.7 Video Edit · 原视频编辑与指令",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/wan-video-editing-guide"
+    },
+    {
+      "title": "3.0 · 混合参考时长与限制",
+      "url": "https://help.aliyun.com/en/model-studio/wan3-video-generation-api-reference"
+    },
+    {
+      "title": "Animate 2 · 官方权重模型卡",
+      "url": "https://huggingface.co/Wan-AI/Wan2.2-Animate-2-14B"
+    },
+    {
+      "title": "Animate 2 · 基础与蒸馏版配置",
+      "url": "https://github.com/Wan-Video/Wan-Animate-2"
+    },
+    {
+      "title": "HappyWan · 标准服务",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/happywan"
+    },
+    {
+      "title": "HappyWan Prime · 快速服务",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/happywan-prime"
+    },
+    {
+      "title": "Wan-Dancer · 模型卡与权重发布日期",
+      "url": "https://huggingface.co/Wan-AI/Wan-Dancer-14B"
+    },
+    {
+      "title": "Wan-Dancer · §3、§4.1，图 2 的全局与局部约束",
+      "url": "https://arxiv.org/html/2607.09581v1"
+    },
+    {
+      "title": "Wan-Dancer · 全局和局部采样实现",
+      "url": "https://github.com/Wan-Video/Wan-Dancer"
+    }
+  ],
+  "relations": [
+    {
+      "from": "wan-animate-2:0",
+      "to": "wan-animate-2:1",
+      "label": "同期蒸馏版，10 步免 CFG",
+      "ref": 21
+    }
+  ],
+  "releases": {
+    "wan-2-1": {
+      "generation": "2.1",
+      "major": true,
+      "delta": "因果时空 VAE 与视频流匹配",
+      "fields": {
+        "architecture": "共享时间调制 · 稠密 DiT",
+        "data": "去重、质量与运动筛选、密集重标",
+        "latent": "4×8×8 · 16 通道",
+        "text": "umT5 跨注意力",
+        "objective": "噪声 → 数据流匹配",
+        "training": "图像预训练、短视频分辨率递进"
+      },
+      "variants": {
+        "Wan2.1 T2V-1.3B": {
+          "focus": "1.3B 文生，偏低算力",
+          "architecture": "1.3B 稠密 DiT，30 层 × 12 头，宽 1536 [9]",
+          "inference": "推荐 480p，官方最低显存口径 8.19 GB [8]",
+          "limits": "720p 训练量有限，表现不够稳定 [8]"
+        },
+        "Wan2.1 T2V-14B": {
+          "focus": "14B 文生，强调场景与运动",
+          "evaluation": "PVBench 语义 64.8，力学 24.8 [5]",
+          "architecture": "14B 稠密 DiT，40 层 × 40 头，宽 5120 [9]",
+          "inference": "支持 480p 和 720p [8]",
+          "limits": "物理守恒与提示保真需分开评估 [5]"
+        },
+        "Wan2.1 I2V-14B 480P": {
+          "focus": "14B 图生 · 480p 首帧约束",
+          "architecture": "14B 稠密 DiT，40 层 × 40 头，宽 5120 [9]",
+          "text": "umT5 文本 + CLIP 图像，首帧约束 [1][9]",
+          "training": "在文本生成模型上引入首帧和掩码条件 [1]",
+          "limits": "首帧一致性不能衡量后续运动的自然程度",
+          "inference": "480p 单独权重，较短空间序列 [8]"
+        },
+        "Wan2.1 I2V-14B 720P": {
+          "focus": "14B 图生 · 720p 首帧约束",
+          "architecture": "14B 稠密 DiT，40 层 × 40 头，宽 5120 [9]",
+          "text": "umT5 文本 + CLIP 图像，首帧约束 [1][9]",
+          "training": "在文本生成模型上引入首帧和掩码条件 [1]",
+          "limits": "首帧一致性不能衡量后续运动的自然程度",
+          "inference": "720p 单独权重，较长空间序列 [8]"
+        }
+      }
+    },
+    "wan-flf2v": {
+      "generation": "2.1",
+      "major": false,
+      "delta": "固定首尾图像，联合约束中间过渡",
+      "fields": {
+        "architecture": "14B · 首尾帧约束的图生视频分支 [8]",
+        "text": "umT5，首帧与尾帧作为图像条件",
+        "latent": "Wan2.1 VAE，16 通道",
+        "inference": "以端点约束中间运动，官方提供 720p 权重 [8]",
+        "limits": "起止帧一致不能证明中间轨迹在物理上可行"
+      },
+      "variants": {
+        "Wan2.1 FLF2V-14B": {
+          "focus": "固定首尾图像，联合约束中间过渡"
+        }
+      }
+    },
+    "wan-vace": {
+      "generation": "2.1",
+      "major": false,
+      "delta": "参考图、视频与遮罩共用条件接口",
+      "fields": {
+        "text": "文本、参考图、视频与逐帧掩码 [6]",
+        "latent": "将活动区和非活动区分开编码，显式提供掩码 [6]",
+        "objective": "在统一视频条件下完成生成、局部重绘和编辑 [6]",
+        "training": "通过控制模块向已有视频模型注入上下文 [6]",
+        "limits": "建议尺寸针对不同参数量，不能把默认输出直接作为同预算测试 [10]"
+      },
+      "variants": {
+        "Wan2.1 VACE-1.3B": {
+          "focus": "1.3B 轻量控制与编辑",
+          "architecture": "Wan2.1 1.3B + VACE 适配器 [6][10]",
+          "inference": "建议约 81 帧 × 480 × 832 [10]"
+        },
+        "Wan2.1 VACE-14B": {
+          "focus": "14B 大型控制与编辑",
+          "architecture": "Wan2.1 14B + VACE 适配器 [6][10]",
+          "inference": "建议约 81 帧 × 720 × 1280 [10]"
+        }
+      }
+    },
+    "wan-2-2": {
+      "generation": "2.2",
+      "major": true,
+      "delta": "专家分工与高压缩稠密模型并行",
+      "fields": {
+        "data": "较 2.1 图像 +65.6%，视频 +83.2% [2]"
+      },
+      "variants": {
+        "Wan2.2 T2V-A14B": {
+          "focus": "按噪声路由，文生视频",
+          "architecture": "27B 总量，每步激活 14B。专家各 40 层、40 头 [2][3][4]",
+          "inference": "40 步，切换阈值 0.875，低噪/高噪引导 3/4 [3]",
+          "evaluation": "PVBench 语义 73.1，力学 20.5 [5]",
+          "latent": "沿用 Wan2.1 VAE · 4×8×8 [3][4]",
+          "objective": "以噪声水平划分高噪布局与低噪细节 [2]",
+          "training": "分阶段专门化两个去噪专家 [2]",
+          "limits": "每步只计算一个专家，双份权重仍占用存储 [2]",
+          "text": "umT5-XXL，纯文本条件 [3]"
+        },
+        "Wan2.2 I2V-A14B": {
+          "focus": "按噪声路由，图生视频",
+          "architecture": "27B 总量，每步激活 14B。专家各 40 层、40 头 [2][3][4]",
+          "inference": "40 步，切换阈值 0.900，两阶段引导均 3.5 [4]",
+          "latent": "沿用 Wan2.1 VAE · 4×8×8 [3][4]",
+          "objective": "以噪声水平划分高噪布局与低噪细节 [2]",
+          "training": "分阶段专门化两个去噪专家 [2]",
+          "limits": "每步只计算一个专家，双份权重仍占用存储 [2]",
+          "text": "umT5-XXL 加输入图像 [4]"
+        },
+        "Wan2.2 TI2V-5B": {
+          "focus": "稠密 5B，文生与图生合一",
+          "latent": "4×16×16，分块后 4×32×32",
+          "architecture": "5B 稠密 DiT，30 层、24 头 [11]",
+          "text": "umT5-XXL，可选参考图 [2][11]",
+          "training": "在同一稠密模型中联合支持 T2V 与 I2V [2]",
+          "inference": "50 步，引导 5，单个模型覆盖全程 [11]",
+          "limits": "VAE 与主干同时改变，不能视作仅去掉专家的对照"
+        }
+      }
+    },
+    "wan-s2v": {
+      "generation": "2.2",
+      "major": false,
+      "delta": "音频驱动人物表情和动作",
+      "fields": {
+        "latent": "Wan2.1 VAE · 4×8×8 [12]",
+        "text": "umT5-XXL 与 wav2vec2-large-xlsr-53-english [12]",
+        "architecture": "14B，40 层、40 头，宽 5120，分层注入音频 [12]",
+        "inference": "40 步，偏移 3，引导 4.5 [12]",
+        "limits": "给定声音驱动动作，与同步创作新音轨的任务不同"
+      },
+      "variants": {
+        "Wan2.2 S2V-14B": {
+          "focus": "音频驱动人物表情和动作"
+        }
+      }
+    },
+    "wan-animate": {
+      "generation": "2.2",
+      "major": false,
+      "delta": "统一动作迁移和角色替换",
+      "fields": {
+        "data": "一致人物视频配对骨骼、表情与替换掩码 [13]",
+        "latent": "Wan2.1 VAE · 4×8×8 [14]",
+        "text": "人物参考图和驱动视频，配合辅助文本 [13]",
+        "architecture": "14B 主干，骨骼空间融合与面部特征交叉注意力 [13]",
+        "training": "依次学习身体、脸部和联合控制，替换任务再做重光照 [13]",
+        "inference": "默认 20 步、引导 1、30 fps [14]",
+        "limits": "二维骨骼映射受姿态和角色比例差异影响 [13]"
+      },
+      "variants": {
+        "Wan2.2 Animate-14B": {
+          "focus": "统一动作迁移和角色替换"
+        }
+      }
+    },
+    "wan-2-5": {
+      "generation": "2.5",
+      "major": true,
+      "delta": "音视频同步生成进入预览服务",
+      "fields": {
+        "inference": "预览服务可同步生成声音和画面 [15]",
+        "limits": "未给出音频编码器与参数规模"
+      },
+      "variants": {
+        "Wan2.5 T2V Preview": {
+          "focus": "文本驱动有声片段",
+          "text": "文本构造场景和声音 [15]"
+        },
+        "Wan2.5 I2V Preview": {
+          "focus": "图像约束人物与构图",
+          "text": "首帧图像与文字，约束初始画面 [15]"
+        }
+      }
+    },
+    "wan-2-6": {
+      "generation": "2.6",
+      "major": true,
+      "delta": "支持多镜头叙事与连贯音画",
+      "fields": {
+        "limits": "多镜头能力以服务说明为准，未披露镜头间训练机制"
+      },
+      "variants": {
+        "Wan2.6 T2V": {
+          "focus": "文本组织镜头",
+          "text": "文本和可选音频 [16]",
+          "inference": "多镜头与音画同步，全球版支持 5、10、15 秒 [16]"
+        },
+        "Wan2.6 I2V": {
+          "focus": "以参考首帧组织镜头",
+          "text": "参考首帧与镜头描述 [17]",
+          "inference": "首帧出发，扩展为多镜头有声视频 [15][17]"
+        }
+      }
+    },
+    "wan-2-6-r2v": {
+      "generation": "2.6",
+      "major": false,
+      "delta": "从角色视频提取形象与声音参考",
+      "fields": {
+        "text": "参考视频中的声线与角色外观 [15]",
+        "inference": "在新场景中保留角色特征与声音 [15]",
+        "limits": "与仅绑定首帧的 I2V 输入不同"
+      },
+      "variants": {
+        "Wan2.6 R2V": {
+          "focus": "从角色视频提取形象与声音参考"
+        }
+      }
+    },
+    "wan-2-7": {
+      "generation": "2.7",
+      "major": true,
+      "delta": "扩展参考生成与视频编辑",
+      "fields": {
+        "limits": "各任务属于不同端点。底层参数共享程度未公开"
+      },
+      "variants": {
+        "Wan2.7 T2V": {
+          "focus": "文本起始的有声叙事",
+          "text": "文本与音频",
+          "inference": "国际版 04-25 快照可选 2–15 秒，30 fps [16]"
+        },
+        "Wan2.7 I2V": {
+          "focus": "首帧驱动与视频延续",
+          "text": "图片与提示词",
+          "inference": "首帧生成或视频续写 [17][19]"
+        },
+        "Wan2.7 R2V": {
+          "focus": "角色与道具的参考一致性",
+          "text": "图像和视频等参考素材",
+          "inference": "参考角色、道具生成新片段 [18]"
+        },
+        "Wan2.7 Video Edit": {
+          "focus": "在既有视频上修改内容或镜头",
+          "text": "源视频、编辑指令和可选参考图",
+          "inference": "改变主体、背景、风格或复制运镜 [19]"
+        }
+      }
+    },
+    "wan-dancer": {
+      "generation": "Dancer",
+      "major": false,
+      "delta": "音乐驱动的长视频分支，先规划节奏，再分段并行补全",
+      "fields": {},
+      "variants": {
+        "Wan-Dancer-14B": {
+          "focus": "分钟级舞蹈生成",
+          "data": "约 200 小时 ≥720p、30 fps 的五类舞蹈。5 秒切片重叠 50%，再按动作速度分层 [26]",
+          "text": "音乐、文本、参考人物和关键帧掩码共同提供条件 [26]",
+          "latent": "在时序潜空间标记已知关键帧，约束各段共享的运动结构 [26]",
+          "architecture": "以 Wan-I2V 为骨干，用统一网络处理不同密度的关键帧条件 [26]",
+          "objective": "全局阶段仅保留首帧学习长程运动，局部阶段按稀疏锚点恢复帧间动作 [26]",
+          "training": "320×544 预训练 2 万步，再用原生 720p 微调 4000 步，两个阶段均为 128 张 A100，学习率 10⁻⁵ [26]",
+          "inference": "论文示例先生成 38 个全局关键帧，按段分配音乐，局部并行运行 50 步 [26][27]",
+          "evaluation": "作者报告可生成超过 1 分钟的 720p、30 fps 舞蹈视频 [26]",
+          "limits": "舞蹈数据与节奏条件均为专门设计，跨域长镜头仍需单测"
+        }
+      }
+    },
+    "wan-3": {
+      "generation": "3.0",
+      "major": true,
+      "delta": "统一文字、图像、视频与音频参考",
+      "fields": {
+        "text": "文本、图像、视频、音频可作为联合参考 [20]",
+        "inference": "支持文生、首尾帧和参考生成，最长 30 秒，30 fps [20]",
+        "limits": "参考视频最多 5 段、共 15 秒，音频限制相同 [20]"
+      },
+      "variants": {
+        "Wan3.0 Video": {
+          "focus": "统一文字、图像、视频与音频参考"
+        }
+      }
+    },
+    "wan-animate-2": {
+      "generation": "2.2",
+      "major": false,
+      "delta": "Wan2.2 动画分支改为直接读取驱动视频，省去显式运动提取",
+      "fields": {
+        "architecture": "重构的 14B DiT，直接编码驱动视频 [21]",
+        "text": "图像指定角色，视频驱动动作，文字可独立控制视角 [21]",
+        "limits": "示例并行配置针对多卡 A800，不能直接推算单卡时延 [22]"
+      },
+      "variants": {
+        "Wan-Animate-2 Base": {
+          "focus": "基础权重，端到端角色驱动",
+          "training": "端到端动作迁移 [21]",
+          "inference": "基础配置示例 720p，另测 480p [22]"
+        },
+        "Wan-Animate-2 Distillation": {
+          "focus": "蒸馏权重，降低动作迁移延迟",
+          "training": "蒸馏权重，损失细节未公开 [22]",
+          "inference": "官方示例 10 步，引导 1 [22]"
+        }
+      }
+    },
+    "wan-3-prime": {
+      "generation": "3.0",
+      "major": false,
+      "delta": "低延迟服务档位，未披露蒸馏方式",
+      "fields": {
+        "text": "保留四模态参考 [15]",
+        "inference": "最长 30 秒，服务端优先降低延迟 [15]",
+        "limits": "未披露与标准档的权重或采样步数关系"
+      },
+      "variants": {
+        "Wan3.0 Video Prime": {
+          "focus": "低延迟服务档位，未披露蒸馏方式"
+        }
+      }
+    },
+    "happywan": {
+      "generation": "HappyWan",
+      "major": true,
+      "delta": "扩展连续生成时长",
+      "fields": {
+        "text": "文本、图像、视频与音频，支持参考生成及续写 [23][24]"
+      },
+      "variants": {
+        "HappyWan": {
+          "focus": "常规视频模式",
+          "inference": "最长 45 秒，480p、720p、1080p [23]",
+          "limits": "标准档规格不含 Prime 的 4K HDR [23][24]"
+        },
+        "HappyWan Prime": {
+          "focus": "Prime 服务档位",
+          "inference": "快速档最长 45 秒，增加 4K 输出和 HDR [24]",
+          "limits": "输出规格未说明原生分辨率或是否使用超分 [24]"
+        }
+      }
+    }
+  },
+  "generations": {
+    "2.1": "时空 VAE",
+    "2.2": "分段专家与稠密分支",
+    "2.5": "音画同步",
+    "2.6": "多镜头叙事",
+    "2.7": "参考与编辑",
+    "3.0": "多模态统一",
+    "HappyWan": "长时生成",
+    "Dancer": "全局编舞与局部补帧"
+  },
+  "replication": "先在同一版本记录每步的真实时间值、调用专家与引导强度，再比较负载。给序列插入一个运动方向反转的提示，分别测首帧构图、动作完成与轨迹连续性。如果切换点变了而后两项同时变差，还要排除时间偏移或求解器的影响。PVBench 的语义和力学分数说明单一总分会掩盖方向相反的变化。[3][4][5][7]"
+}

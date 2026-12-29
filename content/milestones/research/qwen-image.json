@@ -1,0 +1,371 @@
+{
+  "family": "qwen-image",
+  "reviewed": "2026-12-29",
+  "intro": "多图编辑越慢，越需要把固定参考和每步变化的图像分开计算。另一条分支把单幅画转成可编辑的透明图层。",
+  "defaults": [
+    "qwen-image-2:0",
+    "qwen-image-2-1:0"
+  ],
+  "pipeline": [
+    [
+      "2.1",
+      "图文与噪声"
+    ],
+    [
+      "Qwen3-VL",
+      "8B 条件"
+    ],
+    [
+      "RGBA VAE",
+      "目标潜变量"
+    ],
+    [
+      "Causal MMDiT",
+      "7B · 块因果"
+    ],
+    [
+      "KV cache",
+      "复用参考信息"
+    ],
+    [
+      "Decode",
+      "RGB / RGBA"
+    ]
+  ],
+  "formula": "C_0=0,\\quad C_i=\\alpha_i I_i+(1-\\alpha_i)C_{i-1},\\qquad C_n=\\sum_{i=1}^n \\alpha_i I_i\\prod_{j>i}(1-\\alpha_j)",
+  "derivation": "把第 i 层颜色 Iᵢ 按透明度覆盖在前 i−1 层的结果上，逐层代入可得右式。若上层某处完全不透明，乘积归零，底下的颜色无法从合成图恢复。因此模型生成的是合理的分层解释，重合成误差低不代表恢复了原 PSD 的隐藏内容。[2]",
+  "sections": {
+    "data": "初代数十亿图文对中，自然、设计、人物、程序排字约占 55%、27%、13%、5%。Layered 从真实 PSD 中剔除问题文件并合并互不重叠层，训练上限 20 层。2.1 先以 6:4 混合 RGB 生成与编辑，透明分支再按 19:1 混合普通与透明数据。[1][2][4]",
+    "architecture": "初代使用冻结的 Qwen2.5-VL 7B、8 倍压缩的 16 通道 VAE 与 60 层 20B 双流 MMDiT。Layered 引入 RGBA-VAE 和层位置编码。2.0 把空间压缩提高到 16 倍、通道升至 64。对于同一分辨率，压缩后标量数相同，空间位置数缩为四分之一，改变的是信息分配。2.1 换为 Qwen3-VL-8B 与单流 7B Causal-MMDiT，7B 只计生成主体。[1][2][3][4]",
+    "math": "2.1 在同一图像块内保留双向注意力，跨块只访问此前的条件。参考块固定在无噪状态，因此可缓存键值。条件长度为 Nc、目标长度为 Nx 时，首步后的注意力规模从 (Nc+Nx)² 降至 Nx(Nc+Nx)。这项收益随参考数量增长，纯文生图收益较小。[4]",
+    "training": "初代冻结 Wan 编码器，只训练图像解码器，内部文字重建 PSNR 从 26.77 到 36.63 dB。Layered 分三阶段训练 50、40、40 万步。2.1 再以四个 RGB 专家和一个 RGBA 锚点做在线蒸馏，移除锚点时 TransEdit 从 8.78 降至 5.36。[1][2][4]",
+    "inference": "2.1 论文在 H800、40 步、八张 1024² 参考与同尺寸输出下，对比完全注意力、因果、因果加缓存，分别耗时 250.3、198.9、37.4 秒。Turbo 的 8 步来自检查点内置日程，直接把基础版设成 8 步不能复现。云服务还含排队、编码与传输。[4][5][6]",
+    "experiments": "2.0 报告表 1 中，在 ImageNet 256² 上，两代自编码器重建 PSNR 都为 33.42 dB。但在内部文字图上，初代为 36.63 dB，2.0 为 32.81 dB。更高压缩率没有在所有域保留相同精度，最终生成文字的可读性还受主干影响。[3] Layered 在 Crello 按有序 DTW、不合并图层评估，依次加入层位置、共享 VAE、多阶段训练，Alpha soft IoU 从 0.3725 升到 0.5844、0.6504、0.8705。这些是累积对照。[2]",
+    "limitations": "初代 ChineseWord 三档单字准确率分别为 97.29%、40.53%、6.48%，不能从常用字推断生僻字或长文。社区报告的透明边缘光晕要分别检查预乘 alpha、合成顺序和模型输出。3.0 产品能力没有给出可沿用 2.1 层数的证据。[1][7]"
+  },
+  "references": [
+    {
+      "title": "Qwen-Image · §2–4，表 1、2、9",
+      "url": "https://arxiv.org/html/2508.02324v1"
+    },
+    {
+      "title": "Layered · §3–4，式 1 与表 2",
+      "url": "https://arxiv.org/html/2512.15603v1"
+    },
+    {
+      "title": "2.0 · §3–4，VAE 表 1 与少步蒸馏图 11",
+      "url": "https://arxiv.org/html/2605.10730v1"
+    },
+    {
+      "title": "2.1 · §3.3、图 6、§5.4 表 8、9",
+      "url": "https://arxiv.org/html/2612.18943v1"
+    },
+    {
+      "title": "Turbo · 检查点与采样条件",
+      "url": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo"
+    },
+    {
+      "title": "Diffusers · 2.1 与 Turbo 的采样实现",
+      "url": "https://huggingface.co/docs/diffusers/main/api/pipelines/qwenimage21"
+    },
+    {
+      "title": "社区反馈 · 透明图层边缘光晕 #18",
+      "url": "https://github.com/QwenLM/Qwen-Image-Layered/issues/18"
+    },
+    {
+      "title": "阿里云国际站 · API 发布日期",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models"
+    },
+    {
+      "title": "官方仓库 · Pro 与 Turbo 的 API 公告",
+      "url": "https://github.com/QwenLM/Qwen-Image-2.1"
+    },
+    {
+      "title": "Edit · 单张图像的两条条件路径",
+      "url": "https://huggingface.co/Qwen/Qwen-Image-Edit"
+    },
+    {
+      "title": "Edit 2509 · 拼接训练和控制图输入",
+      "url": "https://huggingface.co/Qwen/Qwen-Image-Edit-2509"
+    },
+    {
+      "title": "Edit 2511 · 适配器能力与编辑示例",
+      "url": "https://huggingface.co/Qwen/Qwen-Image-Edit-2511"
+    },
+    {
+      "title": "Edit 2511 · 逐层配置",
+      "url": "https://huggingface.co/Qwen/Qwen-Image-Edit-2511/blob/main/transformer/config.json"
+    },
+    {
+      "title": "2512 · 模型卡与推理配置",
+      "url": "https://huggingface.co/Qwen/Qwen-Image-2512"
+    },
+    {
+      "title": "Qwen-Image-Edit-2509 · 逐层配置",
+      "url": "https://huggingface.co/Qwen/Qwen-Image-Edit-2509/blob/main/transformer/config.json"
+    },
+    {
+      "title": "Qwen-Image-2512 · 逐层配置",
+      "url": "https://huggingface.co/Qwen/Qwen-Image-2512/blob/main/transformer/config.json"
+    }
+  ],
+  "relations": [
+    {
+      "from": "qwen-image:0",
+      "to": "qwen-image-edit:0",
+      "label": "编辑扩展",
+      "ref": 10
+    },
+    {
+      "from": "qwen-image-edit:0",
+      "to": "qwen-image-edit-2509:0",
+      "label": "多图拼接续训",
+      "ref": 11
+    },
+    {
+      "from": "qwen-image-2-1:0",
+      "to": "qwen-image-2-1-turbo:0",
+      "label": "八步加速版",
+      "ref": 5
+    }
+  ],
+  "releases": {
+    "qwen-image": {
+      "generation": "1.0",
+      "major": true,
+      "delta": "双流 MMDiT 与多尺度旋转编码改善文字生成",
+      "fields": {
+        "architecture": "20B 双流 MMDiT · 60 层",
+        "data": "自然 / 设计 / 人物 / 合成约 55/27/13/5%",
+        "text": "冻结 Qwen2.5-VL 7B",
+        "latent": "空间 8×8 压缩，16 通道",
+        "objective": "流匹配，噪声 → 图像",
+        "training": "冻结视频编码器，调图像解码器",
+        "evaluation": "ChineseWord 整体 58.30% [1]",
+        "limits": "GenEval 单物体 0.99，位置关系 0.76，属性绑定 0.77 [1]",
+        "inference": "从噪声逐步生成图像潜变量，由解码器重建文字 [1]"
+      },
+      "variants": {
+        "Qwen-Image": {
+          "focus": "双流 MMDiT 与多尺度旋转编码改善文字生成"
+        }
+      }
+    },
+    "qwen-image-edit": {
+      "generation": "1.0",
+      "major": false,
+      "delta": "语义理解与像素外观双路径约束单图编辑",
+      "fields": {
+        "latent": "16 通道图像潜变量，按 2×2 打包",
+        "text": "Qwen2.5-VL 提供语义，VAE 提供外观",
+        "architecture": "从 20B 图像基座扩展 [10]",
+        "data": "纯文生图、带参考图编辑与图像重建 [1]",
+        "training": "对齐语义条件和重建编码，同时约束编辑和外观 [1]",
+        "objective": "条件流匹配 [1]",
+        "inference": "单图编辑，示例 50 步 [10]",
+        "limits": "全图生成不能保证未编辑区域逐像素相同 [2]"
+      },
+      "variants": {
+        "Qwen-Image-Edit": {
+          "focus": "语义理解与像素外观双路径约束单图编辑"
+        }
+      }
+    },
+    "qwen-image-edit-2509": {
+      "generation": "1.0",
+      "major": false,
+      "delta": "多参考图合成与主体一致性",
+      "fields": {
+        "latent": "16 通道图像潜变量，按 2×2 打包",
+        "text": "Qwen2.5-VL 提供语义，VAE 提供外观",
+        "data": "组合人物、商品与场景等多图样本 [11]",
+        "architecture": "60 层，24 头 × 128 维，patch 2 [15]",
+        "training": "拼接图像继续训练，支持深度、边缘和关键点图 [11]",
+        "inference": "推荐 1–3 张输入图，示例 40 步 [11]",
+        "limits": "布局变更和物体重定位可能引入像素漂移 [2]"
+      },
+      "variants": {
+        "Qwen-Image-Edit-2509": {
+          "focus": "多参考图合成与主体一致性"
+        }
+      }
+    },
+    "qwen-image-layered": {
+      "generation": "Layered",
+      "major": true,
+      "delta": "RGB 分解成可变数量的透明层",
+      "fields": {
+        "latent": "共享 RGBA-VAE",
+        "objective": "透明度合成约束",
+        "architecture": "VLD-MMDiT + Layer3D RoPE",
+        "training": "50 万 + 40 万 + 40 万步",
+        "data": "原生 PSD，合并不重叠图层，最多 20 层 [2]",
+        "text": "输入图像语义和分层描述 [2]",
+        "inference": "按指定层数分解为可独立编辑的 RGBA 层 [2]",
+        "evaluation": "Crello 有序 DTW，完整方案 Alpha soft IoU 0.8705 [2]",
+        "limits": "层维不压缩。增加图层会加长视觉序列 [2]"
+      },
+      "variants": {
+        "Qwen-Image-Layered": {
+          "focus": "RGB 分解成可变数量的透明层"
+        }
+      }
+    },
+    "qwen-image-edit-2511": {
+      "generation": "1.0",
+      "major": false,
+      "delta": "强化人物、商品与几何关系的编辑",
+      "fields": {
+        "latent": "16 通道图像潜变量，按 2×2 打包",
+        "text": "Qwen2.5-VL 提供语义，VAE 提供外观",
+        "architecture": "60 层，24 头 × 128 维，patch 2 [13]",
+        "training": "整合光照和新视角等 LoRA 能力，权重融合方案未公开 [12]",
+        "inference": "官方示例 40 步 [12]",
+        "limits": "示例对比不构成控制了随机种子的独立消融"
+      },
+      "variants": {
+        "Qwen-Image-Edit-2511": {
+          "focus": "强化人物、商品与几何关系的编辑"
+        }
+      }
+    },
+    "qwen-image-2512": {
+      "generation": "1.0",
+      "major": false,
+      "delta": "改善人物质感、自然材质与图内文字",
+      "fields": {
+        "latent": "16 通道图像潜变量，按 2×2 打包",
+        "text": "Qwen2.5-VL 文本条件",
+        "architecture": "20B，60 层，24 头 × 128 维，patch 2 [14][16]",
+        "inference": "文生图示例 50 步 [14]",
+        "limits": "人物与自然材质改善来自版本整体评测，未拆出单模块贡献"
+      },
+      "variants": {
+        "Qwen-Image-2512": {
+          "focus": "改善人物质感、自然材质与图内文字"
+        }
+      }
+    },
+    "qwen-image-2": {
+      "generation": "2.0",
+      "major": true,
+      "delta": "紧凑视觉表示统一生成与编辑",
+      "fields": {},
+      "variants": {
+        "Qwen-Image-2.0": {
+          "focus": "2.0 · 通用生成和编辑",
+          "data": "生成与编辑的样本比由 9∶1 变为 7∶3 [3]",
+          "latent": "16 倍空间压缩，64 通道，残差自编码 [3]",
+          "text": "冻结 Qwen3-VL [3]",
+          "architecture": "MMDiT，MSRoPE、QK 归一化与 SwiGLU [3]",
+          "objective": "少步学生采用分布匹配蒸馏 DMD [3]",
+          "training": "70 万步预训练，25 万步续训至 512–2048，约 1 万步 SFT 后做偏好训练 [3]",
+          "inference": "研究版由 40 步教师蒸馏为 4 次网络求值 [3]",
+          "evaluation": "内部 256² 文本图 VAE 重建 PSNR 32.81 dB [3]",
+          "limits": "少步结果对应论文学生，未确认等于任一商业端点"
+        },
+        "Qwen-Image-2.0-Pro": {
+          "focus": "2.0 Pro · 高质量产品档位",
+          "text": "文本或参考图配合指令",
+          "inference": "统一生成与编辑的高质量服务",
+          "limits": "报告没有把研究检查点逐一映射到 Pro 服务"
+        }
+      }
+    },
+    "qwen-image-3-pro": {
+      "generation": "3.0",
+      "major": true,
+      "delta": "高密度图文和复杂版式，先发布 Pro",
+      "fields": {
+        "text": "最长约 4.5k token 的图文指令 [8]",
+        "inference": "面向报刊等密集图文混排和真实材质 [8]",
+        "limits": "仅核实接口能力，不能据此推断 VAE 或注意力结构"
+      },
+      "variants": {
+        "Qwen-Image-3.0-Pro": {
+          "focus": "高密度图文和复杂版式，先发布 Pro"
+        }
+      }
+    },
+    "qwen-image-3": {
+      "generation": "3.0",
+      "major": false,
+      "delta": "标准版覆盖批量创作与界面素材",
+      "fields": {
+        "text": "最长约 4.5k token 的图文指令 [8]",
+        "inference": "支持复杂布局、图形和界面素材生成 [8]",
+        "limits": "未公布与 Pro 在层数、参数或蒸馏方式上的差异"
+      },
+      "variants": {
+        "Qwen-Image-3.0": {
+          "focus": "标准版覆盖批量创作与界面素材"
+        }
+      }
+    },
+    "qwen-image-2-1": {
+      "generation": "2.1",
+      "major": true,
+      "delta": "跨图因果掩码复用多参考条件",
+      "fields": {
+        "data": "RGB 生成:编辑 6:4，普通:透明 19:1",
+        "architecture": "7B 单流 Causal-MMDiT",
+        "text": "Qwen3-VL 8B",
+        "latent": "对齐 RGB/RGBA 潜空间",
+        "objective": "流匹配，图像 → 噪声",
+        "training": "四 RGB 专家与 RGBA 锚点蒸馏",
+        "inference": "图内双向，跨图因果 + KV 缓存",
+        "evaluation": "8 参考 H800 · 40 步 37.4 秒 [4]",
+        "limits": "6.70 倍加速对应八张 1024² 参考和同尺寸输出，文生图没有同样增益 [4]"
+      },
+      "variants": {
+        "Qwen-Image-2.1": {
+          "focus": "跨图因果掩码复用多参考条件"
+        }
+      }
+    },
+    "qwen-image-2-1-pro": {
+      "generation": "2.1",
+      "major": false,
+      "delta": "国际站 Pro 支持多参考与透明输出，区分 API 公告日",
+      "fields": {
+        "inference": "最多十图参考，透明生成与编辑",
+        "limits": "国际站 10 月 2 日，官仓 10 月 9 日合并公告 [8][9]",
+        "text": "多图与编辑指令，支持透明输出 [8][9]"
+      },
+      "variants": {
+        "Qwen-Image-2.1-Pro": {
+          "focus": "国际站 Pro 支持多参考与透明输出，区分 API 公告日"
+        }
+      }
+    },
+    "qwen-image-2-1-turbo": {
+      "generation": "2.1",
+      "major": false,
+      "delta": "指定少步日程，压缩去噪成本",
+      "fields": {},
+      "variants": {
+        "Qwen-Image-2.1-Turbo · 7B / 8 steps": {
+          "focus": "开权重 7B，检查点定义 8 步",
+          "architecture": "与 2.1 同为 7B 视觉主干 [5]",
+          "inference": "内置 8 步日程，默认 CFG 为 1，复用 KV [5][6]",
+          "text": "缓存文本和参考图的条件前缀 [5]",
+          "limits": "不能只将标准版步数设为 8 [5]"
+        },
+        "Qwen-Image-2.1-Turbo API": {
+          "focus": "云端低延迟版本，具体耗时依请求而变",
+          "text": "多参考与局部控制 [8]",
+          "inference": "云端统一生成、编辑与透明输出 [8]",
+          "limits": "请求总延迟还包括队列与传输，不等于本地去噪时间"
+        }
+      }
+    }
+  },
+  "generations": {
+    "1.0": "文字与指令编辑",
+    "Layered": "透明图层分解",
+    "2.0": "统一生成与编辑",
+    "3.0": "高密度版式",
+    "2.1": "复用多图条件"
+  },
+  "replication": "把参照数量设为 0、1、4、8，固定输出尺寸、参考图尺寸和时间步。分别记录首步、后续平均步、峰值显存与端到端延迟。仅后续步可复用前缀，所以固定步数下的加速不能直接套给八步 Turbo。另把透明输出分别叠在黑、白背景上，保留原始 alpha，区分生成的色边与合成错误。[4][5][7]"
+}

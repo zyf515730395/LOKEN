@@ -1,0 +1,437 @@
+{
+  "family": "stable-diffusion",
+  "reviewed": "2026-12-29",
+  "intro": "从潜空间 U-Net 到图文联合注意力，Stable Diffusion 的三次取舍分别关乎像素成本、构图条件和多模态交互。",
+  "defaults": [
+    "sd-3-medium:0",
+    "sd-3-5-medium:0"
+  ],
+  "pipeline": [
+    [
+      "SD3",
+      "文本与图像"
+    ],
+    [
+      "CLIP × 2",
+      "T5 表征"
+    ],
+    [
+      "VAE tokens",
+      "图像分块"
+    ],
+    [
+      "MMDiT",
+      "联合注意力"
+    ],
+    [
+      "Flow",
+      "积分回潜空间"
+    ],
+    [
+      "VAE",
+      "图像重建"
+    ]
+  ],
+  "formula": "z_t=\\alpha_t z+\\sigma_t\\epsilon,\\quad v_t=\\alpha_t\\epsilon-\\sigma_t z,\\quad z=\\alpha_t z_t-\\sigma_t v_t",
+  "derivation": "将前两式写成二维旋转，在 α²+σ²=1 下逆矩阵就是转置，得到第三式。v 预测同时包含图像和噪声的分量。SD3 整流流改用直线潜路径，其导数是端点差；直线插值不满足前述单位圆约束，不能直接复用同一个 v 转换。[1][5]",
+  "sections": {
+    "data": "1.4 与 1.5 从同一 v1.2 出发，分别在 LAION 美学筛选的 512² 数据上继续训练 22.5 万和 59.5 万步，都以 10% 概率丢弃文本。[2][8] 2.1 调整过滤阈值，以减少丢弃含人物图片造成的分布偏移。[10] SD3 用 CogVLM 重写描述，保留半数原文以缓解概念遗忘。[5]",
+    "architecture": "初代将图像缩到低维潜空间，U-Net 通过交叉注意力读取文字。SDXL 增加第二个编码器、注意力块与尺寸裁剪条件。SD3 分别投影两种模态的 Q、K、V，将序列放在一起计算注意力，再按模态拆开更新。文本可以被视觉上下文更新。[1][3][5] 3.5 Medium 的模型卡概述和实现说明分别写了前 12、13 层。官方加载器按权重中带 x_block.attn2.ln_k.weight 的块索引判定双注意力层。复现时应记录实际索引集合。[18][19]",
+    "math": "扩散网络的预测变量决定了如何从带噪潜变量还原干净表示。2.x 的 768-v 与基座要匹配相应调度器。SD3 在直线流匹配中改变时间采样密度，强调中间噪声区域，参数化和时间分布均改变。[5]",
+    "training": "SDXL 用多宽高比桶，显式提供原尺寸和裁剪位置。SD3 的大模型在后层出现注意力分数幅度增长和熵塌缩。对 Q、K 归一化后训练更稳定，图 5 是优化行为证据，不能单独推出成图质量提高多少。[3][5]",
+    "inference": "0.9 的示例先完成第一段潜变量，再以同一提示进行 SDEdit 式精修。[22][23] 1.0 的 Base 可直接出图，也可让 Refiner 接手末段低噪细节。Turbo 用教师分数监督语义、用判别器维持少步纹理。3.5 Large Turbo 的四步配置属于该检查点，不能直接移给 Large。比较显存还要计入是否加载 T5。[3][4][6][7]",
+    "experiments": "SD3 论文表 4 固定深度 15、25 万训练步，仅改描述混合。GenEval 总分从 43.27% 到 49.78%，位置从 6.50% 到 18.00%，单对象从 95.00% 降至 93.75%。改写说明更能补关系信息，但不能保证每类都提高。[5]",
+    "limitations": "条件长度、分辨率、精修器和采样预算都会改变输出。对比 SDXL 与 SD3 时应锁定提示、图像面积、随机种子集合与端到端预算；报告里的大规模研究模型不能直接代表开放的 Medium 权重。[3][5][6]"
+  },
+  "references": [
+    {
+      "title": "Latent Diffusion · §3，潜变量与交叉注意力",
+      "url": "https://arxiv.org/abs/2112.10752"
+    },
+    {
+      "title": "v1.5 · 训练记录与初始化检查点",
+      "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5"
+    },
+    {
+      "title": "SDXL · 双编码、尺寸条件与精修器",
+      "url": "https://arxiv.org/abs/2307.01952"
+    },
+    {
+      "title": "ADD · 对抗与分数蒸馏",
+      "url": "https://arxiv.org/abs/2311.17042"
+    },
+    {
+      "title": "SD3 · §5、表 4、图 5",
+      "url": "https://arxiv.org/html/2403.03206v1"
+    },
+    {
+      "title": "Stability AI · 3.5 权重和四步变体",
+      "url": "https://stability.ai/news-updates/introducing-stable-diffusion-3-5"
+    },
+    {
+      "title": "Diffusers · Stable Diffusion 3 管线与编码器",
+      "url": "https://huggingface.co/docs/diffusers/api/pipelines/stable_diffusion/stable_diffusion_3"
+    },
+    {
+      "title": "CompVis · 各 1.x 检查点的训练来源",
+      "url": "https://github.com/CompVis/stable-diffusion"
+    },
+    {
+      "title": "2.0 · 超分、深度和局部编辑",
+      "url": "https://stability.ai/news-updates/stable-diffusion-v2-release"
+    },
+    {
+      "title": "2.1 · 数据过滤策略修订",
+      "url": "https://stability.ai/news-updates/stablediffusion2-1-release7-dec-2022"
+    },
+    {
+      "title": "Diffusers · SDXL 精修分支与条件复用",
+      "url": "https://huggingface.co/docs/diffusers/main/using-diffusers/sdxl"
+    },
+    {
+      "title": "SDXL Turbo · 教师与示例",
+      "url": "https://huggingface.co/stabilityai/sdxl-turbo"
+    },
+    {
+      "title": "SD-Turbo · 教师与示例",
+      "url": "https://huggingface.co/stabilityai/sd-turbo"
+    },
+    {
+      "title": "SD3 · 两档服务及 MMDiT",
+      "url": "https://stability.ai/news-updates/stable-diffusion-3-api"
+    },
+    {
+      "title": "SD3 Medium · 数据和推理配置",
+      "url": "https://huggingface.co/stabilityai/stable-diffusion-3-medium-diffusers"
+    },
+    {
+      "title": "SD3.5 Large · 模型卡",
+      "url": "https://huggingface.co/stabilityai/stable-diffusion-3.5-large"
+    },
+    {
+      "title": "SD3.5 Large Turbo · 采样示例",
+      "url": "https://huggingface.co/stabilityai/stable-diffusion-3.5-large-turbo"
+    },
+    {
+      "title": "SD3.5 Medium · 对照模型描述与实现说明",
+      "url": "https://huggingface.co/stabilityai/stable-diffusion-3.5-medium"
+    },
+    {
+      "title": "Stability AI · SD3.5 权重加载与注意力层识别",
+      "url": "https://github.com/Stability-AI/sd3.5/blob/main/sd3_impls.py"
+    },
+    {
+      "title": "Lilian Weng · 扩散过程与预测参数的推导",
+      "url": "https://lilianweng.github.io/posts/2021-07-11-diffusion-models/"
+    },
+    {
+      "title": "SDXL 0.9 · 研究版本、参数口径与上线公告",
+      "url": "https://stability.ai/news-updates/sdxl-09-stable-diffusion"
+    },
+    {
+      "title": "SDXL 0.9 Base · 双文本编码器与潜变量输出",
+      "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-0.9"
+    },
+    {
+      "title": "SDXL 0.9 Refiner · 单编码器与 SDEdit 输入",
+      "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-refiner-0.9"
+    }
+  ],
+  "relations": [
+    {
+      "from": "sd-3-5-large:0",
+      "to": "sd-3-5-large:1",
+      "label": "四步蒸馏",
+      "ref": 6
+    },
+    {
+      "from": "sdxl:0",
+      "to": "sdxl:1",
+      "label": "末段去噪交接",
+      "ref": 11
+    },
+    {
+      "from": "sdxl:0",
+      "to": "sdxl-turbo:0",
+      "label": "对抗蒸馏",
+      "ref": 12
+    },
+    {
+      "from": "sdxl-0-9:0",
+      "to": "sdxl-0-9:1",
+      "label": "潜变量交给 SDEdit 精修",
+      "ref": 23
+    }
+  ],
+  "releases": {
+    "sd-1": {
+      "generation": "1.x",
+      "major": true,
+      "delta": "潜空间 U-Net，通过交叉注意力注入文本。日期为 1.x 首次开放",
+      "fields": {
+        "architecture": "潜空间 U-Net",
+        "text": "CLIP · 交叉注意力",
+        "objective": "噪声回归",
+        "latent": "8 倍空间压缩，4 通道潜变量 [8]",
+        "data": "LAION 美学筛选 5+，512² [2][8]",
+        "inference": "训练时丢弃条件，推理支持 CFG [2][8]"
+      },
+      "variants": {
+        "Stable Diffusion 1.4": {
+          "focus": "1.4 · 首发阶段的 512 图像权重",
+          "training": "从 1.2 继续 22.5 万步，10% 文本置空 [8]",
+          "limits": "只按编号排列会误判 1.5 的训练起点"
+        },
+        "Stable Diffusion 1.5": {
+          "focus": "1.5 · 从 1.2 继续训练 595k 步",
+          "data": "LAION 美学筛选 5+，512² [2][8]",
+          "training": "从 1.2 继续 59.5 万步，10% 文本置空 [2]",
+          "limits": "与 1.4 共享起点，系列首发日不代表 1.5 上线日 [2][8]",
+          "event": "1.x 后续权重"
+        }
+      }
+    },
+    "sd-2": {
+      "generation": "2.0",
+      "major": true,
+      "delta": "OpenCLIP 与高分辨率速度预测",
+      "fields": {},
+      "variants": {
+        "Stable Diffusion 2.0 Base": {
+          "focus": "Base · 512 档",
+          "data": "经过安全和美学筛选的 LAION-5B 子集 [9]",
+          "text": "OpenCLIP 文本条件 [9]",
+          "architecture": "潜空间 U-Net",
+          "objective": "预测噪声 ε",
+          "inference": "512² 文生图",
+          "limits": "与 768-v 的调度参数不能混用"
+        },
+        "Stable Diffusion 2.0 768-v": {
+          "focus": "768-v · 速度预测",
+          "objective": "预测速度 v",
+          "text": "OpenCLIP 文本条件 [9]",
+          "data": "经过安全和美学筛选的 LAION-5B 子集 [9]",
+          "architecture": "潜空间 U-Net",
+          "inference": "768² 文生图",
+          "limits": "v 为扩散变量组合，不等同于 SD3 的直线路径"
+        },
+        "Stable Diffusion 2 Depth-to-Image": {
+          "focus": "Depth · 加入深度条件",
+          "text": "文本 + 从源图估计的深度 [9]",
+          "architecture": "深度条件扩散",
+          "inference": "保持深度布局并改变外观 [9]",
+          "limits": "深度误差会影响构图约束"
+        },
+        "Stable Diffusion 2 Upscaler": {
+          "focus": "Upscaler · 4 倍图像超分",
+          "text": "低分辨率图像为条件",
+          "architecture": "独立超分扩散模型 [9]",
+          "inference": "长宽各放大 4 倍 [9]",
+          "limits": "补充高频细节不保证恢复原始纹理"
+        },
+        "Stable Diffusion 2 Inpainting": {
+          "focus": "Inpainting · 局部遮罩重绘",
+          "text": "文本、图像与待填区域",
+          "inference": "只对遮罩区指定新内容 [9]",
+          "limits": "需额外提供空间掩码"
+        }
+      }
+    },
+    "sd-2-1": {
+      "generation": "2.0",
+      "major": false,
+      "delta": "调整筛选策略并继续训练",
+      "fields": {
+        "data": "调整 2.0 过滤阈值，减少对人物样本的误筛 [10]",
+        "text": "OpenCLIP [10]",
+        "architecture": "潜空间 U-Net",
+        "training": "增加数据并继续训练 [10]"
+      },
+      "variants": {
+        "Stable Diffusion 2.1 Base": {
+          "focus": "512 基座的续训档",
+          "objective": "噪声预测",
+          "inference": "512² 基座"
+        },
+        "Stable Diffusion 2.1 768": {
+          "focus": "768 分辨率的续训档",
+          "objective": "速度预测",
+          "inference": "768² 高分辨率版本"
+        }
+      }
+    },
+    "sdxl-0-9": {
+      "generation": "XL",
+      "major": true,
+      "delta": "先定构图再精修，两个网络承担不同的去噪任务",
+      "fields": {},
+      "variants": {
+        "SDXL 0.9 Base": {
+          "focus": "从文本生成首段潜变量",
+          "architecture": "独立 Base 约 3.5B，整条串联管线约 6.6B [21]",
+          "text": "冻结 OpenCLIP ViT/G 与 CLIP ViT/L 两个编码器 [22]",
+          "latent": "先生成目标尺寸的图像潜变量 [22]",
+          "objective": "潜空间扩散 [22]",
+          "inference": "输出潜变量后交给精修器 [22]",
+          "limits": "0.9 的研究许可与正式版分开看待 [21]"
+        },
+        "SDXL 0.9 Refiner": {
+          "focus": "在同一提示下修正局部细节",
+          "architecture": "高分辨率精修网络 [23]",
+          "text": "OpenCLIP ViT/G 单编码器 [23]",
+          "latent": "以 Base 的潜变量作输入 [23]",
+          "objective": "SDEdit 式加噪后再去噪 [23]",
+          "inference": "与前段复用相同提示，在潜空间执行图生图 [23]",
+          "limits": "6.6B 是串联总数，不能当作单个精修网络的参数量 [21]"
+        }
+      }
+    },
+    "sdxl": {
+      "generation": "XL",
+      "major": false,
+      "delta": "正式版可单用 Base，也可在低噪区间交给 Refiner",
+      "fields": {
+        "latent": "共同使用图像潜空间，支持交接中间结果 [3][11]"
+      },
+      "variants": {
+        "SDXL 1.0 Base": {
+          "focus": "Base · 独立生成或输出中间潜变量",
+          "architecture": "扩大 U-Net，增加注意力块 [3]",
+          "text": "CLIP-L 和 OpenCLIP bigG，另有池化与尺寸条件 [3]",
+          "data": "多宽高比图像桶，记录源尺寸与裁剪坐标 [3]",
+          "training": "学习尺寸、裁剪和目标比例等条件 [3]",
+          "objective": "覆盖全去噪过程",
+          "inference": "支持独立输出，或移交末段噪声 [11]"
+        },
+        "SDXL 1.0 Refiner": {
+          "focus": "Refiner · 接管低噪细节",
+          "architecture": "单独训练的精修网络 [3]",
+          "text": "Diffusers 流程复用第二个编码器 [11]",
+          "training": "专门学习低噪声阶段 [3]",
+          "objective": "修正细节与局部质量",
+          "inference": "接手 Base 的低噪潜变量 [11]",
+          "limits": "两段耗时要合计，不能只统计精修阶段"
+        }
+      }
+    },
+    "sdxl-turbo": {
+      "generation": "XL",
+      "major": false,
+      "delta": "对抗式扩散蒸馏降低采样次数",
+      "fields": {
+        "objective": "教师分数监督与判别器对抗损失 [4]",
+        "training": "ADD 对抗式扩散蒸馏 [4]",
+        "inference": "1–4 步，示例 512²、引导为 0 [12][13]",
+        "limits": "关闭额外引导，负向提示词不起作用 [12][13]"
+      },
+      "variants": {
+        "SDXL Turbo": {
+          "focus": "SDXL 教师分支的少步权重",
+          "architecture": "蒸馏自 SDXL 1.0 [12]",
+          "text": "文本条件，单步生成 [12]"
+        },
+        "SD-Turbo": {
+          "focus": "较小 SD 教师分支的少步权重",
+          "architecture": "蒸馏自 SD 2.1 [13]",
+          "text": "文本条件，单步生成 [13]",
+          "event": "2.1 蒸馏分支"
+        }
+      }
+    },
+    "sd-3": {
+      "generation": "3.0",
+      "major": true,
+      "delta": "MMDiT 与整流流替代 U-Net 主线",
+      "fields": {
+        "architecture": "图文解耦投影后联合注意力的 MMDiT [14]",
+        "objective": "直线路径整流流 [5]",
+        "text": "图文特征使用独立权重 [14]"
+      },
+      "variants": {
+        "Stable Diffusion 3": {
+          "focus": "SD3 · 服务发布",
+          "inference": "标准生成 API [14]",
+          "limits": "未指定与论文中哪一档参数规模等同"
+        },
+        "Stable Diffusion 3 Turbo": {
+          "focus": "Turbo · 加速服务",
+          "inference": "低延迟生成 API [14]",
+          "limits": "不能套用 SD3.5 Large Turbo 的四步配置"
+        }
+      }
+    },
+    "sd-3-medium": {
+      "generation": "3.0",
+      "major": false,
+      "delta": "开放中型 MMDiT 权重",
+      "fields": {
+        "architecture": "2B · MMDiT",
+        "text": "CLIP 两路与 T5",
+        "objective": "整流流",
+        "latent": "16 通道潜空间",
+        "data": "合成与筛选公开图像。预训练 10 亿，微调含 3000 万美学图和 300 万偏好图 [15]",
+        "training": "大规模预训练后用美学与偏好样本微调 [15]",
+        "inference": "模型卡示例 28 步、CFG 7 [15]",
+        "limits": "SD3 论文消融使用不同规模的模型，无法视为 Medium 单独成绩 [5][15]"
+      },
+      "variants": {
+        "Stable Diffusion 3 Medium": {
+          "focus": "开放中型 MMDiT 权重"
+        }
+      }
+    },
+    "sd-3-5-large": {
+      "generation": "3.5",
+      "major": true,
+      "delta": "稳定大规模联合注意力并提供蒸馏档",
+      "fields": {
+        "data": "合成数据与经筛选的公开数据 [16][17]",
+        "text": "两路 CLIP 与 T5-XXL [16][17]",
+        "objective": "整流流",
+        "architecture": "8.1B · MMDiT [6]"
+      },
+      "variants": {
+        "Stable Diffusion 3.5 Large": {
+          "focus": "Large · 8.1B，全量采样",
+          "architecture": "8.1B · MMDiT [6]",
+          "inference": "以 1MP 为主，示例 28 步、CFG 3.5 [16]",
+          "training": "QK 归一化，提高大规模训练的稳定性 [6]"
+        },
+        "Stable Diffusion 3.5 Large Turbo": {
+          "focus": "Large Turbo · 蒸馏至 4 步",
+          "training": "从 Large 蒸馏 [6]",
+          "inference": "模型卡示例 4 步、CFG 0 [17]",
+          "limits": "四步结果依赖蒸馏权重"
+        }
+      }
+    },
+    "sd-3-5-medium": {
+      "generation": "3.5",
+      "major": false,
+      "delta": "2.5B MMDiT-X 适配较低显存和多分辨率",
+      "fields": {
+        "architecture": "2.5B · MMDiT-X，前段增加图像自注意力 [18]",
+        "objective": "整流流",
+        "text": "CLIP 两路与 T5",
+        "data": "合成与经筛选的公开图像，分布与 Large 不同 [18]",
+        "latent": "16 通道 VAE 解码器 [19]",
+        "training": "QK 归一化，256→512→768→1024→1440，再做混合分辨率与位置裁剪 [18]",
+        "inference": "示例 40 步、CFG 4.5，可选跳层引导 [18]",
+        "limits": "模型卡对额外注意力层写有 12 和 13 两种数值，复现以检查点为准 [18][19]"
+      },
+      "variants": {
+        "Stable Diffusion 3.5 Medium": {
+          "focus": "2.5B MMDiT-X 适配较低显存和多分辨率"
+        }
+      }
+    }
+  },
+  "generations": {
+    "1.x": "潜空间去噪",
+    "2.0": "OpenCLIP 条件",
+    "XL": "双文本编码",
+    "3.0": "MMDiT 与整流流",
+    "3.5": "扩展与少步蒸馏"
+  },
+  "replication": "Lilian Weng 对前向加噪与逆向采样的推导可用来核对预测变量。取同一个干净潜变量和噪声，选中等信噪比的时间点，从已知噪声和已知 v 分别还原原始潜变量，先确认调度器转换正确，再比较权重。对 3.5 Medium 同时列出含第二个图像注意力模块的实际层号，避免版本文档中 12 与 13 的差异影响复现。[18][19][20]"
+}

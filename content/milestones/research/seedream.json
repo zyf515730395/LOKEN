@@ -1,0 +1,273 @@
+{
+  "family": "seedream",
+  "reviewed": "2026-12-29",
+  "intro": "从局部缺陷掩码到统一多图编辑，Seedream 先改变哪些像素参与学习，再改变哪些像素需要保留。",
+  "defaults": [
+    "seedream-3:0",
+    "seedream-4:0"
+  ],
+  "pipeline": [
+    [
+      "3.0 · 训练",
+      "原始图文"
+    ],
+    [
+      "Detector",
+      "局部缺陷掩码"
+    ],
+    [
+      "VAE",
+      "混合分辨率"
+    ],
+    [
+      "MMDiT",
+      "流速度预测"
+    ],
+    [
+      "REPA",
+      "特征对齐"
+    ]
+  ],
+  "formula": "L=\\mathbb E\\|v_\\theta(x_t,t,c)-(\\epsilon-x_0)\\|^2+0.5\\,L_{\\rm REPA}",
+  "derivation": "3.0 把干净样本 x₀ 插值到噪声 ε，求导得到 ε−x₀。速度项逐点拟合去噪方向，REPA 让投影后的中间特征靠近 DINOv2-L 的语义表示，以余弦距离约束方向。缺陷掩码控制哪些位置回传梯度，与 0.5 这个两项之间的权重作用不同。[2]",
+  "sections": {
+    "data": "2.0 先清洗双语图文、重写描述，再用合成图补充文字监督。3.0 用 15,000 张人工标注图训练缺陷检测器。缺陷占比低于 20% 时，保留整图但屏蔽对应潜区梯度。作者报告有效训练数据增加 21.7%。4.0 补充教材等文档中的知识图，并把 OCR 与 LaTeX 合成用于图文排版。[1][2][3]",
+    "architecture": "2.0 分别提供语义与字形信息。3.0 用 MMDiT 混合分辨率训练，把文本排成 1×L 接在图像坐标旁。4.0 使用高压缩 VAE 与 DiT，Seed1.5-VL 负责路由、思考、宽高比和改写。服务的规划阶段和像素生成阶段应分别计时。[1][2][3]",
+    "math": "表征对齐为速度回归增加了语义约束。4.0 的公开报告描述了统一建模与加速，但没有给出可直接替代 3.0 式 1 的完整目标。不能把 3.0 的 REPA 权重套到 5.5。[2][3]",
+    "training": "3.0 从 256² 过渡到 512²–2048²。4.0 从平均 512² 推到 1024²–4096²，将生成与编辑纳入继续训练、监督微调与偏好优化。5.5 加入保护未编辑区域的定向训练，公开资料未给采样比例。[2][3][4]",
+    "inference": "4.0 用混合判别器初始化与扩散判别器微调，并结合 4/8 bit 混合量化。作者的 2K 约 1.4 秒排除了提示增强，十倍以上的表述对应计算量。5.5 要测试透明通道时应保存 PNG 并核对 alpha，避免客户端反向遮罩干扰结果。[3][5][7]",
+    "experiments": "同一报告里 2.0→3.0 的 EvalMuse 为 0.684→0.694。图 11 中英各 180 条，中文准确率 90%、命中率与可用率各 94%，准确率按编辑距离归一。4.0 的多图评测换了协议，不能跨表接成一条增长曲线。[2][3]",
+    "limitations": "5.5 的百轮演示把上一轮结果作为同一人物的下一轮输入。它没有给出跨人群百轮成功率。可固定主体，分别测未修改区域、字形和半透明边缘。社区投票中的提示复杂度争议值得纳入复测，不能充当对照实验。[4][6]"
+  },
+  "references": [
+    {
+      "title": "Seedream 2.0 · 双语生成报告",
+      "url": "https://arxiv.org/abs/2503.07703"
+    },
+    {
+      "title": "Seedream 3.0 v3 · §2、式 1、表 1、图 11",
+      "url": "https://arxiv.org/html/2504.11346v3"
+    },
+    {
+      "title": "Seedream 4.0 v3 · §1–3、图 6",
+      "url": "https://arxiv.org/html/2509.20427v3"
+    },
+    {
+      "title": "Seedream 5.5 · 编辑与文字评测",
+      "url": "https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5"
+    },
+    {
+      "title": "火山方舟 · 透明输出、图层与参考输入",
+      "url": "https://docs.volcengine.com/docs/ark/seedream-5-5?lang=zh"
+    },
+    {
+      "title": "社区讨论 · 用户对复杂提示及投票的质疑",
+      "url": "https://www.reddit.com/r/singularity/comments/1k1zth7"
+    },
+    {
+      "title": "社区实现 · 透明 PNG 的颜色和遮罩处理",
+      "url": "https://github.com/fkxianzhou/ComfyUI-Jimeng-API"
+    },
+    {
+      "title": "SeedEdit 3.0 · 数据融合和编辑奖励",
+      "url": "https://seed.bytedance.com/zh/blog/bytedance-released-image-editing-model-seededit-3-0-enhanced-image-consistency-and-usability-rate"
+    },
+    {
+      "title": "4.5 · MagicBench 多维评估",
+      "url": "https://seed.bytedance.com/en/seedream4_5"
+    },
+    {
+      "title": "5.0 Lite · 检索与 MagicArena 双盲评估",
+      "url": "https://seed.bytedance.com/en/blog/deeper-thinking-more-accurate-generation-introducing-seedream-5-0-lite"
+    },
+    {
+      "title": "5.0 Pro · 区域定位和图层控制",
+      "url": "https://seed.bytedance.com/en/blog/beyond-generation-it-understands-design-introducing-seedream-5-0-pro"
+    },
+    {
+      "title": "5.5 · 多轮编辑与半透明素材",
+      "url": "https://seed.bytedance.com/en/seedream5_5"
+    },
+    {
+      "title": "火山方舟 · 2026 年 9 月 5.0 Flash 发布说明",
+      "url": "https://docs.volcengine.com/docs/ark/model-release-announcement?lang=zh"
+    }
+  ],
+  "relations": [
+    {
+      "from": "seedream-3:0",
+      "to": "seededit-3:0",
+      "label": "编辑分支",
+      "ref": 8
+    },
+    {
+      "from": "seedream-5-pro:0",
+      "to": "seedream-5-pro:1",
+      "label": "功能对齐，推理服务提速",
+      "ref": 13
+    }
+  ],
+  "releases": {
+    "seedream-2": {
+      "generation": "2.0",
+      "major": true,
+      "delta": "双语语义和字形分开编码",
+      "fields": {
+        "evaluation": "EvalMuse 0.684 [2]",
+        "data": "清洗和重描述双语图文，再用主动学习与合成文字补充字形 [1]",
+        "latent": "自研图像 VAE，未给出完整压缩配置 [1]",
+        "text": "双语自回归语言模型搭配字形对齐 ByT5 [1]",
+        "architecture": "MMDiT，图文联合注意力、独立 MLP 与缩放 RoPE [1]",
+        "training": "继续训练、高质量监督微调和 RLHF [1]",
+        "inference": "增强提示词，再通过精修模型提高分辨率 [1]",
+        "limits": "计数、空间关系、小字号和多行文字较弱 [2]"
+      },
+      "variants": {
+        "Seedream 2.0": {
+          "focus": "双语语义和字形分开编码"
+        }
+      }
+    },
+    "seedream-3": {
+      "generation": "3.0",
+      "major": true,
+      "delta": "局部缺陷梯度遮蔽，混合分辨率训练",
+      "fields": {
+        "data": "局部缺陷梯度屏蔽，有效数据 +21.7%",
+        "architecture": "MMDiT · 文本坐标 1×L",
+        "training": "256² → 512²–2048²",
+        "objective": "流匹配 + 0.5 REPA",
+        "evaluation": "EvalMuse 0.694，中文文字归一化准确率 90% [2]",
+        "text": "文本和图像位置联合计算，文本占一行 [2]",
+        "inference": "论文实测 1K 约 3 秒，未计提示增强 [2]",
+        "limits": "缺陷掩码由外部检测器生成，漏检区域仍会参与训练"
+      },
+      "variants": {
+        "Seedream 3.0": {
+          "focus": "局部缺陷梯度遮蔽，混合分辨率训练"
+        }
+      }
+    },
+    "seededit-3": {
+      "generation": "3.0",
+      "major": false,
+      "delta": "分支转向保留原图的指令编辑",
+      "fields": {
+        "data": "多种编辑任务数据融合 [8]",
+        "text": "图像与文字编辑指令 [8]",
+        "architecture": "从 Seedream 3.0 扩展编辑能力 [8]",
+        "objective": "人脸对齐和文字渲染等专用奖励 [8]",
+        "training": "联合优化扩散模型与多种编辑奖励模型 [8]",
+        "inference": "在保留主体和背景条件下改视角、光照或局部内容 [8]",
+        "limits": "高保真和大幅度编辑有冲突，需分别测未改区与目标区"
+      },
+      "variants": {
+        "SeedEdit 3.0": {
+          "focus": "分支转向保留原图的指令编辑"
+        }
+      }
+    },
+    "seedream-4": {
+      "generation": "4.0",
+      "major": true,
+      "delta": "统一文生图、多参考编辑与成组出图",
+      "fields": {
+        "data": "知识图、OCR 与排版合成",
+        "latent": "高压缩 VAE",
+        "text": "Seed1.5-VL 路由与改写",
+        "training": "继续训练、SFT、RLHF",
+        "inference": "混合量化，2K 约 1.4 秒，不含提示增强 [3]",
+        "architecture": "统一生成和编辑的扩散 Transformer [3]",
+        "evaluation": "多参考与成组出图另设评测，不能直接续接单图 EvalMuse [3]",
+        "limits": "1.4 秒仅覆盖生成阶段，实际请求时间还包含提示增强 [3]"
+      },
+      "variants": {
+        "Seedream 4.0": {
+          "focus": "统一文生图、多参考编辑与成组出图"
+        }
+      }
+    },
+    "seedream-4-5": {
+      "generation": "4.0",
+      "major": false,
+      "delta": "加强人物、商品和密集版式的一致性",
+      "fields": {
+        "data": "在 4.0 基础上扩充训练数据，样本配比未公布",
+        "text": "多张参考图与编辑指令 [9]",
+        "architecture": "扩大多模态扩散模型规模，未给出新增层数",
+        "inference": "多图主体提取，强调商品属性与密集文字 [9]",
+        "evaluation": "官方 MagicBench 对比 4.0，指令跟随、对齐与美感提升 [9]",
+        "limits": "未公开可将收益分解到数据、规模或训练阶段的消融"
+      },
+      "variants": {
+        "Seedream 4.5": {
+          "focus": "加强人物、商品和密集版式的一致性"
+        }
+      }
+    },
+    "seedream-5-lite": {
+      "generation": "5.0",
+      "major": true,
+      "delta": "检索和推理接入视觉创作",
+      "fields": {
+        "architecture": "统一多模态模型，允许接入实时检索 [10]",
+        "text": "结合检索结果解释提示词中的时效性知识 [10]",
+        "inference": "先检索相关知识，再据此生成或编辑 [10]",
+        "evaluation": "MagicArena 数万轮双盲两两比较，总体 Elo 超过 4.5 [10]",
+        "limits": "检索结果随时间变化，复测需留存问题日期和命中依据"
+      },
+      "variants": {
+        "Seedream 5.0 Lite": {
+          "focus": "检索和推理接入视觉创作"
+        }
+      }
+    },
+    "seedream-5-pro": {
+      "generation": "5.0",
+      "major": false,
+      "delta": "原生选区、位置与图层交互",
+      "fields": {},
+      "variants": {
+        "Seedream 5.0 Pro": {
+          "focus": "原生选区、位置与图层交互",
+          "inference": "区域级编辑，最多 16 层 [5]",
+          "text": "编辑指令、区域定位与多张参考图 [11]",
+          "architecture": "披露区域语义和定位能力，未公布视觉主干配置 [11]",
+          "limits": "细小文字和像素级编辑一致性仍需独立核查 [11]"
+        },
+        "Seedream 5.0 Flash": {
+          "focus": "保留创作工具的低延迟服务",
+          "event": "2026-09 · 方舟发布月 [13]",
+          "text": "支持交互编辑与原生多语种生成 [13]",
+          "inference": "保留图层拆分能力，厂商标注生成更快、成本更低 [13]",
+          "limits": "产品能力对齐不能证明权重、采样步数或网络结构一致 [13]"
+        }
+      }
+    },
+    "seedream-5-5": {
+      "generation": "5.5",
+      "major": true,
+      "delta": "长链编辑保留未改区，支持原生透明图",
+      "fields": {
+        "inference": "透明 PNG，拆层模式 1 底图 + 最多 99 层 [5]",
+        "training": "非编辑区保真训练",
+        "limits": "输出图层数是接口上限，不能视为训练时的图层分布 [5]",
+        "text": "连续编辑指令与上轮图像，可请求透明或半透明背景 [4][12]",
+        "evaluation": "同一人物连续 100 轮编辑演示，未披露总体成功率 [4]"
+      },
+      "variants": {
+        "Seedream 5.5": {
+          "focus": "长链编辑保留未改区，支持原生透明图"
+        }
+      }
+    }
+  },
+  "generations": {
+    "2.0": "字形与语义分离",
+    "3.0": "局部缺陷掩码",
+    "4.0": "多图联合创作",
+    "5.0": "检索与选区编辑",
+    "5.5": "长链编辑与透明图"
+  },
+  "replication": "固定同一批中文段落，分别改变字数、字号和行数，保存改写前后的提示。文字以归一化编辑距离计，背景以非编辑区的像素误差计。对 5.5 再分成每轮回到原图和连续使用上轮输出两组，报告误差随编辑轮数的变化。这样可以检查每次都很轻微的误改是否会累积。[2][4][6][12]"
+}

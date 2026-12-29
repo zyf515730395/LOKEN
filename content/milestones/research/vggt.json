@@ -1,0 +1,175 @@
+{
+  "family": "vggt",
+  "reviewed": "2026-12-29",
+  "intro": "给定多张照片，同时估计相机、深度和三维结构。评估必须区分原始论文、重训权重和额外的几何优化。",
+  "defaults": [
+    "vggt:0",
+    "vggt-omega-reproduction:0"
+  ],
+  "pipeline": [
+    [
+      "VGGT-Ω",
+      "多幅视图"
+    ],
+    [
+      "DINOv3",
+      "每帧 16 寄存器"
+    ],
+    [
+      "Attention",
+      "帧内与跨帧"
+    ],
+    [
+      "Camera + Depth",
+      "置信度"
+    ],
+    [
+      "Backproject",
+      "公共坐标点图"
+    ]
+  ],
+  "formula": "X_w=R^\\top(D(u)\\,K^{-1}\\tilde u-t),\\qquad L_{\\rm VGGT}=L_c+L_d+L_p+0.05L_t",
+  "derivation": "约定相机外参为世界到相机的旋转 R 与平移 t，D 表示沿光轴的深度。齐次像素经 K 的逆变成射线，乘深度得到相机坐标，再用逆变换得到世界点。Ω 利用这一约束监督几何。右侧是初代相机、深度、点图、轨迹的多任务损失，不能照搬到 Ω。[1][2]",
+  "sections": {
+    "data": "初代联合传感器采集、合成与运动恢复结构数据。Ω 报告约 300 万序列，还从 4,000 万视频池筛出 60 万静态和 20 万动态场景，使用视觉语言过滤、动态区域剔除、COLMAP 和跨视图一致性检查。后续复核版使用重新检查重叠的数据。[1][2][3]",
+    "architecture": "初代用 24 对帧内和全局注意力，同时输出相机、深度、点图及轨迹。Ω 改用 DINOv3，每帧 16 个寄存器，替换四分之一的全局层。直接预测缩为相机和带置信度的深度，点图由反投影计算。减少独立预测头可以限制多种几何输出互相矛盾的空间。[1][2]",
+    "math": "初代取第一相机为坐标原点，按点到原点的平均距离归一化。整体场景坐标与平移一起缩放后，透视投影仍然相同。没有尺度参照时，网络重建不能提供经过标定的米制距离。[1]",
+    "training": "初代训练 16 万步。Ω 原报告使用监督、EMA 自监督、监督三阶段，分别约 16、5、3 万步。2026 年 9 月的复核权重跳过自监督，还改变了初始化和分辨率。它能检验整体路线，无法分离每个改动的贡献。[1][2][3]",
+    "inference": "十帧 Re10K 输入、H100，初代前馈的相机 AUC@30° 为 85.3，耗时 0.2 秒。增加光束法平差后为 93.5 和 1.8 秒。部署时应分别预算前馈与全局优化，避免把后处理收益算入模型本身。[1]",
+    "experiments": "重训对照表固定十帧，相机 AUC@3° 在 ETH3D 从初代 18.8 升至 1B-416 重训版 51.5，Sintel 从 15.0 升至 35.5。旧检查点存在潜在数据重叠风险，影响尚未确定。这里采用作者指定的新基准，不混入原论文 10B 结果。[3][4]",
+    "limitations": "重模糊、突然变焦和高畸变仍然困难。HardMatch 在 1,000 对困难图像上按中位极线误差超过 50 像素判错，初代失败约 35%。点图置信度预测失败的 ROC-AUC 为 79.7%，冻结特征探针为 93.5%。不应把初代置信度直接解释成配准成功率。[2][5]"
+  },
+  "references": [
+    {
+      "title": "VGGT · §3、表 1",
+      "url": "https://arxiv.org/html/2503.11651v1"
+    },
+    {
+      "title": "VGGT-Ω · §3–4，附录 C",
+      "url": "https://arxiv.org/html/2605.15195v1"
+    },
+    {
+      "title": "作者复核 · 训练重叠风险、重训配置和主表",
+      "url": "https://github.com/facebookresearch/vggt-omega/blob/main/reproduction.md"
+    },
+    {
+      "title": "官方仓库 · 9 月 8 日检查点公告",
+      "url": "https://github.com/facebookresearch/vggt-omega"
+    },
+    {
+      "title": "独立研究 · HardMatch 表 1、2",
+      "url": "https://arxiv.org/html/2610.35806v1"
+    },
+    {
+      "title": "作者答疑 · 为什么 VGGT 使用归一化尺度 #56",
+      "url": "https://github.com/facebookresearch/vggt/issues/56"
+    },
+    {
+      "title": "Meta · VGGT-1B-Commercial 模型卡",
+      "url": "https://huggingface.co/facebook/VGGT-1B-Commercial"
+    }
+  ],
+  "relations": [
+    {
+      "from": "vggt-omega:0",
+      "to": "vggt-omega-reproduction:0",
+      "label": "重训复核，非权重继承",
+      "ref": 3
+    },
+    {
+      "from": "vggt:0",
+      "to": "vggt-omega-reproduction:0",
+      "label": "聚合器初始化",
+      "ref": 3
+    }
+  ],
+  "releases": {
+    "vggt": {
+      "generation": "VGGT",
+      "major": true,
+      "delta": "帧内与跨帧注意力联合预测多种几何量",
+      "fields": {},
+      "variants": {
+        "VGGT-1B": {
+          "focus": "原版 1B，直接预测四类输出",
+          "evaluation": "ETH3D AUC@3° 18.8 [3]",
+          "data": "传感器、合成与 SfM 混训",
+          "architecture": "24 对帧内 / 全局层",
+          "latent": "图像补丁与相机 token",
+          "text": "不适用 · 视觉输入",
+          "objective": "相机 + 深度 + 点图 + 轨迹",
+          "training": "16 万步监督训练",
+          "inference": "前馈，可加 BA",
+          "limits": "在 HardMatch 困难图像对中约 35% 失败，置信度不能直接当作成功概率 [5]"
+        }
+      }
+    },
+    "vggt-commercial": {
+      "generation": "VGGT",
+      "major": false,
+      "delta": "单独发布商业权重，未披露逐层变动",
+      "fields": {},
+      "variants": {
+        "VGGT-1B-Commercial": {
+          "focus": "单列发布的 1B 商业检查点",
+          "limits": "授权或分发差异不能证明采用了与原版相同的数据和逐层配置",
+          "text": "单图或多视图输入 [7]",
+          "inference": "前馈预测相机、深度、点图及三维轨迹 [7]"
+        }
+      }
+    },
+    "vggt-omega": {
+      "generation": "VGGT-Ω",
+      "major": true,
+      "delta": "改用 DINOv3，减少直接预测头",
+      "fields": {
+        "data": "原版约 300 万序列",
+        "architecture": "DINOv3，显式相机与深度",
+        "training": "监督 → EMA 自监督 → 监督",
+        "limits": "原始评测有潜在数据重叠风险",
+        "latent": "DINOv3 图像块，每帧 16 个寄存器 [2]",
+        "text": "图像输入，另有语义对齐分支 [2]",
+        "objective": "相机与深度监督，通过反投影形成三维点图 [2]",
+        "inference": "前馈预测相机、深度与置信度 [2]"
+      },
+      "variants": {
+        "VGGT-Ω 1B": {
+          "focus": "原 1B，历史实验对照",
+          "architecture": "1B，减少全局注意力层 [2]",
+          "evaluation": "公开权重 ETH3D AUC@3° 49.8 [3]"
+        },
+        "VGGT-Ω 10B": {
+          "focus": "10B 扩展实验，不能替代 1B 复核结果",
+          "architecture": "10B 规模扩展示验 [2]",
+          "limits": "作者的复核检查点是 1B，不能替代 10B 重训 [3]"
+        }
+      }
+    },
+    "vggt-omega-reproduction": {
+      "generation": "VGGT-Ω",
+      "major": false,
+      "delta": "重新核查数据并训练，作为后续基准",
+      "fields": {
+        "data": "重新核对评测重叠",
+        "text": "不适用 · 视觉输入",
+        "architecture": "1B · 416 输入的复核权重",
+        "objective": "相机、深度与反投影约束",
+        "training": "从公开 VGGT 初始化聚合器，2–16 帧训练后扩到 2–32 帧，跳过自监督 [3]",
+        "evaluation": "ETH3D AUC@3° 51.5 [3]",
+        "limits": "多项训练条件同时改变",
+        "latent": "每图固定 416² 像素预算，按宽高比选择实际尺寸 [3]",
+        "inference": "预处理 image_resolution=416，前馈估计几何 [3]"
+      },
+      "variants": {
+        "VGGT-Ω 1B-416 Reproduction": {
+          "focus": "重新核查数据并训练，作为后续基准"
+        }
+      }
+    }
+  },
+  "generations": {
+    "VGGT": "联合预测多种几何量",
+    "VGGT-Ω": "精简预测头与重训"
+  },
+  "replication": "作者在仓库讨论中解释，早期混用公制与归一化数据对位姿估计不利。评估时分开报告对齐尺度后的相对几何误差与未对齐的绝对尺度误差。初代与重训版需固定输入帧、分辨率预算和是否做光束法平差。若要恢复以米计的长度，另用已知尺度参照校准。[1][3][6]"
+}

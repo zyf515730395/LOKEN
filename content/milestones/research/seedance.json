@@ -1,0 +1,270 @@
+{
+  "family": "seedance",
+  "reviewed": "2026-12-29",
+  "intro": "多镜头一致性、音画同步、多模态参考分别改变了模型需要对齐的信息。",
+  "defaults": [
+    "seedance-1-5:0",
+    "seedance-2:0"
+  ],
+  "pipeline": [
+    [
+      "Seedance 1.0",
+      "多镜头脚本"
+    ],
+    [
+      "Causal VAE",
+      "4 × 16 × 16"
+    ],
+    [
+      "Spatial",
+      "联合图文"
+    ],
+    [
+      "Temporal",
+      "视觉序列"
+    ],
+    [
+      "SR",
+      "720 / 1080p"
+    ]
+  ],
+  "formula": "N\\approx T'P,\\quad C_{\\rm full}\\propto T'^2P^2,\\quad C_{\\rm split}\\propto T'P^2+PT'^2",
+  "derivation": "推导只估算 1.0 视频 token 的注意力分数。T′ 为潜帧数，P 为每帧空间位置数。逐帧做空间注意力要算 T′ 张 P×P 矩阵，逐位置做时间注意力再算 P 张 T′×T′ 矩阵。除以联合注意力成本，比例约为 1/T′+1/P。忽略文本、投影、层数和硬件开销，无法直接预测实际加速。[1]",
+  "sections": {
+    "data": "1.0 将公开与授权素材按镜头切成不超过 12 秒的片段，长描述交代主体与场景，短描述强调运动。1.5 Pro 新增音画一致性、运动筛选与有声、无声样本的混合课程。无声画面可以传授视觉先验，但无法单独教会模型同步音素。[1][2]",
+    "architecture": "1.0 用 48 通道因果 VAE，压缩 4×16×16，主干不再分块。空间层联合图文，时间层只更新视觉 token，MM-RoPE 将镜头和相应文本交错定位。1.5 Pro 让视频、音频两条 DiT 分支通过跨模态模块通信，2.0 接入更多参考来源。[1][2][3]",
+    "math": "空间层建立图文绑定，时间层负责传播运动。因子化的代价是跨帧且跨空间的关系需要经多层传递。下式为对 1.0 模块的复杂度推导，2.5 没有披露可用于套用此式的完整网络。[1][4]",
+    "training": "1.0 流匹配预训练后，将图生视频的占比从 20% 提升至 40%。按样本分组做监督微调再合并，基础生成与超分均引入多奖励偏好优化。1.5 Pro 将监督和奖励扩至音画联合质量，防止只看画面得分。[1][2]",
+    "inference": "初代先生成 480p，再扩散精修为 720p 或 1080p，结合分段一致性、分数与对抗蒸馏。1.5 Pro 的加速还涉及量化与并行。2.0 报告的原生输出为 4–15 秒，可输入 9 图、3 视频、3 音频。2.5 把相应上限提到 30 秒和 30、10、10。多参考和长时生成需要分开控制输入数量与输出长度，才能判断延迟来自哪里。[1][2][3][4] 2.5 与 2.6 的旗舰档可用 30 张图、10 段视频与 10 段音频，两个 Flash 档的上限则是 10、5、5。若要比较同代档位，先固定到较小的公共输入集合，避免把参考素材数量带来的收益算到网络上。[12]",
+    "experiments": "作者 SeedVideoBench 2.0 五分制文生视频任务中，1.5 到 2.0 的运动分为 2.39→3.75，音画同步 2.91→3.75。独立 WorldPhy 的 300 项机器人首帧任务里，2.0 获 6.55/7，7 项被接口拒绝。Wan2.2 与 LTX-2.5 的分辨率、时长不同，不能据此做等算力排名。[3][5]",
+    "limitations": "2.0 运动参考任务的首帧保持仅 2.71 分，参考动作和保留画面可能相互冲突。验证视频编辑时，用静态背景区域逐帧检查误改，用同一声音跨镜头验证身份。厂商未公开 2.5 每个模块的参数与训练配比。[3][4] 2.6 发布材料强调高速运动，尚无可复核的训练配方与等预算消融。可固定角色、视角和动作节拍，分开统计遮挡后身份漂移、接触错误与运动残影。[11][13][14]"
+  },
+  "references": [
+    {
+      "title": "Seedance 1.0 · §2–5，图 2",
+      "url": "https://arxiv.org/html/2506.09113v1"
+    },
+    {
+      "title": "Seedance 1.5 Pro · 第 2 页，图 2",
+      "url": "https://arxiv.org/pdf/2512.13507"
+    },
+    {
+      "title": "Seedance 2.0 · §2.2，表 1 与局限",
+      "url": "https://arxiv.org/pdf/2604.14148"
+    },
+    {
+      "title": "Seedance 2.5 · 功能更新",
+      "url": "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5"
+    },
+    {
+      "title": "独立评测 · WorldPhy §4、表 2/12、附录 C.1",
+      "url": "https://arxiv.org/html/2611.34130v1"
+    },
+    {
+      "title": "独立研究 · AV-Phys Bench 五个维度的联合物理评测",
+      "url": "https://arxiv.org/html/2605.07061v1"
+    },
+    {
+      "title": "独立研究 · PhysQ2QBench 的时间窗口与深度校正",
+      "url": "https://arxiv.org/html/2611.40807v1"
+    },
+    {
+      "title": "火山引擎 · 5 月 13 日的 Lite 发布与输入配置",
+      "url": "https://developer.volcengine.com/articles/7504284064976502823"
+    },
+    {
+      "title": "火山方舟 · 2025 年 5、6、10 月的 1.0 系列服务",
+      "url": "https://docs.volcengine.com/docs/ark/model-release-announcement-2025?lang=zh"
+    },
+    {
+      "title": "火山方舟 · 2.0 标准版、Fast 与 Mini 的输入和输出表",
+      "url": "https://docs.volcengine.com/docs/ark/seedance-2-0?lang=zh"
+    },
+    {
+      "title": "火山方舟 · 2026 年 2.0、2.5、2.6 及各分支发布表",
+      "url": "https://docs.volcengine.com/docs/ark/model-release-announcement?lang=zh"
+    },
+    {
+      "title": "火山方舟 · 2.5、2.6、Flash 参考素材上限与输出表",
+      "url": "https://docs.volcengine.com/docs/ark/seedance-2-5-and-2-6?lang=zh"
+    },
+    {
+      "title": "火山引擎开发者社区 · 12 月 16 日发布会与版本定位",
+      "url": "https://developer.volcengine.com/articles/7719810144477184010"
+    },
+    {
+      "title": "BytePlus · 12 月 23 日的 2.6 规格与 Flash 区域开放说明",
+      "url": "https://ai.byteplus.com/resources/what-is-seedance-2-6?lang=en"
+    }
+  ],
+  "relations": [
+    {
+      "from": "seedance-1:0",
+      "to": "seedance-1-5:0",
+      "label": "同一评测对照，新增音画生成",
+      "ref": 2
+    },
+    {
+      "from": "seedance-2:0",
+      "to": "seedance-2-5:0",
+      "label": "延续音视频架构，延长单次生成",
+      "ref": 4
+    },
+    {
+      "from": "seedance-2-5:1",
+      "to": "seedance-2-6:1",
+      "label": "Flash 输出上限 720p 到 1080p",
+      "ref": 12
+    }
+  ],
+  "releases": {
+    "seedance-1-lite": {
+      "generation": "1.0",
+      "major": true,
+      "delta": "小参数版本先开放文生与图生两种入口",
+      "fields": {},
+      "variants": {
+        "Seedance 1.0 Lite T2V": {
+          "focus": "文字起片",
+          "text": "提示词指定主体、镜头与动作 [8]",
+          "inference": "480p 或 720p，5 秒或 10 秒 [8]",
+          "limits": "未公布 Lite 具体参数规模与压缩方法，不能直接套用完整版报告 [8][9]"
+        },
+        "Seedance 1.0 Lite I2V": {
+          "focus": "以首帧图像约束主体",
+          "text": "输入图像和动作指令 [8]",
+          "inference": "480p 或 720p，5 秒或 10 秒 [8]",
+          "limits": "图像提供外观约束，仍需独立评估随运动产生的漂移"
+        }
+      }
+    },
+    "seedance-1": {
+      "generation": "1.0",
+      "major": false,
+      "delta": "多镜头生成，时空分工与潜空间超分",
+      "fields": {},
+      "variants": {
+        "Seedance 1.0 Pro": {
+          "focus": "多镜头生成，时空分工与潜空间超分",
+          "data": "镜头切分 ≤12 秒，长短描述混训",
+          "architecture": "空间多模态 + 时间视觉层",
+          "latent": "因果 VAE · 4×16×16，48 通道",
+          "training": "分组微调 + 多奖励 RLHF",
+          "objective": "流匹配",
+          "inference": "480p → 720p / 1080p",
+          "text": "以微调的自回归语言模型编码描述 [1]",
+          "evaluation": "基础生成与超分分开训练和加速，需记录最终分辨率 [1]",
+          "limits": "独立超分无法修复已生成的错误运动轨迹"
+        },
+        "Seedance 1.0 Pro Fast": {
+          "focus": "速度优先的 Pro 服务",
+          "event": "2025-10 · 方舟发布月 [9]",
+          "inference": "服务端侧重降低生成耗时和成本 [9]",
+          "limits": "未披露与 Pro 的权重继承、蒸馏方法或同条件延迟 [9]"
+        }
+      }
+    },
+    "seedance-1-5": {
+      "generation": "1.5",
+      "major": true,
+      "delta": "双分支联合生成对白、环境声和画面",
+      "fields": {
+        "data": "筛选音画一致与运动",
+        "architecture": "音频与视频双分支 DiT",
+        "evaluation": "运动 2.39，音画同步 2.91 [3]",
+        "text": "文本与视觉输入共同约束对白、音效和环境声 [2]",
+        "objective": "用多个奖励同时评价视听质量和同步性 [2]",
+        "training": "混合有声与无声数据预训练，随后高质量 SFT 和音画 RLHF [2]",
+        "inference": "多阶段蒸馏、量化与并行协同，报告总加速超 10 倍 [2]",
+        "limits": "复杂运动稳定性、多角色对白和歌唱仍有失误 [2]"
+      },
+      "variants": {
+        "Seedance 1.5 Pro": {
+          "focus": "双分支联合生成对白、环境声和画面"
+        }
+      }
+    },
+    "seedance-2": {
+      "generation": "2.0",
+      "major": true,
+      "delta": "四模态参考统一生成、编辑和续写",
+      "fields": {},
+      "variants": {
+        "Seedance 2.0": {
+          "focus": "四模态参考统一生成、编辑和续写",
+          "text": "文案 + 9 图 / 3 视频 / 3 音频参考",
+          "evaluation": "运动 3.75，音画同步 3.75 [3]",
+          "limits": "SeedVideoBench 2.0 运动参考任务首帧保持 2.71/5 [3]",
+          "architecture": "统一多模态音视频生成架构，未披露层数 [3]",
+          "inference": "报告版本原生 480p / 720p，4–15 秒 [3]。后续方舟接口另列 1080p、4K 输出 [10]"
+        },
+        "Seedance 2.0 Fast": {
+          "focus": "在速度与成本间折中",
+          "event": "2026-04 · 方舟全量开放 [11]",
+          "text": "支持图像、音频、视频与文字参考 [10]",
+          "inference": "方舟接口提供 480p 和 720p，24 fps [10]",
+          "limits": "没有标准版的高分辨率输出档，未见单独的同协议评分 [10]"
+        },
+        "Seedance 2.0 Mini": {
+          "focus": "低成本的多模态生成",
+          "event": "2.0 后续服务档 [10]",
+          "text": "支持图像、音频、视频与文字参考 [10]",
+          "inference": "方舟接口提供 480p 和 720p，24 fps [10]",
+          "limits": "服务定位不能直接推出具体参数量或主干缩减方式 [10]"
+        }
+      }
+    },
+    "seedance-2-5": {
+      "generation": "2.5",
+      "major": true,
+      "delta": "单次生成扩至 30 秒，支持时间定位编辑",
+      "fields": {},
+      "variants": {
+        "Seedance 2.5": {
+          "focus": "单次生成扩至 30 秒，支持时间定位编辑",
+          "inference": "单次最长 30 秒，支持多轮续写和时间定位编辑 [4]",
+          "limits": "单次时长不衡量跨轮主体稳定性，未见同协议复测 [4]",
+          "architecture": "沿用 2.0 的音视频联合架构，模块改动未逐项披露 [4]",
+          "text": "单次最多 30 图、10 段视频和 10 段音频参考 [4]"
+        },
+        "Seedance 2.5 Flash": {
+          "focus": "高频试算和批量生成",
+          "event": "2026-11 · 方舟发布月 [11]",
+          "text": "至多 10 图、5 段视频、5 段音频 [12]",
+          "inference": "4–30 秒，480p 或 720p [11][12]",
+          "limits": "不支持样片模式，参考数量少于标准版 [11][12]"
+        }
+      }
+    },
+    "seedance-2-6": {
+      "generation": "2.6",
+      "major": true,
+      "delta": "重点改进高速运动与指令跟随，旗舰和 Flash 的素材上限不同",
+      "fields": {},
+      "variants": {
+        "Seedance 2.6": {
+          "focus": "旗舰版，支持原生 4K 输出",
+          "text": "至多 30 图、10 段视频、10 段音频 [12]",
+          "inference": "4–30 秒，720p、1080p 或原生 4K，24 fps [12][14]",
+          "evaluation": "官方指出动态、审美和指令跟随改善，未给出前代同协议分值 [11][13]",
+          "limits": "参考素材数量与 2.5 相同，能力提升无法据此归因于条件容量 [12]"
+        },
+        "Seedance 2.6 Flash": {
+          "focus": "高频版本，最高 1080p",
+          "event": "2026-12-16 · 同场公布 [13]",
+          "text": "至多 10 图、5 段视频、5 段音频 [12]",
+          "inference": "方舟列出 4–30 秒，可选 480p、720p、1080p [12]",
+          "limits": "12 月 23 日 BytePlus 仍标注即将开放，区域可用性与发布会日期分开看待 [14]"
+        }
+      }
+    }
+  },
+  "generations": {
+    "1.0": "文生、图生与多镜头",
+    "1.5": "音画联合建模",
+    "2.0": "四模态参考",
+    "2.5": "时间定位编辑",
+    "2.6": "动态表现与指令遵循"
+  },
+  "replication": "独立 AV-Phys Bench 报告 2.0 的物理常识总通过率为 66.0%。另一项 PhysQ2QBench 发现 2.5 的四类定律一致性在中段均高于前段。两项实验协议不同。复核长镜头时应分别截取开头、中间和结尾，检查碰撞声的时刻、物体在深度方向的尺度变化与跨镜头连续性，不能用两篇论文的分数计算代际增幅。[6][7]"
+}
