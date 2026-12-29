@@ -24,17 +24,17 @@ class Section:
 SECTIONS = (
     Section(
         "learning",
-        "学习一个",
+        "Papers",
         "PAPERS",
         "毕竟还too young，感觉还要学习一个",
         "index.html",
     ),
     Section(
         "milestones",
-        "身经百战",
+        "Models",
         "MODELS",
         "这些模型是身经百战了",
-        "milestone-models/flux.html",
+        "milestone-models/index.html",
     ),
 
 )
@@ -235,30 +235,30 @@ def render_secondary_navigation(
     if active_section == "learning":
         groups.append(_nav_group("Daily Hot", "".join(
             _nav_link(label, route, site_root, active=active_subtopic == key)
-            for key, label, route in (("industry", "行业动态", "reports/industry.html"),
-                                      ("ai-daily", "AI 日报", "reports/ai-daily.html"),
-                                      ("weekly", "论文周报", "reports/weekly.html"))
+            for key, label, route in (("industry", "Industry News", "reports/industry.html"),
+                                      ("ai-daily", "AI Daily", "reports/ai-daily.html"),
+                                      ("weekly", "Weekly Brief", "reports/weekly.html"))
         )))
         if original_navigation:
             conference = re.search(r'<a\b[^>]*class="[^"]*conference-navigation-link[^"]*"[^>]*>.*?</a>', original_navigation, re.S)
             topics = original_navigation
             if conference:
                 topics = topics.replace(conference.group(0), "")
-            groups.append(_nav_group("研究主题", topics))
+            groups.append(_nav_group("Papers", topics))
         else:
             conference = None
-            groups.append(_nav_group("研究主题", _paper_archive_navigation(site_root)))
+            groups.append(_nav_group("Papers", _paper_archive_navigation(site_root)))
         if conference_links is None:
             from papers.conference_dashboards import configured_navigation
             conference_links = configured_navigation(date.today())
         if conference or conference_links:
             timeline = (conference.group(0) if conference else
-                        _nav_link("时间线", "index.html?tag=conferences#conferences", site_root))
+                        _nav_link("Timeline", "index.html?tag=conferences#conferences", site_root))
             links = "".join(_nav_link(label, route, site_root, active=active_subtopic == key)
                             for key, label, route in conference_links)
-            groups.append(_nav_group("会议", timeline + links))
+            groups.append(_nav_group("Conferences", timeline + links))
     elif active_section == "milestones":
-        groups.append(_nav_group("模型系列", original_navigation))
+        groups.append(_nav_group("Models", original_navigation))
     return f'''  <aside class="context-drawer" id="context-drawer" aria-label="{html.escape(section.label)}二级导航">
     <header class="secondary-nav-header"><div><span>{section.content_label}</span><h2>{html.escape(section.label)}</h2></div>
       <button type="button" data-context-close aria-label="收起二级导航">‹</button></header>

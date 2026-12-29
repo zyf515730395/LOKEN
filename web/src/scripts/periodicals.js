@@ -8,9 +8,9 @@
   const ROOT = window.LokenRoot || '../';
   const kind = root.dataset.kind;
   const edition = {
-    weekly: { label: '论文周报', render: renderWeeklyEditorial },
-    'ai-daily': { label: 'AI 日报', render: renderAiDaily },
-    industry: { label: '行业动态', render: renderIndustry },
+    weekly: { label: 'Weekly Brief', render: renderWeeklyEditorial },
+    'ai-daily': { label: 'AI Daily', render: renderAiDaily },
+    industry: { label: 'Industry News', render: renderIndustry },
   }[kind];
 
   const periodCache = new Map();
@@ -314,7 +314,7 @@
     activePapersByKey = new Map();
     navigableCurated = [];
 
-    document.getElementById('per-title').textContent = period.title;
+    document.getElementById('per-title').textContent = edition.label;
     document.getElementById('per-subtitle').textContent = period.subtitle || '';
     const sel = document.getElementById('per-select');
     if (sel) sel.value = period.id;

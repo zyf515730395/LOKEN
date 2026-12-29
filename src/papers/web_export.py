@@ -544,10 +544,11 @@ def _export_briefing(out: Path, content: Path, today: dt.date, briefing: Briefin
             continue
         issue = briefing.read_issue(path, day)
         name = f"{kind}-{day}.json"
+        display_name = {"industry": "Industry News", "ai-daily": "AI Daily"}[kind]
         entry = {
             "id": day.isoformat(),
             "date": day.isoformat(),
-            "title": f"{day} · {briefing.label}",
+            "title": f"{day} · {display_name}",
             "subtitle": "每日 09:00 更新 · 北京时间",
             "data_url": f"periods/{name}",
         }
@@ -673,7 +674,7 @@ def _export_digests(
         period_payload: dict[str, Any] = {
             "id": period_id,
             "date": period_id,
-            "title": f"{label} · 周报",
+            "title": f"{label} · Weekly Brief",
             "subtitle": f"{len(selected)} 篇公开论文 · {summary_count} 篇已有摘要"
             + (" · 本周更新中" if today < end else ""),
             "sections": sections,

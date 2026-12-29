@@ -10,9 +10,9 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const WEB_SRC = path.join(__dirname, 'src');
 const PERIODICALS = [
-  { kind: 'industry', label: '行业动态', description: '全球 AIGC 与影像竞品日报，每天 09:00 更新「AIGC」和「影像」两栏，每栏最多 10 条。' },
-  { kind: 'ai-daily', label: 'AI 日报', description: 'AI HOT 日报要闻与当日热门事件，按日期回看。' },
-  { kind: 'weekly', label: '论文周报', description: '按自然周浏览各研究方向的论文趋势与分析。' },
+  { kind: 'industry', label: 'Industry News', description: '全球 AIGC 与影像竞品日报，每天 09:00 更新「AIGC」和「影像」两栏，每栏最多 10 条。' },
+  { kind: 'ai-daily', label: 'AI Daily', description: 'AI HOT 日报要闻与当日热门事件，按日期回看。' },
+  { kind: 'weekly', label: 'Weekly Brief', description: '按自然周浏览各研究方向的论文趋势与分析。' },
 ];
 
 function parseArgs(argv) {
@@ -153,22 +153,22 @@ function renderLayout({
         </details>
 
         <details class="nav-group" data-nav-group="topics"${isLearning ? ' open' : ''}>
-          <summary class="nav-group-summary"><span>研究方向 · ${topics.length}</span><span class="nav-group-chevron">›</span></summary>
+          <summary class="nav-group-summary"><span>Papers · ${topics.length}</span><span class="nav-group-chevron">›</span></summary>
           <ul class="nav-list">
-            <li><a class="nav-item${activeRoute === 'archive' ? ' is-active' : ''}" href="${rootPrefix}index.html#topic-all" data-topic-nav="all"><span class="nav-item-label">全部方向</span></a></li>
+            <li><a class="nav-item${activeRoute === 'archive' ? ' is-active' : ''}" href="${rootPrefix}index.html#topic-all" data-topic-nav="all"><span class="nav-item-label">All Papers</span></a></li>
             ${topicNav}
           </ul>
         </details>
 
-        <details class="nav-group" data-nav-group="conferences">
-          <summary class="nav-group-summary"><span>顶级会议 · ${conferences.length}</span><span class="nav-group-chevron">›</span></summary>
+        <details class="nav-group" data-nav-group="conferences"${activeRoute.startsWith('conf:') ? ' open' : ''}>
+          <summary class="nav-group-summary"><span>Conferences · ${conferences.length}</span><span class="nav-group-chevron">›</span></summary>
           <ul class="nav-list">
             ${confNav}
           </ul>
         </details>
 
         <details class="nav-group" data-nav-group="milestones"${!isLearning ? ' open' : ''}>
-          <summary class="nav-group-summary"><span>经典模型 · ${milestones.length}</span><span class="nav-group-chevron">›</span></summary>
+          <summary class="nav-group-summary"><span>Models · ${milestones.length}</span><span class="nav-group-chevron">›</span></summary>
           <ul class="nav-list">
             ${modelNav}
           </ul>
@@ -252,11 +252,11 @@ export function buildSite(outDir) {
     path.join(outDir, 'index.html'),
     renderLayout({
       rootPrefix: './',
-      title: 'LOKEN · 全部方向',
+      title: 'All Papers · Papers · LOKEN',
       description: '面向生成式视觉、多模态与世界模型的研究索引。',
       activeSection: 'learning',
       activeRoute: 'archive',
-      breadcrumbs: [{ label: '全部方向' }],
+      breadcrumbs: [{ label: 'Papers', href: 'index.html' }, { label: 'All Papers' }],
       meta,
       bodyHtml: `<section id="loken-archive-root" class="card"><p style="color:var(--muted);">正在初始化研究索引…</p></section>`,
       extraScripts: ['assets/js/archive.js'],
@@ -270,7 +270,7 @@ export function buildSite(outDir) {
       path.join(outDir, 'reports', `${kind}.html`),
       renderLayout({
         rootPrefix: '../',
-        title: `${label} · LOKEN`,
+        title: `${label} · Daily Hot · LOKEN`,
         description: `${label} · ${description}`,
         activeSection: 'learning',
         activeRoute: kind,
@@ -288,12 +288,12 @@ export function buildSite(outDir) {
       path.join(outDir, conf.route),
       renderLayout({
         rootPrefix: '../../',
-        title: `${conf.name} · 顶级会议 · LOKEN`,
+        title: `${conf.name} · Conferences · LOKEN`,
         description: `${conf.name} 历届会议录用统计、获奖论文与研究方向。`,
         activeSection: 'learning',
         activeRoute: `conf:${conf.id}`,
         breadcrumbs: [
-          { label: '顶级会议', href: '../../index.html' },
+          { label: 'Conferences', href: '../../index.html' },
           { label: conf.name },
         ],
         meta,

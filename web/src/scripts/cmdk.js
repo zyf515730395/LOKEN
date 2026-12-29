@@ -13,20 +13,26 @@
       indexPromise = Promise.all([
         fetch(`${ROOT}search-index.json`, { credentials: 'same-origin' }).then(r => r.json()),
         fetch(`${ROOT}data/site-meta.json`, { credentials: 'same-origin' }).then(r => r.json()).catch(() => ({})),
-      ]).then(([searchData, meta]) => ({
-        docs: Array.isArray(searchData.documents) ? searchData.documents : [],
-        meta,
-      }));
+        fetch(`${ROOT}data/milestones-index.json`, { credentials: 'same-origin' }).then(r => r.json()).catch(() => ({})),
+      ]).then(([searchData, meta, models]) => {
+        const docs = Array.isArray(searchData.documents) ? searchData.documents : [];
+        return {
+          docs: [...docs.filter(d => d.kind === 'model'), ...docs.filter(d => d.kind !== 'model')],
+          options: new Map((models.families || []).map(f => ['model:' + f.slug, f.options])),
+          meta,
+        };
+      });
     }
     return indexPromise;
   }
 
   function buildStaticCommands(meta) {
     const cmds = [
-      { type: 'nav', title: '论文归档主页', subtitle: '索引与筛选', url: `${ROOT}index.html`, badge: '导航' },
-      { type: 'nav', title: '行业动态 · 全球 AIGC 与影像竞品日报', subtitle: '影像技术、产品发布与竞品排行', url: `${ROOT}reports/industry.html`, badge: '期刊' },
-      { type: 'nav', title: 'AI 日报 · AI HOT', subtitle: '每日要闻与最热事件', url: `${ROOT}reports/ai-daily.html`, badge: '期刊' },
-      { type: 'nav', title: '论文周报 · Weekly Brief', subtitle: '每周趋势与范式', url: `${ROOT}reports/weekly.html`, badge: '期刊' },
+      { type: 'nav', title: 'All Papers', subtitle: '论文归档与筛选', url: `${ROOT}index.html`, badge: '导航' },
+      { type: 'nav', title: 'Industry News', subtitle: '行业动态 · AIGC 与影像竞品日报', url: `${ROOT}reports/industry.html`, badge: '期刊' },
+      { type: 'nav', title: 'AI Daily', subtitle: 'AI 日报 · AI HOT', url: `${ROOT}reports/ai-daily.html`, badge: '期刊' },
+      { type: 'nav', title: 'Weekly Brief', subtitle: '论文周报 · 每周趋势', url: `${ROOT}reports/weekly.html`, badge: '期刊' },
+      { type: 'nav', title: 'Dashboard · Models', subtitle: '模型看板 · Trending · Release Roadmap', url: `${ROOT}milestone-models/index.html`, badge: '模型' },
       { type: 'theme', mode: 'light', title: '切换主题：白天模式', subtitle: 'Overcast Daylight Noir', badge: '主题' },
       { type: 'theme', mode: 'dark', title: '切换主题：夜晚模式', subtitle: 'Neon Noir Dark', badge: '主题' },
       { type: 'theme', mode: 'system', title: '切换主题：跟随系统', subtitle: '自动适配操作系统外观', badge: '主题' },
@@ -34,7 +40,7 @@
     for (const c of meta.conferences || []) {
       cmds.push({
         type: 'nav',
-        title: `${c.name} · 顶级会议`,
+        title: `${c.name} · Conferences`,
         subtitle: `${(c.editions || []).length} 届录用与奖项`,
         url: `${ROOT}${c.route}`,
         badge: '会议',
@@ -43,6 +49,8 @@
     return cmds;
   }
 
+  const normalized = value => value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+
   function filterItems(rawQuery, data) {
     const q = rawQuery.trim();
     const commands = buildStaticCommands(data.meta);
@@ -50,11 +58,11 @@
       const recentModels = data.docs.filter(d => d.kind === 'model').slice(0, 4).map(d => ({
         type: 'doc',
         title: d.title,
-        subtitle: `${d.published_at || ''} · 模型精读系列`,
+        subtitle: `${d.published_at || ''} · 模型系列`,
         url: `${ROOT}${d.url}`,
         badge: '模型',
       }));
-      return [...commands.slice(0, 7), ...recentModels];
+      return [...commands.slice(0, 8), ...recentModels];
     }
 
     const low = q.toLowerCase();
@@ -80,16 +88,24 @@
       pool = pool.filter(d => d.kind === 'paper');
     }
 
+    const needle = normalized(textQuery);
     const docHits = [];
     for (const d of pool) {
       if (docHits.length >= 24) break;
       const hay = `${d.title} ${d.id} ${(d.tags || []).join(' ')} ${(d.topics || []).join(' ')}`.toLowerCase();
-      if (!textQuery || hay.includes(textQuery)) {
+      const isModel = d.kind === 'model' && needle.length > 1;
+      const family = isModel ? normalized(d.title) : '';
+      const matches = isModel && needle !== family
+        ? (data.options.get(d.id) || []).filter(v => normalized(v.name).includes(needle))
+        : [];
+      const exact = matches.find(v => normalized(v.name) === needle);
+      const focus = exact || (matches.length === 1 && !family.includes(needle) ? matches[0] : null);
+      if (!textQuery || hay.includes(textQuery) || matches.length || (isModel && family.includes(needle))) {
         docHits.push({
           type: 'doc',
-          title: d.title,
+          title: focus ? focus.name : d.title,
           subtitle: `${d.published_at || ''}${d.topics && d.topics.length ? ' · ' + d.topics.slice(0, 2).join(', ') : ''}`,
-          url: `${ROOT}${d.url}`,
+          url: `${ROOT}${d.url}${focus ? '#milestone-' + focus.id : ''}`,
           badge: d.kind === 'model' ? '模型' : '论文',
         });
       }

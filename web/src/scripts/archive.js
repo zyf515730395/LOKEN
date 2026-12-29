@@ -280,11 +280,12 @@
     if (!listEl) return;
 
     const headingLabel = state.topic === 'all'
-      ? '全部方向'
+      ? 'All Papers'
       : (topicNameMap.get(state.topic) || state.topic);
 
     if (titleEl) {
       titleEl.textContent = headingLabel;
+      document.title = `${headingLabel} · Papers · LOKEN`;
     }
     const crumbEl = document.querySelector('.breadcrumb-current');
     if (crumbEl) {
@@ -401,7 +402,7 @@
     root.innerHTML = `
       <header class="page-header">
         <div>
-          <h1 class="page-title" id="archive-page-title">全部方向</h1>
+          <h1 class="page-title" id="archive-page-title">All Papers</h1>
         </div>
         <div style="display:flex;gap:8px;">
           <a class="btn" href="${ROOT}reports/weekly.html">本周周报 →</a>
@@ -426,7 +427,7 @@
             <span class="kpi-sub">含要点</span>
           </div>
           <div class="kpi-cell">
-            <span class="kpi-label">CLASSIC MODELS</span>
+            <span class="kpi-label">MODELS</span>
             <strong class="kpi-value">${siteMeta.milestone_families_count || 0}</strong>
             <span class="kpi-sub">模型系列</span>
           </div>
