@@ -614,7 +614,14 @@ def main() -> None:
     parser.add_argument('--report', type=Path, help='write collection status JSON')
     parser.add_argument('--skip-if-current', action='store_true')
     args = parser.parse_args()
+    from milestones.trending import stage
+    try:
+        model_capture = stage()
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+        logging.warning("HF Models capture deferred, retaining previous slot: %s", error)
+        model_capture = None
     result = collect(args.config, skip_if_current=args.skip_if_current)
+    result["models_captured"] = model_capture
     if args.report:
         args.report.parent.mkdir(parents=True, exist_ok=True)
         atomic_write_json(args.report, result)

@@ -175,12 +175,20 @@ def _verify_web_build():
         subprocess.run([node, '--check'], input=path.read_text(encoding='utf-8'), text=True, check=True)
 
 
-def publish(mode, *, expected_head, model=None, run_local_digests=False):
+def publish(mode, *, expected_head, model=None, run_local_digests=False, model_day=None):
     digest_failed = False
     today = datetime.now(ZONE).date()
     briefing_dir = BRIEFING_DIRS.get(mode)
     public = (f'content/{briefing_dir}/{today}.json',) if briefing_dir else PUBLIC
     allowed = public.__contains__ if briefing_dir else allowed_path
+    if model_day is not None or mode == "model rankings":
+        from milestones.trending import check_day, read
+        if mode != "model rankings" or model_day is None:
+            raise ValueError("Invalid model publication scope")
+        check_day(model_day)
+        public = (f"content/milestones/trending/{model_day}.json",)
+        read(paths.ROOT / public[0])
+        allowed = public.__contains__
     if git('branch', '--show-current', capture=True) != 'main' or git('rev-parse', 'HEAD', capture=True) != expected_head:
         raise RuntimeError('Another task changed the branch or committed during inference; preserve both results for review')
     # No untracked or unrelated file can hitchhike in an automatic commit.
@@ -217,6 +225,8 @@ def publish(mode, *, expected_head, model=None, run_local_digests=False):
     if git('branch', '--show-current', capture=True) != 'main' or git('rev-parse', 'HEAD', capture=True) != expected_head:
         raise RuntimeError('Publication base changed during build; preserve the staged results for review')
     message = f'Publish {mode} for {today}' if briefing_dir else f'Publish {mode} paper results for {today}'
+    if model_day:
+        message = f"Publish model rankings for {model_day}"
     git('commit', '-m', message)
     from papers.candidate_ledger import atomic_write_json
     commit = git('rev-parse', 'HEAD', capture=True)
@@ -439,6 +449,16 @@ def execute_unified_daily(args, expected_head):
         print(json.dumps({'mode': 'unified_apply', 'period': period, 'head': head, 'applied': applied}, ensure_ascii=False), flush=True)
         return 0
 
+    from milestones.watch import daily as model_daily
+    models = model_daily(period, remote=not args.no_fetch)
+    if models.pop("path"):
+        publish("model rankings", expected_head=expected_head, model_day=period)
+        expected_head = git('rev-parse', 'HEAD', capture=True)
+        models.update(ranking="published", head=expected_head)
+    from milestones.trending import REPORTS
+    atomic_write_json(REPORTS / f"publication-{period}.json", models)
+    print(json.dumps({"models": models}, ensure_ascii=False), flush=True)
+
     sync_report = sync_recent_digests_deterministic(days=args.days)
     if sync_report['written_files']:
         publish('daily digests', expected_head=expected_head, run_local_digests=False)
@@ -466,6 +486,7 @@ def execute_unified_daily(args, expected_head):
         'period': period,
         'head': expected_head,
         'digest_sync': sync_report,
+        'models': models,
         'total_items': manifest['total_items'],
         'counts_by_mode': manifest['counts_by_mode'],
         'counts_by_source': manifest['counts_by_source'],
@@ -507,6 +528,8 @@ def main(argv=None):
         parser.error(f'workers 1-{MAX_MODEL_WORKERS}, positive limit/timeout, days 1-30 and configured model service required')
     if args.dry_run:
         if not args.legacy_local_model:
+            from papers.scheduler import periods
+            day = periods(datetime.now(ZONE))['daily']
             print(json.dumps({
                 'mode': args.mode,
                 'engine': 'zero-gpu-unified',
@@ -514,6 +537,8 @@ def main(argv=None):
                 'days': args.days,
                 'include_conferences': args.include_conferences,
                 'public_paths': PUBLIC,
+                'model_snapshot': None if args.apply or args.editorial else
+                    f'content/milestones/trending/{day}.json',
             }))
             return 0
         expected_model = os.environ.get('TOGOS_WSL_LLM_MODEL') or expected_model_for_service(args.service)

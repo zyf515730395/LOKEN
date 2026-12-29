@@ -53,10 +53,14 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add content/papers/ledger
+          model_files=':(glob)content/milestones/inbox/????-??-??.json'
+          if [ -n "$(git ls-files --cached --others --exclude-standard -- "$model_files")" ]; then
+            git add -A -- "$model_files"
+          fi
           if git diff --cached --quiet; then
             echo "No candidate updates"
           else
-            git commit -m "Checkpoint arXiv and Hugging Face candidate collection"
+            git commit -m "Checkpoint paper and Hugging Face model candidates"
             git push origin main
           fi
 
