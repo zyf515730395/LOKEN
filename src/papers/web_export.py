@@ -37,7 +37,7 @@ from papers.conference_library import (
     load_library,
     retain_library_matches,
 )
-from papers.conferences import Conference, load_conferences
+from papers.conferences import Conference, _meeting_year, load_conferences
 from papers.digest_analysis import (
     load_period_document,
     render_topic,
@@ -230,7 +230,7 @@ def _export_conferences(
     for conference in sorted(conferences, key=lambda c: nav_order.get(c.id, 999)):
         meetings = sorted(
             conference.meetings,
-            key=lambda m: (m.end_date or m.start_date or dt.date.min, m.edition),
+            key=lambda m: (_meeting_year(m), m.end_date or dt.date.min, m.edition),
             reverse=True,
         )
         if not meetings:
@@ -241,8 +241,7 @@ def _export_conferences(
             meetings[0].edition,
         )
         for meeting in meetings:
-            year_match = re.search(r"(\d{4})", meeting.edition)
-            year = int(year_match.group(1)) if year_match else (meeting.start_date.year if meeting.start_date else as_of.year)
+            year = _meeting_year(meeting)
             if meeting.end_date is None:
                 state = "日期未公布"
             elif meeting.end_date < as_of:
@@ -302,6 +301,9 @@ def _export_conferences(
                 "start_date": meeting.start_date.isoformat() if meeting.start_date else None,
                 "end_date": meeting.end_date.isoformat() if meeting.end_date else None,
                 "location": meeting.location,
+                "date_note": meeting.date_note,
+                "source_url": meeting.source_url,
+                "verified_on": meeting.verified_on.isoformat(),
                 "website": meeting.website or meeting.source_url,
                 "proceedings_url": meeting.proceedings_url,
                 "proceedings_count": len(proc.get("papers", [])) if proc.get("status") in {"collected", "refresh_failed"} else 0,
@@ -351,6 +353,9 @@ def _export_conferences(
                     "start_date": e["start_date"],
                     "end_date": e["end_date"],
                     "location": e["location"],
+                    "date_note": e["date_note"],
+                    "source_url": e["source_url"],
+                    "verified_on": e["verified_on"],
                     "website": e["website"],
                     "proceedings_url": e["proceedings_url"],
                     "indexed_count": e["indexed_count"],
