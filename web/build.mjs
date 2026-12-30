@@ -87,9 +87,10 @@ function renderLayout({
     return `<li><a class="nav-item${active ? ' is-active' : ''}" href="${rootPrefix}reports/${kind}.html"${active ? ' aria-current="page"' : ''}><span class="nav-item-label">${escapeHtml(label)}</span></a></li>`;
   }).join('\n');
 
-  const confNav = conferences.map(c => {
+  const confIndex = { id: 'index', name: 'Dashboard', route: 'reports/conferences/index.html' };
+  const confNav = [confIndex, ...conferences].map(c => {
     const active = activeRoute === `conf:${c.id}`;
-    return `<li><a class="nav-item${active ? ' is-active' : ''}" href="${rootPrefix}${escapeHtml(c.route)}"${active ? ' aria-current="page"' : ''}><span class="nav-item-label">${escapeHtml(c.name)}</span><span class="nav-count">${(c.editions || []).length}</span></a></li>`;
+    return `<li><a class="nav-item${active ? ' is-active' : ''}" href="${rootPrefix}${escapeHtml(c.route)}"${active ? ' aria-current="page"' : ''}><span class="nav-item-label">${escapeHtml(c.name)}</span>${c.editions ? `<span class="nav-count">${c.editions.length}</span>` : ''}</a></li>`;
   }).join('\n');
 
   const modelNav = [{ name: 'Dashboard', slug: 'index' }, ...milestones].map(m => {
@@ -123,7 +124,7 @@ function renderLayout({
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
   ${HEAD_BOOTSTRAP_SCRIPT}
-  <link rel="stylesheet" href="${rootPrefix}assets/css/geist.css?v=11">
+  <link rel="stylesheet" href="${rootPrefix}assets/css/geist.css?v=12">
 </head>
 <body>
   <div class="aurora-backdrop" aria-hidden="true"></div>
@@ -152,7 +153,7 @@ function renderLayout({
           </ul>
         </details>
 
-        <details class="nav-group" data-nav-group="topics"${isLearning ? ' open' : ''}>
+        <details class="nav-group" data-nav-group="topics"${isLearning && !activeRoute.startsWith('conf:') ? ' open' : ''}>
           <summary class="nav-group-summary"><span>Papers · ${topics.length}</span><span class="nav-group-chevron">›</span></summary>
           <ul class="nav-list">
             <li><a class="nav-item${activeRoute === 'archive' ? ' is-active' : ''}" href="${rootPrefix}index.html#topic-all" data-topic-nav="all"><span class="nav-item-label">All Papers</span></a></li>
@@ -283,6 +284,22 @@ export function buildSite(outDir) {
     pageCount++;
   }
 
+  writeHtml(
+    path.join(outDir, 'reports', 'conferences', 'index.html'),
+    renderLayout({
+      rootPrefix: '../../',
+      title: 'Dashboard · Conferences · LOKEN',
+      description: '按举办地日期查看各年度会议时间轴与历届会期。',
+      activeSection: 'learning',
+      activeRoute: 'conf:index',
+      breadcrumbs: [{ label: 'Conferences', href: 'index.html' }, { label: 'Dashboard' }],
+      meta,
+      bodyHtml: '<section id="loken-conference-roadmap" class="conf-board"><p role="status">正在加载会议时间轴…</p></section>',
+      extraScripts: ['assets/js/conference-board.js'],
+    })
+  );
+  pageCount++;
+
   for (const conf of meta.conferences || []) {
     writeHtml(
       path.join(outDir, conf.route),
@@ -293,7 +310,7 @@ export function buildSite(outDir) {
         activeSection: 'learning',
         activeRoute: `conf:${conf.id}`,
         breadcrumbs: [
-          { label: 'Conferences', href: '../../index.html' },
+          { label: 'Conferences', href: 'index.html' },
           { label: conf.name },
         ],
         meta,

@@ -72,6 +72,10 @@
       b.setAttribute('aria-pressed', String(b.dataset.editionTab === ed.edition));
     });
 
+    const board = document.querySelector('.breadcrumb a');
+    if (board) board.href = `index.html?year=${ed.year}`;
+    const latest = conf.editions.find(e => e.edition === conf.default_edition && e.edition !== ed.edition && e.indexed_count);
+    const hasPapers = ed.papers?.length > 0;
     const statsCards = [
       ...(ed.statistics || []).map(s => `
         <div class="kpi-cell">
@@ -130,7 +134,7 @@
       <div class="card" style="margin-bottom:16px;">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
           <div>
-            <span class="badge">${esc(ed.state)}</span>
+            <span class="badge${ed.date_note ? ' badge-warn' : ''}">${ed.date_note ? '会期需复核' : esc(ed.state)}</span>
             <h2 style="margin:6px 0 4px;font-family:var(--font-display);font-size:20px;" id="year-${ed.year}">${esc(ed.edition)}</h2>
             <p style="margin:0;font-size:13px;color:var(--muted);">${ed.start_date ? `${esc(ed.start_date)} — ${esc(ed.end_date)} · ` : ''}${esc(ed.location)}</p>
           </div>
@@ -139,14 +143,18 @@
             ${ed.proceedings_url ? `<a class="btn btn-sm" href="${esc(ed.proceedings_url)}" target="_blank" rel="noopener noreferrer">官方论文库 ↗</a>` : ''}
           </div>
         </div>
+        ${ed.date_note ? `<p class="cb-note"><a href="${esc(ed.source_url)}" target="_blank" rel="noopener noreferrer">会期说明 ↗</a> · ${esc(ed.date_note)}</p>` : ''}
       </div>
 
-      <div class="kpi-strip" style="margin-bottom:20px;">${statsCards}</div>
+      ${hasPapers || ed.statistics?.length || ed.proceedings_count ? `<div class="kpi-strip" style="margin-bottom:20px;">${statsCards}</div>` : ''}
 
       ${awardsSection}
       ${themesSection}
 
-      <section>
+      ${!hasPapers ? `<section class="results-bar">
+        <span>本届暂无收录论文</span>
+        ${latest ? `<a class="btn btn-sm" href="#year-${latest.year}">查看 ${esc(latest.edition)} 论文</a>` : ''}
+      </section>` : `<section>
         <div class="results-bar">
           <h3 style="font-family:var(--font-display);font-size:16px;margin:0;">已收录论文 (${papers.length})</h3>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
@@ -182,12 +190,19 @@
             `;
           }).join('') || '<div style="padding:24px;text-align:center;color:var(--muted);">暂无匹配的已收录论文</div>'}
         </div>
-      </section>
+      </section>`}
     `;
 
     const sInput = document.getElementById('conf-paper-search');
     if (sInput) {
-      sInput.addEventListener('input', ev => { query = ev.target.value; renderEdition(); });
+      sInput.addEventListener('input', ev => {
+        const caret = ev.target.selectionStart;
+        query = ev.target.value;
+        renderEdition();
+        const search = document.getElementById('conf-paper-search');
+        search.focus({ preventScroll: true });
+        search.setSelectionRange(caret, caret);
+      });
     }
     const clr = document.getElementById('conf-clear-filters');
     if (clr) {
@@ -217,10 +232,10 @@
 
   async function init() {
     try {
-      conf = await fetch(`${ROOT}data/conferences/${encodeURIComponent(confId)}.json`, { credentials: 'same-origin' }).then(r => r.json());
-      const hashYear = window.location.hash.match(/^#year-(\d{4})$/)?.[1];
-      const byHash = hashYear && (conf.editions || []).find(e => String(e.year) === hashYear);
-      activeEdition = (byHash && byHash.edition) || conf.default_edition || conf.editions?.[0]?.edition || '';
+      conf = await fetch(`${ROOT}data/conferences/${encodeURIComponent(confId)}.json`, { credentials: 'same-origin', cache: 'no-cache' }).then(r => r.json());
+      const fromHash = () => (conf.editions || []).find(e => location.hash === `#year-${e.year}`);
+      const current = () => fromHash()?.edition || conf.default_edition || conf.editions?.[0]?.edition || '';
+      activeEdition = current();
 
       root.className = '';
       root.innerHTML = `
@@ -235,10 +250,21 @@
         <div id="conf-edition-body"></div>
       `;
 
+      function selectEdition(edition) {
+        activeEdition = edition;
+        query = '';
+        expandedIds.clear();
+        renderEdition();
+      }
       root.addEventListener('click', ev => {
         const tab = ev.target.closest('[data-edition-tab]');
-        if (tab) { activeEdition = tab.dataset.editionTab; query = ''; expandedIds.clear(); renderEdition(); }
+        if (!tab) return;
+        const ed = conf.editions.find(e => e.edition === tab.dataset.editionTab);
+        if (!ed) return;
+        history.replaceState(null, '', `#year-${ed.year}`);
+        selectEdition(ed.edition);
       });
+      window.addEventListener('hashchange', () => selectEdition(current()));
 
       renderEdition();
     } catch (err) {

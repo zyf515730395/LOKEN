@@ -252,8 +252,8 @@ def render_secondary_navigation(
             from papers.conference_dashboards import configured_navigation
             conference_links = configured_navigation(date.today())
         if conference or conference_links:
-            timeline = (conference.group(0) if conference else
-                        _nav_link("Timeline", "index.html?tag=conferences#conferences", site_root))
+            timeline = _nav_link("Dashboard", "reports/conferences/index.html", site_root,
+                                 active=active_subtopic == "conference-index")
             links = "".join(_nav_link(label, route, site_root, active=active_subtopic == key)
                             for key, label, route in conference_links)
             groups.append(_nav_group("Conferences", timeline + links))

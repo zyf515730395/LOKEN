@@ -33,6 +33,7 @@
       { type: 'nav', title: 'AI Daily', subtitle: 'AI 日报 · AI HOT', url: `${ROOT}reports/ai-daily.html`, badge: '期刊' },
       { type: 'nav', title: '论文周报', subtitle: '每周论文趋势', url: `${ROOT}reports/weekly.html`, badge: '期刊' },
       { type: 'nav', title: 'Dashboard · Models', subtitle: '模型看板 · Trending · Release Roadmap', url: `${ROOT}milestone-models/index.html`, badge: '模型' },
+      { type: 'nav', title: 'Dashboard · Conferences', subtitle: '会议看板 · 会期时间轴 · Conference Roadmap', url: `${ROOT}reports/conferences/index.html`, badge: '会议' },
       { type: 'theme', mode: 'light', title: '切换主题：白天模式', subtitle: 'Overcast Daylight Noir', badge: '主题' },
       { type: 'theme', mode: 'dark', title: '切换主题：夜晚模式', subtitle: 'Neon Noir Dark', badge: '主题' },
       { type: 'theme', mode: 'system', title: '切换主题：跟随系统', subtitle: '自动适配操作系统外观', badge: '主题' },
@@ -41,7 +42,7 @@
       cmds.push({
         type: 'nav',
         title: `${c.name} · Conferences`,
-        subtitle: `${(c.editions || []).length} 届录用与奖项`,
+        subtitle: `${(c.editions || []).length} 届会期、录用与奖项`,
         url: `${ROOT}${c.route}`,
         badge: '会议',
       });
@@ -62,7 +63,7 @@
         url: `${ROOT}${d.url}`,
         badge: '模型',
       }));
-      return [...commands.slice(0, 8), ...recentModels];
+      return [...commands.slice(0, 9), ...recentModels];
     }
 
     const low = q.toLowerCase();
