@@ -29,9 +29,9 @@
   function buildStaticCommands(meta) {
     const cmds = [
       { type: 'nav', title: 'All Papers', subtitle: '论文归档与筛选', url: `${ROOT}index.html`, badge: '导航' },
-      { type: 'nav', title: 'Industry News', subtitle: '行业动态 · AIGC 与影像竞品日报', url: `${ROOT}reports/industry.html`, badge: '期刊' },
+      { type: 'nav', title: '行业动态', subtitle: 'AIGC 与影像竞品日报', url: `${ROOT}reports/industry.html`, badge: '期刊' },
       { type: 'nav', title: 'AI Daily', subtitle: 'AI 日报 · AI HOT', url: `${ROOT}reports/ai-daily.html`, badge: '期刊' },
-      { type: 'nav', title: 'Weekly Brief', subtitle: '论文周报 · 每周趋势', url: `${ROOT}reports/weekly.html`, badge: '期刊' },
+      { type: 'nav', title: '论文周报', subtitle: '每周论文趋势', url: `${ROOT}reports/weekly.html`, badge: '期刊' },
       { type: 'nav', title: 'Dashboard · Models', subtitle: '模型看板 · Trending · Release Roadmap', url: `${ROOT}milestone-models/index.html`, badge: '模型' },
       { type: 'theme', mode: 'light', title: '切换主题：白天模式', subtitle: 'Overcast Daylight Noir', badge: '主题' },
       { type: 'theme', mode: 'dark', title: '切换主题：夜晚模式', subtitle: 'Neon Noir Dark', badge: '主题' },

@@ -8,9 +8,9 @@
   const ROOT = window.LokenRoot || '../';
   const kind = root.dataset.kind;
   const edition = {
-    weekly: { label: 'Weekly Brief', render: renderWeeklyEditorial },
+    weekly: { label: '论文周报', render: renderWeeklyEditorial },
     'ai-daily': { label: 'AI Daily', render: renderAiDaily },
-    industry: { label: 'Industry News', render: renderIndustry },
+    industry: { label: '行业动态', render: renderIndustry },
   }[kind];
 
   const periodCache = new Map();

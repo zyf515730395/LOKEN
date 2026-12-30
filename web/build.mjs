@@ -10,9 +10,9 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const WEB_SRC = path.join(__dirname, 'src');
 const PERIODICALS = [
-  { kind: 'industry', label: 'Industry News', description: '全球 AIGC 与影像竞品日报，每天 09:00 更新「AIGC」和「影像」两栏，每栏最多 10 条。' },
+  { kind: 'industry', label: '行业动态', description: '全球 AIGC 与影像竞品日报，每天 09:00 更新「AIGC」和「影像」两栏，每栏最多 10 条。' },
   { kind: 'ai-daily', label: 'AI Daily', description: 'AI HOT 日报要闻与当日热门事件，按日期回看。' },
-  { kind: 'weekly', label: 'Weekly Brief', description: '按自然周浏览各研究方向的论文趋势与分析。' },
+  { kind: 'weekly', label: '论文周报', description: '按自然周浏览各研究方向的论文趋势与分析。' },
 ];
 
 function parseArgs(argv) {
@@ -107,8 +107,8 @@ function renderLayout({
 
   const scriptsHtml = [
     `<script src="${rootPrefix}assets/js/shell.js?v=8" defer></script>`,
-    `<script src="${rootPrefix}assets/js/cmdk.js?v=10" defer></script>`,
-    ...extraScripts.map(src => `<script src="${rootPrefix}${escapeHtml(src)}?v=14" defer></script>`),
+    `<script src="${rootPrefix}assets/js/cmdk.js?v=11" defer></script>`,
+    ...extraScripts.map(src => `<script src="${rootPrefix}${escapeHtml(src)}?v=15" defer></script>`),
   ].join('\n  ');
 
   return `<!doctype html>
@@ -160,17 +160,17 @@ function renderLayout({
           </ul>
         </details>
 
-        <details class="nav-group" data-nav-group="conferences"${activeRoute.startsWith('conf:') ? ' open' : ''}>
-          <summary class="nav-group-summary"><span>Conferences · ${conferences.length}</span><span class="nav-group-chevron">›</span></summary>
-          <ul class="nav-list">
-            ${confNav}
-          </ul>
-        </details>
-
         <details class="nav-group" data-nav-group="milestones"${!isLearning ? ' open' : ''}>
           <summary class="nav-group-summary"><span>Models · ${milestones.length}</span><span class="nav-group-chevron">›</span></summary>
           <ul class="nav-list">
             ${modelNav}
+          </ul>
+        </details>
+
+        <details class="nav-group" data-nav-group="conferences"${activeRoute.startsWith('conf:') ? ' open' : ''}>
+          <summary class="nav-group-summary"><span>Conferences · ${conferences.length}</span><span class="nav-group-chevron">›</span></summary>
+          <ul class="nav-list">
+            ${confNav}
           </ul>
         </details>
       </div>

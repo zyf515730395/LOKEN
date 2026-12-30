@@ -544,7 +544,7 @@ def _export_briefing(out: Path, content: Path, today: dt.date, briefing: Briefin
             continue
         issue = briefing.read_issue(path, day)
         name = f"{kind}-{day}.json"
-        display_name = {"industry": "Industry News", "ai-daily": "AI Daily"}[kind]
+        display_name = {"industry": "行业动态", "ai-daily": "AI Daily"}[kind]
         entry = {
             "id": day.isoformat(),
             "date": day.isoformat(),
@@ -674,7 +674,7 @@ def _export_digests(
         period_payload: dict[str, Any] = {
             "id": period_id,
             "date": period_id,
-            "title": f"{label} · Weekly Brief",
+            "title": f"{label} · 论文周报",
             "subtitle": f"{len(selected)} 篇公开论文 · {summary_count} 篇已有摘要"
             + (" · 本周更新中" if today < end else ""),
             "sections": sections,

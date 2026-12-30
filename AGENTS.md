@@ -29,8 +29,8 @@
 - `src/papers/` 与 `src/milestones/` 保存业务逻辑、CLI 与 `papers.web_export` 静态数据编译器，`src/shared/` 保存站点语义、搜索索引与发布边界。`web/` 存放 `Monochrome Geist` 静态站点构建器与前端源码（`web/build.mjs` + `web/src/`），编译产物输出至忽略的 `dist/` 并由 GitHub Actions 部署；不再向 `main` 提交 `docs/` 生成页面。
 - `ops/` 保存忽略的本机 WSL 配置与运行说明。`build/` 保存原文缓存、外部证据缓存、工作包、冷数据备份、回执与事务断点；临时计划与本地测试放 `build/reports/` 并按测试规则清理。`.git.pre-reinit-backup/` 须保留。
 - `src/papers/retries.py`（`retry-v2` 休眠隔离）、`src/papers/curation.py`（`guided-review-v2`）与 `src/papers/conference_retry.py` 负责现役失败收敛；`src/papers/conferences.py` 负责配置驱动的会议时间线。
-- 会议配置保留逐届官方来源和录用论文库，默认展示当前年及前两年；双年会只记录实际举办届次。
-- 导航与页面名称统一为 Daily Hot、Papers、Conferences、Models 及英文子项，正文中文。Models 的 Dashboard 与系列页共用发布日、版本及比较字段；不再发布单独的精读页面。
+- 会议配置保留逐届官方来源和录用论文库，往届重点覆盖当年及前两年。Conferences 的 Dashboard 与各会议页共用 `config/conferences.yaml`，按举办地日期展示已公布的将来届次。下一届日期未定时单列，双年会不生成空缺届次。
+- 侧栏顺序固定为 Daily Hot、Papers、Models、Conferences。Daily Hot 子项用「行业动态」「AI Daily」「论文周报」，页面、面包屑和搜索同步命名。Models 和 Conferences 首项均为 Dashboard，其余子项用英文，正文中文。模型看板与系列页共用发布日和版本数据，不再发布单独的精读页面。
 - 模型目录和证据由 src/milestones/AGENTS.md 约束。现有两轮 HF 采集同步检查生成模型并留候选，晚间 daily 在共享锁内独立验证、发布每日一份 Trending 并检查系列新版本。缺失不得当作空榜，未核实的版本不得写进正式谱系。
 
 ## 运行环境与只读检查

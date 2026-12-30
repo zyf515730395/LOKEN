@@ -235,9 +235,9 @@ def render_secondary_navigation(
     if active_section == "learning":
         groups.append(_nav_group("Daily Hot", "".join(
             _nav_link(label, route, site_root, active=active_subtopic == key)
-            for key, label, route in (("industry", "Industry News", "reports/industry.html"),
+            for key, label, route in (("industry", "行业动态", "reports/industry.html"),
                                       ("ai-daily", "AI Daily", "reports/ai-daily.html"),
-                                      ("weekly", "Weekly Brief", "reports/weekly.html"))
+                                      ("weekly", "论文周报", "reports/weekly.html"))
         )))
         if original_navigation:
             conference = re.search(r'<a\b[^>]*class="[^"]*conference-navigation-link[^"]*"[^>]*>.*?</a>', original_navigation, re.S)
