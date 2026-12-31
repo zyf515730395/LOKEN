@@ -27,7 +27,7 @@
       ${right}
     </header>`;
   const categories = ['Image', 'Video', '3D'];
-  const shortName = (s, prefix) => s.startsWith(prefix + ' ') ? s.slice(prefix.length + 1) : s;
+  const shortName = (s, prefix) => s.startsWith(prefix + ' ') ? s.slice(prefix.length + 1).replace(/^·\s*/, '') : s;
   const fmtDay = iso => iso.replaceAll('-', '.');
   const tags = {
     'text-to-image': 'Text → Image', 'image-to-image': 'Image → Image',
@@ -328,15 +328,23 @@
     const versions = allVersions(f);
     const inGroup = f.releases.filter(r => r.generation === current.rel.generation);
     const groups = f.releases.filter((r, i) => i === f.releases.findIndex(item => item.generation === r.generation));
-    const relations = f.relations.filter(e => [e.from,e.to].some(id => inGroup.some(r => r.variants.some(v => v.id === id))));
-    const action = selected.includes(current.key)
-      ? `<a class="btn" href="#comparison">查看对比 ↓</a>`
+    const relations = f.relations.filter(e => e.from === current.id || e.to === current.id);
+    const position = selected.indexOf(current.key);
+    const action = position >= 0
+      ? `<a class="btn" href="#comparison" aria-label="查看 ${esc(current.name)} 的对比，第 ${position + 1} 列">查看对比 ↓</a>`
       : `<button type="button" class="btn" data-compare="${current.key}">${selected.length < 4 ? '加入对比' : '替换末列'}</button>
          <button type="button" class="btn" data-pair="${current.key}">与基准对比 ↓</button>`;
-    const edge = e => {
-      const endpoint = id => `<button type="button" data-node="${id}">${esc(versions.find(v => v.id === id).name)}</button>`;
-      return `<div>${endpoint(e.from)}<span>${esc(e.label)} →</span>${endpoint(e.to)}${cite(e.ref, f)}</div>`;
+    const relation = e => {
+      const incoming = e.to === current.id;
+      const other = versions.find(v => v.id === (incoming ? e.from : e.to));
+      const label = other.rel === current.rel ? shortName(other.name, current.rel.name) : other.name;
+      const link = `<button type="button" data-node="${other.id}">${esc(label)}</button>`;
+      return `<div>${incoming ? link : '当前版本'} <span>→ ${esc(e.label)} →</span>
+        ${incoming ? '当前版本' : link}${cite(e.ref, f)}</div>`;
     };
+    const lineage = relations.length ? `<details class="md-lineage">
+      <summary>版本关系</summary>${relations.map(relation).join('')}
+    </details>` : '';
     return `<div class="md-heading"><h2>Evolution</h2><span>${f.releases.length} 个发布节点 · ${versions.length} 个条目</span></div>
       <div class="md-graph card">
         <div class="md-gens" role="group" aria-label="按首次出现时间排列的代际与分支">
@@ -356,12 +364,11 @@
              ${v.event ? `<span>${esc(v.event.replace(/\[\d+\]/g, '').trim())}</span>` : ''}
           </button>`).join('')}</div>
           ${current.rel === r ? `<div class="md-selected">
-            <span><strong>${esc(current.name)}</strong>${selected.includes(current.key) ? ' · 对比第 ' + (selected.indexOf(current.key) + 1) + ' 列' : ''}</span>
+            ${lineage}
             <div class="md-actions">${action}</div>
           </div>` : ''}
         </div>`).join('')}
         </div>
-        ${relations.length ? `<div class="md-edges">${relations.map(edge).join('')}</div>` : ''}
       </div>`;
   }
 
@@ -412,7 +419,7 @@
         selected = next;
         $('#comparison').innerHTML = comparison(index, columns, diff);
         const matrix = $('.md-matrix');
-        matrix.scrollLeft = focus === 'add' || focus === '.md-selected a' ? matrix.scrollWidth : scroll;
+        matrix.scrollLeft = focus === 'add' || focus === '.md-selected .md-actions a' ? matrix.scrollWidth : scroll;
         if (focus) {
           update();
           drawGraph();
@@ -460,7 +467,7 @@
       } else if (d.node) {
         choose(versions.find(v => v.id === d.node), `.md-variants [data-node="${d.node}"]`);
       } else if (d.compare) {
-        drawTable([...selected.slice(0, 3), d.compare], '.md-selected a');
+        drawTable([...selected.slice(0, 3), d.compare], '.md-selected .md-actions a');
       } else if (d.pair) {
         drawTable([selected[0], d.pair], 'add').then(() => $('#comparison').scrollIntoView());
       } else if (d.remove !== undefined) {
