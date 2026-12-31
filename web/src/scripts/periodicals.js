@@ -14,7 +14,7 @@
   }[kind];
 
   const periodCache = new Map();
-  const requestOptions = { credentials: 'same-origin', cache: kind === 'industry' ? 'no-cache' : 'default' };
+  const requestOptions = { credentials: 'same-origin', cache: kind === 'weekly' ? 'default' : 'no-cache' };
   let catalog = [];
   let chronological = [];
   let currentPeriod = null;

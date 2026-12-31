@@ -7,6 +7,19 @@ from papers.briefings import Briefing, validate_date, validate_text
 
 ITEM_URL = re.compile(r"https://aihot\.news/(?:items|story|api/v1/agent/stories)/[a-zA-Z0-9_-]+")
 
+# Keep acquisition metadata in the issue header. News may contain real event times.
+RANKING_COPY = re.compile(
+    r"(?:最[新近](?:进展|动态)(?:时间)?(?:为|是|来自|在|于|截至|更新至|[:：])?"
+    r"|(?:榜单|热榜|AI HOT|相关进展|此条)(?:最近|最后)?(?:更新至|更新于|记录于)"
+    r"|更新时间(?:为|是|[:：])?|最新一条报道发表于|榜单将这项进展记在)"
+    r"\s*(?:北京时间\s*)?(?:今早|今晨|今天|昨日|昨天|昨晚)?\s*"
+    r"(?:\d{1,2}\s*月\s*\d{1,2}\s*日\s*)?\d{1,2}[:：]\d{2}"
+    r"|消息于(?:今天|昨日|昨天)?\s*\d{1,2}[:：]\d{2}\s*更新"
+    r"|\d{1,2}[:：]\d{2}\s*收录的后续报道"
+    r"|(?:日报|晨报)截稿后(?:仍有(?:新报道|跟进)|更新)"
+    r"|持续上榜|仍在热榜|进入热榜|登上热榜首位"
+)
+
 
 def validate_issue(issue: dict, day: date) -> dict:
     if not isinstance(issue, dict) or set(issue) != {"date", "time", "daily_url", "daily", "hot"}:
@@ -26,11 +39,16 @@ def validate_issue(issue: dict, day: date) -> dict:
     for section in ("daily", "hot"):
         if not isinstance(issue[section], list):
             raise ValueError(f"Expected a list for {section}")
-        for item in issue[section]:
+        for position, item in enumerate(issue[section], 1):
             if not isinstance(item, dict) or set(item) != {"title", "summary", "url"}:
                 raise ValueError(f"Expected title, summary and url in {section}")
             for key in ("title", "summary"):
                 validate_text(item[key], f"{section}.{key}")
+                if RANKING_COPY.search(item[key]):
+                    raise ValueError(
+                        f"{section}[{position}].{key} contains ranking boilerplate. "
+                        "Keep the event facts and remove collection or refresh details."
+                    )
             if not (section == "daily" and url and item["url"] == url) and not ITEM_URL.fullmatch(str(item["url"])):
                 raise ValueError(f"Missing or invalid AI HOT source in {section}")
     return issue
