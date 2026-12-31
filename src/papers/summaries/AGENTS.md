@@ -1,5 +1,6 @@
 # 论文要点模块规则
 
+- 依照根目录术语约定，结合摘要、方法和作者用词选定名称，示例仅作参考。方法与操作分开表述，不能把同一缩写的不同展开式混用。对直译后语义含糊的内容，写清模型实际做了什么。
 - 所有原始 HTML、外部证据缓存、批量工作包、状态和报告只能写入已忽略的 `build/paper-summaries/`（特别是 `external-cache/` 与 `unified-batches/`）。
 - 公开要点真源通过 `papers.summaries.store.save_summaries` 写入 `content/papers/summaries/YYYY-MM.json`（`SUMMARY_STORE_VERSION = 1`）。不得修改论文筛选决定、历史元数据或手写生成静态页面。
 - **外部证据优先与零本地显卡策略**：
