@@ -109,7 +109,7 @@ function renderLayout({
   const scriptsHtml = [
     `<script src="${rootPrefix}assets/js/shell.js?v=8" defer></script>`,
     `<script src="${rootPrefix}assets/js/cmdk.js?v=11" defer></script>`,
-    ...extraScripts.map(src => `<script src="${rootPrefix}${escapeHtml(src)}?v=15" defer></script>`),
+    ...extraScripts.map(src => `<script src="${rootPrefix}${escapeHtml(src)}?v=16" defer></script>`),
   ].join('\n  ');
 
   return `<!doctype html>
@@ -124,7 +124,7 @@ function renderLayout({
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
   ${HEAD_BOOTSTRAP_SCRIPT}
-  <link rel="stylesheet" href="${rootPrefix}assets/css/geist.css?v=12">
+  <link rel="stylesheet" href="${rootPrefix}assets/css/geist.css?v=13">
 </head>
 <body>
   <div class="aurora-backdrop" aria-hidden="true"></div>

@@ -33,13 +33,13 @@
   }
 
   function link(ed) {
-    const label = [ed.edition, ed.location, ed.start_date ? period(ed) : '日期待定', ed.date_note].filter(Boolean).join(' · ');
+    const label = [ed.edition, ed.location, ed.start_date ? period(ed) : '日期待定'].filter(Boolean).join(' · ');
     return `href="${esc(base + ed.route)}#year-${ed.year}" title="${esc(label)}" aria-label="${esc(label)}"`;
   }
 
   function mark(ed, scale) {
     return `<span class="cb-window" style="${scale.position(ed)}">
-      <span class="cb-range">${esc(period(ed))}${ed.date_note ? '<sup>*</sup>' : ''}</span>
+      <span class="cb-range">${esc(period(ed))}</span>
       <span class="cb-bar"></span>
     </span>`;
   }
@@ -92,12 +92,6 @@
       </div>`;
   }
 
-  function notes(rows) {
-    return rows.filter(ed => ed.date_note).map(ed =>
-      `<p class="cb-note">* <a href="${esc(ed.source_url)}" target="_blank" rel="noopener noreferrer">${esc(ed.edition)} ↗</a> · ${esc(ed.date_note)}</p>`
-    ).join('');
-  }
-
   function render({ conferences }) {
     const series = conferences.map(c => ({
       ...c, editions: c.editions.map(e => ({ ...e, name: c.name, route: c.route })),
@@ -120,9 +114,9 @@
       const selected = options.includes(value) ? value : String(fallback);
       root.querySelectorAll('.topic-tab').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.year === selected)));
       const visible = selected === 'all' ? rows : rows.filter(r => r.year === Number(selected));
-      root.querySelector('#cb-content').innerHTML = (selected === 'all'
+      root.querySelector('#cb-content').innerHTML = selected === 'all'
         ? historyGrid(series, years, next)
-        : annual(Number(selected), visible, next)) + notes(visible);
+        : annual(Number(selected), visible, next);
     }
     root.onclick = ev => {
       const button = ev.target.closest('button[data-year]');

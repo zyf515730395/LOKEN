@@ -16,7 +16,7 @@ CONFERENCE_ID_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 CONFERENCE_FIELDS = {"id", "name", "enabled", "homepage", "meetings", "research_h_index"}
 MEETING_FIELDS = {
     "edition", "status", "start_date", "end_date", "location", "source_url", "verified_on", "website", "proceedings_url",
-    "accepted_papers_urls", "crossref_sources", "date_note",
+    "accepted_papers_urls", "crossref_sources",
 }
 MEETING_STATUSES = {"confirmed", "dates_pending"}
 
@@ -32,7 +32,6 @@ class ConferenceMeeting:
     verified_on: datetime.date
     website: str | None = None
     proceedings_url: str | None = None
-    date_note: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -132,7 +131,6 @@ def _load_meeting(payload: object, context: str, as_of: datetime.date) -> Confer
         location=_text(data.get("location"), f"{context}.location"),
         source_url=_https_url(data.get("source_url"), f"{context}.source_url"),
         verified_on=verified_on,
-        date_note=_text(data["date_note"], f"{context}.date_note") if "date_note" in data else None,
         website=_https_url(data["website"], f"{context}.website") if data.get("website") is not None else None,
         proceedings_url=_https_url(data["proceedings_url"], f"{context}.proceedings_url") if data.get("proceedings_url") is not None else None,
     )

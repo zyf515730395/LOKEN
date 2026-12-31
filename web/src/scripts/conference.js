@@ -134,7 +134,7 @@
       <div class="card" style="margin-bottom:16px;">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
           <div>
-            <span class="badge${ed.date_note ? ' badge-warn' : ''}">${ed.date_note ? '会期需复核' : esc(ed.state)}</span>
+            <span class="badge">${esc(ed.state)}</span>
             <h2 style="margin:6px 0 4px;font-family:var(--font-display);font-size:20px;" id="year-${ed.year}">${esc(ed.edition)}</h2>
             <p style="margin:0;font-size:13px;color:var(--muted);">${ed.start_date ? `${esc(ed.start_date)} — ${esc(ed.end_date)} · ` : ''}${esc(ed.location)}</p>
           </div>
@@ -143,7 +143,6 @@
             ${ed.proceedings_url ? `<a class="btn btn-sm" href="${esc(ed.proceedings_url)}" target="_blank" rel="noopener noreferrer">官方论文库 ↗</a>` : ''}
           </div>
         </div>
-        ${ed.date_note ? `<p class="cb-note"><a href="${esc(ed.source_url)}" target="_blank" rel="noopener noreferrer">会期说明 ↗</a> · ${esc(ed.date_note)}</p>` : ''}
       </div>
 
       ${hasPapers || ed.statistics?.length || ed.proceedings_count ? `<div class="kpi-strip" style="margin-bottom:20px;">${statsCards}</div>` : ''}
