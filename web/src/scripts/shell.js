@@ -165,7 +165,7 @@
     if (!bucket) return null;
     if (summaryCache.has(bucket)) return summaryCache.get(bucket);
     const url = `${ROOT}data/summaries/${encodeURIComponent(bucket)}.json`;
-    const res = await fetch(url, { credentials: 'same-origin' });
+    const res = await fetch(url, { credentials: 'same-origin', cache: 'no-cache' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     summaryCache.set(bucket, data);

@@ -72,6 +72,7 @@ from papers.summaries.store import load_all_summaries, shard_for_arxiv_id
 from shared.rendering import atomic_write_text
 from shared.search_index import serialize_search_index
 from shared.site_shell import SECTIONS_BY_KEY
+from shared.terminology import editorial_copy, preview
 
 
 ZONE = ZoneInfo("Asia/Shanghai")
@@ -86,13 +87,6 @@ def _summary_bucket_for_id(paper_id: str) -> str:
     if paper_id.startswith("conf-") and len(paper_id) >= 6:
         return f"conf-{paper_id[5]}"
     return shard_for_arxiv_id(paper_id)
-
-
-def _truncate_teaser(text: str, limit: int = 68) -> str:
-    clean = " ".join(str(text or "").split())
-    if len(clean) <= limit:
-        return clean
-    return clean[: limit - 1].rstrip() + "…"
 
 
 def _date_precision(row: dict[str, Any]) -> int:
@@ -309,8 +303,8 @@ def _export_conferences(
                 "proceedings_status": proc.get("status"),
                 "proceedings_source_url": proc.get("source_url"),
                 "statistics": dash.get("statistics", []),
-                "awards": dash.get("awards", []),
-                "themes": dash.get("themes", []),
+                "awards": editorial_copy(dash.get("awards", []), {"reading"}),
+                "themes": editorial_copy(dash.get("themes", []), {"analysis"}),
                 "indexed_count": len(papers_out),
                 "topic_counts": sorted(
                     ({"slug": k, "count": v} for k, v in topic_counts.items()),
@@ -369,13 +363,6 @@ def _export_conferences(
     return summary_rows
 
 
-def _shorten_text(text: str, limit: int) -> str:
-    clean = " ".join(str(text or "").split())
-    if len(clean) <= limit:
-        return clean
-    return clean[: limit - 1].rstrip("，；。,:; ") + "…"
-
-
 def _first_sentences(text: str, max_sentences: int = 2, limit: int = 155) -> str:
     clean = " ".join(str(text or "").split())
     if not clean:
@@ -384,7 +371,7 @@ def _first_sentences(text: str, max_sentences: int = 2, limit: int = 155) -> str
     joined = "。".join(parts[:max_sentences])
     if joined and not joined.endswith(("。", "!", "？", "…")):
         joined += "。"
-    return _shorten_text(joined or clean, limit)
+    return preview(joined or clean, limit)
 
 
 def _paper_lookup_entry(
@@ -488,13 +475,13 @@ def _build_weekly_editorial(
             refs = list(tr.get("paper_ids") or ())[:4]
             for pid in refs:
                 ensure_cited(pid)
-            claim = _shorten_text(tr.get("claim", ""), 78)
+            claim = preview(tr.get("claim", ""), 78)
             if idx == 0 and claim and len(lead_claims) < 2:
-                lead_claims.append(f"{sec['topic']}方面{claim.rstrip('。')}")
+                lead_claims.append(f"{sec['topic']} 方面，{claim.rstrip('。')}")
             selected_trends.append({
                 "claim": claim,
                 "summary": _first_sentences(tr.get("reasoning", ""), max_sentences=2, limit=150),
-                "boundary": _shorten_text(tr.get("limitations", ""), 95),
+                "boundary": preview(tr.get("limitations", ""), 95),
                 "paper_ids": refs,
             })
         ed_topics.append({
@@ -518,12 +505,12 @@ def _build_weekly_editorial(
                     ensure_cited(pid)
                     ed_paradigms.append({
                         "name": name,
-                        "flow": _shorten_text(f"{pm.get('previous', '')} → {pm.get('mechanism', '')}", 88),
+                        "flow": preview(f"{pm.get('previous', '')} → {pm.get('mechanism', '')}", 88),
                         "paper_id": pid,
                     })
 
     lead = (
-        _shorten_text("；".join(lead_claims) + "。", 165)
+        preview("；".join(lead_claims) + "。", 165)
         if lead_claims
         else "本周暂无已生成的跨主题技术趋势综合。"
     )
@@ -692,6 +679,12 @@ def _export_digests(
             topic_titles=topic_titles,
         )
 
+        # Keep cited titles and evidence hashes intact. Both the latest edition and
+        # the calendar read the same normalized text, including paper drawers.
+        period_payload = editorial_copy(period_payload, {
+            "lead", "claim", "reasoning", "limitations", "boundary", "summary",
+            "flow", "name", "problem", "contribution", "text",
+        })
         _write_compact_json(out_dir / "reports/periods" / period_filename, period_payload)
         if offset == 0:
             latest_payload = period_payload
@@ -735,6 +728,10 @@ def _export_milestones(
         if family["page_status"] != "ready":
             continue
         detail, meta, entry = compile_family(topic, family, readings_dir.parent)
+        detail = editorial_copy(detail, {
+            "intro", "sections", "pipeline", "generations", "derivation", "replication",
+            "fields", "delta", "event", "label",
+        })
         _write_compact_json(target / f"{family['slug']}.json", detail)
         index_items.append(meta)
         catalog_items.append(entry)
@@ -880,7 +877,7 @@ def export_web(
             "url": f"https://arxiv.org/abs/{paper_id}",
         }
         bucketed_summaries.setdefault(bucket, {})[paper_id] = entry
-        summary_buckets[paper_id] = (bucket, _truncate_teaser(s["one_sentence"]))
+        summary_buckets[paper_id] = (bucket, preview(s["one_sentence"], 68))
 
     for record_id, record in library.get("papers", {}).items():
         raw_s = record.get("summary")
@@ -894,7 +891,7 @@ def export_web(
                 "url": str(url),
             }
             bucketed_summaries.setdefault(bucket, {})[record_id] = entry
-            summary_buckets.setdefault(record_id, (bucket, _truncate_teaser(entry["one_sentence"])))
+            summary_buckets.setdefault(record_id, (bucket, preview(entry["one_sentence"], 68)))
 
     # Ensure arXiv papers that have conference_summary fallback also resolve by their own ID
     for row in all_rows_by_id.values():
@@ -913,11 +910,12 @@ def export_web(
                     "url": str(rec.get("url") or row.get("paper_url") or ""),
                 }
                 bucketed_summaries.setdefault(bucket, {})[pid] = entry
-                summary_buckets[pid] = (bucket, _truncate_teaser(entry["one_sentence"]))
+                summary_buckets[pid] = (bucket, preview(entry["one_sentence"], 68))
                 break
 
     for bucket, entries in sorted(bucketed_summaries.items()):
-        _write_compact_json(out / "data/summaries" / f"{bucket}.json", entries)
+        published = editorial_copy(entries, {"one_sentence", "problem", "contributions"})
+        _write_compact_json(out / "data/summaries" / f"{bucket}.json", published)
 
     # 2) Build monthly 12-month density sparkline & papers-index.json
     topic_counts = {label.slug: 0 for label in labels}

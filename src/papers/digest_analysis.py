@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import re
 
+from shared.terminology import research_text
+
 
 def evidence_hash(value: str) -> str:
     return hashlib.sha256(value.encode('utf-8')).hexdigest()
@@ -118,7 +120,7 @@ def render_topic(members: list[dict], summaries: dict[str, str], analysis: dict 
     result += '<p class="periodical-note">以下为本期公开样本的综合分析，不代表全领域统计；论文事实与趋势判断分开呈现。</p>'
     for trend in analysis['trends']:
         refs = '、'.join(f'<a href="{html.escape(urls[key], quote=True)}" target="_blank" rel="noopener noreferrer">{html.escape(key)}</a>' if key in urls else html.escape(key) for key in trend['paper_ids'])
-        result += f'<div class="digest-trend"><h4>{html.escape(trend["claim"])}</h4><p>{html.escape(trend["reasoning"])}</p><p class="periodical-note">适用边界：{html.escape(trend["limitations"])}</p><p class="periodical-note">依据：{refs}</p></div>'
+        result += f'<div class="digest-trend"><h4>{html.escape(research_text(trend["claim"]))}</h4><p>{html.escape(research_text(trend["reasoning"]))}</p><p class="periodical-note">适用边界：{html.escape(research_text(trend["limitations"]))}</p><p class="periodical-note">依据：{refs}</p></div>'
     return result
 
 

@@ -6,6 +6,11 @@
 - 按任务完整读取 `src/papers/AGENTS.md`、`src/milestones/AGENTS.md` 或 `content/papers/AGENTS.md`。期刊规则见 `content/papers/digests/AGENTS.md`，摘要与标注规则在 `src/papers/` 对应子目录。`ops/RUNBOOK.md` 提供主机上的启动命令、环境路径和故障恢复步骤。任务是否到期、持锁或发布，以当前 CLI、实际进程、回执和远端证据为准。
 - 业务处理、主检出写入和发布串行交给「日更·LOKEN」或已有明确授权的接手者。接手前检查 `git status --short --branch`、待发布事务（`build/paper-summaries/pending-runtime-push.json`）与当前调度状态。
 
+## 公开内容的学术术语
+
+- 论文、模型、会议、周报和两份日报均用自然中文讲解。对学界习惯直接使用的术语保留论文中的英文或标准缩写，如 token、tokenizer、patch、Rectified Flow、Flow Matching、DiT、CFG、3DGS。中文与英文间留空格，避免同义中英重复。光流、蒸馏、微调等通用中文表达照常使用。
+- 区分近似术语和一词多义，如 Rectified Flow 与 Flow Matching、光流匹配与生成模型的 Flow Matching、图像 patch 与软件补丁。编辑和构建共用 `src/shared/terminology.py` 的术语约定。只在确认语义的编辑文本中统一写法，保留来源标题、模型名、引文、链接、标签、公式与证据哈希。历史论文与周报在验证原始证据后再规范展示文字。
+
 ## 公开边界与协作约定
 
 - 本仓仅公开学习一个与身经百战，涵盖论文、会议、期刊与模型研究。文章、旅行、美股的源文件、工具、页面、索引及任务已迁出，不得重新生成或导入。
