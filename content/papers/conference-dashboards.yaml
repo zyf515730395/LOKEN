@@ -79,7 +79,7 @@ editions:
         title: 'FlowEdit: Inversion-Free Text-Based Editing Using Pre-Trained Flow Models'
         award_url: https://www.thecvf.com/?page_id=413
         paper_url: https://arxiv.org/abs/2412.08629
-        reading: 构造从源提示分布直接到目标提示分布的 ODE，无需先反演到噪声；保真度优势来自论文所测的文本编辑设定，并非像素对齐或光照物理性的保证。
+        reading: 用 ODE 将原 prompt 对应的图像分布直接映射到目标 prompt 对应的分布，省去反演到噪声的步骤。保真度优势限于论文测试的文本编辑条件，不能据此推断像素对齐或光照符合物理规律。
       - name: Best Paper Honorable Mention
         title: Spatially-Varying Autofocus
         award_url: https://www.thecvf.com/?page_id=413
@@ -137,7 +137,7 @@ editions:
         title: LLMs Get Lost In Multi-Turn Conversation
         award_url: https://blog.iclr.cc/2026/04/23/announcing-the-iclr-2026-outstanding-papers/
         paper_url: https://arxiv.org/abs/2505.06120
-        reading: 将同一任务的信息分段注入对话，对照一次性给全提示；所测六类生成任务平均下降 39%，主要表现为答复更不可靠。不是对所有真实对话的普遍估计。
+        reading: 对比两种提问方式，一次给全任务信息，或分多轮补充。分多轮提供信息时，模型在所测六类生成任务上的表现平均下降 39%，主要体现在答复的可靠性上。该结果只适用于这组测试。
       - name: Honorable Mention
         title: 'The Polar Express: Optimal Matrix Sign Methods and their Application to the Muon Algorithm'
         award_url: https://blog.iclr.cc/2026/04/23/announcing-the-iclr-2026-outstanding-papers/
@@ -328,7 +328,7 @@ editions:
     themes:
       - kind: 新概念
         title: 生成的质量、记忆与多样性可以分开量
-        analysis: 主轨获奖论文在扩散训练中区分了出样质量和记忆出现的时点；数据与基准专轨获奖论文在开放生成中区分了单模型重复和跨模型同质化。两篇论文共同提示，生成得像或看起来好，不等于不复制、也不等于答案多样。这是跨轨论文对读，不是投稿热度统计。
+        analysis: 主轨获奖论文比较了扩散模型在训练中何时能生成高质量样本、何时开始记忆训练样本。数据与基准专轨的获奖论文分别衡量同一模型重复作答和不同模型给出相似答案的程度。两者都说明，仅看生成质量容易忽略样本复制和答案趋同。
         references:
           - title: Why Diffusion Models Don’t Memorize（主轨）
             url: https://papers.nips.cc/paper_files/paper/2025/hash/ceb7f3cc876a6dcb15130a645b5a4507-Abstract-Conference.html
@@ -875,7 +875,7 @@ editions:
         title: 'Genie: Generative Interactive Environments'
         award_url: https://icml.cc/virtual/2024/awards_detail
         paper_url: https://proceedings.mlr.press/v235/bruce24a.html
-        reading: 从未标注动作的网络视频学习潜在动作。给定起始画面，用户可以逐帧选择动作，让模型生成相应的后续画面。
+        reading: 从未标注动作的网络视频学习 latent action。给定起始画面，用户可以逐帧选择动作，让模型生成相应的后续画面。
       - name: Best Paper
         title: 'VideoPoet: A Large Language Model for Zero-Shot Video Generation'
         award_url: https://icml.cc/virtual/2024/awards_detail
@@ -1401,7 +1401,7 @@ editions:
         title: 'GxVAEs: Two Joint VAEs Generate Hit Molecules from Gene Expression Profiles'
         award_url: https://aaai.org/about-aaai/aaai-awards/aaai-24-paper-awards/
         paper_url: https://ojs.aaai.org/index.php/AAAI/article/download/29248/30357
-        reading: 作者把基因表达谱和化合物映射到可关联的潜在表示，用已有实验记录评估模型给出的候选。论文提供了计算验证，候选的实际效果仍需实验检验。
+        reading: 作者把基因表达谱和化合物映射到可相互匹配的潜空间表示，用已有实验记录评估模型给出的候选。论文提供了计算验证，候选的实际效果仍需实验检验。
     themes:
       - kind: 技术趋势
         title: 将图像风格分解到不同频段
