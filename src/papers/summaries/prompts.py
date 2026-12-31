@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 
+from shared.terminology import STYLE
+
 from .extraction import extract_introduction
 from .models import PaperDocument, PaperSummary, PaperSummaryError
 
@@ -32,6 +34,7 @@ def map_messages(title: str, chunk: str, *, evidence_basis: str = 'introduction'
         {
             "role": "system",
             "content": (
+                f"{STYLE}"
                 "你是技术论文精读助手。只依据用户提供的论文片段，用中文输出严格 JSON，"
                 "字段必须且只能是 one_sentence、problem、contributions。contributions 必须是 3 到 6 条字符串。"
                 "缺少证据时明确说明片段未提供，不得补充外部事实。"
@@ -56,6 +59,7 @@ def reduce_messages(
         {
             "role": "system",
             "content": (
+                f"{STYLE}"
                 "合并同一篇论文的分片结论。去重，只保留有证据的结论；保留原文未提供证据的限定，不得将未知改写成已知。"
                 "输出严格 JSON，字段只能是 one_sentence、problem、contributions，创新点 3 到 6 条。"
             ),

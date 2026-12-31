@@ -13,6 +13,7 @@ from zoneinfo import ZoneInfo
 
 from papers import paths
 from papers.candidate_ledger import atomic_write_json
+from shared.terminology import editorial_copy
 
 
 ZONE = ZoneInfo("Asia/Shanghai")
@@ -47,13 +48,18 @@ class Briefing:
     def checkpoints(self) -> Path:
         return paths.ROOT / "build/reports" / self.kind
 
+    def _prepare_issue(self, issue: dict, day: date) -> dict:
+        self.validate(issue, day)
+        edited = editorial_copy(issue, {"title", "summary"}, news=True)
+        return self.validate(edited, day) if edited != issue else issue
+
     def read_issue(self, path: Path, day: date) -> dict:
-        return self.validate(json.loads(path.read_text(encoding="utf-8")), day)
+        return self._prepare_issue(json.loads(path.read_text(encoding="utf-8")), day)
 
     def publish_issue(self, day: date, issue: dict) -> None:
         from papers import runtime
 
-        self.validate(issue, day)
+        issue = self._prepare_issue(issue, day)
         if issue["time"] is None:
             raise ValueError("The daily heartbeat requires an actual collection time")
         checkpoint = self.checkpoints / f"{day}.json"

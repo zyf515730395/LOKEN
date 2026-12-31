@@ -53,6 +53,7 @@ from papers.site import load_candidate_statuses
 from papers.summaries.models import PaperSummary, PaperSummaryError
 from papers.summaries.paths import private_path, run_lock
 from papers.summaries.store import load_all_summaries, load_ready_summary_ids, save_summaries
+from shared.terminology import STYLE, research_text
 
 
 ZONE = ZoneInfo("Asia/Shanghai")
@@ -82,6 +83,7 @@ def compact_taxonomy(config_path: Path = paths.CONFIG) -> dict[str, Any]:
             "If action=='accept', ALSO output summary and annotation. "
             "(2) mode=enrich_only / conference_enrich -> output summary (if needs_summary) and annotation (if needs_annotation). "
             "Chinese summary: one_sentence (<=600 chars), problem (<=1600 chars), contributions (3..6 strings, each <=1000 chars); "
+            f"{STYLE} "
             "NO ASCII double quotes '\"', NO backslashes '\\', NO '<' or '>'. "
             "Annotation: topics (list of exact topic names; for conference_enrich keep given accepted_topics), "
             "tags (ONLY from paper's accepted topic allowlists; max 5 technical tags, max 2 per dimension; "
@@ -100,9 +102,9 @@ def _clean_summary_payload(raw: Any) -> PaperSummary:
     if not isinstance(one, str) or not isinstance(prob, str) or not isinstance(contribs, list):
         raise PaperSummaryError("invalid_summary", "summary fields must be strings and list")
     cleaned = PaperSummary(
-        one_sentence=" ".join(one.split()),
-        problem=" ".join(prob.split()),
-        contributions=tuple(" ".join(str(c).split()) for c in contribs),
+        one_sentence=research_text(" ".join(one.split())),
+        problem=research_text(" ".join(prob.split())),
+        contributions=tuple(research_text(" ".join(str(c).split())) for c in contribs),
     )
     for field_val in (cleaned.one_sentence, cleaned.problem, *cleaned.contributions):
         if '"' in field_val or "\\" in field_val:
