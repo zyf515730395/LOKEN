@@ -344,7 +344,7 @@ editions:
             url: https://proceedings.neurips.cc/paper_files/paper/2025/hash/d79ac139911df25d27f14bbf008deaee-Abstract-Conference.html
       - kind: 新模型范式
         title: 用一个自回归图像模型处理文字、分割图和参考图
-        analysis: OmniGen-AR 用共享视觉分词器编码不同控制图像，再把视觉条件和文字条件交给同一模型。训练时分别约束条件与生成内容的注意力连接；论文检验了从分割图生成、图像编辑和帧预测等任务。
+        analysis: OmniGen-AR 用共享的视觉 tokenizer 编码不同控制图像，再把视觉条件和文字条件交给同一模型。训练时分别约束条件与生成内容的注意力连接；论文检验了从分割图生成、图像编辑和帧预测等任务。
         references:
           - title: OmniGen-AR
             url: https://proceedings.neurips.cc/paper_files/paper/2025/hash/4d13b2d99519c5415661dad44ab7edcd-Abstract-Conference.html
@@ -892,13 +892,13 @@ editions:
             url: https://proceedings.mlr.press/v235/kondratyuk24a.html
       - kind: 新模型范式
         title: 为图像和文字分别建模，再在生成中交换信息
-        analysis: 整流流把数据和噪声沿直线连接。作者同时研究训练时应更常抽取哪些噪声强度，以及图文两路如何交换信息。判断性能来源时，可以分别查看噪声采样和网络结构的消融，再对照画面内文字的生成效果。
+        analysis: Rectified Flow 在数据和噪声之间作直线插值。作者同时研究训练时应更常抽取哪些噪声强度，以及图文两路如何交换信息。判断性能来源时，可以分别查看噪声采样和网络结构的消融，再对照画面内文字的生成效果。
         references:
           - title: Scaling Rectified Flow Transformers
             url: https://proceedings.mlr.press/v235/esser24a.html
       - kind: 技术趋势
         title: 高分辨率图像生成中的两种计算取舍
-        analysis: HDiT 直接在像素空间训练，将模型的计算量控制在随像素数量线性增长。整流流 Transformer 则调整训练时的噪声采样，并让图文两路共同建模。比较两条路线时要区分高分辨率人脸合成与文本条件生成，两篇论文检验的任务不同。
+        analysis: HDiT 直接在像素空间训练，将模型的计算量控制在随像素数量线性增长。Rectified Flow Transformer 则调整训练时的噪声采样，并让图文两路共同建模。比较两条路线时要区分高分辨率人脸合成与文本条件生成，两篇论文检验的任务不同。
         references:
           - title: Hourglass Diffusion Transformers
             url: https://proceedings.mlr.press/v235/crowson24a.html
@@ -992,7 +992,7 @@ editions:
         title: Vision Transformers Need Registers
         award_url: https://blog.iclr.cc/2024/05/06/iclr-2024-outstanding-paper-awards/
         paper_url: https://proceedings.iclr.cc/paper_files/paper/2024/hash/0b408293619f725fd30162af057e531a-Abstract-Conference.html
-        reading: 作者在视觉 Transformer 特征图的低信息背景中定位到高范数 token。为内部计算加入额外的寄存器 token 后，所测模型的稠密特征图更平滑。
+        reading: 作者在视觉 Transformer 特征图的低信息背景中定位到高范数 token。为内部计算加入额外的register token 后，所测模型的稠密特征图更平滑。
     themes:
       - kind: 新概念
         title: 用互不重叠的训练集区分图像记忆与泛化
