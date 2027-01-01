@@ -1,0 +1,64 @@
+{
+  "papers": {
+    "2612.49296": {
+      "abstract": "Autoregressive video generators rely on previously generated frames to maintain temporal continuity, yet this cached history also propagates generation errors into future predictions. To prevent models from over-relying on imperfect history, we introduce \\ours{}, a simple historical regularization method for long-horizon video generation. Directly dropping a fixed subset of historical key-value (KV) tokens during training fails in practice: keeping the mask fixed across denoising steps permanently excludes the same historical tokens, while removing keys alters the softmax denominator and biases attention weights. To overcome both issues,  resamples random masks at each denoising step and replaces KV dropping with unbiased historical value dropout. It keeps all keys intact in the softmax to preserve original attention weights while applying standard inverted dropout exclusively to historical values, thereby preserving the expected attention output. Furthermore, we find that a model trained this way becomes naturally robust to incomplete history, allowing us to directly drop historical KV tokens at inference to both accelerate generation and further boost performance. Across Self Forcing, Causal Forcing, and LongLive,  consistently improves visual quality, motion dynamics, and temporal stability at 60- and 240-second horizons, while reducing per-chunk inference latency by 11.1\\%.",
+      "archive_rows": {
+        "Video Gen&Edit": "|**2026-12-30**|**Dropout Forcing: Unbiased Historical Regularization for Minute-Scale Video Generation**|Zanwei Zhou et.al.|[2612.49296](https://arxiv.org/abs/2612.49296)|null|\n"
+      },
+      "authors": "Zanwei Zhou et.al.",
+      "code_url": "https://github.com/Zanue/Dropout-Forcing",
+      "collected_at": "2027-01-01T05:37:32+00:00",
+      "decision_reason": null,
+      "display_id": "2612.49296",
+      "hf_daily": {
+        "ai_keywords": [
+          "autoregressive video generators",
+          "temporal continuity",
+          "cached history",
+          "historical regularization",
+          "long-horizon video generation",
+          "historical key-value (KV) tokens",
+          "denoising steps",
+          "softmax denominator",
+          "attention weights",
+          "unbiased historical value dropout",
+          "inverted dropout",
+          "expected attention output",
+          "incomplete history",
+          "historical KV tokens",
+          "Self Forcing",
+          "Causal Forcing",
+          "LongLive",
+          "temporal stability",
+          "per-chunk inference latency"
+        ],
+        "ai_summary": "A historical regularization method that randomly resamples masks per denoising step and applies unbiased dropout to historical values improves long-horizon autoregressive video generation by making models robust to incomplete history and enabling faster inference.",
+        "dates": [
+          "2027-01-01"
+        ],
+        "evidence_sha256": "0a18b25e00c28d843fe1d8457c8649387ac73ecdd6c947bb3681b8c8fc525e68",
+        "github_repo": "https://github.com/Zanue/Dropout-Forcing",
+        "github_stars": 10,
+        "upvotes": 4,
+        "url": "https://huggingface.co/papers/2612.49296"
+      },
+      "id": "2612.49296",
+      "matched_topics": [
+        "Video Gen&Edit"
+      ],
+      "paper_url": "https://arxiv.org/abs/2612.49296",
+      "pdf_url": "https://arxiv.org/pdf/2612.49296.pdf",
+      "published": "2026-12-30",
+      "reviewed_at": null,
+      "selected_topic": null,
+      "sources": [
+        "huggingface"
+      ],
+      "status": "pending",
+      "title": "Dropout Forcing: Unbiased Historical Regularization for Minute-Scale Video Generation",
+      "updated": "2026-12-30"
+    }
+  },
+  "shard": "2027-01",
+  "version": 2
+}
